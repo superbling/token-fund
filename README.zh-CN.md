@@ -1,6 +1,8 @@
 <p align="center"><a href="start.md"><img src="assets/sign-zh.svg" width="640" alt="一块黄色的徒步路标，三块牌子指向需要帮忙的项目，写着它们等了多久。"></a></p>
 
-<h1 align="center">Token Fund</h1>
+<h1 align="center">词元公益</h1>
+
+<p align="center">Token Fund</p>
 
 <p align="center"><b>把用不完的词元，捐给求助没人理的开源项目。</b></p>
 
