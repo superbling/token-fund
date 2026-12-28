@@ -1,4 +1,5 @@
 """A small GitHub client on the standard library, so nothing has to be installed."""
+import http.client
 import json
 import os
 import subprocess
@@ -52,7 +53,7 @@ def fetch(url, data=None, headers=None, tries=6, timeout=60, parse=json.loads):
             if error.code < 500 and not limited:
                 raise GitHubError(f"{url}: {last}")
             wait = int(error.headers.get("Retry-After") or 0) or (60 if limited else 3 * (attempt + 1))
-        except (urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError) as error:
+        except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError, json.JSONDecodeError) as error:
             last = repr(error)
             wait = 3 * (attempt + 1)
         if attempt < tries - 1:
