@@ -44,6 +44,7 @@ BUSY, WITH_OWNER, OUT = ("drawn", "made", "faulty"), "waiting", "sent"
 LISTEN = 3 * 3600  # seconds between two looks at what the projects said
 ENOUGH = {"hours": 60, "week": 80}  # percent of the plan at which no new job is begun: one job can take a quarter of the hours
 CHANGED_LINES = 400
+EAST_ASIAN = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]")
 MENDS = 1  # what is not right after that is dropped: a change that needs three looks is not a small one
 MADE_BY_TOOLS = re.compile(r"(?:^|/)(?:package-lock\.json|yarn\.lock|pnpm-lock\.yaml|[\w.-]+\.lock|go\.sum|[^/]*\.min\.(?:js|css)|[^/]*\.snap)$|(?:^|/)(?:dist|build|vendor)/")
 
@@ -213,6 +214,8 @@ def faults(key, job):
     title = texts["SEND.md"].split("\n", 1)[0]
     if title and not 8 <= len(title) <= 100:
         found.append("The first line of SEND.md must be a title of at most 100 characters.")
+    if EAST_ASIAN.search(texts["SEND.md"]) and not EAST_ASIAN.search(written(folder, "JOB.md")):
+        found.append("SEND.md is not in the language of the project.")
     if f"#{job['number']}" not in texts["SEND.md"]:
         found.append(f"SEND.md does not name the issue, #{job['number']}.")
     for where, text in (("The commit", added), *texts.items()):

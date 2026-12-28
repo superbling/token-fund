@@ -128,6 +128,7 @@ class Faults(Gift):
         self.assertIn("Nothing was committed", self.found(lambda folder: None))
         self.assertIn("401 lines", self.found(makes("x = 1\n" * 401)))
         self.assertIn("SEND.md is missing", self.found(makes(send="")))
+        self.assertIn("not in the language", self.found(makes(send="倒着数\n\n加了一个函数，带测试，改动前后都跑过全部检查。" * 3 + "\n\nCloses #7.")))
         self.assertIn("does not name the issue", self.found(makes(send="Count backwards\n\n" + "It counts backwards now, with a test for it and the suite run." * 2)))
         self.assertIn("names a folder of this computer", self.found(makes(note=f"{NOTE} See {pathlib.Path.home()}/x.")))
         self.assertIn("names a folder of this computer", self.found(makes(f"a = '{pathlib.Path.home()}'\n")))
