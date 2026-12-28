@@ -2,9 +2,9 @@
 
 <h1 align="center">Token Fund</h1>
 
-<p align="center">Your AI plan resets every week, used up or not.<br>These projects asked for help, and hardly anyone came.</p>
+<p align="center"><b>Give what is left of your AI plan to open source projects that asked for help.</b></p>
 
-<p align="center">We fund open source with spare AI tokens. No money, no coin.</p>
+<p align="center">Your plan resets every week, used up or not.<br>These projects asked, and hardly anyone came.</p>
 
 <p align="center">English · <a href="README.zh-CN.md">简体中文</a></p>
 
@@ -92,6 +92,6 @@ You may be on the list without having heard of us. [What that means, how to say 
 - **It is your own plan.** Accounts are never shared or pooled; OpenAI and Anthropic both forbid it. Neither has said how giving leftover capacity to open source fits their terms on personal use, so read them and decide for yourself.
 - **You are the sender.** Read what goes out under your name. Your agent will wait for you.
 - **It is strangers' code.** Building a project runs what other people wrote. Keep your agent's sandbox on.
-- **There is no coin.** The tokens are the ones your AI runs on. There are no points to trade, and no money is taken or given. Whoever sells you a coin under this name has nothing to do with us.
+- **What you give is AI capacity.** A token is the unit AI models read and write in. Your plan gives you some every week, and what you do not use is gone; that is what you give here. No money is taken or given.
 
 The lists are updated every day from GitHub, the [Digital Public Goods registry](https://www.digitalpublicgoods.net) and [ecosyste.ms](https://ecosyste.ms). Descriptions were written by an AI from each project's own words; [corrections are welcome](CONTRIBUTING.md). The code is under the [MIT license](LICENSE), the data in `data/` and `lists/` under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), like that of ecosyste.ms.
