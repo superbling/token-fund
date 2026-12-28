@@ -445,6 +445,7 @@ def main(argv=None):
                 book.update({"give": amount(wishes.amount), "used": 0, "since": today(), "jobs": {}, "plan": {}})
             elif wishes.amount:
                 book["give"] = amount(wishes.amount)
+            book["plan"] = {}  # it may be another account now; the first job tells
             book.update({"way": wishes.way, "field": wishes.field, "waiting": wishes.waiting, "per_day": wishes.per_day, "language": wishes.language})
         tell = lambda words: wishes.tell and subprocess.run([*shlex.split(wishes.tell), words])
         try:

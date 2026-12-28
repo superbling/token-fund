@@ -9,7 +9,7 @@ import time
 import unittest
 from unittest import mock
 
-from signpost import give
+from signpost import agents, give
 from signpost.agents import Run
 
 NOTE = "A small tool that counts things. It could not count backwards; now it can. Tests pass."
@@ -258,6 +258,22 @@ class Sending(Gift):
             book["per_day"] = 0
         with self.assertRaises(SystemExit):
             self.send(key)
+
+
+class Plan(unittest.TestCase):
+    """What the service says of the plan, read from Codex's own log."""
+
+    def plan(self, **windows):
+        with tempfile.TemporaryDirectory() as home, mock.patch.dict(os.environ, {"CODEX_HOME": home}):
+            day = pathlib.Path(home) / "sessions" / "2026" / "12" / "28"
+            day.mkdir(parents=True)
+            (day / "rollout-2026-12-28T00-00-00-abc.jsonl").write_text(json.dumps({"payload": {"rate_limits": {"primary": None, "secondary": None, **windows}}}) + "\n")
+            return agents.Codex().plan("abc")
+
+    def test_a_window_is_known_by_its_length(self):
+        hours, week = {"used_percent": 12.0, "window_minutes": 300, "resets_at": 5}, {"used_percent": 43.0, "window_minutes": 10080, "resets_at": 9}
+        self.assertEqual(self.plan(primary=hours, secondary=week), {"hours": {"used": 12.0, "until": 5}, "week": {"used": 43.0, "until": 9}})
+        self.assertEqual(self.plan(primary=week), {"week": {"used": 43.0, "until": 9}})
 
 
 class Words(unittest.TestCase):

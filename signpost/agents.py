@@ -74,8 +74,9 @@ class Codex:
                     found = json.loads(line)["payload"]["rate_limits"] or found
                 except (ValueError, KeyError, TypeError):
                     continue
-        return {name: {"used": found[key]["used_percent"], "until": found[key]["resets_at"]} for name, key in (("hours", "primary"), ("week", "secondary"))
-                if found and found.get(key)}
+        # Smaller plans have a window of hours and one of a week, larger ones only the week.
+        windows = [found[key] for key in ("primary", "secondary") if found and found.get(key)]
+        return {"week" if window["window_minutes"] >= 1440 else "hours": {"used": window["used_percent"], "until": window["resets_at"]} for window in windows}
 
     def run(self, folder, prompt, told=None):
         """told is called with the state of the plan whenever there is news of it."""
