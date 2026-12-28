@@ -1,6 +1,6 @@
 # Donors 捐的人
 
-1 donors, 0 of 5 changes taken.
+Just begun. Donors so far: 1. Changes sent: 5; the projects are still looking at them.
 
 | No. | Donor | Mark | Taken | Sent |
 |---|---|---|---|---|
