@@ -116,18 +116,25 @@ def in_state(book, *states):
     return {key: job for key, job in book.get("jobs", {}).items() if job["state"] in states}
 
 
+def spent(plan, now=None):
+    """Why nothing new should begin on this plan, and when it starts anew. What is left is for its owner's own work."""
+    for part, line in ENOUGH.items():
+        state = plan.get(part)
+        if state and state["used"] >= line and state["until"] > (now or time.time()):
+            return f"{state['used']:.0f}% of the {'five hours' if part == 'hours' else 'week'} of your plan is used up", state["until"]
+    return None, None
+
+
 def brake(book, now=None):
     """Why no new job should begin, and until when, if that is known."""
-    now = now or time.time()
     if book["used"] >= book["give"]:
         return f"the gift of {short(book['give'])} tokens is used up", None
     waiting = in_state(book, WITH_OWNER)
     if len(waiting) >= book["waiting"]:
         return f"{len(waiting)} jobs wait for your yes or no", None
-    for part, line in ENOUGH.items():
-        state = book.get("plan", {}).get(part)
-        if state and state["used"] >= line and state["until"] > now:
-            return f"{state['used']:.0f}% of the {'five hours' if part == 'hours' else 'week'} of your plan is used up", state["until"]
+    why, until = spent(book.get("plan", {}), now)
+    if why:
+        return why, until
     ended = sorted((job for job in book["jobs"].values() if job["state"] in ("taken", "declined")), key=lambda job: job["ended"])[-3:]
     if len(ended) == 3 and all(job["state"] == "declined" for job in ended) and not book.get("carry_on"):
         return "three projects in a row said no; look into why before you go on", None
