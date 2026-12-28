@@ -8,7 +8,7 @@ import statistics
 from . import DATA, ROOT, config
 from .describe import described
 from .draw import LEVEL_WORDS, badge, certificate, example, sign, wait
-from .rate import GRADES, WAYS, rate
+from .rate import GRADES, WAYS, answers_soon, rate
 from .scan import load
 from .sources import by_hand
 from .triage import sort_doors, triaged
@@ -76,7 +76,8 @@ def projects(today):
             "language": row["language"], "asked_since": min((d["since"] for d in ready), default=row["asked_since"]), "doors": ready, "not_offered": closed,
             "guide": row["guide"], "agents_guide": row.get("agents_guide", False),
             "worth": result["worth"], "room": result["room"], "worth_points": result["worth_points"], "room_points": result["room_points"],
-            "ai": row["ai"], "ai_rule": note.get("ai_rule"), "invites_agents": row["invites_agents"], "terms": row.get("terms"), "checked": row["checked"]}
+            "ai": row["ai"], "ai_rule": note.get("ai_rule"), "invites_agents": row["invites_agents"], "terms": row.get("terms"),
+            "answers_soon": answers_soon(row, today), "checked": row["checked"]}
     ranked = sorted(listed.values(), key=lambda e: (ORDER[e["grade"]], -min(e["worth"], e["room"]), -e["worth"], e["asked_since"] or "9", e["repo"].lower()))
     return ranked, others
 

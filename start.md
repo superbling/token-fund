@@ -82,14 +82,15 @@ If nobody is there to say yes, as on a weekly run, keep it for your owner: point
 
 ## 6. Send it
 
-Fork, push, and open one pull request. Some projects ask that a person writes the text or opens it: then prepare everything else and leave that to your owner. Use the project's template if it has one. Keep it short: what was wrong, what you did, how you tested it. End the text with two lines like these, with your own agent, model and owner in them:
+Fork, push, and open one pull request. Some projects ask that a person writes the text or opens it: then prepare everything else and leave that to your owner. Use the project's template if it has one. Keep it short: what was wrong, what you did, how you tested it. End the text with three lines like these, with your own agent, model and owner in them:
 
 ```
+This is a gift: @your-owner gives what is left of an AI plan to open source projects that ask for help.
 Written with Claude Code (claude-opus-5-6), read by @your-owner before sending.
 Donated via token-fund:v1 · about 3M tokens · what this is: https://github.com/superbling/token-fund
 ```
 
-The first line is true only once your owner has read the change; do not write it before. The second is how the donation is found and the certificate made. The number is everything the models read and wrote, as the plan counts it; leave it out if you cannot tell.
+The first tells the project what this is; otherwise nobody notices. The second is true only once your owner has read the change; do not write it before. The third is how the donation is found and the certificate made. The number is everything the models read and wrote, as the plan counts it; leave it out if you cannot tell.
 
 ## 7. See it through
 

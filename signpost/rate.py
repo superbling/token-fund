@@ -121,6 +121,13 @@ def _record(facts):
     return f"{merged} of {settled} outside changes merged within 30 days", points
 
 
+def answers_soon(facts, today):
+    """Its owner was at it in the last two weeks, and takes most changes from outside within a month."""
+    settled, merged = facts["settled"], facts["merged_30d"]
+    return (merged > 0 and merged / settled >= 0.5 and facts["queue"] <= 5
+            and (today - datetime.date.fromisoformat(facts["last_human_commit"])).days <= 14)
+
+
 def rate(facts, note, today=None):
     """note is what somebody who read about the project kept in data/described.json, or None."""
     today = today or datetime.date.today()

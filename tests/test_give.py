@@ -209,14 +209,19 @@ class Brakes(unittest.TestCase):
 
 
 class Drawing(unittest.TestCase):
-    def find(self, *entries, jobs=None):
+    def find(self, *entries, jobs=None, answering=False):
         with mock.patch.object(give, "todays_list", lambda: json.dumps({"projects": [{**entry, "doors": entry.get("doors", [DOOR])} for entry in entries]})), \
                 mock.patch.object(give, "machine", lambda: {"python", "docker"}), mock.patch.object(give, "still_open", lambda entry, me: {"doors": entry["doors"]}):
-            return give.find({"jobs": jobs or {}}, "dona")
+            return give.find({"jobs": jobs or {}, "answering": answering}, "dona")
 
     def test_projects_with_rules_on_AI_are_left_to_people(self):
         self.assertEqual(self.find({**ENTRY, "ai": "rules"}), (None, None))
         self.assertEqual(self.find(ENTRY)[1]["number"], 7)
+
+    def test_who_answers_soon_goes_first_if_the_owner_wants(self):
+        slow, soon = {**ENTRY, "grade": "AAA"}, {**ENTRY, "repo": "bob/slow", "grade": "B", "answers_soon": True, "doors": [{**DOOR, "url": "y"}]}
+        self.assertEqual({self.find(slow, soon, answering=True)[0]["repo"] for _ in range(20)}, {"bob/slow"})
+        self.assertEqual({self.find(slow, soon)[0]["repo"] for _ in range(200)}, {"ann/counter", "bob/slow"})
 
     def test_what_cannot_be_built_in_the_fence_is_not_drawn(self):
         self.assertEqual(self.find({**ENTRY, "doors": [{**DOOR, "needs": ["python", "docker"]}]}), (None, None))
@@ -257,6 +262,7 @@ class Sending(Gift):
         self.assertEqual([command[:3] for command in done], [("gh", "repo", "fork"), ("git", "push", "--quiet"), ("gh", "pr", "create")])
         self.assertIn("Count backwards", done[2])
         text = (give.GIFT / key / "SENT.md").read_text()
+        self.assertIn("This is a gift: @dona gives what is left of an AI plan to open source projects that ask for help.", text)
         self.assertIn("Written with Codex (gpt-6.3-astra), checked with gpt-6.3-astra, approved by @dona before sending.", text)
         self.assertRegex(text.strip().splitlines()[-1], r"^Donated via token-fund:v1 · about 2k tokens · what this is: https://github\.com/")
         self.assertEqual((self.job(key)["state"], self.job(key)["pr"]), ("sent", "https://github.com/ann/counter/pull/8"))

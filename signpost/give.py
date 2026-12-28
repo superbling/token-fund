@@ -155,7 +155,8 @@ def find(book, me, model=None):
     listed = choose(free, tools, way=book.get("way"), field=book.get("field"), model=model, mark=needed_mark(free, me))
     seen = {job["url"] for job in book["jobs"].values()}
     under_way = {job["repo"].lower() for job in in_state(book, *BUSY, WITH_OWNER, YES, OUT).values()}
-    for entry in draw(listed, random.SystemRandom()):
+    drawn = draw(listed, random.SystemRandom())
+    for entry in sorted(drawn, key=lambda entry: not entry.get("answers_soon")) if book.get("answering") else drawn:
         doors = [door for door in entry["doors"] if door["url"] not in seen]
         if not doors or entry["repo"].lower() in under_way:
             continue
@@ -376,7 +377,8 @@ def patiently(work, wait, say, tell):
 
 
 def closing(book, job, login):
-    return (f"Written with {job['maker']}, checked with {job['checker']}, approved by @{login} before sending.\n"
+    return (f"This is a gift: @{login} gives what is left of an AI plan to open source projects that ask for help.\n"
+            f"Written with {job['maker']}, checked with {job['checker']}, approved by @{login} before sending.\n"
             f"Donated via {config()['marker']} · about {short(job['tokens'])} tokens · what this is: https://github.com/{config()['repo']}")
 
 
@@ -464,6 +466,7 @@ def main(argv=None):
     start.add_argument("--checker", default="codex:gpt-6.2-astra:medium", help="who looks for faults; another model sees other things")
     start.add_argument("--way", choices=("raised-hand", "public-good", "load-bearing"))
     start.add_argument("--field")
+    start.add_argument("--answering", action="store_true", help="first the projects that take changes from outside soon, so that you hear of the first ones")
     start.add_argument("--waiting", type=int, default=5, help="how many finished jobs may wait for your yes")
     start.add_argument("--per-day", type=int, default=5, help="how many may be sent in a day")
     start.add_argument("--language", default="简体中文" if (locale.getlocale()[0] or "").startswith("zh") else "English", help="what the notes for you are written in")
@@ -491,7 +494,7 @@ def main(argv=None):
             elif wishes.amount:
                 book["give"] = amount(wishes.amount)
             book["plan"] = {}  # it may be another account now; the first job tells
-            book.update({"way": wishes.way, "field": wishes.field, "waiting": wishes.waiting, "per_day": wishes.per_day, "language": wishes.language})
+            book.update({"way": wishes.way, "field": wishes.field, "answering": wishes.answering, "waiting": wishes.waiting, "per_day": wishes.per_day, "language": wishes.language})
         tell = lambda words: wishes.tell and subprocess.run([*shlex.split(wishes.tell), words])
         patiently(lambda: go(makers, wishes.wait, say, tell), wishes.wait, say, tell)
         return
