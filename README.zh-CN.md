@@ -27,7 +27,7 @@
 ## 往哪边走
 
 <!-- ways -->
-- **[挂求助牌的小项目](lists/raised-hand.zh-CN.md)**<br>做了三年以上的小项目，主人自己给问题挂了“求助”（help wanted）标签。<br>144 个项目，208 件活，一般等了 3 年 9 个月。
+- **[挂求助牌的小项目](lists/raised-hand.zh-CN.md)**<br>做了三年以上的小项目，主人自己给问题挂了“求助”（help wanted）标签。<br>144 个项目，207 件活，一般等了 3 年 9 个月。
 - **[公益项目](lists/public-good.zh-CN.md)**<br>医疗、教育、科研、气候、公共服务。在[数字公益产品登记册](https://www.digitalpublicgoods.net)上，或者做的是同一类好事。<br>32 个项目，52 件活，一般等了 4 年 5 个月。
 - **[一个人撑着的底层库](lists/load-bearing.zh-CN.md)**<br>很多软件都依赖它，却只有一个人能发新版。<br>8 个项目，12 件活，一般等了 4 年 7 个月。
 

@@ -541,15 +541,6 @@
   "dependents": 242017
  },
  {
-  "repo": "agronholm/typeguard",
-  "ways": [
-   "load-bearing"
-  ],
-  "package": "typeguard",
-  "registry": "pypi",
-  "dependents": 27560
- },
- {
   "repo": "ahakola/AlreadyKnown",
   "ways": [
    "raised-hand"
@@ -665,12 +656,6 @@
   "package": "bigdecimal",
   "registry": "cargo",
   "dependents": 12274
- },
- {
-  "repo": "Akuli/grapher",
-  "ways": [
-   "raised-hand"
-  ]
  },
  {
   "repo": "Akuukis/sepraisal",
@@ -2357,9 +2342,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "expound",
+  "package": "expound/expound",
   "registry": "clojars",
-  "dependents": 516
+  "dependents": 4
  },
  {
   "repo": "bheisler/TinyTemplate",
@@ -5135,12 +5120,6 @@
   ]
  },
  {
-  "repo": "cto-af/linewrap",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "CtrlAssist/CtrlAssist",
   "ways": [
    "cause"
@@ -7534,12 +7513,6 @@
   ]
  },
  {
-  "repo": "epicmaxco/vuestic-ui",
-  "ways": [
-   "cause"
-  ]
- },
- {
   "repo": "epics-base/ci-scripts",
   "ways": [
    "raised-hand"
@@ -8340,6 +8313,12 @@
   "package": "recon",
   "registry": "hex",
   "dependents": 558
+ },
+ {
+  "repo": "ferdi2005/wikilovesmonuments",
+  "ways": [
+   "raised-hand"
+  ]
  },
  {
   "repo": "feross/ieee754",
@@ -9235,12 +9214,6 @@
   "repo": "Genfic/Ogma",
   "ways": [
    "raised-hand"
-  ]
- },
- {
-  "repo": "genidma/teatime-accessibility",
-  "ways": [
-   "cause"
   ]
  },
  {
@@ -11781,6 +11754,13 @@
   ]
  },
  {
+  "repo": "isaqb-org/isaqb-org.github.io",
+  "ways": [
+   "raised-hand",
+   "cause"
+  ]
+ },
+ {
   "repo": "ISC-Project-Phoenix/Phoenix",
   "ways": [
    "raised-hand"
@@ -13205,12 +13185,6 @@
   ]
  },
  {
-  "repo": "kappapiana/script",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "KarchinLab/open-cravat",
   "ways": [
    "cause"
@@ -14010,12 +13984,6 @@
   ]
  },
  {
-  "repo": "lapicidae/vdr-epg-daemon",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "lapisdecor/bzoing",
   "ways": [
    "raised-hand"
@@ -14095,12 +14063,6 @@
  },
  {
   "repo": "LBHackney-IT/lbh-frontend",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "LBlend/mann-eller-kvinne-frontend",
   "ways": [
    "raised-hand"
   ]
@@ -16344,6 +16306,12 @@
   ]
  },
  {
+  "repo": "moreal/boj-vs-code",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "moremoban/pypi-mobans",
   "ways": [
    "raised-hand"
@@ -17971,6 +17939,12 @@
   "repo": "ocean-ds/ocean-icons",
   "ways": [
    "raised-hand"
+  ]
+ },
+ {
+  "repo": "oceanbase/miniob",
+  "ways": [
+   "cause"
   ]
  },
  {
@@ -20059,6 +20033,12 @@
  },
  {
   "repo": "pretalx/pretalx-public-voting",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "Primajin/genshin-farming-helper",
   "ways": [
    "raised-hand"
   ]
@@ -22254,9 +22234,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "slingshot",
+  "package": "slingshot/slingshot",
   "registry": "clojars",
-  "dependents": 1020
+  "dependents": 7
  },
  {
   "repo": "schaerfo/dtakt-fahrplan",
@@ -22804,6 +22784,12 @@
  },
  {
   "repo": "sharjeelfaiq/textbotonline",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "SheetAble/SheetAble-Documentations",
   "ways": [
    "raised-hand"
   ]
@@ -23461,6 +23447,12 @@
  },
  {
   "repo": "solidusio/edgeguides",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "SolidZORO/SolidZORO.github.io",
   "ways": [
    "raised-hand"
   ]
@@ -24277,9 +24269,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "diehard",
+  "package": "diehard/diehard",
   "registry": "clojars",
-  "dependents": 28
+  "dependents": 0
  },
  {
   "repo": "sunpy/mpl-animators",
@@ -24385,12 +24377,6 @@
   ]
  },
  {
-  "repo": "svandragt/cuttlefish",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "SWI-Prolog/packages-pldoc",
   "ways": [
    "raised-hand"
@@ -24478,6 +24464,12 @@
   "repo": "synthetichealth/synthea",
   "ways": [
    "cause"
+  ]
+ },
+ {
+  "repo": "synyx/tuwat",
+  "ways": [
+   "raised-hand"
   ]
  },
  {
@@ -24902,9 +24894,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "MMKVCore",
+  "package": "MMKV",
   "registry": "cocoapods",
-  "dependents": 2203
+  "dependents": 2125
  },
  {
   "repo": "tenderlove/hana",
@@ -26911,6 +26903,12 @@
   ]
  },
  {
+  "repo": "warengonzaga/gumroad-ts",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "warrenwoodhouse/maps",
   "ways": [
    "raised-hand"
@@ -26975,18 +26973,18 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "cljfmt",
+  "package": "cljfmt/cljfmt",
   "registry": "clojars",
-  "dependents": 121
+  "dependents": 3
  },
  {
   "repo": "weavejester/compojure",
   "ways": [
    "load-bearing"
   ],
-  "package": "compojure/compojure",
+  "package": "compojure",
   "registry": "clojars",
-  "dependents": 63
+  "dependents": 12831
  },
  {
   "repo": "weavejester/ns-tracker",
@@ -27751,9 +27749,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "markdown-clj",
+  "package": "markdown-clj/markdown-clj",
   "registry": "clojars",
-  "dependents": 2054
+  "dependents": 2
  },
  {
   "repo": "yomidevs/wiktionary-to-yomitan",

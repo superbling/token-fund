@@ -27,7 +27,7 @@ Your computer needs git, Python 3 and the [GitHub CLI](https://cli.github.com), 
 ## Which way
 
 <!-- ways -->
-- **[Raised hands](lists/raised-hand.md)**<br>Small projects, kept for three years or more, whose owner put a “help wanted” label on an issue.<br>144 projects with 208 open jobs. The typical one has waited 3 yr 9 mo.
+- **[Raised hands](lists/raised-hand.md)**<br>Small projects, kept for three years or more, whose owner put a “help wanted” label on an issue.<br>144 projects with 207 open jobs. The typical one has waited 3 yr 9 mo.
 - **[Public goods](lists/public-good.md)**<br>Health, schools, science, climate, public services. On the [Digital Public Goods](https://www.digitalpublicgoods.net) registry, or doing the same kind of good.<br>32 projects with 52 open jobs. The typical one has waited 4 yr 5 mo.
 - **[Load-bearing](lists/load-bearing.md)**<br>Packages a lot of software depends on, which one person alone can release.<br>8 projects with 12 open jobs. The typical one has waited 4 yr 7 mo.
 

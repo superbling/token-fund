@@ -2574,7 +2574,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   {
    "repo": "ThunderFly-aerospace/TF-AEROSCALE",
@@ -5715,7 +5715,7 @@
      3
     ],
     [
-     "1 from outside came lately",
+     "2 from outside came lately",
      1
     ],
     [
@@ -8395,86 +8395,6 @@
     [
      "says how to contribute",
      1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "checked": "2026-12-27"
-  },
-  {
-   "repo": "genidma/teatime-accessibility",
-   "grade": "AA",
-   "ways": [
-    "public-good"
-   ],
-   "field": "accessibility",
-   "what": "Timer app for Ubuntu with enlargeable buttons and a version for light-sensitive people, now retired",
-   "what_zh": "Ubuntu 计时器，按钮可放大，另有光敏人群版本，现已停止维护",
-   "language": "HTML",
-   "asked_since": "2025-07-10",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 91,
-     "why": "stale"
-    },
-    {
-     "number": 89,
-     "why": "stale"
-    },
-    {
-     "number": 87,
-     "why": "stale"
-    },
-    {
-     "number": 79,
-     "why": "stale"
-    },
-    {
-     "number": 78,
-     "why": "stale"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 7,
-   "room": 7,
-   "worth_points": [
-    [
-     "does public good: accessibility",
-     3
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 536 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
     ]
    ],
    "ai": "none",
@@ -12665,142 +12585,6 @@
    "checked": "2026-12-27"
   },
   {
-   "repo": "yogthos/markdown-clj",
-   "grade": "AA",
-   "ways": [
-    "load-bearing"
-   ],
-   "field": null,
-   "what": "Turns Markdown text into web pages in Clojure programs",
-   "what_zh": "在 Clojure 程序里把 Markdown 转成网页",
-   "language": "Clojure",
-   "asked_since": "2017-04-13",
-   "doors": [
-    {
-     "comments": 7,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 201,
-     "since": "2024-04-17",
-     "title": "Adding rel=nofollow to all links",
-     "updated": "2024-05-01T20:49:43Z",
-     "url": "https://github.com/yogthos/markdown-clj/issues/201",
-     "job": "Add an option that sets extra HTML attributes per kind of element, such as rel=nofollow on every link",
-     "job_zh": "加一个选项，按元素种类附加 HTML 属性，比如给所有链接加上 rel=nofollow",
-     "needs": [
-      "clojure",
-      "java",
-      "node"
-     ],
-     "found": "src/cljc/markdown/links.cljc builds inline anchors directly and uses separate reference renderers. The maintainer suggests passing an option map keyed by element. Thread it through link paths, escape configured values and test both default and custom attributes.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 1,
-     "labels": [
-      "bug",
-      "help wanted"
-     ],
-     "number": 188,
-     "since": "2022-10-12",
-     "title": "Prevent potential XSS by default",
-     "updated": "2022-10-19T23:47:40Z",
-     "url": "https://github.com/yogthos/markdown-clj/issues/188",
-     "job": "Block javascript: and other unsafe addresses in links by default, with a way to allow more protocols",
-     "job_zh": "默认拦住链接里 javascript: 之类的危险地址，并允许使用者放行更多协议",
-     "needs": [
-      "clojure",
-      "java",
-      "node"
-     ],
-     "found": "src/cljc/markdown/links.cljc writes link destinations directly in href and replace-reference-link. README.md only illustrates custom preprocessing. Apply a shared safe protocol policy across generated links, keep relative destinations working and test explicit extensions on both runtimes.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 134,
-     "since": "2017-04-13",
-     "title": "Feature request:  Add support for link (and image) attributes",
-     "updated": "2017-04-13T04:45:36Z",
-     "url": "https://github.com/yogthos/markdown-clj/issues/134",
-     "job": "Support attributes such as class and rel after the title in reference-style link and image definitions",
-     "job_zh": "支持在引用式链接和图片的定义后面写 class、rel 等属性",
-     "needs": [
-      "clojure",
-      "java",
-      "node"
-     ],
-     "found": "parse-reference in src/cljc/markdown/links.cljc splits just once and treats the remainder as the title. Parse quoted attributes after the title for link and image references, preserve spaces in values and escape output. Cover implicit references too.",
-     "looked": "2026-12-27"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 190,
-     "why": "stale"
-    },
-    {
-     "number": 100,
-     "why": "unclear"
-    },
-    {
-     "number": 73,
-     "why": "unclear"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 6,
-   "room": 9,
-   "worth_points": [
-    [
-     "2,054 repositories depend on it",
-     2
-    ],
-    [
-     "one person alone can release it",
-     1
-    ],
-    [
-     "asked for help 4084 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "9 of 9 outside changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "checked": "2026-12-28"
-  },
-  {
    "repo": "electricitymaps/electricitymaps-contrib",
    "grade": "AA",
    "ways": [
@@ -15731,7 +15515,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   {
    "repo": "openedx/frontend-app-learner-record",
@@ -31529,70 +31313,6 @@
    "checked": "2026-12-27"
   },
   {
-   "repo": "lapicidae/vdr-epg-daemon",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Container image that collects TV program guide data for a video recorder system",
-   "what_zh": "为视频录像系统收集电视节目表的容器镜像",
-   "language": "Shell",
-   "asked_since": "2022-06-14",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 6,
-     "why": "stale"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 5,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 1658 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "checked": "2026-12-27"
-  },
-  {
    "repo": "jcronenberg/DreamDeck",
    "grade": "A",
    "ways": [
@@ -36663,70 +36383,6 @@
    "invites_agents": false,
    "terms": null,
    "checked": "2026-12-27"
-  },
-  {
-   "repo": "Alonso-del-Arte/chess",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Unfinished chess game where you play against the computer at three difficulty levels",
-   "what_zh": "尚未完成的国际象棋程序，可与电脑分三档难度对弈",
-   "language": "Scala",
-   "asked_since": "2023-10-25",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 5,
-     "why": "stale"
-    }
-   ],
-   "guide": "https://github.com/Alonso-del-Arte/chess/blob/main/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 5,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 1160 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "no automatic checks",
-     0
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "checked": "2026-12-28"
   },
   {
    "repo": "LeonardoSanBenitez/requests_resilient",
@@ -45667,7 +45323,7 @@
    ],
    "room_points": [
     [
-     "47 waiting for review",
+     "46 waiting for review",
      0
     ],
     [
@@ -45885,7 +45541,7 @@
      3
     ],
     [
-     "15 from outside came lately",
+     "18 from outside came lately",
      0
     ],
     [
@@ -46626,7 +46282,7 @@
      3
     ],
     [
-     "29 from outside came lately",
+     "28 from outside came lately",
      0
     ],
     [
@@ -46952,74 +46608,6 @@
    "checked": "2026-12-27"
   },
   {
-   "repo": "Hextremist/mapredo",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Fast MapReduce tool for small to medium data that works with command line pipelines",
-   "what_zh": "面向中小数据、可接命令行管道的快速MapReduce工具",
-   "language": "C++",
-   "asked_since": "2015-01-05",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 36,
-     "why": "unclear"
-    },
-    {
-     "number": 18,
-     "why": "decision"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 6,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 4375 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "no automatic checks",
-     0
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "checked": "2026-12-28"
-  },
-  {
    "repo": "Codeception/module-laravel",
    "grade": "A",
    "ways": [
@@ -47236,6 +46824,142 @@
    "invites_agents": false,
    "terms": null,
    "checked": "2026-12-27"
+  },
+  {
+   "repo": "yogthos/markdown-clj",
+   "grade": "A",
+   "ways": [
+    "load-bearing"
+   ],
+   "field": null,
+   "what": "Turns Markdown text into web pages in Clojure programs",
+   "what_zh": "在 Clojure 程序里把 Markdown 转成网页",
+   "language": "Clojure",
+   "asked_since": "2017-04-13",
+   "doors": [
+    {
+     "comments": 7,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 201,
+     "since": "2024-04-17",
+     "title": "Adding rel=nofollow to all links",
+     "updated": "2024-05-01T20:49:43Z",
+     "url": "https://github.com/yogthos/markdown-clj/issues/201",
+     "job": "Add an option that sets extra HTML attributes per kind of element, such as rel=nofollow on every link",
+     "job_zh": "加一个选项，按元素种类附加 HTML 属性，比如给所有链接加上 rel=nofollow",
+     "needs": [
+      "clojure",
+      "java",
+      "node"
+     ],
+     "found": "src/cljc/markdown/links.cljc builds inline anchors directly and uses separate reference renderers. The maintainer suggests passing an option map keyed by element. Thread it through link paths, escape configured values and test both default and custom attributes.",
+     "looked": "2026-12-27"
+    },
+    {
+     "comments": 1,
+     "labels": [
+      "bug",
+      "help wanted"
+     ],
+     "number": 188,
+     "since": "2022-10-12",
+     "title": "Prevent potential XSS by default",
+     "updated": "2022-10-19T23:47:40Z",
+     "url": "https://github.com/yogthos/markdown-clj/issues/188",
+     "job": "Block javascript: and other unsafe addresses in links by default, with a way to allow more protocols",
+     "job_zh": "默认拦住链接里 javascript: 之类的危险地址，并允许使用者放行更多协议",
+     "needs": [
+      "clojure",
+      "java",
+      "node"
+     ],
+     "found": "src/cljc/markdown/links.cljc writes link destinations directly in href and replace-reference-link. README.md only illustrates custom preprocessing. Apply a shared safe protocol policy across generated links, keep relative destinations working and test explicit extensions on both runtimes.",
+     "looked": "2026-12-27"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 134,
+     "since": "2017-04-13",
+     "title": "Feature request:  Add support for link (and image) attributes",
+     "updated": "2017-04-13T04:45:36Z",
+     "url": "https://github.com/yogthos/markdown-clj/issues/134",
+     "job": "Support attributes such as class and rel after the title in reference-style link and image definitions",
+     "job_zh": "支持在引用式链接和图片的定义后面写 class、rel 等属性",
+     "needs": [
+      "clojure",
+      "java",
+      "node"
+     ],
+     "found": "parse-reference in src/cljc/markdown/links.cljc splits just once and treats the remainder as the title. Parse quoted attributes after the title for link and image references, preserve spaces in values and escape output. Cover implicit references too.",
+     "looked": "2026-12-27"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 190,
+     "why": "stale"
+    },
+    {
+     "number": 100,
+     "why": "unclear"
+    },
+    {
+     "number": 73,
+     "why": "unclear"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 4,
+   "room": 9,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "one person alone can release it",
+     1
+    ],
+    [
+     "asked for help 4084 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "0 waiting for review",
+     4
+    ],
+    [
+     "9 of 9 outside changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "checked": "2026-12-28"
   },
   {
    "repo": "davidssmith/LittleEndianBase128.jl",
@@ -49208,7 +48932,7 @@
      0
     ],
     [
-     "1 from outside came lately",
+     "2 from outside came lately",
      1
     ],
     [
@@ -49222,7 +48946,7 @@
    ],
    "room_points": [
     [
-     "0 waiting for review",
+     "1 waiting for review",
      4
     ],
     [
@@ -52512,65 +52236,6 @@
    "checked": "2026-12-28"
   },
   {
-   "repo": "LBlend/mann-eller-kvinne-frontend",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Web page that guesses a person's gender from what they write in Norwegian",
-   "what_zh": "根据挪威语文字猜测写作者性别的网页",
-   "language": "TypeScript",
-   "asked_since": "2022-01-17",
-   "doors": [],
-   "not_offered": [],
-   "guide": "https://github.com/LBlend/mann-eller-kvinne-frontend/blob/main/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 4,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 1806 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "2 waiting for review",
-     3
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "checked": "2026-12-28"
-  },
-  {
    "repo": "theflyingbirdsmc/TFB-Network",
    "grade": "A",
    "ways": [
@@ -53369,122 +53034,6 @@
     [
      "0 waiting for review",
      4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "checked": "2026-12-28"
-  },
-  {
-   "repo": "fredmorcos/tvrank",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Looks up and ranks movies and series from IMDB data on the command line",
-   "what_zh": "用IMDB数据查询并排名影视作品的命令行工具",
-   "language": "Rust",
-   "asked_since": "2022-05-29",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "help wanted",
-      "meta"
-     ],
-     "number": 77,
-     "since": "2023-01-15",
-     "title": "Find alternatives to `actions-rs/toolchain` and `actions-rs/cargo`",
-     "updated": "2023-01-15T08:43:31Z",
-     "url": "https://github.com/fredmorcos/tvrank/issues/77",
-     "job": "Replace the abandoned actions-rs steps in the CI workflows with maintained alternatives",
-     "job_zh": "把 CI 里已停止维护的 actions-rs 步骤换成仍在维护的替代品",
-     "needs": [
-      "rust"
-     ],
-     "found": ".github/workflows/build-test-publish.yml still repeats actions-rs/toolchain and actions-rs/cargo in several jobs. Keep each target and build flag when replacing setup and calling cargo directly.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted",
-      "good first issue"
-     ],
-     "number": 61,
-     "since": "2022-05-29",
-     "title": "Move to `pretty_env_logger`",
-     "updated": "2022-05-29T09:02:03Z",
-     "url": "https://github.com/fredmorcos/tvrank/issues/61",
-     "job": "Switch the logging to the pretty_env_logger crate",
-     "job_zh": "把日志输出改用 pretty_env_logger 库",
-     "needs": [
-      "rust"
-     ],
-     "found": "cli/Cargo.toml still depends on env_logger. cli/src/main.rs initializes its Builder with the selected log level and try_init. Preserve that filtering and initialization error handling.",
-     "looked": "2026-12-27"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 60,
-     "why": "decision"
-    },
-    {
-     "number": 59,
-     "why": "unclear"
-    },
-    {
-     "number": 52,
-     "why": "unclear"
-    },
-    {
-     "number": 33,
-     "why": "unclear"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 6,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 1768 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "3 waiting for review",
-     3
     ],
     [
      "too few outside changes to tell",
@@ -57581,6 +57130,70 @@
    "checked": "2026-12-27"
   },
   {
+   "repo": "Alonso-del-Arte/chess",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Unfinished chess game where you play against the computer at three difficulty levels",
+   "what_zh": "尚未完成的国际象棋程序，可与电脑分三档难度对弈",
+   "language": "Scala",
+   "asked_since": "2023-10-25",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 5,
+     "why": "stale"
+    }
+   ],
+   "guide": "https://github.com/Alonso-del-Arte/chess/blob/main/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 4,
+   "room": 6,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 1160 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "2 waiting for review",
+     3
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "no automatic checks",
+     0
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "checked": "2026-12-28"
+  },
+  {
    "repo": "discord-player/deezer-extractor",
    "grade": "A",
    "ways": [
@@ -61228,7 +60841,7 @@
    ],
    "room_points": [
     [
-     "1 waiting for review",
+     "0 waiting for review",
      4
     ],
     [
@@ -61741,7 +61354,7 @@
    "guide": "https://github.com/bisand/net.biseth.myenergi/blob/master/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 4,
-   "room": 8,
+   "room": 7,
    "worth_points": [
     [
      "public good not established",
@@ -61762,8 +61375,8 @@
    ],
    "room_points": [
     [
-     "1 waiting for review",
-     4
+     "2 waiting for review",
+     3
     ],
     [
      "too few outside changes to tell",
@@ -63886,7 +63499,7 @@
      0
     ],
     [
-     "24 of 75 outside changes merged within 30 days",
+     "24 of 74 outside changes merged within 30 days",
      2
     ],
     [
@@ -64484,7 +64097,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "checked": "2026-12-27"
+   "checked": "2026-12-28"
   },
   {
    "repo": "fulcrumgenomics/fgbio",
@@ -65324,6 +64937,74 @@
    "checked": "2026-12-28"
   },
   {
+   "repo": "Hextremist/mapredo",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Fast MapReduce tool for small to medium data that works with command line pipelines",
+   "what_zh": "面向中小数据、可接命令行管道的快速MapReduce工具",
+   "language": "C++",
+   "asked_since": "2015-01-05",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 36,
+     "why": "unclear"
+    },
+    {
+     "number": 18,
+     "why": "decision"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 3,
+   "room": 5,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "3 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 4375 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "2 waiting for review",
+     3
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "no automatic checks",
+     0
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "checked": "2026-12-28"
+  },
+  {
    "repo": "GarenKreiz/Geocaching-Journal",
    "grade": "B",
    "ways": [
@@ -65628,7 +65309,7 @@
      0
     ],
     [
-     "4 from outside came lately",
+     "5 from outside came lately",
      0
     ],
     [
@@ -65642,7 +65323,7 @@
    ],
    "room_points": [
     [
-     "4 waiting for review",
+     "5 waiting for review",
      2
     ],
     [
@@ -66973,6 +66654,122 @@
     [
      "2 waiting for review",
      3
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "checked": "2026-12-28"
+  },
+  {
+   "repo": "fredmorcos/tvrank",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Looks up and ranks movies and series from IMDB data on the command line",
+   "what_zh": "用IMDB数据查询并排名影视作品的命令行工具",
+   "language": "Rust",
+   "asked_since": "2022-05-29",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted",
+      "meta"
+     ],
+     "number": 77,
+     "since": "2023-01-15",
+     "title": "Find alternatives to `actions-rs/toolchain` and `actions-rs/cargo`",
+     "updated": "2023-01-15T08:43:31Z",
+     "url": "https://github.com/fredmorcos/tvrank/issues/77",
+     "job": "Replace the abandoned actions-rs steps in the CI workflows with maintained alternatives",
+     "job_zh": "把 CI 里已停止维护的 actions-rs 步骤换成仍在维护的替代品",
+     "needs": [
+      "rust"
+     ],
+     "found": ".github/workflows/build-test-publish.yml still repeats actions-rs/toolchain and actions-rs/cargo in several jobs. Keep each target and build flag when replacing setup and calling cargo directly.",
+     "looked": "2026-12-27"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue"
+     ],
+     "number": 61,
+     "since": "2022-05-29",
+     "title": "Move to `pretty_env_logger`",
+     "updated": "2022-05-29T09:02:03Z",
+     "url": "https://github.com/fredmorcos/tvrank/issues/61",
+     "job": "Switch the logging to the pretty_env_logger crate",
+     "job_zh": "把日志输出改用 pretty_env_logger 库",
+     "needs": [
+      "rust"
+     ],
+     "found": "cli/Cargo.toml still depends on env_logger. cli/src/main.rs initializes its Builder with the selected log level and try_init. Preserve that filtering and initialization error handling.",
+     "looked": "2026-12-27"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 60,
+     "why": "decision"
+    },
+    {
+     "number": 59,
+     "why": "unclear"
+    },
+    {
+     "number": 52,
+     "why": "unclear"
+    },
+    {
+     "number": 33,
+     "why": "unclear"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 3,
+   "room": 5,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "3 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 1768 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "5 waiting for review",
+     2
     ],
     [
      "too few outside changes to tell",
@@ -70104,7 +69901,7 @@
      0
     ],
     [
-     "4 from outside came lately",
+     "5 from outside came lately",
      0
     ],
     [
@@ -70118,7 +69915,7 @@
    ],
    "room_points": [
     [
-     "2 waiting for review",
+     "3 waiting for review",
      3
     ],
     [
@@ -70310,7 +70107,7 @@
    ],
    "room_points": [
     [
-     "1 waiting for review",
+     "0 waiting for review",
      4
     ],
     [
@@ -72378,7 +72175,7 @@
    "not_offered": [
     {
      "number": 741,
-     "why": "access"
+     "why": "unread"
     },
     {
      "number": 423,
@@ -73368,25 +73165,6 @@
       "help wanted",
       "good first issue"
      ],
-     "number": 186,
-     "since": "2026-12-26",
-     "title": "Keep failed SVG imports out of Recent Files",
-     "updated": "2026-12-26T12:08:11Z",
-     "url": "https://github.com/djeada/FullScreen-Pencil-Draw/issues/186",
-     "job": "Keep SVG files that fail to import out of the Recent Files menu",
-     "job_zh": "导入失败的 SVG 文件不再写进“最近打开的文件”列表",
-     "needs": [
-      "c"
-     ],
-     "found": "Both SVG open paths in src/widgets/canvas.cpp call addRecentFile immediately after the void importSvg call. Return a success indication and gate both updates, including the locked-layer case. Check drag and drop callers too.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "help wanted",
-      "good first issue"
-     ],
      "number": 185,
      "since": "2026-12-26",
      "title": "Remember collapsed Element Bank categories after clearing a search",
@@ -73455,7 +73233,7 @@
      0
     ],
     [
-     "4 from outside came lately",
+     "5 from outside came lately",
      0
     ],
     [
@@ -73469,7 +73247,7 @@
    ],
    "room_points": [
     [
-     "0 waiting for review",
+     "1 waiting for review",
      4
     ],
     [
