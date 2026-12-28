@@ -92,6 +92,14 @@ class Round(Gift):
         self.assertIn(job["base"][:12], checker.told[0])
         self.assertNotIn("{", maker.told[0] + checker.told[0])
 
+    def test_a_look_that_was_finished_is_not_taken_twice(self):
+        key = self.begin()
+        makes()(give.GIFT / key)
+        says("PASS")(give.GIFT / key)
+        give.note(key, state="looked")
+        self.assertTrue(give.carry(key, (Player(), Player()), self.said.append))
+        self.assertEqual(self.job(key)["state"], "waiting")
+
     def test_faults_are_mended_and_looked_at_again(self):
         key = self.begin()
         maker = Player(makes(), makes("def back(n):\n    return list(range(n, -1, -1))\n"))
@@ -299,6 +307,40 @@ class Plan(unittest.TestCase):
         hours, week = {"used_percent": 12.0, "window_minutes": 300, "resets_at": 5}, {"used_percent": 43.0, "window_minutes": 10080, "resets_at": 9}
         self.assertEqual(self.plan(primary=hours, secondary=week), {"hours": {"used": 12.0, "until": 5}, "week": {"used": 43.0, "until": 9}})
         self.assertEqual(self.plan(primary=week), {"week": {"used": 43.0, "until": 9}})
+
+
+class Patience(unittest.TestCase):
+    """Nobody is at the computer: what may pass by itself is waited for."""
+
+    def go(self, *turns, wait=True):
+        clock, turns, self.told = [0], list(turns), []
+
+        def work():
+            lasts, error = turns.pop(0)
+            clock[0] += lasts
+            if error:
+                raise error
+        with mock.patch.object(give.time, "time", lambda: clock[0]), mock.patch.object(give.time, "sleep", lambda seconds: clock.__setitem__(0, clock[0] + seconds)):
+            give.patiently(work, wait, lambda words: None, self.told.append)
+        return len(turns)
+
+    def test_a_network_that_comes_back(self):
+        down = (5, give.AgentError("no network"))
+        self.assertEqual(self.go(down, (5, give.GitHubError("no answer")), (5, None)), 0)
+        self.assertEqual(self.told, [])
+
+    def test_an_hour_of_it_is_enough(self):
+        with self.assertRaises(SystemExit):
+            self.go(*[(5, give.AgentError("no such model"))] * 20)
+        self.assertEqual(self.told, ["could not go on: no such model"])
+
+    def test_every_trouble_gets_its_own_hour(self):
+        down = (5, give.AgentError("no network"))
+        self.assertEqual(self.go(*[down] * 5, (9000, give.AgentError("no network")), *[down] * 5, (5, None)), 0)
+
+    def test_somebody_who_waits_for_the_answer_gets_it_at_once(self):
+        with self.assertRaises(SystemExit):
+            self.go((5, give.AgentError("no network")), wait=False)
 
 
 @unittest.skipIf(os.name == "nt", "a round runs on macOS and Linux")

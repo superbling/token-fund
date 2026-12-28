@@ -42,6 +42,7 @@ HOST = "https://github.com"
 UNITS = {"": 1, "k": 1_000, "m": 1_000_000, "b": 1_000_000_000, "万": 10_000, "亿": 100_000_000}
 BUSY, WITH_OWNER, YES, OUT = ("drawn", "made", "faulty"), "waiting", "yes", "sent"
 LISTEN = 3 * 3600  # seconds between two looks at what the projects said
+PATIENCE, PAUSE = 3600, 600  # seconds a trouble is waited out, and between two tries
 ENOUGH = {"hours": 60, "week": 80}  # percent of the plan at which no new job is begun: one job can take a quarter of the hours
 CHANGED_LINES = 400
 EAST_ASIAN = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]")
@@ -300,6 +301,7 @@ def carry(key, makers, say):
             say(f"looking for faults in {key}")
             if not ask(checker, "check.md", "looked"):
                 return False
+        if job["state"] == "looked":
             if verdict(folder):
                 note(key, state=WITH_OWNER, made=today(), maker=f"{maker.name} ({maker.model})", checker=checker.model)
                 say(f"ready for your yes: {key}")
@@ -352,13 +354,25 @@ def go(makers, wait, say, tell):
                 return
             going = prepare(entry, door, me)
             say(f"drew {going} (grade {entry['grade']})")
+        carry(going, makers, say)
+
+
+def patiently(work, wait, say, tell):
+    """Nobody is at the computer. What may pass by itself, such as a network that is down, is waited for, an hour at most."""
+    since = None
+    while True:
+        begun = time.time()
         try:
-            carry(going, makers, say)
-        except AgentError as error:
-            # A plan that is used up, a model that is not there, a network that is down: the next job would end the same way.
-            say(f"the agent could not go on with {going}: {error}")
-            tell(f"the agent could not go on: {error}")
-            return
+            return work()
+        except (AgentError, GitHubError) as error:
+            now = time.time()
+            if since is None or now - begun > PATIENCE:
+                since = now
+            if not wait or now - since >= PATIENCE:
+                tell(f"could not go on: {error}")
+                raise SystemExit(f"could not go on: {error}")
+            say(f"could not go on, trying again in {PAUSE // 60} minutes: {error}")
+            time.sleep(PAUSE)
 
 
 def closing(book, job, login):
@@ -465,6 +479,10 @@ def main(argv=None):
     say = lambda words: print(f"{datetime.datetime.now():%H:%M} {words}" if wishes.step == "go" else words, flush=True)
     if wishes.step == "go":
         end_together()
+        try:
+            makers = agent(wishes.agent), agent(wishes.checker)
+        except AgentError as error:
+            raise SystemExit(str(error))
         with books() as book:
             if not book and not wishes.amount:
                 raise SystemExit("How much do you want to give? For example: python3 -m signpost.give go 100M")
@@ -475,10 +493,7 @@ def main(argv=None):
             book["plan"] = {}  # it may be another account now; the first job tells
             book.update({"way": wishes.way, "field": wishes.field, "waiting": wishes.waiting, "per_day": wishes.per_day, "language": wishes.language})
         tell = lambda words: wishes.tell and subprocess.run([*shlex.split(wishes.tell), words])
-        try:
-            go((agent(wishes.agent), agent(wishes.checker)), wishes.wait, say, tell)
-        except (AgentError, GitHubError) as error:
-            raise SystemExit(str(error))
+        patiently(lambda: go(makers, wishes.wait, say, tell), wishes.wait, say, tell)
         return
     try:
         {"send": lambda: send(wishes.jobs, say), "drop": lambda: drop(wishes.jobs, say), "status": lambda: status(say), "answers": lambda: answers(say)}[wishes.step]()
