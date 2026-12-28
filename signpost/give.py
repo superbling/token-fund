@@ -218,6 +218,8 @@ def faults(key, job):
     lines = sum(int(row[0]) + int(row[1]) for row in rows if row[0] != "-" and not MADE_BY_TOOLS.search(row[2]))
     if lines > CHANGED_LINES:
         found.append(f"The change has {lines} lines; {CHANGED_LINES} is the most a maintainer can be asked to read.")
+    if re.search(r"^signed-off-by:", run("git", "log", "--format=%B", f"{job['base']}..{branch}", folder=clean), re.I | re.M):
+        found.append("The commit carries a sign-off, which only a person can give.")
     added = "\n".join(line for line in run("git", "diff", job["base"], branch, folder=clean).splitlines() if line.startswith("+"))
     texts = {name: written(folder, name) for name in ("SEND.md", "NOTE.md")}
     for name, text in texts.items():

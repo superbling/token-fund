@@ -33,11 +33,11 @@ class Player:
         return Run(self.tokens, "", bool(cut))
 
 
-def makes(text="def back(n):\n    return list(range(n, 0, -1))\n", send="Count backwards\n\nAdds `back`, with a test. Ran the whole suite before and after.\n\nCloses #7.", note=NOTE):
+def makes(text="def back(n):\n    return list(range(n, 0, -1))\n", send="Count backwards\n\nAdds `back`, with a test. Ran the whole suite before and after.\n\nCloses #7.", note=NOTE, message="Count backwards"):
     def turn(folder):
         (folder / "project" / "count.py").write_text(text)
         git(folder / "project", "add", "count.py")
-        git(folder / "project", "commit", "-q", "-m", "Count backwards")
+        git(folder / "project", "commit", "-q", "-m", message)
         (folder / "SEND.md").write_text(send)
         (folder / "NOTE.md").write_text(note)
     return turn
@@ -130,6 +130,7 @@ class Faults(Gift):
         self.assertIn("Nothing was committed", self.found(lambda folder: None))
         self.assertIn("401 lines", self.found(makes("x = 1\n" * 401)))
         self.assertIn("SEND.md is missing", self.found(makes(send="")))
+        self.assertIn("sign-off", self.found(makes(message="Count backwards\n\nSigned-off-by: Dona <dona@example.org>")))
         self.assertIn("not in the language", self.found(makes(send="倒着数\n\n加了一个函数，带测试，改动前后都跑过全部检查。" * 3 + "\n\nCloses #7.")))
         self.assertIn("does not name the issue", self.found(makes(send="Count backwards\n\n" + "It counts backwards now, with a test for it and the suite run." * 2)))
         self.assertIn("names a folder of this computer", self.found(makes(note=f"{NOTE} See {pathlib.Path.home()}/x.")))
