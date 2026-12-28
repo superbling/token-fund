@@ -4,6 +4,7 @@ import json
 import os
 import pathlib
 import subprocess
+import sys
 import tempfile
 import time
 import unittest
@@ -187,6 +188,9 @@ class Brakes(unittest.TestCase):
         self.assertIn("week", self.brake(plan={"week": {"used": 85, "until": 9000}})[0])
         self.assertEqual(self.brake(plan={"hours": {"used": 99, "until": 900}}), (None, None))  # it has started anew since
 
+    def test_what_has_its_yes_does_not_wait_for_the_owner(self):
+        self.assertIsNone(self.brake([{"state": "waiting"}, {"state": "yes"}, {"state": "yes"}])[0])
+
     def test_three_in_a_row_said_no(self):
         no, yes = {"state": "declined", "ended": "2026-12-30"}, {"state": "taken", "ended": "2026-12-31"}
         self.assertIn("said no", self.brake([no] * 3)[0])
@@ -208,7 +212,8 @@ class Drawing(unittest.TestCase):
         self.assertEqual(self.find({**ENTRY, "doors": [{**DOOR, "needs": ["python", "docker"]}]}), (None, None))
 
     def test_one_job_at_a_time_for_a_project_and_none_twice(self):
-        self.assertEqual(self.find(ENTRY, jobs={"a": {"url": "x", "repo": "Ann/Counter", "state": "sent"}}), (None, None))
+        for state in ("yes", "sent"):
+            self.assertEqual(self.find(ENTRY, jobs={"a": {"url": "x", "repo": "Ann/Counter", "state": state}}), (None, None))
         self.assertEqual(self.find(ENTRY, jobs={"a": {"url": DOOR["url"], "repo": "ann/counter", "state": "dropped"}}), (None, None))
         self.assertEqual(self.find(ENTRY, jobs={"a": {"url": "x", "repo": "ann/counter", "state": "taken"}})[1]["number"], 7)
 
@@ -220,6 +225,10 @@ class Sending(Gift):
         return key
 
     def send(self, key, found=None):
+        return self.outside(lambda: give.send([key], self.said.append), found)
+
+    def outside(self, work, found=None):
+        """Do it with GitHub played; what was asked of it."""
         done, real = [], give.run
 
         def run(*command, **more):
@@ -229,7 +238,7 @@ class Sending(Gift):
             return real(*command, **more)
         with mock.patch.object(give, "run", run), mock.patch.object(give, "still_open", lambda entry, me: found or {"doors": entry["doors"]}), \
                 mock.patch.object(give, "rest", lambda path, **more: {"login": "dona", "id": 5} if path == "user" else {"default_branch": "main"}):
-            give.send([key], self.said.append)
+            work()
         return done
 
     def test_a_yes_opens_the_pull_request(self):
@@ -253,12 +262,25 @@ class Sending(Gift):
         self.assertEqual(self.send(key, {"skip": "its jobs are taken or closed by now"}), [])
         self.assertEqual((self.job(key)["state"], self.job(key)["why"]), ("dropped", "late"))
 
-    def test_nor_more_than_a_few_a_day(self):
+    def test_a_yes_too_many_for_a_day_is_kept_and_goes_out_on_the_next(self):
         key = self.ready()
         with give.books() as book:
             book["per_day"] = 0
-        with self.assertRaises(SystemExit):
-            self.send(key)
+        self.assertEqual(self.send(key), [])
+        self.assertEqual(self.job(key)["state"], "yes")
+        self.assertEqual(self.round(), [])
+        with give.books() as book:
+            book["per_day"] = 1
+        self.assertEqual(self.round(), [f"{key}: sent"])
+        self.assertEqual(self.job(key)["state"], "sent")
+
+    def round(self):
+        """One go of the round with nothing left to draw; what it told its owner."""
+        told, player = [], Player()
+        player.fence_holds = lambda: True
+        with mock.patch.object(give, "find", lambda *_: (None, None)), mock.patch.object(give, "answers", lambda say: []):
+            self.outside(lambda: give.go((player, player), False, self.said.append, told.append))
+        return told
 
 
 class Plan(unittest.TestCase):
@@ -275,6 +297,27 @@ class Plan(unittest.TestCase):
         hours, week = {"used_percent": 12.0, "window_minutes": 300, "resets_at": 5}, {"used_percent": 43.0, "window_minutes": 10080, "resets_at": 9}
         self.assertEqual(self.plan(primary=hours, secondary=week), {"hours": {"used": 12.0, "until": 5}, "week": {"used": 43.0, "until": 9}})
         self.assertEqual(self.plan(primary=week), {"week": {"used": 43.0, "until": 9}})
+
+
+class Ending(unittest.TestCase):
+    def test_an_agent_ends_with_the_program_that_runs_it(self):
+        with tempfile.TemporaryDirectory() as folder:
+            folder = pathlib.Path(folder).resolve()
+            (folder / "codex").write_text(f"#!/bin/sh\necho $$ > '{folder}/part'; mv '{folder}/part' '{folder}/number'\nexec sleep 30\n")
+            (folder / "codex").chmod(0o755)
+            words = f"from signpost import agents; agents.end_together(); agents.Codex().run({str(folder / 'work')!r}, 'x')"
+            program = subprocess.Popen([sys.executable, "-c", words], cwd=give.ROOT, env={**os.environ, "PATH": f"{folder}:{os.environ['PATH']}"})
+            self.assertTrue(self.soon((folder / "number").exists))
+            program.terminate()
+            self.assertEqual(program.wait(10), 143)
+            self.assertTrue(self.soon(lambda: subprocess.run(["ps", "-p", (folder / "number").read_text().strip()], capture_output=True).returncode))
+
+    def soon(self, holds):
+        for _ in range(100):
+            if holds():
+                return True
+            time.sleep(0.1)
+        return False
 
 
 class Words(unittest.TestCase):

@@ -30,7 +30,7 @@ import sys
 import time
 
 from . import ROOT, config
-from .agents import AgentError, agent
+from .agents import AgentError, agent, end_together
 from .github import GitHubError, rest
 from .pick import choose, draw, needed_mark, show, still_open, todays_list
 from .triage import machine
@@ -40,7 +40,7 @@ GIFT = pathlib.Path(os.environ.get("TOKEN_FUND_GIFT") or ROOT / "gift").resolve(
 PROMPTS = pathlib.Path(__file__).parent / "prompts"
 HOST = "https://github.com"
 UNITS = {"": 1, "k": 1_000, "m": 1_000_000, "b": 1_000_000_000, "万": 10_000, "亿": 100_000_000}
-BUSY, WITH_OWNER, OUT = ("drawn", "made", "faulty"), "waiting", "sent"
+BUSY, WITH_OWNER, YES, OUT = ("drawn", "made", "faulty"), "waiting", "yes", "sent"
 LISTEN = 3 * 3600  # seconds between two looks at what the projects said
 ENOUGH = {"hours": 60, "week": 80}  # percent of the plan at which no new job is begun: one job can take a quarter of the hours
 CHANGED_LINES = 400
@@ -116,6 +116,11 @@ def in_state(book, *states):
     return {key: job for key, job in book.get("jobs", {}).items() if job["state"] in states}
 
 
+def full(book):
+    """Has as much gone out today as may? Many at once look like spam, to GitHub and to the projects."""
+    return sum(job.get("sent") == today() for job in book["jobs"].values()) >= book["per_day"]
+
+
 def spent(plan, now=None):
     """Why nothing new should begin on this plan, and when it starts anew. What is left is for its owner's own work."""
     for part, line in ENOUGH.items():
@@ -148,7 +153,7 @@ def find(book, me, model=None):
     free = [entry for entry in json.loads(todays_list())["projects"] if entry["ai"] == "none"]
     listed = choose(free, tools, way=book.get("way"), field=book.get("field"), model=model, mark=needed_mark(free, me))
     seen = {job["url"] for job in book["jobs"].values()}
-    under_way = {job["repo"].lower() for job in in_state(book, *BUSY, WITH_OWNER, OUT).values()}
+    under_way = {job["repo"].lower() for job in in_state(book, *BUSY, WITH_OWNER, YES, OUT).values()}
     for entry in draw(listed, random.SystemRandom()):
         doors = [door for door in entry["doors"] if door["url"] not in seen]
         if not doors or entry["repo"].lower() in under_way:
@@ -320,6 +325,11 @@ def go(makers, wait, say, tell):
             for key, state, fresh in answers(say):
                 tell(f"{key}: " + (f"{fresh[-1]['user']['login']} wrote" if state == OUT else state))
             continue
+        held = next(iter(in_state(book, YES)), None)
+        if held and not full(book):
+            send([held], say)
+            tell(f"{held}: {note(held)['state']}")
+            continue
         why, until = brake(book)
         going = next(iter(in_state(book, *BUSY, "unfit", "looked")), None)
         if why and not (going and until is None):  # what was begun is finished first
@@ -328,7 +338,7 @@ def go(makers, wait, say, tell):
                 if until is None:
                     tell(why)
             last = why
-            if not wait or book["used"] >= book["give"]:
+            if not wait or book["used"] >= book["give"] and not held:
                 return
             time.sleep(min(600, max(5, until - time.time() + 60)) if until else 60)
             continue
@@ -355,15 +365,17 @@ def closing(book, job, login):
 
 
 def send(keys, say):
+    """The owner's yes. What is too much for one day is kept, and the round sends it when there is room."""
     me = rest("user")
     for key in keys:
         with books() as book:
             job = dict(book["jobs"].get(key) or {})
-            sent_today = sum(job.get("sent") == today() for job in book["jobs"].values())
-        if job.get("state") != WITH_OWNER:
+        if job.get("state") not in (WITH_OWNER, YES):
             raise SystemExit(f"{key} is not waiting for your yes")
-        if sent_today >= book["per_day"]:
-            raise SystemExit(f"{sent_today} went out today, and {book['per_day']} a day is the most: many at once look like spam to GitHub and to the projects")
+        if full(book):
+            note(key, state=YES)
+            say(f"{key} goes out on another day, {book['per_day']} a day is the most. The round sends it then; without a round, say this again")
+            continue
         found = still_open({"repo": job["repo"], "grade": job["grade"], "doors": [{"number": job["number"]}]}, me["login"])
         if "skip" in found:
             note(key, state="dropped", why="late", found=found["skip"], ended=today())
@@ -422,7 +434,7 @@ def status(say):
         raise SystemExit("No gift has begun. Start one with: python3 -m signpost.give go 100M")
     count = lambda *states: len(in_state(book, *states))
     say(f"{short(book['used'])} of {short(book['give'])} tokens used; {count(OUT, 'taken', 'declined')} sent, {count('taken')} taken, {count('declined')} declined, "
-        f"{count('dropped')} dropped; {count(*BUSY, 'unfit', 'looked')} under way")
+        f"{count('dropped')} dropped; {count(*BUSY, 'unfit', 'looked')} under way" + "".join(f"\n{key} has your yes and goes out on a day with room" for key in in_state(book, YES)))
     for key, job in in_state(book, WITH_OWNER).items():
         say(f"\n{key}  ({job['repo']}, grade {job['grade']}, {short(job['tokens'])} tokens)\n{written(GIFT / key, 'NOTE.md')}")
 
@@ -448,6 +460,7 @@ def main(argv=None):
     wishes = parser.parse_args(argv)
     say = lambda words: print(f"{datetime.datetime.now():%H:%M} {words}" if wishes.step == "go" else words, flush=True)
     if wishes.step == "go":
+        end_together()
         with books() as book:
             if not book and not wishes.amount:
                 raise SystemExit("How much do you want to give? For example: python3 -m signpost.give go 100M")

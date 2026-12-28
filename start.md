@@ -127,7 +127,7 @@ If your owner names an amount, as in “give 100 million tokens”, or wants thi
 python3 -m signpost.give go 100M --wait
 ```
 
-It goes round until the amount is used up: it draws a job, has the work done, has a second model look for faults, and puts the result aside for your owner. It rests when five are waiting, and when the plan is nearly used up. Tokens are counted as the plan counts them, everything the models read and wrote; a job takes two to four million.
+It goes round until the amount is used up: it draws a job, has the work done, has a second model look for faults, and puts the result aside for your owner. It rests when five are waiting, and when the plan is nearly used up. Tokens are counted as the plan counts them, everything the models read and wrote; a job takes two to twelve million, six on average so far.
 
 The agents it starts work in a fence of their own: they can write only in the folder of the job, cannot read the home folder and hold no sign-in. The program tries the fence before it starts anything and refuses to run without it. So far it can start Codex only, and it has been used on macOS. It leaves out projects with rules about AI, since those ask more of a person than a yes to a summary.
 
@@ -135,7 +135,7 @@ Once a day, look what waits and show it to your owner, each note as it stands an
 
 ```sh
 python3 -m signpost.give status
-python3 -m signpost.give send <job> ...      # what your owner said yes to; at most five a day
+python3 -m signpost.give send <job> ...      # what your owner said yes to; five go out a day, the round sends the rest on the next
 python3 -m signpost.give drop <job> ...      # what your owner said no to
 python3 -m signpost.give answers             # what the projects said to what was sent
 ```

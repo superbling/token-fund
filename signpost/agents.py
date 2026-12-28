@@ -11,6 +11,7 @@ import pathlib
 import platform
 import signal
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -30,6 +31,11 @@ class Run:
     tokens: int
     said: str
     cut: bool  # stopped by us, because the plan was nearly used up
+
+
+def end_together():
+    """Told to end, end by way of the code, so that an agent at work is ended too and does not go on using the plan."""
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
 
 
 def quoted(value):
@@ -107,23 +113,25 @@ class Codex:
         for work in (watch, feed, lambda: errors.extend(process.stderr)):
             threading.Thread(target=work, daemon=True).start()
         tokens, said, failed = 0, "", None
-        for line in process.stdout:
-            try:
-                event = json.loads(line)
-            except ValueError:
-                continue
-            if event.get("type") == "thread.started":
-                state["thread"] = event["thread_id"]
-            elif event.get("type") == "turn.completed":
-                tokens += event["usage"]["input_tokens"] + event["usage"]["output_tokens"]
-            elif event.get("type") in ("turn.failed", "error"):
-                failed = (event.get("error") or {}).get("message") or event.get("message")
-            elif event.get("type") == "item.completed" and event["item"].get("type") == "agent_message":
-                said = event["item"].get("text", "")
-        code = process.wait()
-        state["over"] = True
-        with contextlib.suppress(ProcessLookupError, PermissionError):
-            os.killpg(process.pid, signal.SIGKILL)  # nothing it started may go on writing while its work is looked at
+        try:
+            for line in process.stdout:
+                try:
+                    event = json.loads(line)
+                except ValueError:
+                    continue
+                if event.get("type") == "thread.started":
+                    state["thread"] = event["thread_id"]
+                elif event.get("type") == "turn.completed":
+                    tokens += event["usage"]["input_tokens"] + event["usage"]["output_tokens"]
+                elif event.get("type") in ("turn.failed", "error"):
+                    failed = (event.get("error") or {}).get("message") or event.get("message")
+                elif event.get("type") == "item.completed" and event["item"].get("type") == "agent_message":
+                    said = event["item"].get("text", "")
+            code = process.wait()
+        finally:
+            state["over"] = True
+            with contextlib.suppress(ProcessLookupError, PermissionError):
+                os.killpg(process.pid, signal.SIGKILL)  # nothing it started may go on writing while its work is looked at
         if state["thread"]:
             plan = self.plan(state["thread"])
             if plan and told:

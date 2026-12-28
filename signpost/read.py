@@ -13,7 +13,7 @@ import pathlib
 import shutil
 
 from . import describe, triage
-from .agents import AgentError, agent
+from .agents import AgentError, agent, end_together
 from .give import GIFT, PROMPTS, spent, told, write, written
 from .github import GitHubError, rest
 from .scan import load
@@ -107,6 +107,7 @@ def main(argv=None):
     parser.add_argument("--jobs", type=int, default=240, help="at most so many jobs by their words")
     parser.add_argument("--code", type=int, default=48, help="at most so many jobs against the code")
     wishes = parser.parse_args(argv)
+    end_together()
     try:
         who = agent(wishes.agent)
         if not who.fence_holds():
