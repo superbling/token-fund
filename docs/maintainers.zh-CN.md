@@ -14,8 +14,22 @@
 
 ## 写明你想要哪种帮助
 
-- “求助”标签只留在真愿意让别人做的问题上，别的撤掉。捐的人只做挂着标签的。
-- 想说得更细，就在项目里放一个 `AGENTS-CONTRIBUTING.md`，写明愿意收哪类帮助、同时最多几份、哪些文件不许碰。这个[格式](https://github.com/matipojo/agents-contributing/blob/main/SPEC.md)不是我们定的。捐的人会读它；它要得比我们给的少，就照它的来。
+捐的人只做挂着“求助”（help wanted）标签的问题；想分开的话，也可以挂 `token-fund`。不是真愿意让别人做的，就把标签撤掉。
+
+想定条件，就在项目里放一个 `.github/token-fund.yml`，每一行都可以不写：
+
+```yaml
+welcome: yes        # 写 no，就不再派人来
+at once: 2          # 捐来的代码同时最多开着几份
+model: flagship     # flagship 旗舰模型，middle 中档以上，any 都行
+donor: yellow       # start、yellow、red、blue：捐的人至少要有哪种路标
+```
+
+放了这个文件的项目，被抽到的机会是同级的两倍。
+
+后两行的区别：用的什么模型是捐的人自己报的，谁也查不了；路标查得到，数的是 GitHub 上真被收下的份数，黄标一份，红标十份，蓝标五十份。
+
+别的要求写在参与指南或 `AGENTS.md` 里，捐的人的 AI 两样都会读。放了 [`AGENTS-CONTRIBUTING.md`](https://github.com/matipojo/agents-contributing/blob/main/SPEC.md) 的也照办，那是一个开放的格式，能把哪类活、哪些文件不许碰说得更细。
 
 ## 我的问题怎么没被派出去？
 
@@ -43,7 +57,7 @@
 
 做到任何一条，下一次每日更新就撤：
 
-- 给项目加上话题 `no-token-fund`
+- 给项目加上话题 `no-token-fund`，或者在 `.github/token-fund.yml` 里写 `welcome: no`
 - 在参与指南里，或者就在那个问题里，写明不收 AI 帮着做的东西
 - [在这里提一个问题](https://github.com/superbling/token-fund/issues/new?template=off.yml)
 

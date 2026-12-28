@@ -26,7 +26,7 @@ def left_out(facts):
     """Why a project is not on the list, or None when it is."""
     if facts.get("gone"):
         return "gone"
-    if facts.get("off"):
+    if facts.get("off") or not (facts.get("terms") or {"welcome": True})["welcome"]:
         return "asked to be left off"
     if facts["archived"]:
         return "archived"

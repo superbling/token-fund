@@ -9,7 +9,7 @@ import json
 import random
 import sys
 
-from . import DATA, config
+from . import DATA, config, terms
 from .github import GitHubError, RateLimited, fetch_text, graphql, rest
 from .rate import FIELDS, OPEN_AT_ONCE, SHARE, WAYS
 from .scan import HELP, TRACES, free
@@ -26,21 +26,31 @@ def todays_list():
     return fetch_text(f"https://raw.githubusercontent.com/{config()['repo']}/main/data/signpost.json")
 
 
-def choose(listed, tools, way=None, field=None, language=None, repo=None):
-    """The listed projects that fit the donor's wishes, each with the jobs this computer can do."""
+def mark_of(login):
+    """The mark a donor has earned so far, from the books on GitHub."""
+    return json.loads(fetch_text(f"https://raw.githubusercontent.com/{config()['repo']}/main/data/donors.json")).get(login, {}).get("level", "start")
+
+
+def needed_mark(listed, login):
+    """The donor's mark, looked up only if some project asks for one."""
+    return mark_of(login) if any((entry.get("terms") or {}).get("donor", "start") != "start" for entry in listed) else "start"
+
+
+def choose(listed, tools, way=None, field=None, language=None, repo=None, model=None, mark="start"):
+    """The listed projects that fit the donor's wishes and whose wishes the donor fits, each with the jobs this computer can do."""
     fitting = []
     for entry in listed:
         doors = [door for door in entry["doors"] if can(door["needs"], tools)]
         if (doors and (not way or way in entry["ways"]) and (not field or entry["field"] == field)
                 and (not language or (entry["language"] or "").lower() == language.lower())
-                and (not repo or entry["repo"].lower() == repo.lower())):
+                and (not repo or entry["repo"].lower() == repo.lower()) and not terms.unmet(entry.get("terms"), model, mark)):
             fitting.append({**entry, "doors": doors})
     return fitting
 
 
 def draw(listed, rng):
-    """Every project once, in random order, higher grades sooner (Efraimidis and Spirakis)."""
-    keyed = sorted(((rng.random() ** (1 / SHARE[e["grade"]]), i) for i, e in enumerate(listed)), reverse=True)
+    """Every project once, in random order, higher grades sooner (Efraimidis and Spirakis). One that said what it wants goes twice as far."""
+    keyed = sorted(((rng.random() ** (1 / (SHARE[e["grade"]] * (2 if e.get("terms") else 1))), i) for i, e in enumerate(listed)), reverse=True)
     return (listed[i] for _, i in keyed)
 
 
@@ -67,7 +77,7 @@ def still_open(entry, me, doors=None, donated=None):
     open_changes = donated(entry["repo"])
     if me.lower() in (login.lower() for login in open_changes):
         return {"skip": "a change of yours is still open there; see that one through first"}
-    if len(open_changes) >= OPEN_AT_ONCE[entry["grade"]]:
+    if len(open_changes) >= ((entry.get("terms") or {}).get("at_once") or OPEN_AT_ONCE[entry["grade"]]):
         return {"skip": f"{len(open_changes)} donated changes are already waiting there"}
     return {"doors": free, "waiting": len(open_changes)}
 
@@ -79,10 +89,12 @@ def show(entry, found):
         rules += "; its AGENTS.md says how to work in the code"
     if entry["invites_agents"]:
         rules += "; its AGENTS-CONTRIBUTING.md says what help it wants, and where that is less than you would do, keep to it"
+    asks = entry.get("terms")
     lines = [f"project   https://github.com/{repo}  (grade {entry['grade']})", f"what      {entry['what']}",
              "worth     " + "; ".join(words for words, points in entry["worth_points"] if points),
              "room      " + "; ".join(words for words, _ in entry["room_points"]),
-             f"guide     {entry['guide'] or 'none'}", f"AI        {rules}", "", "Its open jobs. Choose one:"]
+             f"guide     {entry['guide'] or 'none'}", f"AI        {rules}",
+             *([f"asks for  a {asks['model']} model, a donor with the {asks['donor']} mark or higher (.github/token-fund.yml, which may say more)"] if asks else []), "", "Its open jobs. Choose one:"]
     for door in found["doors"]:
         lines += ["", f"  {door['job']}", f"    {door['url']}", f"    “{door['title']}”, asked {door['since']}, needs {', '.join(door['needs'])}",
                   f"    in the code on {door['looked']}: {door['found']}",
@@ -96,6 +108,7 @@ def main(argv=None):
     parser.add_argument("--field", choices=FIELDS)
     parser.add_argument("--language")
     parser.add_argument("--repo", help="a project you already have in mind, as owner/name")
+    parser.add_argument("--model", help="the model that will do the work, as in claude-opus-5-5; some projects take no less than they ask for")
     parser.add_argument("--can", default="", help="tools to count in although they were not found, as in docker,dotnet")
     parser.add_argument("--fresh", action="store_true", help="draw from today's list on GitHub, not from the one in this folder")
     parser.add_argument("--json", action="store_true")
@@ -106,15 +119,15 @@ def main(argv=None):
     tools = machine() | more
     try:
         listed = json.loads(todays_list() if wishes.fresh else (DATA / "signpost.json").read_text(encoding="utf-8"))["projects"]
+        me = rest("user")["login"]
+        fitting = choose(listed, tools, wishes.way, wishes.field, wishes.language, wishes.repo, wishes.model, needed_mark(listed, me))
     except GitHubError as error:
         raise SystemExit(str(error))
-    fitting = choose(listed, tools, wishes.way, wishes.field, wishes.language, wishes.repo)
     print(f"This computer has {', '.join(sorted(tools))}. {len(fitting)} projects on the list ask for something these can do.", file=sys.stderr)
     if not fitting:
         raise SystemExit("Nothing on the list fits that. Try with fewer wishes.")
     unanswered = tries = 0
     try:
-        me = rest("user")["login"]
         for entry in draw(fitting, random.SystemRandom()):
             tries += 1
             try:

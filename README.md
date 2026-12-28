@@ -20,6 +20,8 @@ Your agent draws a project, does one job on your own machine, and shows you the 
 
 To leave it on, add: “and do this every week before my plan resets.” Each week it finishes one job and keeps it for you. Until you have read it and said yes, nothing goes out and no new job is started. The app has to be open and the computer awake at that hour.
 
+To give more, name an amount: “give 100 million tokens.” Your agent starts a round that does one job after the other, with a second model to look for faults, and brings you what is ready once a day. You tick what may go out. So far this runs on Codex only.
+
 Your computer needs git, Python 3 and the [GitHub CLI](https://cli.github.com), signed in. There is nothing to sign up for here, and your logins never leave your computer.
 
 ## Which way

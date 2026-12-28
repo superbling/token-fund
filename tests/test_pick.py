@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from signpost import pick
+from signpost import pick, terms
 from signpost.github import RateLimited
 
 
@@ -51,6 +51,41 @@ class Filters(unittest.TestCase):
         self.assertEqual(jobs("python"), [2])
         self.assertEqual(jobs("python", "docker"), [2, 3])
         self.assertEqual(self.names(tools=()), ["d/d"])
+
+
+class Terms(unittest.TestCase):
+    """What a project's owner asks of donors in .github/token-fund.yml."""
+
+    def test_the_file(self):
+        self.assertEqual(terms.read("welcome: yes\nat once: 3  # three\nmodel: flagship\ndonor: yellow\n"), {"welcome": True, "at_once": 3, "model": "flagship", "donor": "yellow"})
+        self.assertEqual(terms.read(""), {"welcome": True, "at_once": None, "model": "any", "donor": "start"})
+        self.assertIsNone(terms.read(None))
+
+    def test_what_nobody_can_make_sense_of_counts_as_the_strictest(self):
+        self.assertEqual(terms.read("Model: the best\nat-once: many\ndonor: gold\nwelcome: perhaps"), {"welcome": False, "at_once": 1, "model": "flagship", "donor": "blue"})
+
+    def fits(self, asked, **donor):
+        return bool(pick.choose([entry("a/a", "AA", terms=terms.read(asked))], {"python"}, **donor))
+
+    def test_the_model(self):
+        for model, fits in (("claude-opus-5-5", True), ("gpt-6.3-astra", True), ("claude-sonnet-5-5", False), ("gpt-6-luna", False), (None, False)):
+            self.assertEqual(self.fits("model: flagship", model=model), fits, model)
+        self.assertTrue(self.fits("model: middle", model="claude-sonnet-5-5"))
+        self.assertTrue(self.fits("model: any"))
+
+    def test_the_donors_mark(self):
+        self.assertFalse(self.fits("donor: yellow", mark="start"))
+        self.assertTrue(self.fits("donor: yellow", mark="red"))
+
+    def test_a_project_that_said_what_it_wants_is_drawn_twice_as_often(self):
+        listed, rng = [entry("a/a", "A", terms=terms.read("")), entry("b/b", "A")], random.Random(3)
+        first = collections.Counter(next(pick.draw(listed, rng))["repo"] for _ in range(4000))
+        self.assertAlmostEqual(first["a/a"] / first["b/b"], 2, delta=0.3)
+
+    def test_its_own_number_goes_before_ours(self):
+        check = lambda asked, already: pick.still_open(entry("a/a", "A", terms=terms.read(asked)), "me", lambda repo: [1], lambda repo: ["x"] * already)
+        self.assertIn("doors", check("at once: 3", 2))
+        self.assertIn("skip", check("at once: 3", 3))
 
 
 class LiveCheck(unittest.TestCase):

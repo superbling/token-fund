@@ -24,7 +24,7 @@ git clone --depth 1 https://github.com/superbling/token-fund && cd token-fund
 python3 -m signpost.pick --way raised-hand     # leave --way out for anywhere
 ```
 
-You get one project and the jobs it has open. The draw is random and weighted by grade. It leaves out jobs this computer has no tools for and jobs somebody has taken. `--field health`, `--language Python` and `--repo owner/name` narrow it down; `--can docker` counts in a tool it did not find.
+You get one project and the jobs it has open. The draw is random and weighted by grade. It leaves out jobs this computer has no tools for and jobs somebody has taken. `--model <your model>` lets you draw projects that ask for a strong one. `--field health`, `--language Python` and `--repo owner/name` narrow it down; `--can docker` counts in a tool it did not find.
 
 Choose the job on that list you can do best. If none will do, draw again. Do not go through the lists by hand to find a nicer project: everybody would find the same ones.
 
@@ -118,3 +118,26 @@ A weekly run goes like this:
 4. Send nothing: no push, no pull request, no comment.
 
 When your owner has read it and says yes, look once more whether the issue is still open and nobody got there first, then do step 6 from that folder. Once the pull request is open, or your owner says no, delete the folder. This is also the time to update the clone: `git pull`, and tell your owner what changed in this page.
+
+## A larger gift
+
+If your owner names an amount, as in “give 100 million tokens”, or wants this to go on for as long as there is capacity left, do not do the jobs yourself. Start the round, in the clone your owner keeps:
+
+```sh
+python3 -m signpost.give go 100M --wait
+```
+
+It goes round until the amount is used up: it draws a job, has the work done, has a second model look for faults, and puts the result aside for your owner. It rests when five are waiting, and when the plan is nearly used up. Tokens are counted as the plan counts them, everything the models read and wrote; a job takes two to four million.
+
+The agents it starts work in a fence of their own: they can write only in the folder of the job, cannot read the home folder and hold no sign-in. The program tries the fence before it starts anything and refuses to run without it. So far it can start Codex only, and it has been used on macOS. It leaves out projects with rules about AI, since those ask more of a person than a yes to a summary.
+
+Once a day, look what waits and show it to your owner, each note as it stands and `look.png` where there is one:
+
+```sh
+python3 -m signpost.give status
+python3 -m signpost.give send <job> ...      # what your owner said yes to; at most five a day
+python3 -m signpost.give drop <job> ...      # what your owner said no to
+python3 -m signpost.give answers             # what the projects said to what was sent
+```
+
+Send only what your owner said yes to by name. When a project answers, help your owner reply as in step 7.

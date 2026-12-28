@@ -14,8 +14,22 @@ You owe nobody an answer. If a change is no good, close it.
 
 ## Say what help you want
 
-- Keep the “help wanted” label on issues that are really open to others, and take it off the rest. Donors work on nothing else.
-- To be exact about it, put a file named `AGENTS-CONTRIBUTING.md` in your project. It says which kinds of help are welcome, how many at once, and what must not be touched. The [format](https://github.com/matipojo/agents-contributing/blob/main/SPEC.md) was not made by us. Donors read it, and where it asks for less than we would send, they keep to it.
+Donors work only on issues you labelled “help wanted”, or `token-fund` if you would rather keep the two apart. Take the label off what is not really open to others.
+
+If you want to set terms, put a file named `.github/token-fund.yml` in your project. Every line is optional:
+
+```yaml
+welcome: yes        # no: nobody is sent to you
+at once: 2          # how many donated changes may be open at the same time
+model: flagship     # flagship, middle or any AI model
+donor: yellow       # start, yellow, red or blue: the mark a donor must have earned
+```
+
+A project that has this file is drawn twice as often as one of the same grade without it.
+
+About the last two lines: donors state their model themselves, and nobody can check that. The mark can be checked. It counts the changes projects have taken from that person, on GitHub: yellow is one, red ten, blue fifty.
+
+Whatever else matters to you belongs in your contributing guide or `AGENTS.md`; donors' agents read both. They also keep to an [`AGENTS-CONTRIBUTING.md`](https://github.com/matipojo/agents-contributing/blob/main/SPEC.md) if you have one, an open format that says more about kinds of work and files not to touch.
 
 ## Why is my issue not offered?
 
@@ -43,7 +57,7 @@ All lower case. It changes when your grade does.
 
 Any one of these, and you are off with the next daily update:
 
-- add the topic `no-token-fund` to your project
+- add the topic `no-token-fund` to your project, or write `welcome: no` in `.github/token-fund.yml`
 - say in your contributing guide, or in the issue itself, that you do not take help made with AI
 - [open an issue here](https://github.com/superbling/token-fund/issues/new?template=off.yml)
 

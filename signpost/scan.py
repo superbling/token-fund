@@ -8,12 +8,12 @@ import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor
 
-from . import DATA
+from . import DATA, terms
 from .github import GitHubError, RateLimited, fetch_text, graphql
 from .rate import mark
 
 HELP = json.dumps(["help wanted", "help-wanted", "help welcome", "status: help wanted", "E-help-wanted", "E-help-wanted 📣", "contribution welcome",
-                   "contributions welcome", "PR welcome", "PRs welcome", "E-PR-welcome"], ensure_ascii=False)
+                   "contributions welcome", "PR welcome", "PRs welcome", "E-PR-welcome", "token-fund"], ensure_ascii=False)
 # Work that names an issue without closing it: a commit, or a pull request that is open or was merged.
 TRACES = """timelineItems(itemTypes:[REFERENCED_EVENT,CROSS_REFERENCED_EVENT],last:15){nodes{
    ...on ReferencedEvent{isCrossRepository commit{oid}} ...on CrossReferencedEvent{isCrossRepository source{...on PullRequest{state}}}}}"""
@@ -37,6 +37,7 @@ QUERY = """query($owner:String!,$name:String!,$since:GitTimestamp!){ repository(
  readme2:object(expression:"HEAD:README.rst"){...on Blob{text}}
  welcome:object(expression:"HEAD:AGENTS-CONTRIBUTING.md"){...on Blob{text}}
  agents:object(expression:"HEAD:AGENTS.md"){__typename}
+ terms:object(expression:"HEAD:.github/token-fund.yml"){...on Blob{text}}
  workflows:object(expression:"HEAD:.github/workflows"){...on Tree{entries{name}}}
  travis:object(expression:"HEAD:.travis.yml"){__typename} circle:object(expression:"HEAD:.circleci/config.yml"){__typename}
  gitlab:object(expression:"HEAD:.gitlab-ci.yml"){__typename} azure:object(expression:"HEAD:azure-pipelines.yml"){__typename}
@@ -63,7 +64,7 @@ CONDITION = re.compile(r"(?i)\b(?:unless|without|autonomous|not ban|even with|un
 WORDS_ONLY = re.compile(r"(?i)\b(?:images?|comments?|summar\w+|translations?)\b")
 ABOUT_CODE = re.compile(r"(?i)\b(?:code|contributions?)\b")
 
-FORMAT = 1  # raise it when a reading gains or changes a field: old readings are then taken again first
+FORMAT = 2  # raise it when a reading gains or changes a field: old readings are then taken again first
 
 
 def when(stamp):
@@ -176,7 +177,7 @@ def facts(raw, extra, now):
         "checks": bool((raw["workflows"] or {}).get("entries") or tip.get("statusCheckRollup") or raw["travis"] or raw["circle"] or raw["gitlab"] or raw["azure"]),
         "guide": (raw["guide"] or {}).get("url"), "guided": bool(raw["guide"] or raw["agents"] or raw["welcome"]),
         "off": any(t["topic"]["name"] == "no-token-fund" for t in raw["repositoryTopics"]["nodes"]),
-        "invites_agents": bool(raw["welcome"]), "agents_guide": bool(raw["agents"]), "ai": stance,
+        "terms": terms.read(raw["terms"]["text"]) if raw["terms"] else None, "invites_agents": bool(raw["welcome"]), "agents_guide": bool(raw["agents"]), "ai": stance,
         # Rules are for a reader; what is kept of them is only whether they are still the ones that were read.
         "ai_quote": said if stance == "no" else "", "ai_mark": mark(said) if stance == "rules" else None,
         "checked": now.date().isoformat(), "format": FORMAT,

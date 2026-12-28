@@ -21,7 +21,7 @@ RAW = {
     "repositoryTopics": {"nodes": []}, "issues": {"totalCount": 4},
     "asked": {"totalCount": 1, "nodes": [{"createdAt": "2023-01-01T00:00:00Z"}]}, "doors": {"nodes": []},
     "waiting": {"totalCount": 0, "nodes": []}, "pulls": {"nodes": []}, "policy1": None, "policy2": None, "guide1": None, "guide2": None,
-    "guide": None, "readme1": None, "readme2": None, "welcome": None, "agents": None, "workflows": None, "travis": None, "circle": None, "gitlab": None, "azure": None,
+    "guide": None, "readme1": None, "readme2": None, "welcome": None, "agents": None, "terms": None, "workflows": None, "travis": None, "circle": None, "gitlab": None, "azure": None,
     "defaultBranchRef": {"target": {"statusCheckRollup": None, "history": {"nodes": []}}},
 }
 
@@ -86,6 +86,8 @@ class Doors(unittest.TestCase):
         self.assertTrue(read(guide={"url": "u/CONTRIBUTING.rst", "body": "Be kind."})["guided"])
         self.assertTrue(read(travis={"__typename": "Blob"})["checks"])
         self.assertTrue(read(agents={"__typename": "Blob"})["agents_guide"])
+        self.assertIsNone(read()["terms"])
+        self.assertEqual(read(terms={"text": "model: flagship"})["terms"]["model"], "flagship")
 
     def test_gate(self):
         self.assertEqual(read()["gate"], "open")

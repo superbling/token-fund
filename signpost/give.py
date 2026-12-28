@@ -1,0 +1,462 @@
+"""Give a larger amount: one job after the other, until it is used up.
+
+  python3 -m signpost.give go 100M             begin a gift, or go on with the one begun
+  python3 -m signpost.give status              what has become of it, and what waits for your yes
+  python3 -m signpost.give send <job> ...      your yes: opens the pull requests
+  python3 -m signpost.give drop <job> ...      your no
+  python3 -m signpost.give answers             what the projects said to what was sent
+
+It goes round: draw a job, do it, have another model look for faults, wait for the owner's yes, send it, hear what the project
+says, draw the next. It stops by itself: when the amount is used up, when enough waits for the owner, when the plan is nearly
+used up, and when three projects in a row said no.
+
+The agents work in a fence and never hold the owner's sign-ins; this program reads GitHub for them and sends nothing without a
+yes. A stranger's code ran in the folder they leave behind, so nothing in it is trusted: git is never run there, only on a copy
+made by fetching from it, which git is built to survive, and no link in it is followed.
+"""
+import argparse
+import contextlib
+import datetime
+import json
+import locale
+import os
+import pathlib
+import random
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import time
+
+from . import ROOT, config
+from .agents import AgentError, agent
+from .github import GitHubError, rest
+from .pick import choose, draw, needed_mark, show, still_open, todays_list
+from .triage import machine
+
+# Some build tools cannot bear a long path or one with other than plain letters; TOKEN_FUND_GIFT puts the work elsewhere.
+GIFT = pathlib.Path(os.environ.get("TOKEN_FUND_GIFT") or ROOT / "gift").resolve()
+PROMPTS = pathlib.Path(__file__).parent / "prompts"
+HOST = "https://github.com"
+UNITS = {"": 1, "k": 1_000, "m": 1_000_000, "b": 1_000_000_000, "万": 10_000, "亿": 100_000_000}
+BUSY, WITH_OWNER, OUT = ("drawn", "made", "faulty"), "waiting", "sent"
+LISTEN = 3 * 3600  # seconds between two looks at what the projects said
+ENOUGH = {"hours": 60, "week": 80}  # percent of the plan at which no new job is begun: one job can take a quarter of the hours
+CHANGED_LINES = 400
+MENDS = 1  # what is not right after that is dropped: a change that needs three looks is not a small one
+MADE_BY_TOOLS = re.compile(r"(?:^|/)(?:package-lock\.json|yarn\.lock|pnpm-lock\.yaml|[\w.-]+\.lock|go\.sum|[^/]*\.min\.(?:js|css)|[^/]*\.snap)$|(?:^|/)(?:dist|build|vendor)/")
+
+
+def amount(words):
+    """100M, 2.5m, 1亿, 5000万 or a plain number."""
+    found = re.fullmatch(r"([\d.,]+)\s*([kKmMbB万亿]?)", words.strip())
+    if not found:
+        raise SystemExit(f"How much is {words}? Say it like 100M or 1亿.")
+    return round(float(found[1].replace(",", "")) * UNITS[found[2].lower()])
+
+
+def short(tokens):
+    return f"{tokens / 1_000_000:.1f}M" if tokens >= 1_000_000 else f"{round(tokens / 1000)}k"
+
+
+def run(*command, folder=None, check=True):
+    done = subprocess.run([str(part) for part in command], cwd=folder, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if check and done.returncode:
+        raise GitHubError(f"{shlex.join(map(str, command[:4]))}: {(done.stderr or done.stdout).strip()[-400:]}")
+    return done.stdout
+
+
+@contextlib.contextmanager
+def books():
+    """The books of the gift, open to one program at a time: the round goes on while the owner sends or drops."""
+    import fcntl
+    GIFT.mkdir(exist_ok=True)
+    with open(GIFT / "lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        path = GIFT / "gift.json"
+        book = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        yield book
+        draft = GIFT / "gift.json.part"
+        draft.write_text(json.dumps(book, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        draft.replace(path)
+
+
+def note(key, tokens=0, **changes):
+    with books() as book:
+        job = book["jobs"][key]
+        job["tokens"] = job.get("tokens", 0) + tokens
+        book["used"] += tokens
+        job.update(changes)
+        return dict(job)
+
+
+def written(folder, name):
+    """A text an agent left. Never through a link: that could lead out of the folder, to something private."""
+    try:
+        with open(os.open(folder / name, os.O_RDONLY | os.O_NOFOLLOW), encoding="utf-8", errors="replace") as file:
+            return file.read().strip()
+    except OSError:
+        return ""
+
+
+def write(folder, name, text):
+    """Into a folder an agent worked in: whatever lies there under that name is taken away first, not written through."""
+    (folder / name).unlink(missing_ok=True)
+    with open(os.open(folder / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600), "w", encoding="utf-8") as file:
+        file.write(text)
+
+
+def today():
+    return datetime.date.today().isoformat()
+
+
+def in_state(book, *states):
+    return {key: job for key, job in book.get("jobs", {}).items() if job["state"] in states}
+
+
+def brake(book, now=None):
+    """Why no new job should begin, and until when, if that is known."""
+    now = now or time.time()
+    if book["used"] >= book["give"]:
+        return f"the gift of {short(book['give'])} tokens is used up", None
+    waiting = in_state(book, WITH_OWNER)
+    if len(waiting) >= book["waiting"]:
+        return f"{len(waiting)} jobs wait for your yes or no", None
+    for part, line in ENOUGH.items():
+        state = book.get("plan", {}).get(part)
+        if state and state["used"] >= line and state["until"] > now:
+            return f"{state['used']:.0f}% of the {'five hours' if part == 'hours' else 'week'} of your plan is used up", state["until"]
+    ended = sorted((job for job in book["jobs"].values() if job["state"] in ("taken", "declined")), key=lambda job: job["ended"])[-3:]
+    if len(ended) == 3 and all(job["state"] == "declined" for job in ended) and not book.get("carry_on"):
+        return "three projects in a row said no; look into why before you go on", None
+    return None, None
+
+
+def find(book, me, model=None):
+    """Draw a job that is free, from a project where nothing of this gift is under way."""
+    tools = machine() - {"docker", "android"}  # neither can be reached from inside the fence
+    # Where a project has rules about AI, they ask for more of a person than a yes to a summary.
+    free = [entry for entry in json.loads(todays_list())["projects"] if entry["ai"] == "none"]
+    listed = choose(free, tools, way=book.get("way"), field=book.get("field"), model=model, mark=needed_mark(free, me))
+    seen = {job["url"] for job in book["jobs"].values()}
+    under_way = {job["repo"].lower() for job in in_state(book, *BUSY, WITH_OWNER, OUT).values()}
+    for entry in draw(listed, random.SystemRandom()):
+        doors = [door for door in entry["doors"] if door["url"] not in seen]
+        if not doors or entry["repo"].lower() in under_way:
+            continue
+        found = still_open({**entry, "doors": doors}, me)
+        if "doors" in found:
+            return entry, random.SystemRandom().choice(found["doors"])
+    return None, None
+
+
+def told(repo, number):
+    """The issue and what was said about it, for an agent that cannot ask GitHub itself."""
+    issue = rest(f"repos/{repo}/issues/{number}")
+    notes = rest(f"repos/{repo}/issues/{number}/comments", per_page=100) if issue["comments"] else []
+    pulls = rest(f"repos/{repo}/pulls", state="open", per_page=50)
+    said = lambda who, when, text: f"**@{who}, {when[:10]}**\n\n{(text or '').strip()[:6000]}\n"
+    parts = [f"# The issue: {issue['title']}\n", said(issue["user"]["login"], issue["created_at"], issue["body"])]
+    parts += [said(comment["user"]["login"], comment["created_at"], comment["body"]) for comment in notes[-20:]]
+    parts += ["# Pull requests open there now\n", "\n".join(f"- #{pull['number']} {pull['title']}" for pull in pulls) or "None"]
+    return "\n".join(parts)
+
+
+def prepare(entry, door, me):
+    key = f"{entry['repo'].replace('/', '-')}-{door['number']}"
+    folder = GIFT / key
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True)
+    clean = GIFT / "clean" / f"{key}.git"
+    shutil.rmtree(clean, ignore_errors=True)
+    run("git", "clone", "--quiet", "--bare", f"{HOST}/{entry['repo']}", clean)
+    base = run("git", "rev-parse", "HEAD", folder=clean).strip()
+    project = folder / "project"
+    run("git", "clone", "--quiet", "--no-hardlinks", clean, project)
+    run("git", "remote", "set-url", "origin", f"{HOST}/{entry['repo']}", folder=project)
+    run("git", "checkout", "--quiet", "-b", f"issue-{door['number']}", folder=project)
+    run("git", "config", "user.name", me["login"], folder=project)
+    run("git", "config", "user.email", f"{me['id']}+{me['login']}@users.noreply.github.com", folder=project)
+    about = "\n".join(line for line in show(entry, {"doors": [door]}).splitlines() if "read it: gh api" not in line)
+    write(folder, "JOB.md", f"{about}\n\n{told(entry['repo'], door['number'])}\n")
+    with books() as book:
+        book["jobs"][key] = {"state": "drawn", "repo": entry["repo"], "number": door["number"], "url": door["url"], "grade": entry["grade"], "job": door["job"],
+                             "job_zh": door["job_zh"], "base": base, "tokens": 0, "drawn": today()}
+    return key
+
+
+def fetched(key, job):
+    """The change, taken over into the copy no stranger's code has touched."""
+    clean, branch, project = GIFT / "clean" / f"{key}.git", f"issue-{job['number']}", GIFT / key / "project"
+    if project.is_symlink() or (project / ".git").is_symlink() or not (project / ".git").is_dir():
+        raise GitHubError(f"{key}: the clone is no longer an ordinary one; look at it before you do anything else")
+    run("git", "fetch", "--quiet", "--no-tags", project, f"+refs/heads/{branch}:refs/heads/{branch}", folder=clean)
+    return clean, branch
+
+
+def faults(key, job):
+    """What a program can see is wrong with a finished change."""
+    folder, found = GIFT / key, []
+    clean, branch = fetched(key, job)
+    if run("git", "rev-list", "--count", f"{job['base']}..{branch}", folder=clean).strip() == "0":
+        return ["Nothing was committed on the branch."]
+    rows = [line.split("\t") for line in run("git", "diff", "--numstat", job["base"], branch, folder=clean).splitlines()]
+    lines = sum(int(row[0]) + int(row[1]) for row in rows if row[0] != "-" and not MADE_BY_TOOLS.search(row[2]))
+    if lines > CHANGED_LINES:
+        found.append(f"The change has {lines} lines; {CHANGED_LINES} is the most a maintainer can be asked to read.")
+    added = "\n".join(line for line in run("git", "diff", job["base"], branch, folder=clean).splitlines() if line.startswith("+"))
+    texts = {name: written(folder, name) for name in ("SEND.md", "NOTE.md")}
+    for name, text in texts.items():
+        if len(text) < 60:
+            found.append(f"{name} is missing or says nothing.")
+    title = texts["SEND.md"].split("\n", 1)[0]
+    if title and not 8 <= len(title) <= 100:
+        found.append("The first line of SEND.md must be a title of at most 100 characters.")
+    if f"#{job['number']}" not in texts["SEND.md"]:
+        found.append(f"SEND.md does not name the issue, #{job['number']}.")
+    for where, text in (("The commit", added), *texts.items()):
+        if any(str(place) in text for place in (pathlib.Path.home(), ROOT, GIFT)):
+            found.append(f"{where} names a folder of this computer.")
+    return found
+
+
+def verdict(folder):
+    return written(folder, "CHECK.md").split("\n", 1)[0].strip("#* ").upper().startswith("PASS")
+
+
+def dropped(key, folder):
+    """Did an agent find that this is not a job to do?"""
+    words = written(folder, "DROP.md").split("\n", 1)
+    if not words[0]:
+        return False
+    note(key, state="dropped", why=words[0].strip().strip("#* `").lower()[:20], found=" ".join(words[1].split())[:600] if len(words) > 1 else "", ended=today())
+    shrink(folder, key)
+    return True
+
+
+def shrink(folder, key):
+    """Keep what was written and the change itself, not the clone and what was built in it."""
+    with books() as book:
+        job = book["jobs"][key]
+    if (folder / "project").exists():
+        clean, branch = fetched(key, job)
+        write(folder, "change.patch", run("git", "format-patch", "--stdout", f"{job['base']}..{branch}", folder=clean))
+    for place in (folder / "project", folder / ".home", folder / ".tmp", GIFT / "clean" / f"{key}.git"):
+        shutil.rmtree(place, ignore_errors=True)
+
+
+def carry(key, makers, say):
+    """Bring one job from where it stands to the owner, or drop it. False when the plan ran out on the way."""
+    maker, checker = makers
+    folder = GIFT / key
+    with books() as book:
+        job, language = dict(book["jobs"][key]), book["language"]
+
+    def ask(who, prompt, state):
+        words = (PROMPTS / prompt).read_text(encoding="utf-8").replace("{language}", language).replace("{base}", job["base"][:12]).replace("<number>", str(job["number"]))
+
+        def plan(news):
+            with books() as book:
+                book["plan"] = news
+        done = who.run(folder, words, plan)
+        job.update(note(key, done.tokens, **({} if done.cut else {"state": state})))
+        return not done.cut
+
+    while True:
+        if job["state"] in ("drawn", "faulty"):
+            say(f"{'doing' if job['state'] == 'drawn' else 'mending'} {key}: {job['job']}")
+            if not ask(maker, "make.md" if job["state"] == "drawn" else "mend.md", "made"):
+                return False
+            if dropped(key, folder):
+                say(f"dropped {key}: {' '.join(written(folder, 'DROP.md').split())[:200]}")
+                return True
+            seen = faults(key, job)
+            if seen:
+                write(folder, "CHECK.md", "FAIL\n\n" + "\n".join(f"- {line}" for line in seen) + "\n")
+                job.update(note(key, state="unfit"))
+        if job["state"] == "made":
+            before = written(folder, "CHECK.md")
+            (folder / "CHECK.md").unlink(missing_ok=True)
+            if before:
+                write(folder, "BEFORE.md", before)
+            say(f"looking for faults in {key}")
+            if not ask(checker, "check.md", "looked"):
+                return False
+            if verdict(folder):
+                note(key, state=WITH_OWNER, made=today(), maker=f"{maker.name} ({maker.model})", checker=checker.model)
+                say(f"ready for your yes: {key}")
+                return True
+            job.update(note(key, state="unfit"))
+        if job["state"] == "unfit":
+            if job.get("mended", 0) >= MENDS:
+                note(key, state="dropped", why="faulty", found="still faulty after it was mended", ended=today())
+                shrink(folder, key)
+                say(f"dropped {key}: still faulty after it was mended")
+                return True
+            job.update(note(key, state="faulty", mended=job.get("mended", 0) + 1))
+
+
+def go(makers, wait, say, tell):
+    me = rest("user")
+    if not all(who.fence_holds() for who in makers):
+        raise SystemExit("The fence does not hold on this computer: from inside, an agent could read your home folder. Nothing was run.")
+    last, listened = None, 0
+    while True:
+        with books() as book:
+            pass
+        if in_state(book, OUT) and time.time() - listened > LISTEN:
+            listened = time.time()
+            for key, state, fresh in answers(say):
+                tell(f"{key}: " + (f"{fresh[-1]['user']['login']} wrote" if state == OUT else state))
+            continue
+        why, until = brake(book)
+        going = next(iter(in_state(book, *BUSY, "unfit", "looked")), None)
+        if why and not (going and until is None):  # what was begun is finished first
+            if why != last:
+                say(f"resting: {why}" + (f", until {datetime.datetime.fromtimestamp(until):%a %H:%M}" if until else ""))
+                if until is None:
+                    tell(why)
+            last = why
+            if not wait or book["used"] >= book["give"]:
+                return
+            time.sleep(min(600, max(5, until - time.time() + 60)) if until else 60)
+            continue
+        last = None
+        if not going:
+            entry, door = find(book, me["login"], makers[0].model)
+            if not entry:
+                say("nothing on the list is free and fits this computer")
+                return
+            going = prepare(entry, door, me)
+            say(f"drew {going} (grade {entry['grade']})")
+        try:
+            carry(going, makers, say)
+        except AgentError as error:
+            # A plan that is used up, a model that is not there, a network that is down: the next job would end the same way.
+            say(f"the agent could not go on with {going}: {error}")
+            tell(f"the agent could not go on: {error}")
+            return
+
+
+def closing(book, job, login):
+    return (f"Written with {job['maker']}, checked with {job['checker']}, approved by @{login} before sending.\n"
+            f"Donated via {config()['marker']} · about {short(job['tokens'])} tokens · what this is: https://github.com/{config()['repo']}")
+
+
+def send(keys, say):
+    me = rest("user")
+    for key in keys:
+        with books() as book:
+            job = dict(book["jobs"].get(key) or {})
+            sent_today = sum(job.get("sent") == today() for job in book["jobs"].values())
+        if job.get("state") != WITH_OWNER:
+            raise SystemExit(f"{key} is not waiting for your yes")
+        if sent_today >= book["per_day"]:
+            raise SystemExit(f"{sent_today} went out today, and {book['per_day']} a day is the most: many at once look like spam to GitHub and to the projects")
+        found = still_open({"repo": job["repo"], "grade": job["grade"], "doors": [{"number": job["number"]}]}, me["login"])
+        if "skip" in found:
+            note(key, state="dropped", why="late", found=found["skip"], ended=today())
+            shrink(GIFT / key, key)
+            say(f"not sent, {key}: {found['skip']}")
+            continue
+        folder, (clean, branch) = GIFT / key, fetched(key, job)
+        title, text = written(folder, "SEND.md").split("\n", 1)
+        write(folder, "SENT.md", f"{text.strip()}\n\n{closing(book, job, me['login'])}\n")
+        run("gh", "repo", "fork", job["repo"], "--clone=false", "--default-branch-only")
+        fork = f"{me['login']}/{job['repo'].split('/')[1]}"
+        run("git", "push", "--quiet", f"{HOST}/{fork}.git", branch, folder=clean)
+        base = rest(f"repos/{job['repo']}")["default_branch"]
+        url = run("gh", "pr", "create", "-R", job["repo"], "--base", base, "--head", f"{me['login']}:{branch}", "--title", title.strip("# ").strip(),
+                  "--body-file", folder / "SENT.md").strip().splitlines()[-1]
+        note(key, state=OUT, pr=url, sent=today(), heard=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        shrink(folder, key)
+        say(f"sent {key}: {url}")
+
+
+def drop(keys, say):
+    for key in keys:
+        note(key, state="dropped", why="owner said no", ended=today())
+        shrink(GIFT / key, key)
+        say(f"dropped {key}")
+
+
+def answers(say):
+    """What became of what was sent, and what people wrote since the last look."""
+    with books() as book:
+        out = in_state(book, OUT)
+    news = []
+    for key, job in out.items():
+        repo, number = "/".join(job["pr"].split("/")[3:5]), job["pr"].rsplit("/", 1)[1]
+        pull = rest(f"repos/{repo}/pulls/{number}")
+        said = [entry for path in (f"issues/{number}/comments", f"pulls/{number}/comments", f"pulls/{number}/reviews") for entry in rest(f"repos/{repo}/{path}", per_page=100)]
+        fresh = [entry for entry in said if (entry.get("created_at") or entry.get("submitted_at") or "") > job["heard"] and entry["user"]["type"] == "User"
+                 and entry["user"]["login"] != pull["user"]["login"] and (entry.get("body") or entry.get("state") not in (None, "COMMENTED"))]
+        state = "taken" if pull["merged_at"] else "declined" if pull["state"] == "closed" else OUT
+        if fresh or state != OUT:
+            when = max((entry.get("created_at") or entry.get("submitted_at") for entry in fresh), default=job["heard"])
+            note(key, state=state, heard=when, **({"ended": today()} if state != OUT else {}))
+            news.append((key, state, fresh))
+            say(f"{key}: {state} {job['pr']}")
+            for entry in fresh:
+                say(f"  @{entry['user']['login']}: {' '.join((entry.get('body') or entry.get('state', '')).split())[:600]}")
+    if not news:
+        say(f"nothing new from {len(out)} projects")
+    return news
+
+
+def status(say):
+    with books() as book:
+        pass
+    if not book:
+        raise SystemExit("No gift has begun. Start one with: python3 -m signpost.give go 100M")
+    count = lambda *states: len(in_state(book, *states))
+    say(f"{short(book['used'])} of {short(book['give'])} tokens used; {count(OUT, 'taken', 'declined')} sent, {count('taken')} taken, {count('declined')} declined, "
+        f"{count('dropped')} dropped; {count(*BUSY, 'unfit', 'looked')} under way")
+    for key, job in in_state(book, WITH_OWNER).items():
+        say(f"\n{key}  ({job['repo']}, grade {job['grade']}, {short(job['tokens'])} tokens)\n{written(GIFT / key, 'NOTE.md')}")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    steps = parser.add_subparsers(dest="step", required=True)
+    start = steps.add_parser("go")
+    start.add_argument("amount", nargs="?", help="how many tokens, everything counted, as in 100M; only to begin")
+    start.add_argument("--agent", default="codex", help="who does the work, as in codex:gpt-6.3-astra:high")
+    start.add_argument("--checker", default="codex:gpt-6.2-astra:medium", help="who looks for faults; another model sees other things")
+    start.add_argument("--way", choices=("raised-hand", "public-good", "load-bearing"))
+    start.add_argument("--field")
+    start.add_argument("--waiting", type=int, default=5, help="how many finished jobs may wait for your yes")
+    start.add_argument("--per-day", type=int, default=5, help="how many may be sent in a day")
+    start.add_argument("--language", default="简体中文" if (locale.getlocale()[0] or "").startswith("zh") else "English", help="what the notes for you are written in")
+    start.add_argument("--wait", action="store_true", help="do not end when it has to rest; go on by itself")
+    start.add_argument("--tell", help="a command that gets a line of text when the round needs you")
+    for name in ("send", "drop"):
+        steps.add_parser(name).add_argument("jobs", nargs="+")
+    steps.add_parser("status")
+    steps.add_parser("answers")
+    wishes = parser.parse_args(argv)
+    say = lambda words: print(f"{datetime.datetime.now():%H:%M} {words}" if wishes.step == "go" else words, flush=True)
+    if wishes.step == "go":
+        with books() as book:
+            if not book and not wishes.amount:
+                raise SystemExit("How much do you want to give? For example: python3 -m signpost.give go 100M")
+            if not book:
+                book.update({"give": amount(wishes.amount), "used": 0, "since": today(), "jobs": {}, "plan": {}})
+            elif wishes.amount:
+                book["give"] = amount(wishes.amount)
+            book.update({"way": wishes.way, "field": wishes.field, "waiting": wishes.waiting, "per_day": wishes.per_day, "language": wishes.language})
+        tell = lambda words: wishes.tell and subprocess.run([*shlex.split(wishes.tell), words])
+        try:
+            go((agent(wishes.agent), agent(wishes.checker)), wishes.wait, say, tell)
+        except (AgentError, GitHubError) as error:
+            raise SystemExit(str(error))
+        return
+    try:
+        {"send": lambda: send(wishes.jobs, say), "drop": lambda: drop(wishes.jobs, say), "status": lambda: status(say), "answers": lambda: answers(say)}[wishes.step]()
+    except GitHubError as error:
+        raise SystemExit(str(error))
+
+
+if __name__ == "__main__":
+    main()

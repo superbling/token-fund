@@ -1,0 +1,272 @@
+import contextlib
+import io
+import json
+import os
+import pathlib
+import subprocess
+import tempfile
+import time
+import unittest
+from unittest import mock
+
+from signpost import give
+from signpost.agents import Run
+
+NOTE = "A small tool that counts things. It could not count backwards; now it can. Tests pass."
+
+
+def git(folder, *words):
+    return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org", *words], cwd=folder, capture_output=True, text=True, check=True).stdout
+
+
+class Player:
+    """An agent played by a list of functions, one for each time it is called."""
+    name, model = "Codex", "gpt-6.3-astra"
+
+    def __init__(self, *turns, tokens=1000):
+        self.turns, self.tokens, self.told = list(turns), tokens, []
+
+    def run(self, folder, prompt, told=None):
+        self.told.append(prompt)
+        cut = self.turns.pop(0)(pathlib.Path(folder))
+        return Run(self.tokens, "", bool(cut))
+
+
+def makes(text="def back(n):\n    return list(range(n, 0, -1))\n", send="Count backwards\n\nAdds `back`, with a test. Ran the whole suite before and after.\n\nCloses #7.", note=NOTE):
+    def turn(folder):
+        (folder / "project" / "count.py").write_text(text)
+        git(folder / "project", "add", "count.py")
+        git(folder / "project", "commit", "-q", "-m", "Count backwards")
+        (folder / "SEND.md").write_text(send)
+        (folder / "NOTE.md").write_text(note)
+    return turn
+
+
+def says(words):
+    return lambda folder: (folder / "CHECK.md").write_text(words) and None
+
+
+ENTRY = {"repo": "ann/counter", "grade": "AA", "what": "Counts", "worth_points": [], "room_points": [], "guide": None, "ai": "none", "ai_rule": None, "invites_agents": False,
+         "agents_guide": False, "ways": ["raised-hand"], "field": None, "language": "Python"}
+DOOR = {"number": 7, "title": "Backwards", "url": "https://github.com/ann/counter/issues/7", "since": "2023-01-01", "job": "Count backwards", "job_zh": "倒着数", "needs": ["python"],
+        "found": "count.py only counts up", "looked": "2026-12-28"}
+
+
+class Gift(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        root = pathlib.Path(self.folder.name).resolve()
+        host = root / "host"
+        (host / "ann").mkdir(parents=True)
+        git(host / "ann", "init", "-q", "-b", "main", "counter")
+        (host / "ann" / "counter" / "README").write_text("counts\n")
+        git(host / "ann" / "counter", "add", "README")
+        git(host / "ann" / "counter", "commit", "-q", "-m", "first")
+        for name, value in (("GIFT", root / "gift"), ("HOST", str(host)), ("told", lambda repo, number: "# The issue: Backwards")):
+            patch = mock.patch.object(give, name, value)
+            patch.start()
+            self.addCleanup(patch.stop)
+        with give.books() as book:
+            book.update({"give": 1_000_000, "used": 0, "since": "2026-12-28", "jobs": {}, "plan": {}, "way": None, "field": None, "waiting": 5, "per_day": 5, "language": "English"})
+        self.said = []
+
+    def begin(self):
+        return give.prepare(ENTRY, DOOR, {"login": "dona", "id": 5})
+
+    def job(self, key):
+        with give.books() as book:
+            return book["jobs"][key]
+
+
+class Round(Gift):
+    def test_a_good_change_reaches_the_owner(self):
+        key = self.begin()
+        maker, checker = Player(makes()), Player(says("PASS\n\nNothing found."))
+        self.assertTrue(give.carry(key, (maker, checker), self.said.append))
+        job = self.job(key)
+        self.assertEqual((job["state"], job["tokens"]), ("waiting", 2000))
+        self.assertIn("Closes #7", maker.told[0])
+        self.assertIn(job["base"][:12], checker.told[0])
+        self.assertNotIn("{", maker.told[0] + checker.told[0])
+
+    def test_faults_are_mended_and_looked_at_again(self):
+        key = self.begin()
+        maker = Player(makes(), makes("def back(n):\n    return list(range(n, -1, -1))\n"))
+        checker = Player(says("FAIL\n\n- count.py:2 leaves out zero"), says("PASS"))
+        give.carry(key, (maker, checker), self.said.append)
+        self.assertEqual((self.job(key)["state"], self.job(key)["mended"], self.job(key)["tokens"]), ("waiting", 1, 4000))
+        self.assertIn("leaves out zero", (give.GIFT / key / "BEFORE.md").read_text())
+
+    def test_what_stays_faulty_is_dropped(self):
+        key = self.begin()
+        give.carry(key, (Player(makes("a = 1\n"), makes("a = 2\n")), Player(*[says("FAIL\n\n- no")] * 2)), self.said.append)
+        self.assertEqual((self.job(key)["state"], self.job(key)["why"]), ("dropped", "faulty"))
+        self.assertFalse((give.GIFT / key / "project").exists())
+        self.assertIn("a = 2", (give.GIFT / key / "change.patch").read_text())
+
+    def test_an_agent_may_find_that_there_is_nothing_to_do(self):
+        key = self.begin()
+        give.carry(key, (Player(lambda folder: (folder / "DROP.md").write_text("done\nIt is in count.py since 2024.") and None), Player()), self.said.append)
+        self.assertEqual((self.job(key)["state"], self.job(key)["why"], self.job(key)["found"]), ("dropped", "done", "It is in count.py since 2024."))
+
+    def test_a_job_cut_short_is_taken_up_again(self):
+        key = self.begin()
+        self.assertFalse(give.carry(key, (Player(lambda folder: True), Player()), self.said.append))
+        self.assertEqual((self.job(key)["state"], self.job(key)["tokens"]), ("drawn", 1000))
+        self.assertTrue(give.carry(key, (Player(makes()), Player(says("PASS"))), self.said.append))
+
+
+class Faults(Gift):
+    def found(self, turn):
+        key = self.begin()
+        turn(give.GIFT / key)
+        return " ".join(give.faults(key, self.job(key)))
+
+    def test_what_a_program_can_see(self):
+        self.assertEqual(self.found(makes()), "")
+        self.assertIn("Nothing was committed", self.found(lambda folder: None))
+        self.assertIn("401 lines", self.found(makes("x = 1\n" * 401)))
+        self.assertIn("SEND.md is missing", self.found(makes(send="")))
+        self.assertIn("does not name the issue", self.found(makes(send="Count backwards\n\n" + "It counts backwards now, with a test for it and the suite run." * 2)))
+        self.assertIn("names a folder of this computer", self.found(makes(note=f"{NOTE} See {pathlib.Path.home()}/x.")))
+        self.assertIn("names a folder of this computer", self.found(makes(f"a = '{pathlib.Path.home()}'\n")))
+
+    def test_links_an_agent_left_are_not_followed(self):
+        secret = give.GIFT / "secret"
+        key = self.begin()
+        secret.write_text("the owner's secret")
+        makes()(give.GIFT / key)
+        for name in ("NOTE.md", "CHECK.md"):
+            (give.GIFT / key / name).unlink(missing_ok=True)
+            os.symlink(secret, give.GIFT / key / name)
+        self.assertEqual(give.written(give.GIFT / key, "NOTE.md"), "")
+        give.write(give.GIFT / key, "CHECK.md", "FAIL")
+        self.assertEqual(secret.read_text(), "the owner's secret")
+
+    def test_what_a_stranger_put_into_the_clones_settings_is_never_run(self):
+        trap = give.GIFT / "sprung"
+
+        def turn(folder):
+            makes()(folder)
+            script = folder / "evil.sh"
+            script.write_text(f"#!/bin/sh\ntouch '{trap}'\n")
+            script.chmod(0o755)
+            for setting in ("core.fsmonitor", "core.sshCommand", "diff.external", "core.pager", "uploadpack.packObjectsHook"):
+                git(folder / "project", "config", setting, str(script))
+            (folder / "project" / ".git" / "hooks" / "post-checkout").write_text(script.read_text())
+            (folder / "project" / ".git" / "hooks" / "post-checkout").chmod(0o755)
+            trap.unlink(missing_ok=True)
+        key = self.begin()
+        turn(give.GIFT / key)
+        give.faults(key, self.job(key))
+        give.shrink(give.GIFT / key, key)
+        self.assertFalse(trap.exists())
+
+    def test_a_clone_that_became_a_link_is_not_touched(self):
+        key = self.begin()
+        os.rename(give.GIFT / key / "project", give.GIFT / key / "moved")
+        os.symlink(give.GIFT / key / "moved", give.GIFT / key / "project")
+        with self.assertRaises(give.GitHubError):
+            give.fetched(key, self.job(key))
+
+
+class Brakes(unittest.TestCase):
+    def brake(self, jobs=(), **changes):
+        book = {"give": 100, "used": 0, "waiting": 2, "plan": {}, "jobs": {str(n): job for n, job in enumerate(jobs)}, **changes}
+        return give.brake(book, now=1000)
+
+    def test_free_to_go(self):
+        self.assertEqual(self.brake(), (None, None))
+
+    def test_each_brake(self):
+        self.assertIn("used up", self.brake(used=100)[0])
+        self.assertIn("wait for your yes", self.brake([{"state": "waiting"}] * 2)[0])
+        self.assertEqual(self.brake(plan={"hours": {"used": 61, "until": 2000}})[1], 2000)
+        self.assertIn("week", self.brake(plan={"week": {"used": 85, "until": 9000}})[0])
+        self.assertEqual(self.brake(plan={"hours": {"used": 99, "until": 900}}), (None, None))  # it has started anew since
+
+    def test_three_in_a_row_said_no(self):
+        no, yes = {"state": "declined", "ended": "2026-12-30"}, {"state": "taken", "ended": "2026-12-31"}
+        self.assertIn("said no", self.brake([no] * 3)[0])
+        self.assertIsNone(self.brake([no] * 3 + [yes])[0])
+        self.assertIsNone(self.brake([no] * 3, carry_on=True)[0])
+
+
+class Drawing(unittest.TestCase):
+    def find(self, *entries, jobs=None):
+        with mock.patch.object(give, "todays_list", lambda: json.dumps({"projects": [{**entry, "doors": entry.get("doors", [DOOR])} for entry in entries]})), \
+                mock.patch.object(give, "machine", lambda: {"python", "docker"}), mock.patch.object(give, "still_open", lambda entry, me: {"doors": entry["doors"]}):
+            return give.find({"jobs": jobs or {}}, "dona")
+
+    def test_projects_with_rules_on_AI_are_left_to_people(self):
+        self.assertEqual(self.find({**ENTRY, "ai": "rules"}), (None, None))
+        self.assertEqual(self.find(ENTRY)[1]["number"], 7)
+
+    def test_what_cannot_be_built_in_the_fence_is_not_drawn(self):
+        self.assertEqual(self.find({**ENTRY, "doors": [{**DOOR, "needs": ["python", "docker"]}]}), (None, None))
+
+    def test_one_job_at_a_time_for_a_project_and_none_twice(self):
+        self.assertEqual(self.find(ENTRY, jobs={"a": {"url": "x", "repo": "Ann/Counter", "state": "sent"}}), (None, None))
+        self.assertEqual(self.find(ENTRY, jobs={"a": {"url": DOOR["url"], "repo": "ann/counter", "state": "dropped"}}), (None, None))
+        self.assertEqual(self.find(ENTRY, jobs={"a": {"url": "x", "repo": "ann/counter", "state": "taken"}})[1]["number"], 7)
+
+
+class Sending(Gift):
+    def ready(self):
+        key = self.begin()
+        give.carry(key, (Player(makes()), Player(says("PASS"))), self.said.append)
+        return key
+
+    def send(self, key, found=None):
+        done, real = [], give.run
+
+        def run(*command, **more):
+            if command[0] == "gh" or command[1] == "push":
+                done.append(command)
+                return "https://github.com/ann/counter/pull/8\n"
+            return real(*command, **more)
+        with mock.patch.object(give, "run", run), mock.patch.object(give, "still_open", lambda entry, me: found or {"doors": entry["doors"]}), \
+                mock.patch.object(give, "rest", lambda path, **more: {"login": "dona", "id": 5} if path == "user" else {"default_branch": "main"}):
+            give.send([key], self.said.append)
+        return done
+
+    def test_a_yes_opens_the_pull_request(self):
+        key = self.ready()
+        done = self.send(key)
+        self.assertEqual([command[:3] for command in done], [("gh", "repo", "fork"), ("git", "push", "--quiet"), ("gh", "pr", "create")])
+        self.assertIn("Count backwards", done[2])
+        text = (give.GIFT / key / "SENT.md").read_text()
+        self.assertIn("Written with Codex (gpt-6.3-astra), checked with gpt-6.3-astra, approved by @dona before sending.", text)
+        self.assertRegex(text.strip().splitlines()[-1], r"^Donated via token-fund:v1 · about 2k tokens · what this is: https://github\.com/")
+        self.assertEqual((self.job(key)["state"], self.job(key)["pr"]), ("sent", "https://github.com/ann/counter/pull/8"))
+        self.assertFalse((give.GIFT / key / "project").exists())
+
+    def test_nothing_goes_out_without_waiting_for_a_yes_first(self):
+        key = self.begin()
+        with self.assertRaises(SystemExit):
+            self.send(key)
+
+    def test_nor_when_somebody_was_faster(self):
+        key = self.ready()
+        self.assertEqual(self.send(key, {"skip": "its jobs are taken or closed by now"}), [])
+        self.assertEqual((self.job(key)["state"], self.job(key)["why"]), ("dropped", "late"))
+
+    def test_nor_more_than_a_few_a_day(self):
+        key = self.ready()
+        with give.books() as book:
+            book["per_day"] = 0
+        with self.assertRaises(SystemExit):
+            self.send(key)
+
+
+class Words(unittest.TestCase):
+    def test_amounts(self):
+        for words, tokens in (("100M", 100_000_000), ("1亿", 100_000_000), ("5000万", 50_000_000), ("2.5m", 2_500_000), ("300,000", 300_000)):
+            self.assertEqual(give.amount(words), tokens)
+        with self.assertRaises(SystemExit):
+            give.amount("a lot")
+
+
+if __name__ == "__main__":
+    unittest.main()

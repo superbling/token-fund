@@ -1,0 +1,155 @@
+"""Run an AI agent on one folder, without a person and without the owner's sign-ins, and count what it used.
+
+Everything the agent runs happens inside its own sandbox, set so that it can write to that folder alone and cannot read the
+owner's home folder, the keychain or the agent's own sign-in. The network stays open, because builds fetch things.
+"""
+import contextlib
+import dataclasses
+import json
+import os
+import pathlib
+import platform
+import signal
+import subprocess
+import tempfile
+import threading
+import time
+
+# Tools people keep in their home folder: the programs are let in, not the settings and secrets beside them.
+TOOLS = (".cargo/bin", ".rustup", ".nvm", ".fnm", ".volta", ".bun/bin", ".deno/bin", ".pyenv", ".rbenv", ".asdf", ".sdkman", ".local/bin", ".local/share/uv",
+         ".local/share/mise", ".juliaup", ".ghcup", "go/bin")
+SYSTEM = {"Darwin": ("/opt/homebrew", "/usr/local", "/Library/Developer", "/Library/Java", "/Applications/Xcode.app"), "Linux": ("/opt", "/usr/local", "/home/linuxbrew")}
+
+
+class AgentError(RuntimeError):
+    pass
+
+
+@dataclasses.dataclass
+class Run:
+    tokens: int
+    said: str
+    cut: bool  # stopped by us, because the plan was nearly used up
+
+
+def quoted(value):
+    return json.dumps(str(value))
+
+
+class Codex:
+    """OpenAI Codex, on the plan it is signed in to."""
+    name = "Codex"
+
+    def __init__(self, model="gpt-6.3-astra", effort="high", line=95):
+        self.model, self.effort, self.line = model, effort, line
+        self.home = pathlib.Path(os.environ.get("CODEX_HOME") or pathlib.Path.home() / ".codex")
+
+    def options(self, folder):
+        home = pathlib.Path.home()
+        open_paths = [path for path in SYSTEM.get(platform.system(), ()) if os.path.exists(path)] + [str(home / tool) for tool in TOOLS if (home / tool).exists()]
+        files = ",".join([':root="deny"'.replace(":root", '":root"'), '":minimal"="read"'] + [f'{quoted(path)}="read"' for path in open_paths])
+        own = {"PATH": os.environ["PATH"], "HOME": folder / ".home", "TMPDIR": folder / ".tmp", "LANG": os.environ.get("LANG", "en_US.UTF-8")}
+        if (home / ".rustup").exists():
+            own["RUSTUP_HOME"] = home / ".rustup"
+        settings = ['default_permissions="fund"', f'permissions.fund={{extends=":workspace",filesystem={{{files}}},network={{enabled=true}}}}',
+                    'shell_environment_policy={inherit="none",set={' + ",".join(f"{key}={quoted(value)}" for key, value in own.items()) + "}}"]
+        return [part for setting in settings for part in ("-c", setting)]
+
+    def fence_holds(self):
+        """Try to read a file in the home folder from inside. Nothing is run for a stranger before this has failed."""
+        with tempfile.TemporaryDirectory(prefix=".token-fund-", dir=pathlib.Path.home()) as hidden, tempfile.TemporaryDirectory() as folder:
+            secret, inside = pathlib.Path(hidden) / "secret", pathlib.Path(folder).resolve()
+            secret.write_text("secret")
+            look = lambda path: subprocess.run(["codex", "sandbox", *self.options(inside), "/bin/cat", str(path)], cwd=inside, capture_output=True, text=True)
+            (inside / "open").write_text("open")
+            return look(inside / "open").stdout == "open" and "secret" not in look(secret).stdout
+
+    def plan(self, thread):
+        """What is used up of the plan, as the service last told this session: percent and when it starts anew."""
+        logs = sorted((self.home / "sessions").glob(f"*/*/*/rollout-*{thread}.jsonl"))
+        found = None
+        for line in logs[-1].read_text(encoding="utf-8", errors="replace").splitlines() if logs else ():
+            if '"rate_limits"' in line:
+                try:
+                    found = json.loads(line)["payload"]["rate_limits"] or found
+                except (ValueError, KeyError, TypeError):
+                    continue
+        return {name: {"used": found[key]["used_percent"], "until": found[key]["resets_at"]} for name, key in (("hours", "primary"), ("week", "secondary"))
+                if found and found.get(key)}
+
+    def run(self, folder, prompt, told=None):
+        """told is called with the state of the plan whenever there is news of it."""
+        folder = pathlib.Path(folder).resolve()
+        for name in (".home", ".tmp"):
+            (folder / name).mkdir(parents=True, exist_ok=True)
+        command = ["codex", "exec", "--json", "--skip-git-repo-check", "--ignore-user-config", "-C", str(folder), "-m", self.model,
+                   "-c", f"model_reasoning_effort={quoted(self.effort)}", "-c", 'approval_policy="never"', *self.options(folder), "-"]
+        process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", start_new_session=True)
+        state = {"thread": None, "cut": False, "over": False}
+
+        def watch():
+            while not state["over"]:
+                time.sleep(15)
+                plan = self.plan(state["thread"]) if state["thread"] else {}
+                if plan and told:
+                    told(plan)
+                if any(part["used"] >= self.line for part in plan.values()) and not state["over"]:
+                    state["cut"] = True
+                    os.killpg(process.pid, signal.SIGTERM)
+                    return
+
+        def feed():
+            process.stdin.write(prompt)
+            process.stdin.close()
+
+        errors = []
+        for work in (watch, feed, lambda: errors.extend(process.stderr)):
+            threading.Thread(target=work, daemon=True).start()
+        tokens, said, failed = 0, "", None
+        for line in process.stdout:
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            if event.get("type") == "thread.started":
+                state["thread"] = event["thread_id"]
+            elif event.get("type") == "turn.completed":
+                tokens += event["usage"]["input_tokens"] + event["usage"]["output_tokens"]
+            elif event.get("type") in ("turn.failed", "error"):
+                failed = (event.get("error") or {}).get("message") or event.get("message")
+            elif event.get("type") == "item.completed" and event["item"].get("type") == "agent_message":
+                said = event["item"].get("text", "")
+        code = process.wait()
+        state["over"] = True
+        with contextlib.suppress(ProcessLookupError, PermissionError):
+            os.killpg(process.pid, signal.SIGKILL)  # nothing it started may go on writing while its work is looked at
+        if state["thread"]:
+            plan = self.plan(state["thread"])
+            if plan and told:
+                told(plan)
+            tokens = tokens or self.counted(state["thread"])
+        if not state["cut"] and (failed or code):
+            raise AgentError(failed or "".join(errors)[-600:] or f"codex ended with {code}")
+        return Run(tokens, said, state["cut"])
+
+    def counted(self, thread):
+        """Tokens of a run that was cut short, from its own log."""
+        logs, total = sorted((self.home / "sessions").glob(f"*/*/*/rollout-*{thread}.jsonl")), 0
+        for line in logs[-1].read_text(encoding="utf-8", errors="replace").splitlines() if logs else ():
+            if '"total_token_usage"' in line:
+                try:
+                    total = json.loads(line)["payload"]["info"]["total_token_usage"]["total_tokens"]
+                except (ValueError, KeyError, TypeError):
+                    continue
+        return total
+
+
+AGENTS = {"codex": Codex}
+
+
+def agent(words, **more):
+    """codex, codex:gpt-6.3-astra or codex:gpt-6.3-astra:high"""
+    kind, *rest = words.split(":")
+    if kind not in AGENTS:
+        raise AgentError(f"Only {', '.join(AGENTS)} can be run without a person so far, not {kind}")
+    return AGENTS[kind](*rest, **more)

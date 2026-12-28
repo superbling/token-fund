@@ -76,6 +76,7 @@ class LeftOut(unittest.TestCase):
         self.assertEqual(self.reason(human_commits_90d=0), "no person has worked on it for 90 days")
         self.assertEqual(self.reason(archived=True), "archived")
         self.assertEqual(self.reason(off=True), "asked to be left off")
+        self.assertEqual(self.reason(terms={"welcome": False}), "asked to be left off")
         self.assertEqual(rate.left_out({"repo": "a/b", "gone": True}), "gone")
 
     def test_left_out_projects_get_no_grade(self):
