@@ -26,7 +26,7 @@ WORDS = {
         "way": "{projects:,} projects with {jobs:,} open jobs. The typical one has waited {wait}.",
         "read": "An AI read every job before it went on the list, and held it against the code as it is now. Of {read:,} “help wanted” issues read so far, "
                 "{ready:,} passed; the others were finished long ago, wait for a decision, or say too little.",
-        "asked": "asked in {since}", "more": "{n} more", "between": " · ",
+        "asked": "asked in {since}", "more": "{n} more", "open": "open jobs: {n}", "between": " · ",
         "title": "Sorted by grade, then by how long they have waited.",
         "none": "Nobody has given yet. Certificate No. 0001 is still free.",
         "donors": "| No. | Donor | Mark | Taken | Sent |", "sum": "{donors} donors, {accepted} of {sent} changes taken.", "begun": "Just begun. Donors so far: {donors}. Changes sent: {sent}; the projects are still looking at them.",
@@ -39,7 +39,7 @@ WORDS = {
         "load-bearing-is": "很多软件都依赖它，却只有一个人能发新版。",
         "way": "{projects:,} 个项目，{jobs:,} 件活，一般等了 {wait}。",
         "read": "每件活上名单之前，都由 AI 读过求助，再对过现在的代码。目前读了 {read:,} 条，留下 {ready:,} 条；其余的早就做完了，在等项目主人拿主意，或者说得太少。",
-        "asked": "{since}开始求助", "more": "还有 {n} 件", "between": " · ",
+        "asked": "{since}开始求助", "more": "还有 {n} 件", "open": "{n} 件活等人做", "between": " · ",
         "title": "先按等级排，同级的谁等得久谁在前。",
         "none": "还没有人捐过。0001 号证书还空着。",
         "donors": "| 编号 | 捐的人 | 标记 | 被收下 | 共交出 |", "sum": "{donors} 个人捐过，交出 {sent} 份，被收下 {accepted} 份。", "begun": "刚开张：{donors} 个人捐过，交出 {sent} 份，对方还在看。",
@@ -91,18 +91,18 @@ def arms(listed, today):
     return result
 
 
-def item(entry, lang):
-    """One project as a list item: unlike a table, it fits any width."""
+def item(entry, lang, jobs=True):
+    """One project as a list item: unlike a table, it fits any width. Without its jobs for the front page, where people see what the projects are for."""
     words, repo = WORDS[lang], entry["repo"]
     what = (entry["what_zh"] or entry["what"]) if lang == "zh" else entry["what"]
     notes = [FIELD_ZH[entry["field"]] if lang == "zh" else entry["field"]] if entry["field"] else []
     if entry["asked_since"]:
         year, month, _ = entry["asked_since"].split("-")
         notes.append(words["asked"].format(since=f"{year} 年 {int(month)} 月" if lang == "zh" else f"{MONTHS[int(month) - 1]} {year}"))
-    jobs = [f"→ [{cell(door['job_zh' if lang == 'zh' else 'job'])}]({door['url']})" for door in entry["doors"][:2]]
-    if len(entry["doors"]) > 2:
-        notes.append(words["more"].format(n=len(entry["doors"]) - 2))
-    lines = [f"**{entry['grade']}** [{cell(repo)}](https://github.com/{repo})", cell(what[:140]), *jobs, words["between"].join(notes)]
+    shown = entry["doors"][:2] if jobs else []
+    if len(entry["doors"]) > len(shown):
+        notes.append(words["more" if jobs else "open"].format(n=len(entry["doors"]) - len(shown)))
+    lines = [f"**{entry['grade']}** [{cell(repo)}](https://github.com/{repo})", cell(what[:140]), *(f"→ [{cell(door['job_zh' if lang == 'zh' else 'job'])}]({door['url']})" for door in shown), words["between"].join(notes)]
     return "- " + "<br>".join(line for line in lines if line)
 
 
@@ -214,7 +214,7 @@ def build():
         path = ROOT / f"README{suffix(lang)}.md"
         page = path.read_text(encoding="utf-8")
         page = block(page, "ways", ways)
-        page = block(page, "top", listing(showcase(listed), lang))
+        page = block(page, "top", "\n".join(item(entry, lang, jobs=False) for entry in showcase(listed)))
         page = block(page, "donors", donor_table(book, lang))
         path.write_text(page.replace("superbling/token-fund", config()["repo"]), encoding="utf-8")
     counts = {name: sum(e["grade"] == name for e in listed) for name, _ in GRADES}

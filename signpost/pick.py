@@ -10,7 +10,7 @@ import random
 import sys
 
 from . import DATA, config, terms
-from .github import GitHubError, RateLimited, fetch_text, graphql, rest
+from .github import GitHubError, RateLimited, fetch_text, graphql, rest, signed_in
 from .rate import FIELDS, OPEN_AT_ONCE, SHARE, WAYS
 from .scan import HELP, TRACES, free
 from .triage import NEEDS, can, machine
@@ -62,6 +62,25 @@ def doors_now(repo):
     return [issue["number"] for issue in now["issues"]["nodes"] if free(issue)]
 
 
+def doors_unsigned(repo, numbers):
+    """doors_now for somebody who has not signed in, as scan.free sees it: only these issues, one after the other."""
+    free = []
+    for number in numbers:
+        issue = rest(f"repos/{repo}/issues/{number}")
+        if issue["state"] != "open" or issue["assignees"]:
+            continue
+        for event in rest(f"repos/{repo}/issues/{number}/timeline", per_page=100):
+            other = (event.get("source") or {}).get("issue") or {}
+            pull, here = other.get("pull_request"), (other.get("repository") or {}).get("full_name", "").lower() == repo.lower()
+            if here and pull and (other["state"] == "open" or pull.get("merged_at")):
+                break
+            if event["event"] == "referenced" and event.get("commit_id") and f"/repos/{repo}/".lower() in (event.get("commit_url") or "").lower():
+                break
+        else:
+            free.append(number)
+    return free
+
+
 def donated_now(repo):
     """Who has a donated change open here."""
     found = rest("search/issues", q=f'repo:{repo} is:pr is:open "{config()["marker"]}" in:body', per_page=50)
@@ -75,15 +94,17 @@ def still_open(entry, me, doors=None, donated=None):
     if not free:
         return {"skip": "its jobs are taken or closed by now"}
     open_changes = donated(entry["repo"])
-    if me.lower() in (login.lower() for login in open_changes):
+    if me and me.lower() in (login.lower() for login in open_changes):
         return {"skip": "a change of yours is still open there; see that one through first"}
     if len(open_changes) >= ((entry.get("terms") or {}).get("at_once") or OPEN_AT_ONCE[entry["grade"]]):
         return {"skip": f"{len(open_changes)} donated changes are already waiting there"}
     return {"doors": free, "waiting": len(open_changes)}
 
 
-def show(entry, found):
+def show(entry, found, known=True):
+    """known: whether the donor is signed in to GitHub."""
     repo = entry["repo"]
+    read = "gh api repos/{0} && gh api repos/{0}/comments --paginate" if known else "curl -s https://api.github.com/repos/{0} https://api.github.com/repos/{0}/comments"
     rules = f"it takes help made with AI. {entry['ai_rule']}" if entry["ai"] == "rules" else "it says nothing about help made with AI"
     if entry["agents_guide"]:
         rules += "; its AGENTS.md says how to work in the code"
@@ -98,7 +119,9 @@ def show(entry, found):
     for door in found["doors"]:
         lines += ["", f"  {door['job']}", f"    {door['url']}", f"    “{door['title']}”, asked {door['since']}, needs {', '.join(door['needs'])}",
                   f"    in the code on {door['looked']}: {door['found']}",
-                  f"    read it: gh api repos/{repo}/issues/{door['number']} && gh api repos/{repo}/issues/{door['number']}/comments --paginate"]
+                  "    read it: " + read.format(f"{repo}/issues/{door['number']}")]
+    if found.get("unasked"):
+        lines += ["", "GitHub could not be asked just now whether these are still open and nobody is at them. Look at the issue's own page before you start."]
     return "\n".join(lines)
 
 
@@ -127,24 +150,31 @@ def main(argv=None):
     tools = machine() | more
     try:
         listed = json.loads(todays_list() if wishes.fresh else (DATA / "signpost.json").read_text(encoding="utf-8"))["projects"]
-        me = rest("user")["login"]
+        known = signed_in()
+        me = rest("user")["login"] if known else None
         fitting = choose(listed, tools, wishes.way, wishes.field, wishes.language, wishes.repo, wishes.model, needed_mark(listed, me))
     except GitHubError as error:
         raise SystemExit(str(error))
     print(f"This computer has {', '.join(sorted(tools))}. {len(fitting)} projects on the list ask for something these can do.", file=sys.stderr)
     if not fitting:
         raise SystemExit("Nothing on the list fits that. Try with fewer wishes.")
+    if not known:
+        print("Nobody is signed in to GitHub here. That is needed only to send.", file=sys.stderr)
     unanswered = tries = 0
     try:
         for entry in draw(fitting, random.SystemRandom()):
             tries += 1
             try:
-                found = still_open(entry, me)
+                found = still_open(entry, me) if known else still_open(entry, me, lambda repo: doors_unsigned(repo, [door["number"] for door in entry["doors"]]))
             except RateLimited:
                 unanswered += 1
                 found = {"skip": "GitHub gave no answer for it just now"}
+            except GitHubError:
+                if known:
+                    raise
+                found = {"doors": entry["doors"], "unasked": True}
             if "doors" in found:
-                print(json.dumps({**entry, **found}, ensure_ascii=False, indent=1) if wishes.json else show(entry, found))
+                print(json.dumps({**entry, **found}, ensure_ascii=False, indent=1) if wishes.json else show(entry, found, known))
                 return
             print(f"skipped {entry['repo']}: {found['skip']}", file=sys.stderr)
             if tries == TRIES:

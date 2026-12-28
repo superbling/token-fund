@@ -38,6 +38,13 @@ def token():
     return _token
 
 
+def signed_in():
+    try:
+        return bool(token())
+    except GitHubError:
+        return False
+
+
 def fetch(url, data=None, headers=None, tries=6, timeout=60, parse=json.loads):
     """Return parsed JSON. Retries what can pass by itself; anything else raises."""
     last = None
@@ -65,9 +72,9 @@ def fetch_text(url):
     return fetch(url, headers={"User-Agent": "token-fund"}, parse=str)
 
 
-def _headers():
+def _headers(sign_in=True):
     return {
-        "Authorization": f"Bearer {token()}",
+        **({"Authorization": f"Bearer {token()}"} if sign_in else {}),
         "Accept": "application/vnd.github+json",
         "User-Agent": "token-fund",
         "Content-Type": "application/json",
@@ -75,8 +82,9 @@ def _headers():
 
 
 def rest(path, **params):
-    query = "?" + urllib.parse.urlencode(params) if params else ""
-    return fetch(f"{API}/{path.lstrip('/')}{query}", headers=_headers())
+    """Public things can be asked without a sign-in too, 60 an hour; whoever waits for the next hour is not helped by trying again."""
+    query, known = "?" + urllib.parse.urlencode(params) if params else "", path == "user" or signed_in()
+    return fetch(f"{API}/{path.lstrip('/')}{query}", headers=_headers(known), tries=6 if known else 1)
 
 
 def graphql(query, **variables):
