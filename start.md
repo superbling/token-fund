@@ -32,7 +32,7 @@ Choose the job on that list you can do best. If none will do, draw again. Do not
 
 Each job was held against the code on the date the draw shows, together with what was found. Things move on, so look again:
 
-- the issue with all its comments (the draw prints the commands), the contributing guide, and what the project says about AI
+- the issue with all its comments (the draw prints the commands), the contributing guide, and what the project says about AI. If it lives inside something bigger, such as a game's add-on server, a distribution or an app store, that place may have a rule of its own
 - its pull requests, open and closed, for somebody already at it: `gh pr list -R <owner/name> --state all --search "<a few words of the issue>"`
 - the code as it is today, in a fresh clone: is the thing still missing or broken?
 

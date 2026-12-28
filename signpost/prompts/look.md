@@ -8,7 +8,7 @@ For each job:
 
 1. Read `JOB.md`. Is somebody at it already? Is there a pull request, open or merged, that does the same, linked or not?
 2. Clone the project into that folder (`git clone --depth 1 https://github.com/<repo>`) and read the code that matters, as it is today. Search for the thing under other names too. Run none of the project's code.
-3. Look at what the project says about AI: the contributing guide, `AI_POLICY.md`, `AGENTS.md`, the README.
+3. Look at what the project says about AI: the contributing guide, `AI_POLICY.md`, `AGENTS.md`, the README. If it lives inside something bigger, such as a game's add-on server, a distribution, an app store or a foundation, the rules of that place count too: look them up.
 
 The verdict:
 

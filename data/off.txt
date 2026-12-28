@@ -5,3 +5,5 @@ Kaoticz/Json2Sharp
 processing/p5.js-website
 # Its README says the code is public as it is, for information only.
 NCI-GDC/plaster
+# An add-on for Battle for Wesnoth. The rules of the game's add-ons server speak against content made with AI.
+irdyansages/For_Power
