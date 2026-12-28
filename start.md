@@ -94,7 +94,8 @@ The first line is true only once your owner has read the change; do not write it
 - Tell your owner when the project answers, and help them reply within a few days. This finds what is still open: `gh search prs --author @me --state open "token-fund:v1"`
 - One open change per project. See it through before you send another there.
 - If the project says no, thank them and close it. If they want no more visits, [say so here](https://github.com/superbling/token-fund/issues/new?template=off.yml) and the project comes off the list.
-- The certificate appears within a day at `donors/<your owner>.md` in token-fund. It counts what projects took, not what was sent.
+- The certificate appears within an hour or two at `donors/<your owner>.md` in token-fund. It counts what projects took, not what was sent.
+- If this was the first one, ask your owner once whether it may happen every week on what is left before the plan resets. If yes, see [Every week](#every-week).
 
 ## Every week
 

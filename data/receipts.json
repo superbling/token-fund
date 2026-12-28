@@ -1,6 +1,21 @@
 [
  {
   "donor": "superbling",
+  "repo": "APDevTeam/Movecraft-Warfare",
+  "number": 55,
+  "url": "https://github.com/APDevTeam/Movecraft-Warfare/pull/55",
+  "title": "Make region ownership optional for assaults",
+  "opened": "2026-12-28",
+  "accepted": null,
+  "state": "open",
+  "counts": true,
+  "grade": "A",
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "tokens": 2500000
+ },
+ {
+  "donor": "superbling",
   "repo": "coliff/popover-css-inspector",
   "number": 193,
   "url": "https://github.com/coliff/popover-css-inspector/pull/193",
@@ -28,5 +43,35 @@
   "agent": "Claude Code",
   "model": "claude-sonnet-5-5",
   "tokens": 90000
+ },
+ {
+  "donor": "superbling",
+  "repo": "irdyansages/For_Power",
+  "number": 61,
+  "url": "https://github.com/irdyansages/For_Power/pull/61",
+  "title": "Give Tinry a few spelling mistakes in the first two chapters",
+  "opened": "2026-12-28",
+  "accepted": null,
+  "state": "open",
+  "counts": true,
+  "grade": "A",
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "tokens": 5300000
+ },
+ {
+  "donor": "superbling",
+  "repo": "mmastrac/linktime",
+  "number": 539,
+  "url": "https://github.com/mmastrac/linktime/pull/539",
+  "title": "macOS: Use getsectiondata for link-section bounds",
+  "opened": "2026-12-28",
+  "accepted": null,
+  "state": "open",
+  "counts": true,
+  "grade": "AA",
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "tokens": 11800000
  }
 ]
