@@ -76,9 +76,9 @@ mkdir -p $job && git clone https://github.com/<owner>/<project> $job/project && 
 
 The command starts with an empty environment, so hand it what it needs with `env`, as in the last line. If the tests want a database, run one this computer already has, inside the same fence and with its files in the job's folder; stop it afterwards by its process number. If there is none, draw again.
 
-`safe-run` is for macOS. Elsewhere use a container or your own sandbox, set so that it cannot read the home folder. If you have neither, take a job that needs no building.
+`safe-run` is for macOS. If it is refused because you already run inside a sandbox, ask to run it outside of that one: it brings its own fence. Elsewhere use a container or your own sandbox, set so that it cannot read the home folder. If nothing of this works, do not run the project's code and hope: take a job that needs no building, or tell your owner in plain words what the code could read, and let them decide before you run it.
 
-Make the smallest change that settles the issue, in the style of the code around it. Add a test where the project has tests. Run the project's own checks before your change and after it. If the result can only be judged by eye, look at it in a browser installed inside the same fence, and keep a picture for your owner.
+Make the smallest change that settles the issue, in the style of the code around it. Add a test where the project has tests. Run the project's own checks before your change and after it, and try the thing itself, with the versions people get when they install it today. If the result can only be judged by eye, look at it in a browser installed inside the same fence, and keep a picture for your owner.
 
 Commit it on a branch of its own, in your owner's name and with the address GitHub keeps for them, so that no private one becomes public: `gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"'`. If they are not signed in yet, leave the change uncommitted until step 6.
 
@@ -93,8 +93,12 @@ Look at the result yourself before you show it: the page as it is rendered, the 
 1. what the project is for, and who uses it, with an example from daily life
 2. what its people asked for, and since when
 3. what you changed, so that they could tell a friend, and what that is good for
-4. in a paragraph of its own: what you could not try or are not sure of, and whether you would send it as it is or try something first
+4. in a paragraph of its own: what you could not try or are not sure of. Do not advise a yes to something you have not seen work: say what it would take to try it, and offer that first
 5. what a yes means: it goes to the project under their name, with a note that an AI made it; everybody can see it, and a trace may stay even if it is taken back; the project decides, in days or weeks; if somebody there asks something back, you help them answer; and with the first one they get a numbered certificate, whether it is taken or not. If they have no sign-in yet: it takes a free GitHub account, no bank card, a nickname will do
+
+Something like this:
+
+> Firms with many computers have small programs that set them up by themselves, and this project checks those programs for mistakes. In February 2022 somebody wrote that its manual leaves out a step: a helper called Pester has to be loaded first, or it stops with an error. I put that step in. I have not seen it work yet: for that I need Microsoft's PowerShell, free, about 200 MB, in this folder only. Shall I try it before you decide?
 
 To an owner who reads code, show the diff and the text you want to send as well. Wait for a clear yes. A no is fine too.
 
