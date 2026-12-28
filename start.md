@@ -21,9 +21,9 @@ Do one job, then stop, unless your owner asked for more. “Give away what is le
 
 ## 2. Draw a project
 
-You need `git` and `python3` (on Windows often `python` or `py`). 
+You need `git` and `python3` (on Windows often `python` or `py`).
 
-If they are missing, let your owner choose, and end your turn with that question. Either you install them, which gives you more than ten times as many jobs to choose from; on a Mac they are Apple's own, free, about 900 MB, five to ten minutes. Or you install nothing and take a job that needs none of it: then draw it yourself from https://raw.githubusercontent.com/superbling/token-fund/main/data/signpost.json, at random among the projects with a job whose `needs` is `["none"]`, and get the files with `curl`.
+If they are missing, let your owner choose, and end your turn with that question. Either you install them, which gives you several times as many jobs to choose from; on a Mac they are Apple's own, free, about 900 MB, five to ten minutes. Or you install nothing and take a job that needs none of it: then draw it yourself from https://raw.githubusercontent.com/superbling/token-fund/main/data/signpost.json, at random among the projects with a job whose `needs` is `["none"]`, and get the files with `curl`.
 
 To install them on a Mac: `touch /tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress` makes `softwareupdate --list` show them; run `softwareupdate --install "<that label>"` in the background. Only if that is refused, `xcode-select --install` opens a window with an Install button; it often hides behind others. On Windows, `winget install` has `Git.Git` and the current `Python.Python.3.x`.
 
