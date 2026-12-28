@@ -53,6 +53,7 @@ DOOR = {"number": 7, "title": "Backwards", "url": "https://github.com/ann/counte
         "found": "count.py only counts up", "looked": "2026-12-28"}
 
 
+@unittest.skipIf(os.name == "nt", "a round runs on macOS and Linux")
 class Gift(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
@@ -299,6 +300,7 @@ class Plan(unittest.TestCase):
         self.assertEqual(self.plan(primary=week), {"week": {"used": 43.0, "until": 9}})
 
 
+@unittest.skipIf(os.name == "nt", "a round runs on macOS and Linux")
 class Ending(unittest.TestCase):
     def test_an_agent_ends_with_the_program_that_runs_it(self):
         with tempfile.TemporaryDirectory() as folder:

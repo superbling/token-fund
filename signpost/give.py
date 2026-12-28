@@ -458,6 +458,8 @@ def main(argv=None):
     steps.add_parser("status")
     steps.add_parser("answers")
     wishes = parser.parse_args(argv)
+    if os.name == "nt":
+        raise SystemExit("A round needs macOS or Linux; on Windows run it in WSL. One job at a time works on any computer: see start.md.")
     say = lambda words: print(f"{datetime.datetime.now():%H:%M} {words}" if wishes.step == "go" else words, flush=True)
     if wishes.step == "go":
         end_together()

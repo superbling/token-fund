@@ -1,6 +1,9 @@
+import os
+import subprocess
+import sys
 import unittest
 
-from signpost import pick
+from signpost import ROOT, pick
 
 ENTRY = {
     "repo": "a/b", "grade": "AA", "what": "Reads scans", "worth_points": [["nobody from outside came in a year", 3], ["public good not established", 0]],
@@ -17,6 +20,12 @@ class Show(unittest.TestCase):
                       "nobody from outside came in a year"):
             self.assertIn(words, shown)
         self.assertNotIn("not established", shown)
+
+    def test_words_a_console_does_not_know_do_not_end_the_draw(self):
+        for console in ("cp1252", "cp936"):
+            done = subprocess.run([sys.executable, "-c", "from signpost import pick; pick.plain(); print('caf\u00e9 \u2192 \u0939 done')"], cwd=ROOT, capture_output=True,
+                                  env={**os.environ, "PYTHONIOENCODING": console, "PYTHONUTF8": "0"})
+            self.assertEqual((done.returncode, done.stdout.rstrip()[-4:]), (0, b"done"), done.stderr.decode("ascii", "replace"))
 
     def test_rules_about_ai_are_pointed_out(self):
         self.assertIn("Write the text yourself", pick.show({**ENTRY, "ai": "rules", "ai_rule": "Write the text yourself"}, {"doors": [DOOR]}))

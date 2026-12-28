@@ -1,4 +1,5 @@
 import json
+import os
 import pathlib
 import tempfile
 import time
@@ -20,6 +21,7 @@ class Reader:
         return Run(100, "", self.cut)
 
 
+@unittest.skipIf(os.name == "nt", "a round runs on macOS and Linux")
 class Asking(unittest.TestCase):
     entries = [{"url": "u/1"}, {"url": "u/2"}]
 

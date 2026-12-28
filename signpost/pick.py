@@ -102,7 +102,15 @@ def show(entry, found):
     return "\n".join(lines)
 
 
+def plain():
+    """Older Windows consoles do not know every letter. A question mark in its place is better than no draw."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
+
+
 def main(argv=None):
+    plain()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--way", choices=WAYS)
     parser.add_argument("--field", choices=FIELDS)
