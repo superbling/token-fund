@@ -24,7 +24,7 @@ You need not know how to program. On your computer:
 
 4. **Wait until it shows you what it did.** It draws a project, does one job on your computer, and tells you about it: what the project is for, what was asked, what it changed, what it is not sure of. The first time it may ask whether to install some tools; on a Mac they are Apple's own, free, about 900 MB. If you would rather not, it takes a job that needs none.
 
-If you like what you see and say yes, it hands it over, and never before. For the first one you need an account at github.com, free, with an email address, because the work is handed over from there. Your password goes into GitHub's own page; the AI will not ask for it.
+If you like what you see and say yes, it hands it over, and never before. For the first one you need an account at github.com, free, with an email address; a nickname will do. The work is handed over from there, for everybody to see, and a trace may stay even if you take it back. Your password goes into GitHub's own page; the AI will not ask for it.
 
  A job takes from a few minutes to half an hour and a few percent of a week's plan (an estimate for ChatGPT Plus).
 

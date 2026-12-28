@@ -23,7 +23,7 @@ Do one job, then stop, unless your owner asked for more. “Give away what is le
 
 You need `git` and `python3` (on Windows often `python` or `py`).
 
-If they are missing, let your owner choose, and end your turn with that question. Either you install them, which gives you several times as many jobs to choose from; on a Mac they are Apple's own, free, about 900 MB, five to ten minutes. Or you install nothing and take a job that needs none of it: then draw it yourself from https://raw.githubusercontent.com/superbling/token-fund/main/data/signpost.json, at random among the projects with a job whose `needs` is `["none"]`, and get the files with `curl`.
+If they are missing, draw first and install only what the job needs. Take https://raw.githubusercontent.com/superbling/token-fund/main/data/signpost.json and pick a project with an open job yourself, at random, AAA eight times as often as B, AA four times, A twice. Jobs whose `needs` is `["none"]` can be done with `curl` and an editor. For one that needs more, say what the tools are for, and ask whether to install them; on a Mac they are Apple's own, free, about 900 MB, five to ten minutes. If your owner would rather not, draw among the jobs that need none.
 
 To install them on a Mac: `touch /tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress` makes `softwareupdate --list` show them; run `softwareupdate --install "<that label>"` in the background. Only if that is refused, `xcode-select --install` opens a window with an Install button; it often hides behind others. On Windows, `winget install` has `Git.Git` and the current `Python.Python.3.x`.
 
@@ -90,11 +90,11 @@ If it does not work out, say so and stop. Sending nothing is better than sending
 
 Look at the result yourself before you show it: the page as it is rendered, the links, the program as it runs. Then tell your owner, the first time already in words a florist would use, without a term from programming, a file name or a count of functions:
 
-1. what the project is for, and who uses it
+1. what the project is for, and who uses it, with an example from daily life
 2. what its people asked for, and since when
-3. what you changed, and what that is good for, with an example from daily life
-4. what you tried, and what you are not sure of
-5. what a yes means: it goes to the project under their name, with a note that an AI made it; the project decides, in days or weeks; if somebody there asks something back, you help them answer; and with the first one they get a numbered certificate, whether it is taken or not. If they have no sign-in yet: it takes a free GitHub account, no bank card, a nickname will do
+3. what you changed, so that they could tell a friend, and what that is good for
+4. in a paragraph of its own: what you could not try or are not sure of, and whether you would send it as it is or try something first
+5. what a yes means: it goes to the project under their name, with a note that an AI made it; everybody can see it, and a trace may stay even if it is taken back; the project decides, in days or weeks; if somebody there asks something back, you help them answer; and with the first one they get a numbered certificate, whether it is taken or not. If they have no sign-in yet: it takes a free GitHub account, no bank card, a nickname will do
 
 To an owner who reads code, show the diff and the text you want to send as well. Wait for a clear yes. A no is fine too.
 
