@@ -210,6 +210,13 @@ def fetched(key, job):
     return clean, branch
 
 
+def moved_on(clean, branch):
+    """The project's main branch as it is now, if the change no longer goes together with it."""
+    run("git", "fetch", "--quiet", "--no-tags", "origin", "+HEAD:refs/heads/now", folder=clean)
+    merged = subprocess.run(["git", "merge-tree", "--write-tree", "now", branch], cwd=clean, capture_output=True)
+    return run("git", "rev-parse", "now", folder=clean).strip() if merged.returncode == 1 else None
+
+
 def faults(key, job):
     """What a program can see is wrong with a finished change."""
     folder, found = GIFT / key, []
@@ -401,6 +408,13 @@ def send(keys, say):
             say(f"not sent, {key}: {found['skip']}")
             continue
         folder, (clean, branch) = GIFT / key, fetched(key, job)
+        now = moved_on(clean, branch)
+        if now:
+            write(folder, "CHECK.md", f"FAIL\n\n- The project has moved on, and the change no longer goes together with it. In `project/`, fetch the main branch from origin, rebase "
+                  f"the one commit on `{now[:12]}` and run the checks again. Keep what the change does as it is.\n")
+            note(key, state="unfit", mended=0, base=now)
+            say(f"not sent, {key}: the project has moved on; the round fits the change to it and asks you again")
+            continue
         title, text = written(folder, "SEND.md").split("\n", 1)
         write(folder, "SENT.md", f"{text.strip()}\n\n{closing(book, job, me['login'])}\n")
         run("gh", "repo", "fork", job["repo"], "--clone=false", "--default-branch-only")

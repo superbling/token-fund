@@ -278,6 +278,24 @@ class Sending(Gift):
         self.assertEqual(self.send(key, {"skip": "its jobs are taken or closed by now"}), [])
         self.assertEqual((self.job(key)["state"], self.job(key)["why"]), ("dropped", "late"))
 
+    def test_nor_when_the_project_has_moved_on_and_it_no_longer_fits(self):
+        def moves(name, text):
+            (pathlib.Path(give.HOST) / "ann" / "counter" / name).write_text(text)
+            git(pathlib.Path(give.HOST) / "ann" / "counter", "add", name)
+            git(pathlib.Path(give.HOST) / "ann" / "counter", "commit", "-q", "-m", "move on")
+        key = self.ready()
+        moves("count.py", "something else\n")
+        self.assertEqual(self.send(key), [])
+        self.assertEqual((self.job(key)["state"], self.job(key)["base"]), ("unfit", git(pathlib.Path(give.HOST) / "ann" / "counter", "rev-parse", "HEAD").strip()))
+        self.assertIn("rebase", give.written(give.GIFT / key, "CHECK.md"))
+
+    def test_a_project_that_moved_on_elsewhere_still_gets_it(self):
+        key = self.ready()
+        host = pathlib.Path(give.HOST) / "ann" / "counter"
+        (host / "README").write_text("counts well\n")
+        git(host, "commit", "-q", "-a", "-m", "move on")
+        self.assertEqual(len(self.send(key)), 3)
+
     def test_a_yes_too_many_for_a_day_is_kept_and_goes_out_on_the_next(self):
         key = self.ready()
         with give.books() as book:
