@@ -16,7 +16,7 @@ Do not change the project; undo what your trials left behind, with `git -C proje
 
 Sort what you find into two kinds.
 
-- **Must**: the change does not do what the issue asks when the project is used the way its README and its CI use it; it breaks something that worked there; it goes against the contributing guide; it is much bigger than the wish; or a sentence in `SEND.md` or `NOTE.md` is not true.
+- **Must**: the change does not do what the issue asks when the project is used the way its README and its CI use it; it breaks something that worked there; it goes against the contributing guide; it leaves out what the project's own log shows is changed along with these files, such as a checksum, a changelog or generated code; it is much bigger than the wish; or a sentence in `SEND.md` or `NOTE.md` is not true.
 - **Note**: everything else. Settings, systems and inputs this project never speaks of, safeguards one could add, names, wording, taste.
 
 Write `CHECK.md`: the first line only `PASS` if there is no must, only `FAIL` if there is one. Then the musts, each with the file, the line and what shows it. Then at most five notes, one line each. Do not raise a note to a must because you found no must: most good changes have none, and every needless repair makes a small gift bigger and harder to take.
