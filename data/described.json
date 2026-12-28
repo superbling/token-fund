@@ -250,6 +250,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "albx/kitt": {
+  "en": "Manages the author's Twitch channel",
+  "zh": "管理作者自己的 Twitch 直播频道",
+  "field": null,
+  "serves": "itself",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-28"
+ },
  "alcohol/iso3166": {
   "en": "PHP library holding the ISO 3166-1 country names and codes",
   "zh": "收录 ISO 3166-1 国家名称和代码的 PHP 库",
@@ -745,6 +753,14 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "benthic-mmo/metaverse_client": {
+  "en": "Helps people build apps that connect to shared virtual worlds",
+  "zh": "帮助开发者制作能接入共享虚拟世界的应用",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-28"
+ },
  "betagouv/espace-membre-next": {
   "en": "Web app for managing members, missions, products and accounts of a public-sector incubator community",
   "zh": "管理公共部门孵化社区成员、任务、产品和账号的网页应用",
@@ -923,6 +939,14 @@
   "serves": "coin",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "blokyk/starkid": {
+  "en": "Turns a list of commands and options into a program people control by typing commands",
+  "zh": "根据命令和选项的定义生成可用文字命令操作的程序",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-28"
  },
  "bloom-perf/mochi": {
   "en": "Fast mock web server whose endpoints are defined in YAML files",
@@ -1853,6 +1877,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "cuongtk8/dracula-pantheon": {
+  "en": "Gives the Pantheon terminal a dark color scheme",
+  "zh": "为 Pantheon 终端换上深色配色",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-28"
  },
  "cweiske/jsonmapper": {
   "en": "Turns data received from web services into ready-made objects for PHP programs",
@@ -3705,6 +3737,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "gyula-s/ganz-schon-clever-calculator": {
+  "en": "Provides a basic website template for Gatsby",
+  "zh": "提供基础的 Gatsby 网站模板",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-28"
+ },
  "hackforla/homeuniteus": {
   "en": "Helps charities match homeless young people with hosts who offer them a room for a while",
   "zh": "帮公益组织为无家可归的年轻人匹配临时寄宿的人家",
@@ -3931,6 +3971,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "holium/realm": {
+  "en": "Provides a graphical interface for an operating system built on Urbit",
+  "zh": "为基于 Urbit 的操作系统提供图形界面",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-28"
  },
  "horat1us-oss/yii2-criteria": {
   "en": "Yii2 package for handling sorting, search, selection and paging parameters of queries",
@@ -4537,6 +4585,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "jgabaut/invil": {
+  "en": "Builds selected versions of a program and checks test results against expected output",
+  "zh": "自动构建程序的指定版本，并核对测试结果是否符合预期",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-28"
+ },
  "jgiven/jgiven-html-app": {
   "en": "Web page for viewing software test reports",
   "zh": "查看软件测试报告的网页",
@@ -4592,6 +4648,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "johnpierson/whatthedyn": {
+  "en": "Shows which version of Dynamo is running in Revit",
+  "zh": "显示 Revit 当前加载的 Dynamo 版本",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-28"
  },
  "joindin/callingallpapers-api": {
   "en": "Server that provides the data behind a website listing calls for conference talks",
@@ -5047,6 +5111,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "kucc1997/kucc-website": {
+  "en": "Introduces Kathmandu University’s computer club, its team and its president’s message",
+  "zh": "介绍加德满都大学计算机社团及其成员，刊登社长致辞",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-28"
  },
  "kurnakovv/jiraf-member": {
   "en": "Member service of a task tracking application",
@@ -5561,6 +5633,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "martinfrancois/html-cheat-sheet": {
+  "en": "Explains HTML tags and shows editable examples beside what the browser displays",
+  "zh": "解释 HTML 标签，并排展示可编辑的示例代码和浏览器显示效果",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-28"
  },
  "marvelefe/machinelearning101": {
   "en": "Website where beginners learn machine learning by changing settings and watching what happens",
@@ -6264,6 +6344,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "n0th1ng-else/voice-to-text-bot": {
+  "en": "Turns Telegram voice messages into text",
+  "zh": "把 Telegram 语音消息转成文字",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-28"
+ },
  "nag-devops/splints": {
   "en": "Connects scripts to different ticketing systems so tickets can be handled through one interface",
   "zh": "让脚本通过统一方式对接多种工单系统",
@@ -6733,6 +6821,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "oleninshelvijs/speedtyping": {
+  "en": "Moves a stick figure along a racetrack as you type the highlighted characters",
+  "zh": "输入高亮显示的字符，让火柴人沿跑道向前跑",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-28"
  },
  "open-eo/openeo-aggregator": {
   "en": "Combines the data collections and computing power of several Earth observation back-ends behind one service",
@@ -7782,6 +7878,14 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "rampaa/jl": {
+  "en": "Looks up Japanese words and expressions in a pop-up dictionary",
+  "zh": "用弹出式词典查询日语单词和短语",
+  "field": "culture",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-28"
+ },
  "ramsey/uuid": {
   "en": "Generates and works with universally unique identifiers in PHP programs",
   "zh": "在 PHP 程序中生成和处理通用唯一标识符",
@@ -8284,6 +8388,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "scientific-python/tools.scientific-python.org": {
+  "en": "Website for scientific Python tools",
+  "zh": "面向 Python 科学计算工具的网站",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-28"
+ },
  "scm-manager/scm-mail-plugin": {
   "en": "Gives other plugins of a source code hosting server a way to send e-mails",
   "zh": "为代码托管服务器的其他插件提供发送电子邮件的接口",
@@ -8574,6 +8686,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "skeletonkey/git-file-history-explorer": {
+  "en": "Shows how a file changed from one saved version to the next in Git",
+  "zh": "逐个版本展示 Git 中文件的变化",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-28"
  },
  "skiptools/skip-notify": {
   "en": "Lets apps built for both iPhone and Android receive push notifications through one shared code library",
@@ -8951,6 +9071,14 @@
   "serves": "others",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "stevetasticsteve/cla_hub": {
+  "en": "Helps teams keep a shared record of what they learn about a tribe’s language and culture",
+  "zh": "帮助团队共同记录和整理学到的部落语言和文化知识",
+  "field": "culture",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-28"
  },
  "sticsrpacks/croplotr": {
   "en": "Makes standard charts and statistics to compare crop growth model results with field observations",

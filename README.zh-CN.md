@@ -27,11 +27,11 @@
 ## 往哪边走
 
 <!-- ways -->
-- **[挂求助牌的小项目](lists/raised-hand.zh-CN.md)**<br>做了三年以上的小项目，主人自己给问题挂了“求助”（help wanted）标签。<br>126 个项目，173 件活，一般等了 4 年 1 个月。
-- **[公益项目](lists/public-good.zh-CN.md)**<br>医疗、教育、科研、气候、公共服务。在[数字公益产品登记册](https://www.digitalpublicgoods.net)上，或者做的是同一类好事。<br>23 个项目，35 件活，一般等了 3 年 9 个月。
+- **[挂求助牌的小项目](lists/raised-hand.zh-CN.md)**<br>做了三年以上的小项目，主人自己给问题挂了“求助”（help wanted）标签。<br>129 个项目，177 件活，一般等了 4 年 1 个月。
+- **[公益项目](lists/public-good.zh-CN.md)**<br>医疗、教育、科研、气候、公共服务。在[数字公益产品登记册](https://www.digitalpublicgoods.net)上，或者做的是同一类好事。<br>29 个项目，43 件活，一般等了 3 年 9 个月。
 - **[一个人撑着的底层库](lists/load-bearing.zh-CN.md)**<br>很多软件都依赖它，却只有一个人能发新版。<br>6 个项目，10 件活，一般等了 5 年 4 个月。
 
-每件活上名单之前，都由 AI 读过求助，再对过现在的代码。目前读了 2,178 条，留下 217 条；其余的早就做完了，在等项目主人拿主意，或者说得太少。
+每件活上名单之前，都由 AI 读过求助，再对过现在的代码。目前读了 2,277 条，留下 227 条；其余的早就做完了，在等项目主人拿主意，或者说得太少。
 <!-- /ways -->
 
 眼下排在前面的几个：
@@ -41,14 +41,14 @@
 - **AAA** [public-convenience-ltd/toiletmap](https://github.com/public-convenience-ltd/toiletmap)<br>英国公共厕所地图，收录超过 1.4 万处<br>→ [给网站每个页面加上 meta description 标签](https://github.com/public-convenience-ltd/toiletmap/issues/1736)<br>公共事务 · 2024 年 10 月开始求助
 - **AA** [overture-stack/lectern](https://github.com/overture-stack/lectern)<br>保存数据字典并管理版本，用于校验基因组研究的表格数据<br>→ [更新 schema 时若没有任何变化，就返回明确的错误，不再升版本号](https://github.com/overture-stack/lectern/issues/59)<br>科研 · 2019 年 11 月开始求助
 - **AA** [numbas/numbas-extension-eukleides](https://github.com/numbas/numbas-extension-eukleides)<br>在在线数学测评题目中绘制可交互的几何图<br>→ [让获得焦点的可拖动点能用方向键移动，并用修饰键调节移动速度](https://github.com/numbas/numbas-extension-eukleides/issues/2)<br>教育 · 2020 年 6 月开始求助
-- **AA** [glesica/mtdata](https://github.com/glesica/mtdata)<br>定期从多个来源收集公开数据并存入仓库的脚本<br>→ [让命令行能从指定的 Python 文件或已安装的包里加载存储类和数据集类](https://github.com/glesica/mtdata/issues/11)<br>→ [写文档说明数据按行保存的 JSON 格式，并附一个转成 CSV 的示例脚本](https://github.com/glesica/mtdata/issues/3)<br>公共事务 · 2021 年 9 月开始求助 · 还有 3 件
+- **AA** [PucelaBits/websegura](https://github.com/PucelaBits/websegura)<br>检查公共网站有没有用安全连接，列出可能让访客有风险的网站<br>→ [扩展现有网站搜索，让它也能按网址中的部分文字匹配网站](https://github.com/PucelaBits/websegura/issues/150)<br>→ [为桌面端和移动端添加响应式导航菜单，链接到常见问题、媒体报道和排名页](https://github.com/PucelaBits/websegura/issues/115)<br>安全 · 2021 年 2 月开始求助
+- **AA** [glesica/mtdata](https://github.com/glesica/mtdata)<br>定期从多个来源收集公开数据并存入仓库的脚本<br>→ [让命令行能从指定的 Python 文件或已安装的包里加载存储类和数据集类](https://github.com/glesica/mtdata/issues/11)<br>→ [写文档说明数据按行保存的 JSON 格式，并附一个转成 CSV 的示例脚本](https://github.com/glesica/mtdata/issues/3)<br>公共事务 · 2021 年 9 月开始求助 · 还有 4 件
 - **AA** [ClimateImpactLab/dodola](https://github.com/ClimateImpactLab/dodola)<br>校正气候模型数据的偏差，并细化到更小的地区<br>→ [把 core.py 校验函数里的 assert 换成专用校验异常](https://github.com/ClimateImpactLab/dodola/issues/190)<br>→ [补测试：validate 对每种不合格数据都会报错](https://github.com/ClimateImpactLab/dodola/issues/189)<br>环境 · 2022 年 3 月开始求助 · 还有 1 件
 - **AA** [JuBiotech/detl](https://github.com/JuBiotech/detl)<br>读取并分析 DASware 生物反应器软件导出的原始数据<br>→ [为导出文件里的 Profiles、Requirements 和 Profile Columns 三节编写解析函数](https://github.com/JuBiotech/detl/issues/6)<br>科研 · 2022 年 7 月开始求助
 - **AA** [City-Bureau/city-scrapers-det](https://github.com/City-Bureau/city-scrapers-det)<br>收集底特律政府机构公开会议信息的爬虫<br>→ [写一个 Scrapy 爬虫，抓取韦恩县机场管理局董事会的会议信息](https://github.com/City-Bureau/city-scrapers-det/issues/2)<br>公共事务 · 2019 年 11 月开始求助
+- **AA** [stevetasticsteve/CLA\_Hub](https://github.com/stevetasticsteve/CLA_Hub)<br>帮助团队共同记录和整理学到的部落语言和文化知识<br>→ [编写并验证在 macOS 上搭建开发环境的步骤](https://github.com/stevetasticsteve/CLA_Hub/issues/8)<br>文化 · 2020 年 4 月开始求助
 - **AA** [MBKEngineers/collect](https://github.com/MBKEngineers/collect)<br>从多个政府网站抓取水文数据的 Python 脚本<br>→ [新增函数，读取 CNRFC 十天径流量预报表，可取单个站点或整张表](https://github.com/MBKEngineers/collect/issues/84)<br>→ [新增函数，抓取 CNRFC 预报点的实测流量序列并转成数据表](https://github.com/MBKEngineers/collect/issues/62)<br>环境 · 2022 年 4 月开始求助
 - **AA** [toonarmycaptain/dionysus](https://github.com/toonarmycaptain/dionysus)<br>面向教师的命令行程序，用头像、昵称或姓名绘制学生成绩图<br>→ [改用 platformdirs 库，让应用数据在各操作系统上都存到规范的位置](https://github.com/toonarmycaptain/dionysus/issues/796)<br>教育 · 2025 年 8 月开始求助
-- **AA** [HARBOR-Medical-AI/ChRIS\_ultron\_backEnd](https://github.com/HARBOR-Medical-AI/ChRIS_ultron_backEnd)<br>医疗计算平台的服务器端，管理用户、文件和处理流程<br>→ [让 pfcon 的 URL 字段接受不带点号的纯主机名地址](https://github.com/HARBOR-Medical-AI/ChRIS_ultron_backEnd/issues/505)<br>医疗 · 2023 年 4 月开始求助
-- **AA** [openedx/frontend-app-learner-record](https://github.com/openedx/frontend-app-learner-record)<br>学习者查看项目进度和成绩、分享所获证书的网页<br>→ [把写死的 Completed 和 Partially Completed 两个标签改成可翻译的文案](https://github.com/openedx/frontend-app-learner-record/issues/457)<br>→ [创建记录链接失败时改用常驻的错误提示，并且不再弹出“链接已复制”](https://github.com/openedx/frontend-app-learner-record/issues/524)<br>教育 · 2024 年 12 月开始求助 · 还有 1 件
 <!-- /top -->
 
 拿不定主意就让 AI 抽。等级越高的项目，被抽到的次数越多。
