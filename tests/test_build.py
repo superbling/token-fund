@@ -87,6 +87,7 @@ class Pages(unittest.TestCase):
         entry = {"number": 1, "level": "start", "since": "2026-12-28", "sent": 5, "accepted": 0}
         self.assertTrue(build.donor_table({"ann": entry}, "zh").startswith("刚开张：1 个人捐过，交出 5 份，对方还在看。"))
         self.assertTrue(build.donor_table({"ann": {**entry, "accepted": 2}}, "zh").startswith("1 个人捐过，交出 5 份，被收下 2 份。"))
+        self.assertTrue(build.donor_table({build.config()["repo"].split("/")[0]: entry}, "zh").startswith("刚开张：办这件事的人自己先捐了 5 份，对方还在看。"))
 
 
 if __name__ == "__main__":

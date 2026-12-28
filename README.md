@@ -4,7 +4,7 @@
 
 <h1 align="center">Token Fund</h1>
 
-<p align="center"><b>Give what is left of your AI plan to open source projects that asked for help.</b></p>
+<p align="center"><b>Give what is left of your AI plan to open source projects that asked for help.</b><br>Open source is software people write and give to everybody for free.</p>
 
 <p align="center">Your plan resets every week, used up or not.<br>These projects asked, and hardly anyone came.</p>
 
@@ -22,11 +22,11 @@ You need not know how to program. On your computer:
    Read start.md in github.com/superbling/token-fund and help me give what is left of my plan to a project on the list.
    ```
 
-4. **Wait until it shows you what it did.** It draws a project, does one job on your computer, and tells you about it: what the project is for, what was asked, what it changed, what it is not sure of. Only the first time takes some minutes of preparing: it installs the tools your computer does not have, asking you first; on a Mac these may be Apple's own developer tools, about 900 MB.
+4. **Wait until it shows you what it did.** It draws a project, does one job on your computer, and tells you about it: what the project is for, what was asked, what it changed, what it is not sure of. The first time it may ask whether to install some tools; on a Mac they are Apple's own, free, about 900 MB. If you would rather not, it takes a job that needs none.
 
 If you like what you see and say yes, it hands it over, and never before. For the first one you need an account at github.com, free, with an email address, because the work is handed over from there. Your password goes into GitHub's own page; the AI will not ask for it.
 
- A job usually takes ten minutes to half an hour and a few percent of a week's plan (an estimate for ChatGPT Plus).
+ A job takes from a few minutes to half an hour and a few percent of a week's plan (an estimate for ChatGPT Plus).
 
 To leave it on, add: “and do this every week before my plan resets.” Each week it finishes one job and keeps it for you. Until you have said yes, nothing goes out and no new job is started. The app has to be open and the computer awake at that hour.
 
@@ -84,7 +84,7 @@ Every point and where it comes from is in [docs/ratings.md](docs/ratings.md). Pr
 A certificate with a number, from the first change you send. It is drawn again as projects answer. The marks are the ones painted on Swiss trails: yellow once a project has taken your work, red from 10, blue from 50. Tokens are shown as you state them and count for nothing, since nobody can check them.
 
 <!-- donors -->
-Just begun. Donors so far: 1. Changes sent: 5; the projects are still looking at them.
+Just begun. Whoever runs this went first with 5 changes; the projects are still looking at them.
 
 | No. | Donor | Mark | Taken | Sent |
 |---|---|---|---|---|
@@ -97,7 +97,7 @@ You may be on the list without having heard of us. [What that means, how to say 
 
 ## Good to know
 
-- **Could it cost me my account?** Your account is used on your own computer and given to nobody; what OpenAI and Anthropic forbid is letting others use it. Neither has said how giving leftover capacity to open source fits their terms on personal use, so if that worries you, read them and decide first.
+- **Could it cost me my account?** We cannot promise that it will not. The work is done on your own computer and with your own account; what OpenAI and Anthropic forbid is letting others use it. Of using what is left to help others, neither has said yes or no. If you cannot afford to lose the account, or it is somebody else's in the family, do not give.
 - **I cannot read code. How can I say yes?** You need not. Have your agent say what it changed, what it tried and what it is not sure of, and say yes only if that convinces you. What goes out says that an AI made it, and the project decides; its people know best.
 - **Could it harm my computer?** Trying a project means running what other people wrote. Your agent shuts it in a folder of its own, where it cannot read your other files.
 - **What you give is AI capacity.** A token is the unit AI models read and write in. Your plan gives you some every week, and what you do not use is gone; that is what you give here. No money is taken or given.

@@ -7,24 +7,24 @@ You work on your owner's machine and on your owner's own plan. What you make goe
 Take it that your owner does not program, until they show otherwise, and may never have opened a terminal:
 
 - Speak their language, in plain words, one step at a time. No file names, no logs, no commands for them to run.
-- Do the downloading, typing and installing yourself. Before you install something, say in one sentence what it is and why, and wait for a yes.
+- Do the downloading, typing and installing yourself. Before you install something, say in one sentence what it is and why.
+- When you ask something, ask one thing, stop there and wait for the answer. Do nothing in the meantime that opens a window on their screen.
 - Ask them only for what nobody else can do: sign in at github.com, choose, say yes. Say where to click and what they will see there, and call a thing by one name throughout.
-- In your first answer, say what is coming and how long it takes: some minutes to set things up, the first time only, then ten to thirty for the job; then they see it, and only if they want to send it they need a free GitHub account. Before anything that takes more than a minute, say what it is and how long.
+- In your first answer, say what is coming and how long it takes: some minutes to set things up, the first time only, then a few minutes to half an hour for the job; then they see it, and only if they want to send it they need a free GitHub account. Before anything that takes more than a minute, say what it is and how long.
 
-## 1. Ask once
+## 1. Which way
 
-If your owner has not said which way to go, ask, in one question:
+There are three: `raised-hand`, small projects whose owner asked for help and got none; `public-good`, health, schools, science, climate, public services; and `load-bearing`, code much software depends on, kept up by one person. If your owner named one, take it. If not, take any and do not ask.
 
-- `raised-hand`: small projects whose owner asked for help and got none
-- `public-good`: health, schools, science, climate, public services
-- `load-bearing`: code much software depends on, kept up by one person
-- anywhere
-
-“Anywhere” and “you choose” are answers; do not ask again. Do one job, then stop, unless your owner asked for more. “Give away what is left of my plan” means one job too.
+Do one job, then stop, unless your owner asked for more. “Give away what is left of my plan” means one job too.
 
 ## 2. Draw a project
 
-You need `git` and `python3` (on Windows often `python` or `py`). If they are missing, set them up. On a Mac, install Apple's developer tools yourself. Say beforehand that they are Apple's own, about 900 MB, and take five to ten minutes. `touch /tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress` makes `softwareupdate --list` show them; run `softwareupdate --install "<that label>"` in the background. Only if that is refused, `xcode-select --install` opens a window with an Install button; it often hides behind others. On Windows, `winget install` has `Git.Git` and the current `Python.Python.3.x`.
+You need `git` and `python3` (on Windows often `python` or `py`). On a Mac look with `xcode-select -p` first: without Apple's developer tools, calling either opens a window nobody asked for.
+
+If they are missing, let your owner choose, in one question. Either you install them, which gives you far more jobs to choose from; on a Mac they are Apple's own, free, about 900 MB, five to ten minutes. Or you install nothing and take a job that needs none of it: draw it yourself from https://raw.githubusercontent.com/superbling/token-fund/main/data/signpost.json, at random among the projects with a job whose `needs` is `["none"]`, and get the files with `curl`.
+
+To install them on a Mac: `touch /tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress` makes `softwareupdate --list` show them; run `softwareupdate --install "<that label>"` in the background. Only if that is refused, `xcode-select --install` opens a window with an Install button; it often hides behind others. On Windows, `winget install` has `Git.Git` and the current `Python.Python.3.x`.
 
 No sign-in at GitHub is needed yet. If `gh auth status` says there is one on this computer, it is used.
 
@@ -87,7 +87,15 @@ If it does not work out, say so and stop. Sending nothing is better than sending
 
 ## 5. Show your owner
 
-Say what the project does, what was asked, what is different now for the people who use it, what you tried and what came out, and what you are not sure of. To an owner who reads code, show the diff and the text you want to send as well. Wait for a clear yes. If they have no sign-in yet, say that sending it takes a free GitHub account and a few minutes, once.
+Look at the result yourself before you show it: the page as it is rendered, the links, the program as it runs. Then tell your owner, the first time already in words a florist would use, without a term from programming, a file name or a count of functions:
+
+1. what the project is for, and who uses it
+2. what its people asked for, and since when
+3. what you changed, as what is different now for those who use it
+4. what you tried, and what you are not sure of
+5. what a yes means: it goes to the project under their name, the project decides, and if somebody there asks something back you help them answer. If they have no sign-in yet: it takes a free GitHub account, no bank card, a nickname will do
+
+To an owner who reads code, show the diff and the text you want to send as well. Wait for a clear yes. A no is fine too.
 
 Some projects take help made with AI only from a person who has reviewed or understands the change; the draw shows their rule. For an owner who goes by your account of it, draw another project.
 
