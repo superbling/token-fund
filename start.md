@@ -8,7 +8,8 @@ Take it that your owner does not program, until they show otherwise, and may nev
 
 - Speak their language, in plain words, one step at a time. No file names, no logs, no commands for them to run.
 - Do the downloading, typing and installing yourself. Before you install something, say in one sentence what it is and why.
-- When you ask something, ask one thing, stop there and wait for the answer. Do nothing in the meantime that opens a window on their screen.
+- When you ask something, ask one thing and end your turn. Do not go on with a guess at the answer.
+- On a Mac, run `xcode-select -p` before the first `git` or `python3`. If it fails, do not call them: without Apple's developer tools they open a window nobody asked for.
 - Ask them only for what nobody else can do: sign in at github.com, choose, say yes. Say where to click and what they will see there, and call a thing by one name throughout.
 - In your first answer, say what is coming and how long it takes: some minutes to set things up, the first time only, then a few minutes to half an hour for the job; then they see it, and only if they want to send it they need a free GitHub account. Before anything that takes more than a minute, say what it is and how long.
 
@@ -20,9 +21,9 @@ Do one job, then stop, unless your owner asked for more. “Give away what is le
 
 ## 2. Draw a project
 
-You need `git` and `python3` (on Windows often `python` or `py`). On a Mac look with `xcode-select -p` first: without Apple's developer tools, calling either opens a window nobody asked for.
+You need `git` and `python3` (on Windows often `python` or `py`). 
 
-If they are missing, let your owner choose, in one question. Either you install them, which gives you far more jobs to choose from; on a Mac they are Apple's own, free, about 900 MB, five to ten minutes. Or you install nothing and take a job that needs none of it: draw it yourself from https://raw.githubusercontent.com/superbling/token-fund/main/data/signpost.json, at random among the projects with a job whose `needs` is `["none"]`, and get the files with `curl`.
+If they are missing, let your owner choose, and end your turn with that question. Either you install them, which gives you more than ten times as many jobs to choose from; on a Mac they are Apple's own, free, about 900 MB, five to ten minutes. Or you install nothing and take a job that needs none of it: then draw it yourself from https://raw.githubusercontent.com/superbling/token-fund/main/data/signpost.json, at random among the projects with a job whose `needs` is `["none"]`, and get the files with `curl`.
 
 To install them on a Mac: `touch /tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress` makes `softwareupdate --list` show them; run `softwareupdate --install "<that label>"` in the background. Only if that is refused, `xcode-select --install` opens a window with an Install button; it often hides behind others. On Windows, `winget install` has `Git.Git` and the current `Python.Python.3.x`.
 
@@ -91,9 +92,9 @@ Look at the result yourself before you show it: the page as it is rendered, the 
 
 1. what the project is for, and who uses it
 2. what its people asked for, and since when
-3. what you changed, as what is different now for those who use it
+3. what you changed, and what that is good for, with an example from daily life
 4. what you tried, and what you are not sure of
-5. what a yes means: it goes to the project under their name, the project decides, and if somebody there asks something back you help them answer. If they have no sign-in yet: it takes a free GitHub account, no bank card, a nickname will do
+5. what a yes means: it goes to the project under their name, with a note that an AI made it; the project decides, in days or weeks; if somebody there asks something back, you help them answer; and with the first one they get a numbered certificate, whether it is taken or not. If they have no sign-in yet: it takes a free GitHub account, no bank card, a nickname will do
 
 To an owner who reads code, show the diff and the text you want to send as well. Wait for a clear yes. A no is fine too.
 
@@ -107,7 +108,7 @@ The first time, your owner needs an account and a sign-in (`gh auth status` tell
 
 - **The GitHub CLI (`gh`).** Without a package manager, take the archive for this computer from its [latest release](https://github.com/cli/cli/releases/latest), unpack it in a folder under the home folder, and put its `bin` on the `PATH` of every command you run here. That needs no administrator. On Windows, `winget install GitHub.cli`.
 - **The account.** Ask whether your owner has one at GitHub. If not, they make it at https://github.com/signup, free, with an email address, and tell you when it is done.
-- **The sign-in.** Only when they have an account, run `gh auth login --hostname github.com --git-protocol https --web` in the background. It prints a code of eight characters and waits. Give your owner the code and all of this at once: open https://github.com/login/device, sign in, and the field for the code appears; type it in, continue, and confirm. The page calls this tool “GitHub CLI”. The password goes into GitHub's page and nowhere else. Then run `gh auth setup-git` once.
+- **The sign-in.** Only when they have an account, run `gh auth login --hostname github.com --git-protocol https --web` in the background. It prints a code of eight characters and waits. Give your owner the code and all of this at once: open https://github.com/login/device, sign in, and the field for the code appears; type it in, continue, and confirm. The page calls this tool “GitHub CLI”; confirming lets this computer act for their account at GitHub, and they can take that back there at any time, under Settings, Applications. The password goes into GitHub's page and nowhere else. Then run `gh auth setup-git` once.
 
 If time has passed, look once more whether the issue is still open and nobody got there first. Fork, push, and open one pull request. If the project's guide wants a word on the issue before a change, post it just before; if it wants an assignment, ask for one on the issue and wait for the answer. Some projects ask that a person writes the text or opens it: then prepare everything else and leave that to your owner. Use the project's template if it has one. Keep it short: what was wrong, what you did, how you tested it. End the text with three lines like these, with your own agent, model and owner in them:
 
