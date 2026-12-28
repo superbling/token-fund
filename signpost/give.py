@@ -421,6 +421,8 @@ def send(keys, say):
         fork = f"{me['login']}/{job['repo'].split('/')[1]}"
         run("git", "push", "--quiet", f"{HOST}/{fork}.git", branch, folder=clean)
         base = rest(f"repos/{job['repo']}")["default_branch"]
+        if written(folder, "FIRST.md"):
+            run("gh", "issue", "comment", job["number"], "-R", job["repo"], "--body-file", folder / "FIRST.md")
         url = run("gh", "pr", "create", "-R", job["repo"], "--base", base, "--head", f"{me['login']}:{branch}", "--title", title.strip("# ").strip(),
                   "--body-file", folder / "SENT.md").strip().splitlines()[-1]
         note(key, state=OUT, pr=url, sent=today(), heard=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))

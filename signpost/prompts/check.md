@@ -14,6 +14,8 @@ Look at `git -C project diff {base}..HEAD` and at the code around it, and find o
 
 Do not change the project; undo what your trials left behind, with `git -C project status` clean at the end.
 
+A step that only the owner can take is no fault of the change. A word the project wants on the issue beforehand belongs in `FIRST.md`, which is posted just before the pull request; if it is missing, write it yourself, one or two sentences, and go on.
+
 Sort what you find into two kinds.
 
 - **Must**: the change does not do what the issue asks when the project is used the way its README and its CI use it; it breaks something that worked there; it goes against the contributing guide; it leaves out what the project's own log shows is changed along with these files, such as a checksum, a changelog or generated code; it is much bigger than the wish; or a sentence in `SEND.md` or `NOTE.md` is not true.

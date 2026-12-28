@@ -268,6 +268,13 @@ class Sending(Gift):
         self.assertEqual((self.job(key)["state"], self.job(key)["pr"]), ("sent", "https://github.com/ann/counter/pull/8"))
         self.assertFalse((give.GIFT / key / "project").exists())
 
+    def test_a_word_first_where_the_project_wants_one(self):
+        key = self.ready()
+        give.write(give.GIFT / key, "FIRST.md", "I would like to work on this.")
+        done = self.send(key)
+        self.assertEqual([command[1:3] for command in done], [("repo", "fork"), ("push", "--quiet"), ("issue", "comment"), ("pr", "create")])
+        self.assertIn(7, done[2])
+
     def test_nothing_goes_out_without_waiting_for_a_yes_first(self):
         key = self.begin()
         with self.assertRaises(SystemExit):
