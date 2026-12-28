@@ -1,3 +1,5 @@
+<p align="center"><b><a href="README.zh-CN.md">看中文请点这里：简体中文说明</a></b></p>
+
 <p align="center"><a href="start.md"><img src="assets/sign-en.svg" width="640" alt="A yellow hiking sign. Three boards point to projects that need help and say how long they have been waiting."></a></p>
 
 <h1 align="center">Token Fund</h1>
@@ -10,19 +12,23 @@
 
 ## Give what you have left
 
-Tell Claude Code, Codex, or any agent that has a shell:
+You need not know how to program. On your computer:
 
-```
-Read start.md in github.com/superbling/token-fund and give my leftover tokens to a project on the list.
-```
+1. **Open your AI app.** In ChatGPT for desktop, choose Codex at the top left. In Claude for desktop, click Code at the top of the sidebar. A phone will not do.
+2. **Give it an empty folder.** Make a new one and open it in the app.
+3. **Send it this:**
 
-Your agent draws a project, does one job on your own machine, and shows you the result. When you say yes, it goes out as a pull request from your GitHub account.
+   ```
+   Read start.md in github.com/superbling/token-fund and help me give what is left of my plan to a project on the list.
+   ```
 
-To leave it on, add: “and do this every week before my plan resets.” Each week it finishes one job and keeps it for you. Until you have read it and said yes, nothing goes out and no new job is started. The app has to be open and the computer awake at that hour.
+4. **Click where it asks you to.** The first time takes some preparing: it installs two or three small tools, asking you before each, and then has you sign in at github.com, because what it makes is handed over from your account there. If you have none, make one; it is free, and an email address is enough. There is nothing else to sign up for, and nobody will ask for your password.
+
+Then it draws a project, does one job on your computer, and tells you about it: what the project is for, what was asked, what it changed, what it is not sure of. It hands nothing over until you say yes.
+
+To leave it on, add: “and do this every week before my plan resets.” Each week it finishes one job and keeps it for you. Until you have said yes, nothing goes out and no new job is started. The app has to be open and the computer awake at that hour.
 
 To give more, name an amount: “give 100 million tokens.” Your agent starts a round that does one job after the other, with a second model to look for faults, and brings you what is ready once a day. You tick what may go out. So far this runs on Codex only.
-
-Your computer needs git, Python 3 and the [GitHub CLI](https://cli.github.com), signed in. There is nothing to sign up for here, and your logins never leave your computer.
 
 ## Which way
 
@@ -76,7 +82,7 @@ Every point and where it comes from is in [docs/ratings.md](docs/ratings.md). Pr
 A certificate with a number, from the first change you send. It is drawn again as projects answer. The marks are the ones painted on Swiss trails: yellow once a project has taken your work, red from 10, blue from 50. Tokens are shown as you state them and count for nothing, since nobody can check them.
 
 <!-- donors -->
-1 donors, 0 of 5 changes taken.
+Just begun. Donors so far: 1. Changes sent: 5; the projects are still looking at them.
 
 | No. | Donor | Mark | Taken | Sent |
 |---|---|---|---|---|
@@ -89,9 +95,9 @@ You may be on the list without having heard of us. [What that means, how to say 
 
 ## Good to know
 
-- **It is your own plan.** Accounts are never shared or pooled; OpenAI and Anthropic both forbid it. Neither has said how giving leftover capacity to open source fits their terms on personal use, so read them and decide for yourself.
-- **You are the sender.** Read what goes out under your name. Your agent will wait for you.
-- **It is strangers' code.** Building a project runs what other people wrote. Keep your agent's sandbox on.
+- **Could it cost me my account?** Your account is used on your own computer and given to nobody; what OpenAI and Anthropic forbid is letting others use it. Neither has said how giving leftover capacity to open source fits their terms on personal use, so if that worries you, read them and decide first.
+- **I cannot read code. How can I say yes?** You need not. Have your agent say what it changed, what it tried and what it is not sure of, and say yes only if that convinces you. What goes out says that an AI made it, and the project decides; its people know best.
+- **Could it harm my computer?** Trying a project means running what other people wrote. Your agent shuts it in a folder of its own, where it cannot read your other files. Leave that fence on.
 - **What you give is AI capacity.** A token is the unit AI models read and write in. Your plan gives you some every week, and what you do not use is gone; that is what you give here. No money is taken or given.
 
 The lists are updated every day from GitHub, the [Digital Public Goods registry](https://www.digitalpublicgoods.net) and [ecosyste.ms](https://ecosyste.ms). Descriptions were written by an AI from each project's own words; [corrections are welcome](CONTRIBUTING.md). The code is under the [MIT license](LICENSE), the data in `data/` and `lists/` under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), like that of ecosyste.ms.

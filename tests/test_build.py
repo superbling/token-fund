@@ -83,6 +83,11 @@ class Pages(unittest.TestCase):
     def test_no_donors_yet(self):
         self.assertIn("0001", build.donor_table({}, "zh"))
 
+    def test_nothing_taken_yet_is_no_verdict(self):
+        entry = {"number": 1, "level": "start", "since": "2026-12-28", "sent": 5, "accepted": 0}
+        self.assertTrue(build.donor_table({"ann": entry}, "zh").startswith("刚开张：1 个人捐过，交出 5 份，对方还在看。"))
+        self.assertTrue(build.donor_table({"ann": {**entry, "accepted": 2}}, "zh").startswith("1 个人捐过，交出 5 份，被收下 2 份。"))
+
 
 if __name__ == "__main__":
     unittest.main()

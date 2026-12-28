@@ -29,7 +29,7 @@ WORDS = {
         "asked": "asked in {since}", "more": "{n} more", "between": " · ",
         "title": "Sorted by grade, then by how long they have waited.",
         "none": "Nobody has given yet. Certificate No. 0001 is still free.",
-        "donors": "| No. | Donor | Mark | Taken | Sent |", "sum": "{donors} donors, {accepted} of {sent} changes taken.",
+        "donors": "| No. | Donor | Mark | Taken | Sent |", "sum": "{donors} donors, {accepted} of {sent} changes taken.", "begun": "Just begun. Donors so far: {donors}. Changes sent: {sent}; the projects are still looking at them.",
         "receipts": "| Sent | Project | Change | Grade then | Taken |", "waiting": "not yet",
     },
     "zh": {
@@ -42,7 +42,7 @@ WORDS = {
         "asked": "{since}开始求助", "more": "还有 {n} 件", "between": " · ",
         "title": "先按等级排，同级的谁等得久谁在前。",
         "none": "还没有人捐过。0001 号证书还空着。",
-        "donors": "| 编号 | 捐的人 | 标记 | 被收下 | 共交出 |", "sum": "{donors} 个人捐过，交出 {sent} 份，被收下 {accepted} 份。",
+        "donors": "| 编号 | 捐的人 | 标记 | 被收下 | 共交出 |", "sum": "{donors} 个人捐过，交出 {sent} 份，被收下 {accepted} 份。", "begun": "刚开张：{donors} 个人捐过，交出 {sent} 份，对方还在看。",
         "receipts": "| 交出日期 | 项目 | 内容 | 当时等级 | 收下日期 |", "waiting": "还没有",
     },
 }
@@ -172,7 +172,8 @@ def donor_table(book, lang, limit=10):
     ranked = sorted(book.items(), key=lambda item: (-item[1]["accepted"], item[1]["number"]))[:limit]
     rows = [f"| {e['number']:04d} | [{cell(login)}]({'' if limit is None else 'donors/'}{login}.md) | {LEVEL_WORDS[e['level']][lang == 'zh']} | {e['accepted']} | {e['sent']} |"
             for login, e in ranked]
-    total = words["sum"].format(donors=len(book), accepted=sum(e["accepted"] for e in book.values()), sent=sum(e["sent"] for e in book.values()))
+    accepted = sum(e["accepted"] for e in book.values())
+    total = words["sum" if accepted else "begun"].format(donors=len(book), accepted=accepted, sent=sum(e["sent"] for e in book.values()))
     return "\n".join([total, "", words["donors"], "|---|---|---|---|---|"] + rows)
 
 
