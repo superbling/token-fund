@@ -1,0 +1,5 @@
+__pycache__/
+*.part
+/work/
+/waiting/
+.DS_Store

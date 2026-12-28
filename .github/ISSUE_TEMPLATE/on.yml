@@ -1,0 +1,28 @@
+name: Put a project on the list
+description: For your own project, or one you rely on that needs hands.
+title: "On: "
+labels: [on]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Project
+      description: Its address on GitHub
+      placeholder: "https://github.com/owner/name"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: "Who is better off when it works?"
+    validations:
+      required: true
+  - type: checkboxes
+    id: ready
+    attributes:
+      label: Before you send this
+      options:
+        - label: "It has an open source license and at least one open issue labelled “help wanted”."
+          required: true
+        - label: "I am its owner, or its owner is not against help made with AI as far as I know."
+          required: true

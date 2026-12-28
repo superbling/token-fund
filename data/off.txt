@@ -1,0 +1,7 @@
+# Projects whose owners asked to be left off, one owner/name a line.
+# Its owner says in an issue that automated contributions are not accepted.
+Kaoticz/Json2Sharp
+# Its README sends contributors to the guide of p5.js, which declines changes made wholly by an AI.
+processing/p5.js-website
+# Its README says the code is public as it is, for information only.
+NCI-GDC/plaster

@@ -1,0 +1,34 @@
+#!/bin/sh
+# Run a stranger's code where it can do little harm: it cannot read your home folder, and it can write only to the work folder.
+#
+#   safe-run <work folder> <command> [arguments]
+#
+# The command runs where you stand, or in the work folder if you stand outside it.
+#
+# A fence, not a wall: the network stays open, because builds fetch things, and names of files in your home folder can still be
+# seen. For macOS; elsewhere use a container or your agent's own sandbox.
+set -eu
+[ $# -ge 2 ] || { echo "usage: safe-run <work folder> <command> [arguments]" >&2; exit 2; }
+[ "$(uname -s)" = Darwin ] || { echo "safe-run: works on macOS only; do the work in a container or your agent's own sandbox" >&2; exit 3; }
+work=$(cd "$1" && pwd -P); shift
+home=$(cd "$HOME" && pwd -P)
+case "$home/" in "$work"/*) echo "safe-run: $work holds your whole home folder; make a new empty folder for the work" >&2; exit 2 ;; esac
+case "$(pwd -P)/" in "$work"/*) ;; *) cd "$work" ;; esac
+mkdir -p "$work/.home" "$work/.tmp"
+
+# Tools people keep in their home folder. Only the programs are let in, not the settings and secrets beside them.
+tools=".cargo/bin .rustup .nvm .fnm .volta .bun/bin .deno/bin .pyenv .rbenv .asdf .sdkman .local/bin .local/share/uv .local/share/mise .juliaup .ghcup go/bin"
+seen=""
+for tool in $tools; do [ -e "$home/$tool" ] && seen="$seen $tool"; done
+
+rules="(version 1)(allow default)
+(deny file-read* (subpath \"$home\"))(allow file-read-metadata (subpath \"$home\"))"
+for tool in $seen; do rules="$rules(allow file-read* (subpath \"$home/$tool\"))"; done
+rules="$rules(allow file-read* (subpath \"$work\"))
+(deny file-write*)(allow file-write* (subpath \"$work\") (subpath \"/dev\"))
+(deny mach-lookup (global-name \"com.apple.SecurityServer\") (global-name \"com.apple.securityd.xpc\") (global-name \"com.apple.secd\"))
+(deny process-exec (literal \"/usr/bin/osascript\") (literal \"/usr/bin/open\") (literal \"/usr/bin/security\"))"
+rustup=""; [ -d "$home/.rustup" ] && rustup="RUSTUP_HOME=$home/.rustup"
+# shellcheck disable=SC2086
+exec env -i PATH="$PATH" HOME="$work/.home" TMPDIR="$work/.tmp" LANG="${LANG:-en_US.UTF-8}" TERM=dumb $rustup \
+  /usr/bin/sandbox-exec -p "$rules" "$@"

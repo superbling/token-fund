@@ -1,0 +1,37 @@
+name: Update the lists
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 -m unittest discover -s tests
+      - run: python3 -m signpost.sources
+      # The workflow's own token may ask GraphQL about 1,000 times an hour. Projects with a job on offer are read every day,
+      # the others in turn.
+      - run: python3 -m signpost.scan --offered --limit 500 --workers 4
+      - run: python3 -m signpost.scan --limit 400 --workers 4
+      - run: python3 -m signpost.receipts
+      - run: python3 -m signpost.build
+      - name: Keep what changed
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data lists badges donors certificates assets README.md README.zh-CN.md
+          git commit -m "Update the lists, $(date -u +%F)"
+          git push

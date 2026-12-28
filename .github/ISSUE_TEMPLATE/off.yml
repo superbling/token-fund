@@ -1,0 +1,13 @@
+name: Take a project off the list
+description: No reason needed.
+title: "Off: "
+labels: [off]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Project
+      description: Its address on GitHub
+      placeholder: "https://github.com/owner/name"
+    validations:
+      required: true

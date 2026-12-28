@@ -1,0 +1,130 @@
+import collections
+import contextlib
+import io
+import json
+import pathlib
+import random
+import tempfile
+import unittest
+from unittest import mock
+
+from signpost import pick
+from signpost.github import RateLimited
+
+
+def entry(repo, grade, way="raised-hand", **more):
+    return {"repo": repo, "grade": grade, "ways": [way], "language": "Python", "field": None,
+            "doors": [{"number": 1, "title": "t", "url": f"https://github.com/{repo}/issues/1", "needs": ["python"]}], **more}
+
+
+class Weights(unittest.TestCase):
+    def test_a_higher_grade_is_pointed_at_more_often(self):
+        listed = [entry("a/top", "AAA"), entry("b/low", "B")]
+        rng = random.Random(1)
+        first = collections.Counter(next(pick.draw(listed, rng))["repo"] for _ in range(4000))
+        self.assertAlmostEqual(first["a/top"] / first["b/low"], 8, delta=1.6)
+
+    def test_every_project_is_drawn_once_before_the_list_runs_out(self):
+        listed = [entry(f"x/{n}", "A") for n in range(20)]
+        drawn = [e["repo"] for e in pick.draw(listed, random.Random(2))]
+        self.assertEqual(sorted(drawn), sorted(e["repo"] for e in listed))
+
+
+class Filters(unittest.TestCase):
+    listed = [entry("a/a", "AA"), entry("b/b", "A", way="public-good", field="health", language="Go"), entry("c/c", "B", doors=[]),
+              entry("d/d", "AAA", doors=[{"number": 1, "needs": ["dotnet"]}, {"number": 2, "needs": ["none"]}, {"number": 3, "needs": ["python", "docker"]}])]
+
+    def names(self, tools=("python",), **wanted):
+        return [e["repo"] for e in pick.choose(self.listed, set(tools), **wanted)]
+
+    def test_no_wish_gives_everything_this_computer_can_do(self):
+        self.assertEqual(self.names(), ["a/a", "b/b", "d/d"])
+
+    def test_wishes(self):
+        self.assertEqual(self.names(way="public-good"), ["b/b"])
+        self.assertEqual(self.names(field="health"), ["b/b"])
+        self.assertEqual(self.names(language="python", repo="a/a"), ["a/a"])
+        self.assertEqual(self.names(repo="B/b"), ["b/b"])
+
+    def test_jobs_this_computer_has_no_tools_for_are_left_out(self):
+        jobs = lambda *tools: [d["number"] for d in pick.choose(self.listed, set(tools), repo="d/d")[0]["doors"]]
+        self.assertEqual(jobs("python"), [2])
+        self.assertEqual(jobs("python", "docker"), [2, 3])
+        self.assertEqual(self.names(tools=()), ["d/d"])
+
+
+class LiveCheck(unittest.TestCase):
+    def check(self, doors=(1,), open_changes=(), me="donor", grade="AA"):
+        return pick.still_open(entry("a/a", grade), me, lambda repo: list(doors), lambda repo: list(open_changes))
+
+    def test_goes_ahead_when_the_door_is_open(self):
+        self.assertEqual([d["number"] for d in self.check()["doors"]], [1])
+
+    def test_skips_when_someone_took_the_issue(self):
+        self.assertIn("taken or closed", self.check(doors=())["skip"])
+
+    def test_skips_when_the_owner_has_enough_to_review(self):
+        self.assertIn("2 donated changes", self.check(open_changes=("x", "y"))["skip"])
+
+    def test_one_open_change_per_donor_and_project(self):
+        self.assertIn("yours", self.check(open_changes=("Donor",), grade="AAA")["skip"])
+
+
+class Drawing(unittest.TestCase):
+    """The whole command, with GitHub played by a function."""
+
+    def setUp(self):
+        self.asked_for = []
+
+    def run_pick(self, answers, *wishes, today=None):
+        listed = [entry(f"o/{n}", "A", what="w", worth_points=[], room_points=[], guide=None, ai="none", invites_agents=False, agents_guide=False) for n in range(len(answers))]
+        for e in listed:
+            e["doors"][0].update(job="Do it", since="2023-01-01", found="Not there yet", looked="2026-12-27")
+        asked = iter(answers)
+
+        def doors(repo):
+            answer = next(asked)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+
+        out, err = io.StringIO(), io.StringIO()
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(pick, "DATA", pathlib.Path(folder)), mock.patch.object(pick, "doors_now", doors), \
+                mock.patch.object(pick, "donated_now", lambda repo: []), mock.patch.object(pick, "rest", lambda path: {"login": "me"}), \
+                mock.patch.object(pick, "fetch_text", lambda url: self.asked_for.append(url) or json.dumps({"projects": today})), \
+                mock.patch.object(pick, "machine", lambda: {"python"}), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            (pathlib.Path(folder) / "signpost.json").write_text(json.dumps({"projects": listed}))
+            kept = (pathlib.Path(folder) / "signpost.json").read_bytes()
+            try:
+                pick.main(list(wishes))
+            except SystemExit as stop:
+                return out.getvalue(), err.getvalue() + str(stop.code)
+            self.assertEqual((pathlib.Path(folder) / "signpost.json").read_bytes(), kept)
+        return out.getvalue(), err.getvalue()
+
+    def test_a_project_github_will_not_answer_for_is_skipped(self):
+        shown, said = self.run_pick([RateLimited("used up"), [], [1]])
+        self.assertIn("Do it", shown)
+        self.assertIn("GitHub gave no answer", said)
+        self.assertIn("taken or closed", said)
+
+    def test_no_answer_at_all_is_said_plainly(self):
+        shown, said = self.run_pick([RateLimited("used up")] * 3)
+        self.assertEqual(shown, "")
+        self.assertIn("answered for none of the 3 projects", said)
+
+    def test_fresh_draws_from_the_list_on_github_and_leaves_the_folder_alone(self):
+        new = {**entry("new/one", "A", what="w", worth_points=[], room_points=[], guide=None, ai="none", invites_agents=False, agents_guide=False)}
+        new["doors"][0].update(job="Do the new one", since="2023-01-01", found="Not there yet", looked="2026-12-27")
+        shown, _ = self.run_pick([[1]], "--fresh", today=[new])
+        self.assertIn("Do the new one", shown)
+        self.assertEqual(len(self.asked_for), 1)
+        self.assertTrue(self.asked_for[0].endswith("/main/data/signpost.json"))
+
+    def test_without_fresh_nothing_is_fetched(self):
+        self.run_pick([[1]])
+        self.assertEqual(self.asked_for, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

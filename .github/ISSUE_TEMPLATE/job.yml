@@ -1,0 +1,33 @@
+name: A job should come off the list
+description: You drew a job and found it done, or not doable. Saying so spares the next donor the same evening.
+title: "Job: "
+labels: [job]
+body:
+  - type: input
+    id: job
+    attributes:
+      label: The job
+      description: The address of the issue you drew
+      placeholder: "https://github.com/owner/name/issues/1"
+    validations:
+      required: true
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: What you found
+      options:
+        - It is already done
+        - It needs a decision from the project first
+        - It says too little to start from
+        - It is much bigger than it looks
+        - It needs something a donor does not have
+        - The project does not want help made with AI
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How you can tell
+      description: For example the file or the commit that settles it.
+    validations:
+      required: true
