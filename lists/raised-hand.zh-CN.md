@@ -3,7 +3,6 @@
 做了三年以上的小项目，主人自己给问题挂了“求助”（help wanted）标签。 先按等级排，同级的谁等得久谁在前。 [English](raised-hand.md)
 
 - **AAA** [qiime2/q2-longitudinal](https://github.com/qiime2/q2-longitudinal)<br>微生物组分析软件的插件，用于比较配对样本和随时间的变化<br>→ [让配对距离分析的分组列变为可选，不填时把所有样本画在一起、不做统计](https://github.com/qiime2/q2-longitudinal/issues/114)<br>→ [在方差分析结果里展示整体模型的统计量，至少包括 F 值和 p 值](https://github.com/qiime2/q2-longitudinal/issues/151)<br>科研 · 2018 年 8 月开始求助
-- **AAA** [dennybiasiolli/gestione-donatori](https://github.com/dennybiasiolli/gestione-donatori)<br>管理献血和献血浆者的网页应用<br>→ [让超级用户能在网页上把献血者数据库导出成 JSON 文件下载](https://github.com/dennybiasiolli/gestione-donatori/issues/12)<br>医疗 · 2022 年 7 月开始求助
 - **AA** [overture-stack/lectern](https://github.com/overture-stack/lectern)<br>保存数据字典并管理版本，用于校验基因组研究的表格数据<br>→ [更新 schema 时若没有任何变化，就返回明确的错误，不再升版本号](https://github.com/overture-stack/lectern/issues/59)<br>科研 · 2019 年 11 月开始求助
 - **AA** [numbas/numbas-extension-eukleides](https://github.com/numbas/numbas-extension-eukleides)<br>在在线数学测评题目中绘制可交互的几何图<br>→ [让获得焦点的可拖动点能用方向键移动，并用修饰键调节移动速度](https://github.com/numbas/numbas-extension-eukleides/issues/2)<br>教育 · 2020 年 6 月开始求助
 - **AA** [glesica/mtdata](https://github.com/glesica/mtdata)<br>定期从多个来源收集公开数据并存入仓库的脚本<br>→ [让命令行能从指定的 Python 文件或已安装的包里加载存储类和数据集类](https://github.com/glesica/mtdata/issues/11)<br>→ [写文档说明数据按行保存的 JSON 格式，并附一个转成 CSV 的示例脚本](https://github.com/glesica/mtdata/issues/3)<br>公共事务 · 2021 年 9 月开始求助 · 还有 3 件
@@ -54,7 +53,6 @@
 - **A** [tkhamez/eve-srp](https://github.com/tkhamez/eve-srp)<br>太空网游玩家团体处理损失飞船补偿申请的网页应用<br>→ [游戏角色改名后，自动更新补损申请里保存的飞行员名字](https://github.com/tkhamez/eve-srp/issues/19)<br>→ [给“全部申请”列表加上按起止日期筛选](https://github.com/tkhamez/eve-srp/issues/17)<br>2023 年 5 月开始求助 · 还有 2 件
 - **A** [InternetFreedomFoundation/internetfreedom.in](https://github.com/InternetFreedomFoundation/internetfreedom.in)<br>用 Gatsby 搭建、内容取自 Ghost 的网站前端<br>→ [在每篇文章末尾列出这篇文章的全部标签](https://github.com/InternetFreedomFoundation/internetfreedom.in/issues/20)<br>2023 年 7 月开始求助
 - **A** [boltops-tools/terraspace-docs](https://github.com/boltops-tools/terraspace-docs)<br>Terraspace 基础设施工具的文档网站源文件<br>→ [在分层文档里讲清 TS\_ENV 和 TS\_EXTRA 怎样配合使用按环境分的文件夹](https://github.com/boltops-tools/terraspace-docs/issues/48)<br>2023 年 7 月开始求助
-- **A** [coliff/popover-css-inspector](https://github.com/coliff/popover-css-inspector)<br>在 Bootstrap 弹出框中显示元素 CSS 属性的插件，适合样式指南<br>→ [在 CSS 检查弹窗里显示输入框占位文字的颜色](https://github.com/coliff/popover-css-inspector/issues/19)<br>2023 年 7 月开始求助
 - **A** [m-h-c-t/mh-hunt-helper](https://github.com/m-h-c-t/mh-hunt-helper)<br>收集 MouseHunt 游戏狩猎数据以估算捕获和掉落率<br>→ [把地图统计那行文字改成“在 Y 张地图里共见到 X 只老鼠”](https://github.com/m-h-c-t/mh-hunt-helper/issues/249)<br>2023 年 8 月开始求助
 - **A** [AbdelrahmanBayoumi/age-tracker-app](https://github.com/AbdelrahmanBayoumi/age-tracker-app)<br>记录生日并以伊斯兰历和公历实时显示年龄的网页应用<br>→ [去掉生日列表里最后一组下方的边框线](https://github.com/AbdelrahmanBayoumi/age-tracker-app/issues/2)<br>2023 年 8 月开始求助
 - **A** [ericcornelissen/asdf-yamllint](https://github.com/ericcornelissen/asdf-yamllint)<br>通过asdf版本管理器安装yamllint的插件<br>→ [加一个命令，扫描开发用容器镜像里的已知漏洞](https://github.com/ericcornelissen/asdf-yamllint/issues/98)<br>2024 年 1 月开始求助

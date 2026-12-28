@@ -3,7 +3,6 @@
 医疗、教育、科研、气候、公共服务。在[数字公益产品登记册](https://www.digitalpublicgoods.net)上，或者做的是同一类好事。 先按等级排，同级的谁等得久谁在前。 [English](public-good.md)
 
 - **AAA** [qiime2/q2-longitudinal](https://github.com/qiime2/q2-longitudinal)<br>微生物组分析软件的插件，用于比较配对样本和随时间的变化<br>→ [让配对距离分析的分组列变为可选，不填时把所有样本画在一起、不做统计](https://github.com/qiime2/q2-longitudinal/issues/114)<br>→ [在方差分析结果里展示整体模型的统计量，至少包括 F 值和 p 值](https://github.com/qiime2/q2-longitudinal/issues/151)<br>科研 · 2018 年 8 月开始求助
-- **AAA** [dennybiasiolli/gestione-donatori](https://github.com/dennybiasiolli/gestione-donatori)<br>管理献血和献血浆者的网页应用<br>→ [让超级用户能在网页上把献血者数据库导出成 JSON 文件下载](https://github.com/dennybiasiolli/gestione-donatori/issues/12)<br>医疗 · 2022 年 7 月开始求助
 - **AAA** [public-convenience-ltd/toiletmap](https://github.com/public-convenience-ltd/toiletmap)<br>英国公共厕所地图，收录超过 1.4 万处<br>→ [给网站每个页面加上 meta description 标签](https://github.com/public-convenience-ltd/toiletmap/issues/1736)<br>公共事务 · 2024 年 10 月开始求助
 - **AA** [overture-stack/lectern](https://github.com/overture-stack/lectern)<br>保存数据字典并管理版本，用于校验基因组研究的表格数据<br>→ [更新 schema 时若没有任何变化，就返回明确的错误，不再升版本号](https://github.com/overture-stack/lectern/issues/59)<br>科研 · 2019 年 11 月开始求助
 - **AA** [numbas/numbas-extension-eukleides](https://github.com/numbas/numbas-extension-eukleides)<br>在在线数学测评题目中绘制可交互的几何图<br>→ [让获得焦点的可拖动点能用方向键移动，并用修饰键调节移动速度](https://github.com/numbas/numbas-extension-eukleides/issues/2)<br>教育 · 2020 年 6 月开始求助

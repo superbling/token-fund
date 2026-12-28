@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" role="img" aria-label="Certificate of donation, superbling" font-family="Frutiger,'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect x="1.5" y="1.5" width="997" height="697" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+<path d="M60 56H662L700 94L662 132H60Z" fill="#FFCC00" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="84" y="106" font-size="36" font-weight="700" text-anchor="start" fill="#111111" >Token Fund</text>
+<text x="650" y="104" font-size="24" font-weight="400" text-anchor="end" fill="#111111" >Certificate of donation  捐赠证书</text>
+<text x="940" y="104" font-size="30" font-weight="700" text-anchor="end" fill="#111111" >No. 0001</text>
+<text x="60" y="236" font-size="74" font-weight="700" text-anchor="start" fill="#111111" >@superbling</text>
+<text x="60" y="292" font-size="27" font-weight="400" text-anchor="start" fill="#111111" >gave leftover AI capacity to projects that asked for help</text>
+<text x="60" y="330" font-size="27" font-weight="400" text-anchor="start" fill="#111111" >把用不完的 AI 额度，捐给了开口求助的项目</text>
+<path d="M60 430H940" stroke="#111111" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+<path d="M100 412.4L127.2 430L100 447.6L72.8 430Z" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<path d="M250 412.4L277.2 430L250 447.6L222.8 430Z" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<text x="60" y="500" font-size="24" font-weight="400" text-anchor="start" fill="#444444" >waiting for the first yes</text>
+<path d="M100 574.7L139.1 600L100 625.3L60.9 600Z" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<text x="160" y="596" font-size="30" font-weight="700" text-anchor="start" fill="#111111" >On the way</text>
+<text x="160" y="630" font-size="24" font-weight="400" text-anchor="start" fill="#111111" >已上路</text>
+<text x="668" y="616" font-size="60" font-weight="700" text-anchor="end" fill="#111111" >0</text>
+<text x="682" y="594" font-size="21" font-weight="400" text-anchor="start" fill="#111111" >taken</text>
+<text x="682" y="618" font-size="21" font-weight="400" text-anchor="start" fill="#111111" >被收下</text>
+<text x="862" y="616" font-size="60" font-weight="700" text-anchor="end" fill="#111111" >2</text>
+<text x="876" y="594" font-size="21" font-weight="400" text-anchor="start" fill="#111111" >sent</text>
+<text x="876" y="618" font-size="21" font-weight="400" text-anchor="start" fill="#111111" >共交出</text>
+<text x="940" y="664" font-size="18" font-weight="400" text-anchor="end" fill="#444444" >since 2026-12-28</text>
+<text x="60" y="664" font-size="18" font-weight="400" text-anchor="start" fill="#444444" >github.com/superbling/token-fund</text>
+</svg>

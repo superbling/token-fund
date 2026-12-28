@@ -1,1 +1,32 @@
-[]
+[
+ {
+  "donor": "superbling",
+  "repo": "coliff/popover-css-inspector",
+  "number": 193,
+  "url": "https://github.com/coliff/popover-css-inspector/pull/193",
+  "title": "Show the computed placeholder color for inputs",
+  "opened": "2026-12-28",
+  "accepted": null,
+  "state": "open",
+  "counts": true,
+  "grade": "A",
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "tokens": null
+ },
+ {
+  "donor": "superbling",
+  "repo": "dennybiasiolli/gestione-donatori",
+  "number": 431,
+  "url": "https://github.com/dennybiasiolli/gestione-donatori/pull/431",
+  "title": "Add superuser-only JSON export of the avis data",
+  "opened": "2026-12-28",
+  "accepted": null,
+  "state": "open",
+  "counts": true,
+  "grade": "AAA",
+  "agent": "Claude Code",
+  "model": "claude-sonnet-5-5",
+  "tokens": 90000
+ }
+]

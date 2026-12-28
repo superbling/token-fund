@@ -25,8 +25,8 @@
 ## 往哪边走
 
 <!-- ways -->
-- **[挂求助牌的小项目](lists/raised-hand.zh-CN.md)**<br>做了三年以上的小项目，主人自己给问题挂了“求助”（help wanted）标签。<br>128 个项目，175 件活，一般等了 4 年 1 个月。
-- **[公益项目](lists/public-good.zh-CN.md)**<br>医疗、教育、科研、气候、公共服务。在[数字公益产品登记册](https://www.digitalpublicgoods.net)上，或者做的是同一类好事。<br>24 个项目，36 件活，一般等了 4 年 1 个月。
+- **[挂求助牌的小项目](lists/raised-hand.zh-CN.md)**<br>做了三年以上的小项目，主人自己给问题挂了“求助”（help wanted）标签。<br>126 个项目，173 件活，一般等了 4 年 1 个月。
+- **[公益项目](lists/public-good.zh-CN.md)**<br>医疗、教育、科研、气候、公共服务。在[数字公益产品登记册](https://www.digitalpublicgoods.net)上，或者做的是同一类好事。<br>23 个项目，35 件活，一般等了 3 年 9 个月。
 - **[一个人撑着的底层库](lists/load-bearing.zh-CN.md)**<br>很多软件都依赖它，却只有一个人能发新版。<br>6 个项目，10 件活，一般等了 5 年 4 个月。
 
 每件活上名单之前，都由 AI 读过求助，再对过现在的代码。目前读了 2,178 条，留下 217 条；其余的早就做完了，在等项目主人拿主意，或者说得太少。
@@ -36,7 +36,6 @@
 
 <!-- top -->
 - **AAA** [qiime2/q2-longitudinal](https://github.com/qiime2/q2-longitudinal)<br>微生物组分析软件的插件，用于比较配对样本和随时间的变化<br>→ [让配对距离分析的分组列变为可选，不填时把所有样本画在一起、不做统计](https://github.com/qiime2/q2-longitudinal/issues/114)<br>→ [在方差分析结果里展示整体模型的统计量，至少包括 F 值和 p 值](https://github.com/qiime2/q2-longitudinal/issues/151)<br>科研 · 2018 年 8 月开始求助
-- **AAA** [dennybiasiolli/gestione-donatori](https://github.com/dennybiasiolli/gestione-donatori)<br>管理献血和献血浆者的网页应用<br>→ [让超级用户能在网页上把献血者数据库导出成 JSON 文件下载](https://github.com/dennybiasiolli/gestione-donatori/issues/12)<br>医疗 · 2022 年 7 月开始求助
 - **AAA** [public-convenience-ltd/toiletmap](https://github.com/public-convenience-ltd/toiletmap)<br>英国公共厕所地图，收录超过 1.4 万处<br>→ [给网站每个页面加上 meta description 标签](https://github.com/public-convenience-ltd/toiletmap/issues/1736)<br>公共事务 · 2024 年 10 月开始求助
 - **AA** [overture-stack/lectern](https://github.com/overture-stack/lectern)<br>保存数据字典并管理版本，用于校验基因组研究的表格数据<br>→ [更新 schema 时若没有任何变化，就返回明确的错误，不再升版本号](https://github.com/overture-stack/lectern/issues/59)<br>科研 · 2019 年 11 月开始求助
 - **AA** [numbas/numbas-extension-eukleides](https://github.com/numbas/numbas-extension-eukleides)<br>在在线数学测评题目中绘制可交互的几何图<br>→ [让获得焦点的可拖动点能用方向键移动，并用修饰键调节移动速度](https://github.com/numbas/numbas-extension-eukleides/issues/2)<br>教育 · 2020 年 6 月开始求助
@@ -47,6 +46,7 @@
 - **AA** [MBKEngineers/collect](https://github.com/MBKEngineers/collect)<br>从多个政府网站抓取水文数据的 Python 脚本<br>→ [新增函数，读取 CNRFC 十天径流量预报表，可取单个站点或整张表](https://github.com/MBKEngineers/collect/issues/84)<br>→ [新增函数，抓取 CNRFC 预报点的实测流量序列并转成数据表](https://github.com/MBKEngineers/collect/issues/62)<br>环境 · 2022 年 4 月开始求助
 - **AA** [toonarmycaptain/dionysus](https://github.com/toonarmycaptain/dionysus)<br>面向教师的命令行程序，用头像、昵称或姓名绘制学生成绩图<br>→ [改用 platformdirs 库，让应用数据在各操作系统上都存到规范的位置](https://github.com/toonarmycaptain/dionysus/issues/796)<br>教育 · 2025 年 8 月开始求助
 - **AA** [HARBOR-Medical-AI/ChRIS\_ultron\_backEnd](https://github.com/HARBOR-Medical-AI/ChRIS_ultron_backEnd)<br>医疗计算平台的服务器端，管理用户、文件和处理流程<br>→ [让 pfcon 的 URL 字段接受不带点号的纯主机名地址](https://github.com/HARBOR-Medical-AI/ChRIS_ultron_backEnd/issues/505)<br>医疗 · 2023 年 4 月开始求助
+- **AA** [openedx/frontend-app-learner-record](https://github.com/openedx/frontend-app-learner-record)<br>学习者查看项目进度和成绩、分享所获证书的网页<br>→ [把写死的 Completed 和 Partially Completed 两个标签改成可翻译的文案](https://github.com/openedx/frontend-app-learner-record/issues/457)<br>→ [创建记录链接失败时改用常驻的错误提示，并且不再弹出“链接已复制”](https://github.com/openedx/frontend-app-learner-record/issues/524)<br>教育 · 2024 年 12 月开始求助 · 还有 1 件
 <!-- /top -->
 
 拿不定主意就让 AI 抽。等级越高的项目，被抽到的次数越多。
@@ -74,7 +74,11 @@
 一张有编号的捐赠证书，交出第一份就有，项目每次答复后重画。标记用的是瑞士山路上刷的那种：有一份被收下是黄标，满 10 份红标，满 50 份蓝标。用了多少 token 照你自己报的写，但不算数，因为谁也没法核对。
 
 <!-- donors -->
-还没有人捐过。0001 号证书还空着。
+1 个人捐过，交出 2 份，被收下 0 份。
+
+| 编号 | 捐的人 | 标记 | 被收下 | 共交出 |
+|---|---|---|---|---|
+| 0001 | [superbling](donors/superbling.md) | 已上路 | 0 | 2 |
 <!-- /donors -->
 
 ## 给项目的主人

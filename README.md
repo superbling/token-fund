@@ -25,8 +25,8 @@ Your computer needs git, Python 3 and the [GitHub CLI](https://cli.github.com), 
 ## Which way
 
 <!-- ways -->
-- **[Raised hands](lists/raised-hand.md)**<br>Small projects, kept for three years or more, whose owner put a “help wanted” label on an issue.<br>128 projects with 175 open jobs. The typical one has waited 4 yr 1 mo.
-- **[Public goods](lists/public-good.md)**<br>Health, schools, science, climate, public services. On the [Digital Public Goods](https://www.digitalpublicgoods.net) registry, or doing the same kind of good.<br>24 projects with 36 open jobs. The typical one has waited 4 yr 1 mo.
+- **[Raised hands](lists/raised-hand.md)**<br>Small projects, kept for three years or more, whose owner put a “help wanted” label on an issue.<br>126 projects with 173 open jobs. The typical one has waited 4 yr 1 mo.
+- **[Public goods](lists/public-good.md)**<br>Health, schools, science, climate, public services. On the [Digital Public Goods](https://www.digitalpublicgoods.net) registry, or doing the same kind of good.<br>23 projects with 35 open jobs. The typical one has waited 3 yr 9 mo.
 - **[Load-bearing](lists/load-bearing.md)**<br>Packages a lot of software depends on, which one person alone can release.<br>6 projects with 10 open jobs. The typical one has waited 5 yr 4 mo.
 
 An AI read every job before it went on the list, and held it against the code as it is now. Of 2,178 “help wanted” issues read so far, 217 passed; the others were finished long ago, wait for a decision, or say too little.
@@ -36,7 +36,6 @@ Some of the best placed right now:
 
 <!-- top -->
 - **AAA** [qiime2/q2-longitudinal](https://github.com/qiime2/q2-longitudinal)<br>Plugin for microbiome analysis software that compares paired samples and changes over time<br>→ [Make the group column optional in pairwise distances, plotting all samples together without statistics](https://github.com/qiime2/q2-longitudinal/issues/114)<br>→ [Show the overall model statistics, at least the F statistic and the p-value, in the ANOVA report](https://github.com/qiime2/q2-longitudinal/issues/151)<br>science · asked in Aug 2018
-- **AAA** [dennybiasiolli/gestione-donatori](https://github.com/dennybiasiolli/gestione-donatori)<br>Web app for managing blood and plasma donors<br>→ [Let superusers download an export of the donor database as JSON from the web interface](https://github.com/dennybiasiolli/gestione-donatori/issues/12)<br>health · asked in Jul 2022
 - **AAA** [public-convenience-ltd/toiletmap](https://github.com/public-convenience-ltd/toiletmap)<br>Online map of more than 14,000 public toilets in the United Kingdom<br>→ [Add a meta description tag to each page of the site](https://github.com/public-convenience-ltd/toiletmap/issues/1736)<br>civic · asked in Oct 2024
 - **AA** [overture-stack/lectern](https://github.com/overture-stack/lectern)<br>Stores and versions data dictionaries that define and validate tabular data collected for genomics research<br>→ [Reject a schema update that changes nothing with a clear error instead of raising the version](https://github.com/overture-stack/lectern/issues/59)<br>science · asked in Nov 2019
 - **AA** [numbas/numbas-extension-eukleides](https://github.com/numbas/numbas-extension-eukleides)<br>Draws interactive geometry diagrams inside maths questions for an online assessment system<br>→ [Let the arrow keys move a focused draggable point, with modifier keys to change the speed](https://github.com/numbas/numbas-extension-eukleides/issues/2)<br>education · asked in Jun 2020
@@ -47,6 +46,7 @@ Some of the best placed right now:
 - **AA** [MBKEngineers/collect](https://github.com/MBKEngineers/collect)<br>Python scripts that scrape water data from several government websites<br>→ [Add functions that read the CNRFC 10-day streamflow volume table, for one location and for the whole product](https://github.com/MBKEngineers/collect/issues/84)<br>→ [Add a function that fetches the observed river flow series of a CNRFC forecast point as a dataframe](https://github.com/MBKEngineers/collect/issues/62)<br>environment · asked in Apr 2022
 - **AA** [toonarmycaptain/dionysus](https://github.com/toonarmycaptain/dionysus)<br>Command-line program for teachers that charts student results using avatars, nicknames or names<br>→ [Use the platformdirs package so app data lands in the proper folder on Windows, macOS and Linux](https://github.com/toonarmycaptain/dionysus/issues/796)<br>education · asked in Aug 2025
 - **AA** [HARBOR-Medical-AI/ChRIS\_ultron\_backEnd](https://github.com/HARBOR-Medical-AI/ChRIS_ultron_backEnd)<br>Server side of a medical computing platform that keeps track of users, files and processing steps<br>→ [Let the pfcon URL field accept hostname-only URLs without a dot in the host](https://github.com/HARBOR-Medical-AI/ChRIS_ultron_backEnd/issues/505)<br>health · asked in Apr 2023
+- **AA** [openedx/frontend-app-learner-record](https://github.com/openedx/frontend-app-learner-record)<br>Web page where learners see their progress and grades in study programs and share their certificates<br>→ [Move the hard-coded Completed and Partially Completed labels into translatable messages](https://github.com/openedx/frontend-app-learner-record/issues/457)<br>→ [Show a lasting danger alert instead of a toast when creating a record link fails, and drop the Link copied tooltip then](https://github.com/openedx/frontend-app-learner-record/issues/524)<br>education · asked in Dec 2024 · 1 more
 <!-- /top -->
 
 Not sure? Let your agent draw. A project with a higher grade is drawn more often.
@@ -74,7 +74,11 @@ Every point and where it comes from is in [docs/ratings.md](docs/ratings.md). Pr
 A certificate with a number, from the first change you send. It is drawn again as projects answer. The marks are the ones painted on Swiss trails: yellow once a project has taken your work, red from 10, blue from 50. Tokens are shown as you state them and count for nothing, since nobody can check them.
 
 <!-- donors -->
-Nobody has given yet. Certificate No. 0001 is still free.
+1 donors, 0 of 2 changes taken.
+
+| No. | Donor | Mark | Taken | Sent |
+|---|---|---|---|---|
+| 0001 | [superbling](donors/superbling.md) | On the way | 0 | 2 |
 <!-- /donors -->
 
 ## For the people behind the projects
