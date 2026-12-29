@@ -5,7 +5,7 @@ This folder holds `JOB.md` (what the project asked for), `project/` (the clone w
 Look at `git -C project diff {base}..HEAD` and at the code around it, and find out:
 
 - Does it settle what the issue asks, and nothing else?
-- What does it break? Run the project's checks yourself. Try the cases people who use this project will meet: empty input, two at once, an old version, the setting left out, the newest version of what one has to install.
+- What does it break? Run the project's checks yourself. Try the cases people who use this project will meet: empty input, two at once, an old version, the setting left out, the newest version of what one has to install. Look at what people will see in the whole page, not by itself, wide and at 390 pixels: does it still fit?
 - Is it as small as the wish was? Code that guards against what nobody here will meet is a fault too.
 - Is every sentence in `SEND.md` and `NOTE.md` true? Do again what they say was done.
 - Does it keep to the contributing guide, `AGENTS.md` and the project's rules on AI in `JOB.md`?
