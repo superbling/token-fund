@@ -387,12 +387,19 @@ class Sending(Gift):
         looked.assert_not_called()
         self.assertEqual(sum("asked to hold" in line for line in self.said), 1)
 
-    def round(self):
+    def test_no_look_is_spent_on_what_somebody_else_has_done_meanwhile(self):
+        key = self.begin()
+        makes()(give.GIFT / key)
+        give.note(key, state="made")
+        self.round({"skip": "its jobs are taken or closed by now"})
+        self.assertEqual((self.job(key)["state"], self.job(key)["why"], self.job(key)["tokens"]), ("dropped", "late", 0))
+
+    def round(self, found=None):
         """One go of the round with nothing left to draw; what it told its owner."""
         told, player = [], Player()
         player.fence_holds = lambda: True
         with mock.patch.object(give, "find", lambda *_: (None, None)), mock.patch.object(give, "answers", lambda say: []):
-            self.outside(lambda: give.go((player, player), False, self.said.append, told.append))
+            self.outside(lambda: give.go((player, player), False, self.said.append, told.append), found)
         return told
 
 

@@ -286,7 +286,17 @@ def shrink(folder, key):
         shutil.rmtree(place, ignore_errors=True)
 
 
-def carry(key, makers, say, holds=lambda: False):
+def late(key, job, me, say):
+    """Dropped, and True, when somebody was faster or enough waits there already."""
+    found = still_open({"repo": job["repo"], "grade": job["grade"], "doors": [{"number": job["number"]}]}, me)
+    if "skip" in found:
+        note(key, state="dropped", why="late", found=found["skip"], ended=today())
+        shrink(GIFT / key, key)
+        say(f"dropped {key}: {found['skip']}")
+    return "skip" in found
+
+
+def carry(key, makers, say, holds=lambda: False, gone=lambda key, job: False):
     """Bring one job from where it stands to the owner, or drop it. False when the plan ran out on the way."""
     maker, checker = makers
     folder = GIFT / key
@@ -310,6 +320,8 @@ def carry(key, makers, say, holds=lambda: False):
     while True:
         while holds():
             time.sleep(60)
+        if job["state"] in BUSY and gone(key, job):  # asked before every step: a step takes a million tokens or more
+            return True
         if job["state"] in ("drawn", "faulty"):
             say(f"{'doing' if job['state'] == 'drawn' else 'mending'} {key}: {job['job']}")
             if not ask(maker, "make.md" if job["state"] == "drawn" else "mend.md", "made"):
@@ -401,7 +413,7 @@ def go(makers, wait, say, tell, hold=None):
                 return
             going = prepare(entry, door, me)
             say(f"drew {going} (grade {entry['grade']})")
-        carry(going, makers, say, holds)
+        carry(going, makers, say, holds, lambda key, job: late(key, job, me["login"], say))
 
 
 def patiently(work, wait, say, tell):
@@ -440,11 +452,7 @@ def send(keys, say):
             note(key, state=YES)
             say(f"{key} goes out on another day, {book['per_day']} a day is the most. The round sends it then; without a round, say this again")
             continue
-        found = still_open({"repo": job["repo"], "grade": job["grade"], "doors": [{"number": job["number"]}]}, me["login"])
-        if "skip" in found:
-            note(key, state="dropped", why="late", found=found["skip"], ended=today())
-            shrink(GIFT / key, key)
-            say(f"not sent, {key}: {found['skip']}")
+        if late(key, job, me["login"], say):
             continue
         folder, (clean, branch) = GIFT / key, fetched(key, job)
         now = moved_on(clean, branch)
