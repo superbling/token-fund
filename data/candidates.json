@@ -197,6 +197,13 @@
   ]
  },
  {
+  "repo": "aachraf94/CharityWebsite",
+  "ways": [
+   "raised-hand",
+   "cause"
+  ]
+ },
+ {
   "repo": "aaditya/sbrw-server",
   "ways": [
    "raised-hand"
@@ -575,12 +582,6 @@
   "package": "terser",
   "registry": "rubygems",
   "dependents": 8588
- },
- {
-  "repo": "AI-Bio-Synergy-Holdings-LLC/QS-DMSS",
-  "ways": [
-   "cause"
-  ]
  },
  {
   "repo": "ai/nanoid",
@@ -965,6 +966,12 @@
   ]
  },
  {
+  "repo": "alwancreation/alwancreation.github.io",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "amangit1314/kramloom",
   "ways": [
    "cause"
@@ -1023,6 +1030,12 @@
   "package": "zstream",
   "registry": "hex",
   "dependents": 32
+ },
+ {
+  "repo": "AnayDhawan/tourneyradar",
+  "ways": [
+   "cause"
+  ]
  },
  {
   "repo": "andersundsehr/grumphp-config",
@@ -1470,6 +1483,12 @@
   "package": "decorator",
   "registry": "hex",
   "dependents": 668
+ },
+ {
+  "repo": "arjun-ms/arjun-ms",
+  "ways": [
+   "raised-hand"
+  ]
  },
  {
   "repo": "arjunsavel/department_papers",
@@ -2254,6 +2273,12 @@
   ]
  },
  {
+  "repo": "berv-uni-project/FilmTrackerWeb",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "beste/firebase-php",
   "ways": [
    "load-bearing"
@@ -2342,9 +2367,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "expound/expound",
+  "package": "expound",
   "registry": "clojars",
-  "dependents": 4
+  "dependents": 516
  },
  {
   "repo": "bheisler/TinyTemplate",
@@ -2498,6 +2523,12 @@
   "repo": "biothings/mydisease.info",
   "ways": [
    "raised-hand"
+  ]
+ },
+ {
+  "repo": "biothings/mygene.info",
+  "ways": [
+   "cause"
   ]
  },
  {
@@ -2674,6 +2705,12 @@
   ]
  },
  {
+  "repo": "blacksmith-community/blacksmith",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "blakeembrey/array-flatten",
   "ways": [
    "load-bearing"
@@ -2811,6 +2848,18 @@
   "package": "combine_pdf",
   "registry": "rubygems",
   "dependents": 429
+ },
+ {
+  "repo": "bobbingwide/oik",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "bobbingwide/oik-i18n",
+  "ways": [
+   "raised-hand"
+  ]
  },
  {
   "repo": "BobDotCom/B-1B",
@@ -3899,12 +3948,6 @@
   ]
  },
  {
-  "repo": "CFC-Servers/cfc_time",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "cfware/get-package-type",
   "ways": [
    "load-bearing"
@@ -4030,12 +4073,6 @@
   ]
  },
  {
-  "repo": "chhsiao1981/use-thunk",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "Chia-Network/cadt",
   "ways": [
    "public-good"
@@ -4127,6 +4164,12 @@
  },
  {
   "repo": "chriskyfung/My-PowerShell-Scripts",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "christiancable/nexus5ive",
   "ways": [
    "raised-hand"
   ]
@@ -4272,7 +4315,7 @@
   ]
  },
  {
-  "repo": "clawfire/clawfire.net",
+  "repo": "ClaudiuHBann/UniversalConverter",
   "ways": [
    "raised-hand"
   ]
@@ -4285,6 +4328,12 @@
   "package": "clean-css",
   "registry": "npm",
   "dependents": 7904637
+ },
+ {
+  "repo": "clicepfl/infra",
+  "ways": [
+   "raised-hand"
+  ]
  },
  {
   "repo": "click-contrib/click-plugins",
@@ -4324,9 +4373,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "potemkin/potemkin",
+  "package": "potemkin",
   "registry": "clojars",
-  "dependents": 8
+  "dependents": 466
  },
  {
   "repo": "clj-commons/pretty",
@@ -4468,6 +4517,12 @@
   ]
  },
  {
+  "repo": "codemonkey-uk/local_time",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "CoderDojoMusashikosugi/Cub_ROS",
   "ways": [
    "raised-hand"
@@ -4564,6 +4619,12 @@
  },
  {
   "repo": "Colorado-State-University-Stasevich-Lab/croparray",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "CombinedArmsGaming/CAFE3",
   "ways": [
    "raised-hand"
   ]
@@ -4713,6 +4774,12 @@
   "repo": "conda-forge/wasmer-feedstock",
   "ways": [
    "raised-hand"
+  ]
+ },
+ {
+  "repo": "coneda/kor",
+  "ways": [
+   "cause"
   ]
  },
  {
@@ -5004,6 +5071,18 @@
   "dependents": 254988
  },
  {
+  "repo": "crate/cratedb-guide",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "crate/jmx_exporter",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "crate/sphinx-csv-filter",
   "ways": [
    "raised-hand"
@@ -5186,12 +5265,6 @@
   ]
  },
  {
-  "repo": "curio-team/info-website",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "CVO-Org/CVO-Auxiliary",
   "ways": [
    "raised-hand"
@@ -5246,6 +5319,12 @@
   "repo": "cyberuni/progress-str",
   "ways": [
    "raised-hand"
+  ]
+ },
+ {
+  "repo": "CyLabAcademy/ctf-primer",
+  "ways": [
+   "cause"
   ]
  },
  {
@@ -5486,6 +5565,12 @@
   "repo": "darkreader/darkreader",
   "ways": [
    "cause"
+  ]
+ },
+ {
+  "repo": "DarthStrom/BlackBox",
+  "ways": [
+   "raised-hand"
   ]
  },
  {
@@ -6201,12 +6286,6 @@
   ]
  },
  {
-  "repo": "difabiolorenzo/motusJS",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "digdir/designsystemet",
   "ways": [
    "public-good"
@@ -6221,6 +6300,12 @@
   "repo": "DIGI-UW/OpenELIS-Global-2",
   "ways": [
    "cause"
+  ]
+ },
+ {
+  "repo": "DigiPen-Network-Classes/putter",
+  "ways": [
+   "raised-hand"
   ]
  },
  {
@@ -6342,6 +6427,12 @@
   ]
  },
  {
+  "repo": "djeada/Testio",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "djkoloski/rend",
   "ways": [
    "load-bearing"
@@ -6450,12 +6541,6 @@
   "dependents": 6893326
  },
  {
-  "repo": "dotmote/dotmotelabs",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "dotnet-project-file-analyzers/dotnet-project-file-analyzers.github.io",
   "ways": [
    "raised-hand"
@@ -6493,12 +6578,6 @@
  },
  {
   "repo": "dplassgit/d2lang",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "dracidoupe/graveyard",
   "ways": [
    "raised-hand"
   ]
@@ -6620,6 +6699,12 @@
   ]
  },
  {
+  "repo": "dsccommunity/DscResource.Base",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "dsccommunity/DscResource.Test",
   "ways": [
    "raised-hand"
@@ -6690,9 +6775,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "thiserror-impl",
+  "package": "thiserror",
   "registry": "cargo",
-  "dependents": 396919
+  "dependents": 412716
  },
  {
   "repo": "dtolnay/unicode-ident",
@@ -7091,6 +7176,12 @@
  },
  {
   "repo": "efposadac/openLOWDIN",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "eftalgezer/SIESTAstepper",
   "ways": [
    "raised-hand"
   ]
@@ -8092,12 +8183,6 @@
   ]
  },
  {
-  "repo": "factlabels/fm_characterization",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "fairdataihub/FAIRshare-Docs",
   "ways": [
    "raised-hand"
@@ -8229,12 +8314,6 @@
   "package": "entities",
   "registry": "npm",
   "dependents": 10935895
- },
- {
-  "repo": "fc1943s/vault",
-  "ways": [
-   "raised-hand"
-  ]
  },
  {
   "repo": "FCCghent/ikhaat",
@@ -8802,6 +8881,12 @@
   ]
  },
  {
+  "repo": "FreezePhoenix/BetterMod",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "FreezingMoon/AncientBeast-Website",
   "ways": [
    "raised-hand"
@@ -8877,12 +8962,6 @@
   "repo": "fujidana/vscode-igorpro",
   "ways": [
    "raised-hand"
-  ]
- },
- {
-  "repo": "fulcrumgenomics/fgbio",
-  "ways": [
-   "cause"
   ]
  },
  {
@@ -9056,12 +9135,6 @@
  },
  {
   "repo": "GamesCrafters/GamesmanPuzzles",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "Gamlr/AirConsole-Magicwand",
   "ways": [
    "raised-hand"
   ]
@@ -9694,6 +9767,12 @@
   ]
  },
  {
+  "repo": "govdirectory/website",
+  "ways": [
+   "cause"
+  ]
+ },
+ {
   "repo": "GovTechSG/oobee-desktop",
   "ways": [
    "public-good"
@@ -9701,12 +9780,6 @@
   "public_good": "Oobee",
   "goals": [
    "SDG10"
-  ]
- },
- {
-  "repo": "gpiozero/gpiozero",
-  "ways": [
-   "cause"
   ]
  },
  {
@@ -10007,12 +10080,6 @@
   "package": "sysinfo",
   "registry": "cargo",
   "dependents": 35585
- },
- {
-  "repo": "guilyx/AStar",
-  "ways": [
-   "raised-hand"
-  ]
  },
  {
   "repo": "guilyx/gantt-trampoline",
@@ -10346,6 +10413,12 @@
   "dependents": 118219
  },
  {
+  "repo": "haxetink/tink_http_middleware",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "hbx-luv/codetango",
   "ways": [
    "raised-hand"
@@ -10575,6 +10648,12 @@
   "package": "hyper-timeout",
   "registry": "cargo",
   "dependents": 23838
+ },
+ {
+  "repo": "HL7/cql",
+  "ways": [
+   "cause"
+  ]
  },
  {
   "repo": "hl7au/au-fhir-core-inferno",
@@ -11294,61 +11373,13 @@
   ]
  },
  {
-  "repo": "Informatievlaanderen/api",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "Informatievlaanderen/command-handling",
   "ways": [
    "raised-hand"
   ]
  },
  {
-  "repo": "Informatievlaanderen/csv-formatter",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "Informatievlaanderen/default-response-compression-quality-middleware",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "Informatievlaanderen/enable-requestrewind-middleware",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "Informatievlaanderen/event-handling",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "Informatievlaanderen/grar-common",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "Informatievlaanderen/guid-header-modelbinding",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "Informatievlaanderen/hexbyte-converter",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "Informatievlaanderen/http-logging-filter",
   "ways": [
    "raised-hand"
   ]
@@ -11366,19 +11397,7 @@
   ]
  },
  {
-  "repo": "Informatievlaanderen/projection-handling",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "Informatievlaanderen/redis-populator",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "Informatievlaanderen/shaperon",
   "ways": [
    "raised-hand"
   ]
@@ -11403,6 +11422,12 @@
  },
  {
   "repo": "ingadhoc/partner",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "inglorious-ratbastard/zimmerleeats",
   "ways": [
    "raised-hand"
   ]
@@ -11695,12 +11720,6 @@
   "package": "ircmaxell/security-lib",
   "registry": "packagist",
   "dependents": 2688
- },
- {
-  "repo": "irdyansages/For_Power",
-  "ways": [
-   "raised-hand"
-  ]
  },
  {
   "repo": "iridl/python-maprooms",
@@ -12030,12 +12049,6 @@
   "package": "qified",
   "registry": "npm",
   "dependents": 104260
- },
- {
-  "repo": "jaserino/solarstudy",
-  "ways": [
-   "raised-hand"
-  ]
  },
  {
   "repo": "jasonbhn/Watershed-SV",
@@ -12500,6 +12513,12 @@
   "repo": "joachimdieterich/laravel-curriculum-adminlte3",
   "ways": [
    "cause"
+  ]
+ },
+ {
+  "repo": "joaodrp/gelf-formatter",
+  "ways": [
+   "raised-hand"
   ]
  },
  {
@@ -13143,6 +13162,12 @@
   ]
  },
  {
+  "repo": "kainlite/forward",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "kaiyuanshe/K-Media",
   "ways": [
    "raised-hand"
@@ -13188,12 +13213,6 @@
   "repo": "KarchinLab/open-cravat",
   "ways": [
    "cause"
-  ]
- },
- {
-  "repo": "KarelWintersky/kwTools.SitemapGenerator",
-  "ways": [
-   "raised-hand"
   ]
  },
  {
@@ -13608,6 +13627,12 @@
   "dependents": 1015751
  },
  {
+  "repo": "kmalakoff/fs-memory",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "kmc-jp/GodUploader-graphql",
   "ways": [
    "raised-hand"
@@ -13621,6 +13646,12 @@
  },
  {
   "repo": "KnapsackPro/knapsack-pro-js",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "kniklas/get-fx",
   "ways": [
    "raised-hand"
   ]
@@ -13854,6 +13885,12 @@
  },
  {
   "repo": "kucc1997/kucc-website",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "kudlav/kam-vutbr",
   "ways": [
    "raised-hand"
   ]
@@ -14214,12 +14251,6 @@
   ]
  },
  {
-  "repo": "lh3/minimap2",
-  "ways": [
-   "cause"
-  ]
- },
- {
   "repo": "liblouis/liblouis",
   "ways": [
    "cause"
@@ -14416,13 +14447,13 @@
   ]
  },
  {
-  "repo": "LLazyEmail/hn_email_template",
+  "repo": "LLazyEmail/markdown-regex",
   "ways": [
    "raised-hand"
   ]
  },
  {
-  "repo": "LLazyEmail/markdown-regex",
+  "repo": "LLazyEmail/nomoretogo_email_template",
   "ways": [
    "raised-hand"
   ]
@@ -14717,6 +14748,12 @@
  },
  {
   "repo": "m-h-c-t/mh-hunt-helper",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "M-Yankov/TelemetryExporter",
   "ways": [
    "raised-hand"
   ]
@@ -15239,6 +15276,12 @@
   ]
  },
  {
+  "repo": "mau-fyi/mau-fyi.github.io",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "mauke/data-default",
   "ways": [
    "load-bearing"
@@ -15693,6 +15736,12 @@
   "dependents": 81649
  },
  {
+  "repo": "mghasemi/sksurrogate",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "mglaman/phpstan-drupal",
   "ways": [
    "load-bearing"
@@ -15754,12 +15803,6 @@
   "package": "michelf/php-markdown",
   "registry": "packagist",
   "dependents": 17037
- },
- {
-  "repo": "MichiBaum/Microservices",
-  "ways": [
-   "raised-hand"
-  ]
  },
  {
   "repo": "micro-ROS/micro_ros_diagnostics",
@@ -15892,6 +15935,12 @@
   "package": "mikehaertl/php-tmpfile",
   "registry": "packagist",
   "dependents": 945
+ },
+ {
+  "repo": "MikeMayer/game-randomizer",
+  "ways": [
+   "raised-hand"
+  ]
  },
  {
   "repo": "MikeMcl/big.js",
@@ -16306,12 +16355,6 @@
   ]
  },
  {
-  "repo": "moreal/boj-vs-code",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "moremoban/pypi-mobans",
   "ways": [
    "raised-hand"
@@ -16623,6 +16666,12 @@
   ]
  },
  {
+  "repo": "mthomason/MAD",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "mtransitapps/mtransit-for-android",
   "ways": [
    "cause"
@@ -16880,12 +16929,6 @@
  },
  {
   "repo": "NASA-SMODE/GuidesAndCheatsheets",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "NataliaMendes689/Faculdade",
   "ways": [
    "raised-hand"
   ]
@@ -17498,6 +17541,12 @@
   ]
  },
  {
+  "repo": "nmfs-ost/fishdictionary",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "nmfs-ost/ss3-doc",
   "ways": [
    "raised-hand"
@@ -18047,7 +18096,7 @@
   ]
  },
  {
-  "repo": "okathira-dev/client-web-api-sandbox",
+  "repo": "okathira/client-web-api-sandbox",
   "ways": [
    "raised-hand"
   ]
@@ -18265,12 +18314,6 @@
  },
  {
   "repo": "Open-EO/openeo-aggregator",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "Open-EO/openeo.org",
   "ways": [
    "raised-hand"
   ]
@@ -18534,18 +18577,6 @@
   "repo": "OpenHUTB/neuro",
   "ways": [
    "cause"
-  ]
- },
- {
-  "repo": "OpenINF/openinf-util-md-table",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "OpenINF/openinf-util-text",
-  "ways": [
-   "raised-hand"
   ]
  },
  {
@@ -19540,6 +19571,12 @@
   "dependents": 1563
  },
  {
+  "repo": "pgarrett-scripps/SagePeptideAmbiguityAnnotator",
+  "ways": [
+   "cause"
+  ]
+ },
+ {
   "repo": "PGMDev/Website",
   "ways": [
    "raised-hand"
@@ -19709,6 +19746,12 @@
   "package": "loglevel",
   "registry": "npm",
   "dependents": 4271904
+ },
+ {
+  "repo": "pioniergarage/startup-tour-template",
+  "ways": [
+   "raised-hand"
+  ]
  },
  {
   "repo": "piotr-yuxuan/slava",
@@ -21724,12 +21767,6 @@
   ]
  },
  {
-  "repo": "RussellHaley/lua-persist",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "russellprimeau/BrusdalsvatnetDT",
   "ways": [
    "raised-hand"
@@ -22323,12 +22360,6 @@
   ]
  },
  {
-  "repo": "SciML/NeuralLyapunov.jl",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "SciML/PubChemReactions.jl",
   "ways": [
    "raised-hand"
@@ -22507,12 +22538,6 @@
   "package": "try-lock",
   "registry": "cargo",
   "dependents": 223085
- },
- {
-  "repo": "seanpm2001/Sponsoring",
-  "ways": [
-   "raised-hand"
-  ]
  },
  {
   "repo": "seattlerb/ruby_parser",
@@ -22895,6 +22920,12 @@
   ]
  },
  {
+  "repo": "sigmagamma/portl",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "sign/translate",
   "ways": [
    "cause"
@@ -22926,6 +22957,15 @@
   "ways": [
    "raised-hand"
   ]
+ },
+ {
+  "repo": "SimenB/collect-v8-coverage",
+  "ways": [
+   "load-bearing"
+  ],
+  "package": "collect-v8-coverage",
+  "registry": "npm",
+  "dependents": 5493471
  },
  {
   "repo": "simi/omniauth-facebook",
@@ -23338,13 +23378,13 @@
   "dependents": 886
  },
  {
-  "repo": "snoyberg/file-embed",
+  "repo": "snoyberg/markdown",
   "ways": [
    "load-bearing"
   ],
-  "package": "file-embed",
+  "package": "markdown",
   "registry": "hackage",
-  "dependents": 1912
+  "dependents": 405
  },
  {
   "repo": "soc/option-ext",
@@ -23528,13 +23568,6 @@
   "package": "uri-bytestring",
   "registry": "hackage",
   "dependents": 255
- },
- {
-  "repo": "sophieships/sra_alignment_pipeline",
-  "ways": [
-   "raised-hand",
-   "cause"
-  ]
  },
  {
   "repo": "SORMAS-Foundation/SORMAS-Project",
@@ -24032,13 +24065,6 @@
   "dependents": 20626
  },
  {
-  "repo": "stevetasticsteve/CLA_Hub",
-  "ways": [
-   "raised-hand",
-   "cause"
-  ]
- },
- {
   "repo": "STiBaRC/stibarc_web_2023",
   "ways": [
    "raised-hand"
@@ -24269,9 +24295,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "diehard/diehard",
+  "package": "diehard",
   "registry": "clojars",
-  "dependents": 0
+  "dependents": 28
  },
  {
   "repo": "sunpy/mpl-animators",
@@ -24589,6 +24615,12 @@
   ]
  },
  {
+  "repo": "taggedzi/tz-global-event-timer",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "taiki-e/pin-project-lite",
   "ways": [
    "load-bearing"
@@ -24894,9 +24926,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "MMKV",
+  "package": "MMKVCore",
   "registry": "cocoapods",
-  "dependents": 2125
+  "dependents": 2203
  },
  {
   "repo": "tenderlove/hana",
@@ -24906,6 +24938,12 @@
   "package": "hana",
   "registry": "rubygems",
   "dependents": 2701
+ },
+ {
+  "repo": "tenforwardconsulting/jefferies_tube",
+  "ways": [
+   "raised-hand"
+  ]
  },
  {
   "repo": "terkelg/globrex",
@@ -25708,6 +25746,24 @@
   ]
  },
  {
+  "repo": "travisnesbit/fluent-cerner-js",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "tree-sitter-grammars/tree-sitter-chatito",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "tree-sitter-grammars/tree-sitter-requirements",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "tricktux/choco-neovim",
   "ways": [
    "raised-hand"
@@ -26032,6 +26088,12 @@
   "dependents": 8652
  },
  {
+  "repo": "ufs-community/CATChem",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "uio-carpentry/organisational",
   "ways": [
    "raised-hand"
@@ -26044,7 +26106,31 @@
   ]
  },
  {
+  "repo": "UltiRequiem/ddlc_api",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "UltiRequiem/ofCourse",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "UltiRequiem/ranmess",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "UltiRequiem/ruquotes",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "UltiRequiem/whereiam",
   "ways": [
    "raised-hand"
   ]
@@ -26261,6 +26347,12 @@
  },
  {
   "repo": "unioslo/mreg",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "unitystation/unitystation-web",
   "ways": [
    "raised-hand"
   ]
@@ -26546,6 +26638,12 @@
  },
  {
   "repo": "varianter/handbook-se",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "vatlab/sos-julia",
   "ways": [
    "raised-hand"
   ]
@@ -26973,9 +27071,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "cljfmt/cljfmt",
+  "package": "cljfmt",
   "registry": "clojars",
-  "dependents": 3
+  "dependents": 121
  },
  {
   "repo": "weavejester/compojure",
@@ -27248,6 +27346,12 @@
   ]
  },
  {
+  "repo": "whosonfirst/go-writer-github",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "whotracksme/whotracks.me",
   "ways": [
    "cause"
@@ -27306,12 +27410,6 @@
   "dependents": 20732
  },
  {
-  "repo": "WilliamsStudentsOnline/wso-go",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "WilliamsStudentsOnline/wso-react",
   "ways": [
    "raised-hand"
@@ -27325,6 +27423,12 @@
   "package": "faraday_middleware-aws-sigv4",
   "registry": "rubygems",
   "dependents": 1070
+ },
+ {
+  "repo": "WinLua/lua-persist",
+  "ways": [
+   "raised-hand"
+  ]
  },
  {
   "repo": "winnow-rs/winnow",
@@ -27596,9 +27700,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "pandect",
+  "package": "pandect/pandect",
   "registry": "clojars",
-  "dependents": 226
+  "dependents": 2
  },
  {
   "repo": "xtuc/acorn-import-attributes",
@@ -27749,9 +27853,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "markdown-clj/markdown-clj",
+  "package": "markdown-clj",
   "registry": "clojars",
-  "dependents": 2
+  "dependents": 2054
  },
  {
   "repo": "yomidevs/wiktionary-to-yomitan",
@@ -27841,6 +27945,12 @@
   ]
  },
  {
+  "repo": "yuummmer/fairy-core",
+  "ways": [
+   "cause"
+  ]
+ },
+ {
   "repo": "yuzujs/setImmediate",
   "ways": [
    "load-bearing"
@@ -27878,6 +27988,12 @@
  },
  {
   "repo": "zappee/spring-box",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "zaufi/oh-my-konsole",
   "ways": [
    "raised-hand"
   ]
@@ -27938,12 +28054,6 @@
   "package": "ruby-kafka",
   "registry": "rubygems",
   "dependents": 1342
- },
- {
-  "repo": "ZeNyfh/Zenvibe",
-  "ways": [
-   "raised-hand"
-  ]
  },
  {
   "repo": "Zenysis/Harmony",

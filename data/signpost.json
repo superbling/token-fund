@@ -271,7 +271,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "emibcn/covid",
@@ -1016,7 +1016,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Shangrila-VHP/shangrila-vhp",
@@ -1617,7 +1617,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "exercism/erlang-tests-generator",
@@ -2085,6 +2085,83 @@
    "checked": "2026-12-27"
   },
   {
+   "repo": "taiki-e/pin-project-lite",
+   "grade": "AA",
+   "ways": [
+    "load-bearing"
+   ],
+   "field": null,
+   "what": "Small Rust helper for safely working with pinned fields of a data structure without heavy dependencies",
+   "what_zh": "无需重依赖、安全处理 Rust 结构体固定字段的小工具",
+   "language": "Rust",
+   "asked_since": "2019-10-22",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 91,
+     "why": "big"
+    },
+    {
+     "number": 73,
+     "why": "big"
+    },
+    {
+     "number": 62,
+     "why": "big"
+    },
+    {
+     "number": 3,
+     "why": "big"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 8,
+   "room": 7,
+   "worth_points": [
+    [
+     "392,066 repositories depend on it",
+     4
+    ],
+    [
+     "2 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 2625 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "checked": "2026-12-29"
+  },
+  {
    "repo": "overture-stack/lectern",
    "grade": "AA",
    "ways": [
@@ -2170,7 +2247,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "HuttleyLab/MutationMotif",
@@ -2317,171 +2394,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
-  },
-  {
-   "repo": "Open-EO/openeo.org",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "science",
-   "what": "Website for an open interface that connects users to Earth observation cloud services",
-   "what_zh": "介绍统一对接地球观测云服务开放接口的网站",
-   "language": "Vue",
-   "asked_since": "2020-09-30",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 19,
-     "why": "unclear"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 8,
-   "room": 7,
-   "worth_points": [
-    [
-     "does public good: science",
-     3
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 2281 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-27"
-  },
-  {
-   "repo": "taiki-e/pin-project-lite",
-   "grade": "AA",
-   "ways": [
-    "load-bearing"
-   ],
-   "field": null,
-   "what": "Small Rust helper for safely working with pinned fields of a data structure without heavy dependencies",
-   "what_zh": "无需重依赖、安全处理 Rust 结构体固定字段的小工具",
-   "language": "Rust",
-   "asked_since": "2021-01-12",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "C-documentation",
-      "help wanted",
-      "A-parsing"
-     ],
-     "number": 50,
-     "since": "2021-01-12",
-     "title": "Document \"Limitations\" and \"Workarounds\".",
-     "updated": "2026-04-13T17:47:34Z",
-     "url": "https://github.com/taiki-e/pin-project-lite/issues/50",
-     "job": "Write a section in the docs on the macro's known limitations and how to work around each one",
-     "job_zh": "在文档里写一节，说明这个宏已知的限制和各自的绕过办法",
-     "needs": [
-      "rust"
-     ],
-     "found": "README lists five differences to pin-project but no workarounds; the limits stand only in a comment above __pin_project_expand in src/lib.rs. Issues 2 and 3, still open, hold the workarounds for several trait bounds, field attributes and cfg. The first code link is that comment, the second a lifetime bound on a lifetime. README text is copied into lib.rs by tools/tidy.sh; macro docs are not.",
-     "looked": "2026-12-27"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 91,
-     "why": "big"
-    },
-    {
-     "number": 73,
-     "why": "big"
-    },
-    {
-     "number": 62,
-     "why": "big"
-    },
-    {
-     "number": 3,
-     "why": "big"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 8,
-   "room": 7,
-   "worth_points": [
-    [
-     "392,066 repositories depend on it",
-     4
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 2625 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "PucelaBits/websegura",
@@ -2610,7 +2523,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "ThunderFly-aerospace/TF-AEROSCALE",
@@ -3013,7 +2926,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "KorAP/Kalamar",
@@ -3469,7 +3382,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "youvo/backend",
@@ -3837,7 +3750,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "PrzeChoj/gips",
@@ -3969,7 +3882,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "openzim/javascript-libzim",
@@ -4912,7 +4825,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "jonasbb/serde_with",
@@ -5665,7 +5578,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "City-Bureau/city-scrapers-det",
@@ -5679,29 +5592,13 @@
    "what_zh": "收集底特律政府机构公开会议信息的爬虫",
    "language": "Python",
    "asked_since": "2019-11-30",
-   "doors": [
+   "doors": [],
+   "not_offered": [
     {
-     "comments": 1,
-     "labels": [
-      "good first issue",
-      "help wanted",
-      "Hacktoberfest"
-     ],
      "number": 2,
-     "since": "2019-11-30",
-     "title": "Spider: Wayne County Airport Authority",
-     "updated": "2021-04-07T19:26:47Z",
-     "url": "https://github.com/City-Bureau/city-scrapers-det/issues/2",
-     "job": "Write a Scrapy spider that collects Wayne County Airport Authority board meetings",
-     "job_zh": "写一个 Scrapy 爬虫，抓取韦恩县机场管理局董事会的会议信息",
-     "needs": [
-      "python"
-     ],
-     "found": "No Wayne airport spider exists. The old link redirects to /business/board/ and the upcoming meeting notice and annual Board schedule are PDFs, separate from Audit Committee dates. Use wayne_airport_authority and a saved fixture for tests/spider_contract.py. The 2021 claim request never got a claimed label.",
-     "looked": "2026-12-27"
+     "why": "unread"
     }
    ],
-   "not_offered": [],
    "guide": "https://github.com/City-Bureau/city-scrapers-det/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 7,
@@ -5747,89 +5644,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
-  },
-  {
-   "repo": "stevetasticsteve/CLA_Hub",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "culture",
-   "what": "Helps teams keep a shared record of what they learn about a tribe’s language and culture",
-   "what_zh": "帮助团队共同记录和整理学到的部落语言和文化知识",
-   "language": "Python",
-   "asked_since": "2020-04-03",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "documentation",
-      "help wanted"
-     ],
-     "number": 8,
-     "since": "2020-04-03",
-     "title": "Mac OS installation instructions",
-     "updated": "2020-04-03T07:02:12Z",
-     "url": "https://github.com/stevetasticsteve/CLA_Hub/issues/8",
-     "job": "Write and test instructions for setting up the development environment on macOS",
-     "job_zh": "编写并验证在 macOS 上搭建开发环境的步骤",
-     "needs": [
-      "python",
-      "mac"
-     ],
-     "found": "readme.md mentions macOS only for Docker Desktop. Its source setup covers Windows and Linux and still tells users to switch settings, although CLAHub/settings/__init__.py already imports development. Verify the native setup, migrations and CE and people tests on a Mac.",
-     "looked": "2026-12-28"
-    }
-   ],
-   "not_offered": [],
-   "guide": "https://github.com/stevetasticsteve/CLA_Hub/blob/master/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 7,
-   "room": 8,
-   "worth_points": [
-    [
-     "does public good: culture",
-     3
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 2461 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "hubmapconsortium/portal-containers",
@@ -6349,7 +6164,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "iftechfoundation/ifarchive-unbox",
@@ -6794,7 +6609,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "eulerlab/djimaging",
@@ -6921,7 +6736,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "qiime2/q2-sample-classifier",
@@ -7585,7 +7400,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "USEPA/ccte-api-chemical",
@@ -7863,7 +7678,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "UofUEpiBio/epiworld",
@@ -7995,7 +7810,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-27"
+   "checked": "2026-12-29"
   },
   {
    "repo": "photolith/photolith",
@@ -8572,7 +8387,7 @@
      3
     ],
     [
-     "1 from outside came lately",
+     "2 from outside came lately",
      1
     ],
     [
@@ -8586,7 +8401,7 @@
    ],
    "room_points": [
     [
-     "2 waiting for review",
+     "3 waiting for review",
      3
     ],
     [
@@ -8607,7 +8422,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "volcanotech-sw/PyCamPermanent",
@@ -8754,7 +8569,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "rampaa/JL",
@@ -8913,28 +8728,8 @@
    "what": "Rust macros that run code before main and gather data scattered across a program",
    "what_zh": "在 main 之前运行代码并汇集分散数据的 Rust 宏",
    "language": "Rust",
-   "asked_since": "2026-05-09",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "help wanted"
-     ],
-     "number": 453,
-     "since": "2026-05-09",
-     "title": "Implement macOS section bounds using `getsectname`",
-     "updated": "2026-05-09T02:00:03Z",
-     "url": "https://github.com/mmastrac/linktime/issues/453",
-     "job": "Write a small wrapper that finds macOS binary sections with the public getsectiondata call, not raw symbols",
-     "job_zh": "用公开的 getsectiondata 写一个查找 macOS 自定义段的小封装，替掉未公开的写法",
-     "needs": [
-      "rust",
-      "mac"
-     ],
-     "found": "link-section/src/platform/apple.rs still uses raw linker symbols for both item and back-reference bounds. The issue body specifies getsectiondata despite the title. Test the containing image as well as the main executable on 64-bit macOS, without adding dependencies.",
-     "looked": "2026-12-27"
-    }
-   ],
+   "asked_since": "2026-05-05",
+   "doors": [],
    "not_offered": [
     {
      "number": 450,
@@ -8973,7 +8768,7 @@
    ],
    "room_points": [
     [
-     "2 waiting for review",
+     "3 waiting for review",
      3
     ],
     [
@@ -8994,7 +8789,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "smart-on-fhir/cumulus",
@@ -9154,73 +8949,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
-  },
-  {
-   "repo": "sophieships/sra_alignment_pipeline",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "science",
-   "what": "Workflow that downloads public DNA sequencing data, checks quality, aligns it to a genome, finds variants",
-   "what_zh": "下载公开测序数据、质控、比对参考基因组并检出变异的流程",
-   "language": "Shell",
-   "asked_since": "2026-07-01",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 33,
-     "why": "decision"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 7,
-   "room": 7,
-   "worth_points": [
-    [
-     "does public good: science",
-     3
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 181 days ago",
-     1
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-27"
+   "checked": "2026-12-29"
   },
   {
    "repo": "accessiblepixel/oneclickaccessibility2-fork",
@@ -10049,7 +9778,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "biothings/mychem.info",
@@ -10524,7 +10253,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "schaerfo/dtakt-fahrplan",
@@ -10798,7 +10527,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "spacetelescope/ci_watson",
@@ -11270,7 +10999,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "SpiNNakerManchester/JavaSpiNNaker",
@@ -11404,7 +11133,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "mountaindust/Planktos",
@@ -11486,7 +11215,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "rrrene/credo",
@@ -11673,7 +11402,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "imperialCHEPI/healthgps",
@@ -12075,6 +11804,75 @@
    "terms": null,
    "answers_soon": false,
    "checked": "2026-12-27"
+  },
+  {
+   "repo": "CtrlAssist/CtrlAssist",
+   "grade": "AA",
+   "ways": [
+    "public-good"
+   ],
+   "field": "accessibility",
+   "what": "Lets several game controllers act as one on Linux, so a helper can share the controls with a player",
+   "what_zh": "在 Linux 上把多个游戏手柄合成一个，让行动不便的玩家能和同伴一起操作",
+   "language": "Rust",
+   "asked_since": "2025-12-07",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 13,
+     "why": "access"
+    },
+    {
+     "number": 10,
+     "why": "decision"
+    }
+   ],
+   "guide": "https://github.com/CtrlAssist/CtrlAssist/blob/main/.github/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 7,
+   "room": 6,
+   "worth_points": [
+    [
+     "does public good: accessibility",
+     3
+    ],
+    [
+     "nobody from outside came lately",
+     1
+    ],
+    [
+     "asked for help 387 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "4 waiting for review",
+     2
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "rules",
+   "ai_rule": "Understand and test what you send, say which controllers and desktop you tested on, and be ready to answer questions; naming the AI is optional",
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "checked": "2026-12-29"
   },
   {
    "repo": "staabm/side-effects-detector",
@@ -12847,6 +12645,143 @@
    "checked": "2026-12-27"
   },
   {
+   "repo": "yogthos/markdown-clj",
+   "grade": "AA",
+   "ways": [
+    "load-bearing"
+   ],
+   "field": null,
+   "what": "Turns Markdown text into web pages in Clojure programs",
+   "what_zh": "在 Clojure 程序里把 Markdown 转成网页",
+   "language": "Clojure",
+   "asked_since": "2017-04-13",
+   "doors": [
+    {
+     "comments": 7,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 201,
+     "since": "2024-04-17",
+     "title": "Adding rel=nofollow to all links",
+     "updated": "2024-05-01T20:49:43Z",
+     "url": "https://github.com/yogthos/markdown-clj/issues/201",
+     "job": "Add an option that sets extra HTML attributes per kind of element, such as rel=nofollow on every link",
+     "job_zh": "加一个选项，按元素种类附加 HTML 属性，比如给所有链接加上 rel=nofollow",
+     "needs": [
+      "clojure",
+      "java",
+      "node"
+     ],
+     "found": "src/cljc/markdown/links.cljc builds inline anchors directly and uses separate reference renderers. The maintainer suggests passing an option map keyed by element. Thread it through link paths, escape configured values and test both default and custom attributes.",
+     "looked": "2026-12-27"
+    },
+    {
+     "comments": 1,
+     "labels": [
+      "bug",
+      "help wanted"
+     ],
+     "number": 188,
+     "since": "2022-10-12",
+     "title": "Prevent potential XSS by default",
+     "updated": "2022-10-19T23:47:40Z",
+     "url": "https://github.com/yogthos/markdown-clj/issues/188",
+     "job": "Block javascript: and other unsafe addresses in links by default, with a way to allow more protocols",
+     "job_zh": "默认拦住链接里 javascript: 之类的危险地址，并允许使用者放行更多协议",
+     "needs": [
+      "clojure",
+      "java",
+      "node"
+     ],
+     "found": "src/cljc/markdown/links.cljc writes link destinations directly in href and replace-reference-link. README.md only illustrates custom preprocessing. Apply a shared safe protocol policy across generated links, keep relative destinations working and test explicit extensions on both runtimes.",
+     "looked": "2026-12-27"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 134,
+     "since": "2017-04-13",
+     "title": "Feature request:  Add support for link (and image) attributes",
+     "updated": "2017-04-13T04:45:36Z",
+     "url": "https://github.com/yogthos/markdown-clj/issues/134",
+     "job": "Support attributes such as class and rel after the title in reference-style link and image definitions",
+     "job_zh": "支持在引用式链接和图片的定义后面写 class、rel 等属性",
+     "needs": [
+      "clojure",
+      "java",
+      "node"
+     ],
+     "found": "parse-reference in src/cljc/markdown/links.cljc splits just once and treats the remainder as the title. Parse quoted attributes after the title for link and image references, preserve spaces in values and escape output. Cover implicit references too.",
+     "looked": "2026-12-27"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 190,
+     "why": "stale"
+    },
+    {
+     "number": 100,
+     "why": "unclear"
+    },
+    {
+     "number": 73,
+     "why": "unclear"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 6,
+   "room": 9,
+   "worth_points": [
+    [
+     "2,054 repositories depend on it",
+     2
+    ],
+    [
+     "one person alone can release it",
+     1
+    ],
+    [
+     "asked for help 4085 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "0 waiting for review",
+     4
+    ],
+    [
+     "9 of 9 outside changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "checked": "2026-12-29"
+  },
+  {
    "repo": "electricitymaps/electricitymaps-contrib",
    "grade": "AA",
    "ways": [
@@ -13298,7 +13233,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "pytroll/trollimage",
@@ -13359,7 +13294,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "City-Bureau/city-scrapers",
@@ -13424,7 +13359,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "ivmartel/dwv",
@@ -13555,7 +13490,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "cqframework/clinical_quality_language",
@@ -13603,7 +13538,7 @@
    ],
    "room_points": [
     [
-     "16 waiting for review",
+     "17 waiting for review",
      1
     ],
     [
@@ -13624,7 +13559,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "fieldtrip/fieldtrip",
@@ -13908,7 +13843,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "zbateson/mail-mime-parser",
@@ -14217,7 +14152,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "seek4science/seek",
@@ -14459,7 +14394,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "a-r-j/graphein",
@@ -15023,14 +14958,14 @@
    "guide": null,
    "agents_guide": false,
    "worth": 6,
-   "room": 8,
+   "room": 7,
    "worth_points": [
     [
      "does public good: health",
      3
     ],
     [
-     "3 from outside came lately",
+     "4 from outside came lately",
      0
     ],
     [
@@ -15044,8 +14979,8 @@
    ],
    "room_points": [
     [
-     "1 waiting for review",
-     4
+     "3 waiting for review",
+     3
     ],
     [
      "2 of 4 outside changes merged within 30 days",
@@ -15065,7 +15000,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "ANTsX/ANTsPy",
@@ -15495,7 +15430,7 @@
    ],
    "room_points": [
     [
-     "16 waiting for review",
+     "15 waiting for review",
      1
     ],
     [
@@ -15516,7 +15451,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "liblouis/liblouisutdml",
@@ -15817,7 +15752,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "openedx/frontend-app-learner-record",
@@ -15935,7 +15870,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "hotosm/fAIr",
@@ -16669,7 +16604,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "ProyectoRespira/respira-webapp",
@@ -16772,12 +16707,16 @@
    ],
    "not_offered": [
     {
-     "number": 49,
-     "why": "stale"
+     "number": 146,
+     "why": "unread"
     },
     {
-     "number": 51,
-     "why": "big"
+     "number": 49,
+     "why": "unread"
+    },
+    {
+     "number": 147,
+     "why": "unread"
     },
     {
      "number": 50,
@@ -16812,7 +16751,7 @@
    ],
    "room_points": [
     [
-     "1 waiting for review",
+     "0 waiting for review",
      4
     ],
     [
@@ -16833,7 +16772,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "MysterionRise/uk-liveability-index",
@@ -17199,7 +17138,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "MunichWays/munich-ways-app",
@@ -17811,7 +17750,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "suitenumerique/docs",
@@ -18298,7 +18237,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "public-transport/transport-apis",
@@ -18429,7 +18368,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "openghg/openghg_inversions",
@@ -18558,75 +18497,6 @@
    ],
    "ai": "none",
    "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-28"
-  },
-  {
-   "repo": "CtrlAssist/CtrlAssist",
-   "grade": "A",
-   "ways": [
-    "public-good"
-   ],
-   "field": "accessibility",
-   "what": "Lets several game controllers act as one on Linux, so a helper can share the controls with a player",
-   "what_zh": "在 Linux 上把多个游戏手柄合成一个，让行动不便的玩家能和同伴一起操作",
-   "language": "Rust",
-   "asked_since": "2025-12-07",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 13,
-     "why": "access"
-    },
-    {
-     "number": 10,
-     "why": "decision"
-    }
-   ],
-   "guide": "https://github.com/CtrlAssist/CtrlAssist/blob/main/.github/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 7,
-   "room": 5,
-   "worth_points": [
-    [
-     "does public good: accessibility",
-     3
-    ],
-    [
-     "nobody from outside came lately",
-     1
-    ],
-    [
-     "asked for help 387 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "10 waiting for review",
-     1
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "rules",
-   "ai_rule": "Understand and test what you send, say which controllers and desktop you tested on, and be ready to answer questions; naming the AI is optional",
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
@@ -19340,7 +19210,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "github/accessibility-alt-text-bot",
@@ -19544,7 +19414,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "asbplayer/asbplayer",
@@ -19961,7 +19831,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "NEventStore/NEventStore.Persistence.SQL",
@@ -20047,7 +19917,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "ffansbach/de-map",
@@ -20146,7 +20016,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "DavidePastore/liferay-journal-article-converter",
@@ -20211,7 +20081,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "chris-piekarski/android-fourteeners",
@@ -20280,7 +20150,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "gngrOrg/grinder",
@@ -20507,7 +20377,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Nextpertise/autorsyncbackup",
@@ -20723,7 +20593,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "FCCghent/ikhaat",
@@ -20922,7 +20792,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "dependents/node-detective-sass",
@@ -21002,7 +20872,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "mulkieran/justbytes",
@@ -21745,72 +21615,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
-  },
-  {
-   "repo": "cyber-dojo-languages/clangplusplus-googletest",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Docker image with the clang++ compiler and GoogleTest for a coding practice site",
-   "what_zh": "带 clang++ 和 GoogleTest 的编程练习网站 Docker 镜像",
-   "language": "Shell",
-   "asked_since": "2017-07-09",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 1,
-     "why": "stale"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 5,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 3460 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "cyber-dojo-languages/gplusplus-cgreen",
@@ -21875,7 +21680,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "platformio/platform-freescalekinetis",
@@ -22008,75 +21813,6 @@
    "checked": "2026-12-27"
   },
   {
-   "repo": "RussellHaley/lua-persist",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Stores records in Lua programs with indexes, live queries and durable scheduled reactions",
-   "what_zh": "为 Lua 程序存储记录，支持索引、实时查询和持久的定时响应",
-   "language": "Lua",
-   "asked_since": "2017-10-07",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 1,
-     "why": "decision"
-    },
-    {
-     "number": 2,
-     "why": "big"
-    }
-   ],
-   "guide": null,
-   "agents_guide": true,
-   "worth": 5,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 3370 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-27"
-  },
-  {
    "repo": "cpprefjp/crsearch",
    "grade": "A",
    "ways": [
@@ -22154,7 +21890,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "revelc/formatter-m2e-configurator",
@@ -22340,7 +22076,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "lapisdecor/bzoing",
@@ -22685,7 +22421,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Eneroth3/dialogs-lib",
@@ -22888,7 +22624,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "nyyr/ArcHUD3",
@@ -23134,103 +22870,6 @@
    "checked": "2026-12-27"
   },
   {
-   "repo": "dracidoupe/graveyard",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Open source rebuild of a Czech fantasy role-playing community website",
-   "what_zh": "捷克奇幻角色扮演社区网站的开源重写",
-   "language": "Python",
-   "asked_since": "2018-06-13",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 476,
-     "why": "access"
-    },
-    {
-     "number": 420,
-     "why": "decision"
-    },
-    {
-     "number": 375,
-     "why": "access"
-    },
-    {
-     "number": 343,
-     "why": "stale"
-    },
-    {
-     "number": 342,
-     "why": "stale"
-    },
-    {
-     "number": 325,
-     "why": "stale"
-    },
-    {
-     "number": 284,
-     "why": "unclear"
-    },
-    {
-     "number": 147,
-     "why": "unclear"
-    },
-    {
-     "number": 118,
-     "why": "unclear"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 5,
-   "room": 5,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 3121 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "7 waiting for review",
-     2
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-27"
-  },
-  {
    "repo": "Mte90/ExtStoreStats",
    "grade": "A",
    "ways": [
@@ -23308,7 +22947,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "tonysimpson/pointbreak",
@@ -23694,7 +23333,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Sputznik/orbit-bundle",
@@ -23914,7 +23553,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Dsek-LTH/mataDor",
@@ -24067,7 +23706,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Informatievlaanderen/redis-populator",
@@ -24146,7 +23785,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "vadim-korolik/GolangChessAI",
@@ -24575,7 +24214,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "endlessm/azafea",
@@ -24964,7 +24603,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "bklooste/cqrs-simple-micro-service",
@@ -25094,7 +24733,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Alonso-del-Arte/toy-examples",
@@ -25763,7 +25402,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "dotslash/recent2",
@@ -26623,87 +26262,6 @@
    "checked": "2026-12-28"
   },
   {
-   "repo": "CFC-Servers/cfc_time",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Player play-time tracker for Garry's Mod servers with several storage options",
-   "what_zh": "记录 Garry's Mod 服务器玩家在线时长的插件",
-   "language": "Lua",
-   "asked_since": "2020-08-12",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 27,
-     "why": "decision"
-    },
-    {
-     "number": 28,
-     "why": "decision"
-    },
-    {
-     "number": 26,
-     "why": "decision"
-    },
-    {
-     "number": 25,
-     "why": "access"
-    },
-    {
-     "number": 7,
-     "why": "decision"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 5,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 2330 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-28"
-  },
-  {
    "repo": "yemreak/darkcode-theme-python",
    "grade": "A",
    "ways": [
@@ -27411,7 +26969,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Edivad99/ExtraStorage",
@@ -27824,7 +27382,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "pajbot/pajbot2-discord",
@@ -27910,7 +27468,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "KyrosKrane/AnnoyingPopupRemover",
@@ -28208,7 +27766,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "gdgfresno/gdgfresno.github.io",
@@ -28413,7 +27971,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "EconomicsObservatory/ECOvisualisations",
@@ -28598,7 +28156,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "RebuttalChat/RebuttalServer",
@@ -28743,7 +28301,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "RicoSuter/Namotion.Reflection",
@@ -28828,7 +28386,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "exercism/org-wide-files",
@@ -29023,7 +28581,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "getshlink/shlink-importer",
@@ -29177,7 +28735,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "piroor/tst-lock-tree-collapsed",
@@ -29527,7 +29085,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "s1r-J/fido-mds3",
@@ -29657,7 +29215,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "gridsuite/griddyna-app",
@@ -29805,7 +29363,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "fluent-plugins-nursery/fluent-plugin-formatter-protobuf",
@@ -30290,7 +29848,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "cuongtk8/dracula-pantheon",
@@ -30355,7 +29913,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Severson-Group/docs.amdc.dev",
@@ -30439,7 +29997,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "YCSRobotics/GrizzlyTime",
@@ -30505,113 +30063,6 @@
    "terms": null,
    "answers_soon": false,
    "checked": "2026-12-27"
-  },
-  {
-   "repo": "HackRVA/memberdashboard",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Tracks makerspace members and pushes door access lists to RFID readers based on paid status",
-   "what_zh": "记录创客空间会员并按付费状态向门禁读卡器下发名单",
-   "language": "Go",
-   "asked_since": "2022-01-09",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted",
-      "good first issue"
-     ],
-     "number": 156,
-     "since": "2022-01-09",
-     "title": "[UI] Update the Reports page to filter by year",
-     "updated": "2022-01-09T07:09:19Z",
-     "url": "https://github.com/HackRVA/memberdashboard/issues/156",
-     "job": "Show only the selected year in the graph on the Reports page",
-     "job_zh": "让报表页的图表只显示当前选中的年份",
-     "needs": [
-      "node",
-      "go"
-     ],
-     "found": "web/src/app/pages/report/report.component.html now selects a month, not a year. report.component.ts maps the whole history. Use the selected month’s year for the history plots, keeping the month picker intact. services/report/report.go supplies Jan-06 style labels.",
-     "looked": "2026-12-27"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 122,
-     "why": "stale"
-    },
-    {
-     "number": 108,
-     "why": "stale"
-    },
-    {
-     "number": 62,
-     "why": "decision"
-    },
-    {
-     "number": 106,
-     "why": "access"
-    },
-    {
-     "number": 8,
-     "why": "unclear"
-    },
-    {
-     "number": 63,
-     "why": "decision"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 5,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 2190 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-28"
   },
   {
    "repo": "tellurianinteractive/Tellurian.Trains.WagonCardApp",
@@ -30944,7 +30395,7 @@
    ],
    "room_points": [
     [
-     "1 waiting for review",
+     "0 waiting for review",
      4
     ],
     [
@@ -30965,7 +30416,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "nhsbsa-data-analytics/nhsbsaR",
@@ -31047,7 +30498,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "YunoHost-Apps/snserver_ynh",
@@ -31257,7 +30708,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "nfrechette/acl-js",
@@ -31340,7 +30791,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "samgermain/create-animation-from-svgs",
@@ -31929,7 +31380,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Altair-Bueno/wz",
@@ -32389,7 +31840,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "brave-simpletons/scoop-the-business",
@@ -32449,7 +31900,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Wheeledparasite/BananaWars",
@@ -32530,7 +31981,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "hpc-social/blog",
@@ -32609,7 +32060,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "globus-gladier/gladier-tools",
@@ -32814,7 +32265,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "cinode/go",
@@ -32879,7 +32330,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "dimmus/eflete",
@@ -33066,7 +32517,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "holium/realm",
@@ -34140,7 +33591,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "TinyChain-Inc/txn_lock",
@@ -34270,7 +33721,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "schneemaier/yacam",
@@ -34395,7 +33846,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "EdricChan03/Koogle-API",
@@ -34618,7 +34069,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "4security/Select20",
@@ -34833,7 +34284,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "a-thousand-channels/ORTE-backend",
@@ -35510,7 +34961,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "rexfordessilfie/ts-wrappers",
@@ -35650,7 +35101,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "boltops-tools/terraspace-docs",
@@ -35730,7 +35181,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "needle-tools/asset-explorer",
@@ -36202,7 +35653,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "AbdelrahmanBayoumi/age-tracker-app",
@@ -36282,7 +35733,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "hexolan/panels",
@@ -36542,7 +35993,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "palikhov/cyborgsandmages",
@@ -37078,7 +36529,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "vanowm/slickdealsPlus",
@@ -37273,7 +36724,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "KisaragiEffective/toy-blog",
@@ -38140,7 +37591,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "JaCraig/Enlighten",
@@ -38350,7 +37801,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "PartMan7/PS-Client",
@@ -38545,7 +37996,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "skyra-project/teryl",
@@ -38665,7 +38116,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Hard-Dance/hard-dance",
@@ -39274,7 +38725,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "facioquo/uswds-design-patterns",
@@ -39354,7 +38805,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "guiguilechat/JCELechat",
@@ -39757,7 +39208,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "dorianim/modern-mrbs-theme",
@@ -39891,7 +39342,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "genomic-medicine-sweden/NGPIris",
@@ -40285,7 +39736,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "medialab/resin-annuaire",
@@ -40484,7 +39935,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "pyOpenSci/pyos-sphinx-theme",
@@ -40818,7 +40269,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Rhyanz46/go-map-validator",
@@ -41028,7 +40479,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "TinyChain-Inc/destream_json",
@@ -41093,7 +40544,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "OGGM/oggm.github.io",
@@ -42337,7 +41788,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "CentreForDigitalHumanities/Vue-lib",
@@ -42417,7 +41868,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "StanfordBDHG/XCTestExtensions",
@@ -42693,7 +42144,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "HIT-ReFreSH/MobileSuit",
@@ -42887,7 +42338,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "arf20/arfminesweeper",
@@ -42968,7 +42419,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "MTrop/Doomy",
@@ -43121,7 +42572,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Sienna-Platform/PowerNetworkMatrices.jl",
@@ -43365,7 +42816,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "aramis-lab/clinicadl",
@@ -43731,7 +43182,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "ShisatoYano/AutonomousVehicleControlBeginnersGuide",
@@ -43960,7 +43411,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "labthings/labthings-fastapi",
@@ -44170,28 +43621,13 @@
    "what_zh": "估算纯气体和混合气体热力学与传输性质的 JavaScript 库",
    "language": "JavaScript",
    "asked_since": "2026-12-14",
-   "doors": [
+   "doors": [],
+   "not_offered": [
     {
-     "comments": 3,
-     "labels": [
-      "bug",
-      "help wanted"
-     ],
      "number": 18,
-     "since": "2026-12-14",
-     "title": "TypeScript declarations (`src/jasali.d.ts`) do not match the JavaScript API",
-     "updated": "2026-12-22T12:22:57Z",
-     "url": "https://github.com/srebughini/JASALI/issues/18",
-     "job": "Correct the TypeScript declarations so that they match the JavaScript API and the README examples compile",
-     "job_zh": "修正 TypeScript 类型声明，使其与 JavaScript 接口一致，并让说明文档里的示例能编译",
-     "needs": [
-      "node"
-     ],
-     "found": "src/jasali.d.ts still expects IGasMixtureComposition and omits exports including Molecule. The volunteer stepped back. Test strict README usage, bound updateGasState and optional composition keys against the packed module without changing runtime code.",
-     "looked": "2026-12-27"
+     "why": "unread"
     }
    ],
-   "not_offered": [],
    "guide": "https://github.com/srebughini/JASALI/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 5,
@@ -44237,7 +43673,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "OpenwaterHealth/openlifu-python",
@@ -44367,7 +43803,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "thephpleague/flysystem",
@@ -44427,7 +43863,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "element-hq/element-web",
@@ -44562,7 +43998,7 @@
      5
     ],
     [
-     "24 from outside came lately",
+     "21 from outside came lately",
      0
     ],
     [
@@ -44576,7 +44012,7 @@
    ],
    "room_points": [
     [
-     "48 waiting for review",
+     "55 waiting for review",
      0
     ],
     [
@@ -44597,72 +44033,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
-  },
-  {
-   "repo": "chamilo/chamilo-lms",
-   "grade": "A",
-   "ways": [
-    "public-good"
-   ],
-   "field": "education",
-   "what": "Runs online courses, made to be easy to use and accessible",
-   "what_zh": "搭建在线课程的学习平台，注重易用和无障碍",
-   "language": "PHP",
-   "asked_since": "2018-04-24",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 3106,
-     "why": "stale"
-    }
-   ],
-   "guide": "https://github.com/chamilo/chamilo-lms/blob/master/CONTRIBUTING.md",
-   "agents_guide": true,
-   "worth": 8,
-   "room": 4,
-   "worth_points": [
-    [
-     "on the Digital Public Goods registry",
-     5
-    ],
-    [
-     "4 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 3171 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "97 waiting for review",
-     0
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "rules",
-   "ai_rule": "No conditions beyond the usual review",
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "tkaitchuck/aHash",
@@ -45038,7 +44409,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "TryGhost/Ghost",
@@ -45235,7 +44606,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-27"
+   "checked": "2026-12-29"
   },
   {
    "repo": "DemocracyClub/yournextrepresentative",
@@ -45627,7 +44998,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "se-edu/guides",
@@ -45883,7 +45254,7 @@
    ],
    "room_points": [
     [
-     "46 waiting for review",
+     "48 waiting for review",
      0
     ],
     [
@@ -45904,7 +45275,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "DSpace/DSpace",
@@ -46378,7 +45749,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "pvlib/pvlib-python",
@@ -46667,7 +46038,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "calkit/calkit",
@@ -46760,7 +46131,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "BSC-ES/autosubmit",
@@ -46825,7 +46196,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "alphaonelabs/website",
@@ -47248,7 +46619,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "mulkieran/justbases",
@@ -47297,14 +46668,14 @@
    "guide": null,
    "agents_guide": false,
    "worth": 4,
-   "room": 7,
+   "room": 6,
    "worth_points": [
     [
      "public good not established",
      0
     ],
     [
-     "1 from outside came lately",
+     "2 from outside came lately",
      1
     ],
     [
@@ -47318,8 +46689,8 @@
    ],
    "room_points": [
     [
-     "1 waiting for review",
-     4
+     "2 waiting for review",
+     3
     ],
     [
      "too few outside changes to tell",
@@ -47339,7 +46710,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "sous-chefs/visualstudio",
@@ -47407,143 +46778,6 @@
    "checked": "2026-12-27"
   },
   {
-   "repo": "yogthos/markdown-clj",
-   "grade": "A",
-   "ways": [
-    "load-bearing"
-   ],
-   "field": null,
-   "what": "Turns Markdown text into web pages in Clojure programs",
-   "what_zh": "在 Clojure 程序里把 Markdown 转成网页",
-   "language": "Clojure",
-   "asked_since": "2017-04-13",
-   "doors": [
-    {
-     "comments": 7,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 201,
-     "since": "2024-04-17",
-     "title": "Adding rel=nofollow to all links",
-     "updated": "2024-05-01T20:49:43Z",
-     "url": "https://github.com/yogthos/markdown-clj/issues/201",
-     "job": "Add an option that sets extra HTML attributes per kind of element, such as rel=nofollow on every link",
-     "job_zh": "加一个选项，按元素种类附加 HTML 属性，比如给所有链接加上 rel=nofollow",
-     "needs": [
-      "clojure",
-      "java",
-      "node"
-     ],
-     "found": "src/cljc/markdown/links.cljc builds inline anchors directly and uses separate reference renderers. The maintainer suggests passing an option map keyed by element. Thread it through link paths, escape configured values and test both default and custom attributes.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 1,
-     "labels": [
-      "bug",
-      "help wanted"
-     ],
-     "number": 188,
-     "since": "2022-10-12",
-     "title": "Prevent potential XSS by default",
-     "updated": "2022-10-19T23:47:40Z",
-     "url": "https://github.com/yogthos/markdown-clj/issues/188",
-     "job": "Block javascript: and other unsafe addresses in links by default, with a way to allow more protocols",
-     "job_zh": "默认拦住链接里 javascript: 之类的危险地址，并允许使用者放行更多协议",
-     "needs": [
-      "clojure",
-      "java",
-      "node"
-     ],
-     "found": "src/cljc/markdown/links.cljc writes link destinations directly in href and replace-reference-link. README.md only illustrates custom preprocessing. Apply a shared safe protocol policy across generated links, keep relative destinations working and test explicit extensions on both runtimes.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 134,
-     "since": "2017-04-13",
-     "title": "Feature request:  Add support for link (and image) attributes",
-     "updated": "2017-04-13T04:45:36Z",
-     "url": "https://github.com/yogthos/markdown-clj/issues/134",
-     "job": "Support attributes such as class and rel after the title in reference-style link and image definitions",
-     "job_zh": "支持在引用式链接和图片的定义后面写 class、rel 等属性",
-     "needs": [
-      "clojure",
-      "java",
-      "node"
-     ],
-     "found": "parse-reference in src/cljc/markdown/links.cljc splits just once and treats the remainder as the title. Parse quoted attributes after the title for link and image references, preserve spaces in values and escape output. Cover implicit references too.",
-     "looked": "2026-12-27"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 190,
-     "why": "stale"
-    },
-    {
-     "number": 100,
-     "why": "unclear"
-    },
-    {
-     "number": 73,
-     "why": "unclear"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 9,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "one person alone can release it",
-     1
-    ],
-    [
-     "asked for help 4085 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "9 of 9 outside changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "checked": "2026-12-28"
-  },
-  {
    "repo": "davidssmith/LittleEndianBase128.jl",
    "grade": "A",
    "ways": [
@@ -47606,7 +46840,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "mattmatterson111/NSV-Luna-Redux-Restoration",
@@ -47751,6 +46985,66 @@
    "checked": "2026-12-27"
   },
   {
+   "repo": "cyber-dojo-languages/clangplusplus-googletest",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Docker image with the clang++ compiler and GoogleTest for a coding practice site",
+   "what_zh": "带 clang++ 和 GoogleTest 的编程练习网站 Docker 镜像",
+   "language": "Shell",
+   "asked_since": "2017-07-09",
+   "doors": [],
+   "not_offered": [],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 4,
+   "room": 7,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 3460 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "checked": "2026-12-29"
+  },
+  {
    "repo": "cyberuni/assertron",
    "grade": "A",
    "ways": [
@@ -47817,7 +47111,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "NAG-DevOps/splints",
@@ -48027,7 +47321,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "dreamland-mud/dreamland_web",
@@ -48248,7 +47542,7 @@
    "guide": "https://github.com/alleyinteractive/.github/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 4,
-   "room": 4,
+   "room": 5,
    "worth_points": [
     [
      "public good not established",
@@ -48269,8 +47563,8 @@
    ],
    "room_points": [
     [
-     "4 waiting for review",
-     2
+     "3 waiting for review",
+     3
     ],
     [
      "0 of 5 outside changes merged within 30 days",
@@ -48290,7 +47584,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "BAMRU-Tech/bamru_net",
@@ -48552,7 +47846,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "cyberuni/progress-str",
@@ -48633,7 +47927,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "ChrisCarini/iris-jetbrains-plugin",
@@ -48693,7 +47987,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "astrofrog/batchpr",
@@ -49090,7 +48384,7 @@
    ],
    "room_points": [
     [
-     "1 waiting for review",
+     "0 waiting for review",
      4
     ],
     [
@@ -49111,7 +48405,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "gentlecat/publisher",
@@ -49164,66 +48458,6 @@
     [
      "says how to contribute",
      1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-27"
-  },
-  {
-   "repo": "KarelWintersky/kwTools.SitemapGenerator",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Builds sitemap files for a website from a configuration file",
-   "what_zh": "根据配置文件为网站生成站点地图",
-   "language": "PHP",
-   "asked_since": "2019-10-01",
-   "doors": [],
-   "not_offered": [],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 2646 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
     ]
    ],
    "ai": "none",
@@ -49317,7 +48551,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "harvard-edtech/caccl-api",
@@ -49382,7 +48616,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "activescott/libmspack4n",
@@ -49577,7 +48811,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "conda-forge/gensim-feedstock",
@@ -49642,7 +48876,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "laminas/laminas-i18n-resources",
@@ -49914,7 +49148,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "GamesCrafters/GamesmanPuzzles",
@@ -50116,7 +49350,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Akuukis/sepraisal",
@@ -50271,39 +49505,19 @@
    "what_zh": "给 Movecraft 增加攻城和突袭玩法的 Minecraft 插件",
    "language": "Java",
    "asked_since": "2020-07-10",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 8,
-     "since": "2020-07-10",
-     "title": "Config option: Assaults for unlanded players",
-     "updated": "2021-06-06T20:42:48Z",
-     "url": "https://github.com/APDevTeam/Movecraft-Warfare/issues/8",
-     "job": "Add an assaultRequireOwnership switch so servers can allow attacks by players without regions",
-     "job_zh": "增加领地所有权开关，允许服务器放行无领地玩家发起攻击",
-     "needs": [
-      "java"
-     ],
-     "found": "AssaultCommand.java always checks AssaultUtils.ownsRegions, which delegates to a boolean WorldGuard method. Use the explicitly accepted assaultRequireOwnership fallback, defaulting to true to preserve current behavior.",
-     "looked": "2026-12-27"
-    }
-   ],
+   "doors": [],
    "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 4,
-   "room": 7,
+   "room": 6,
    "worth_points": [
     [
      "public good not established",
      0
     ],
     [
-     "1 from outside came lately",
+     "2 from outside came lately",
      1
     ],
     [
@@ -50317,8 +49531,8 @@
    ],
    "room_points": [
     [
-     "1 waiting for review",
-     4
+     "2 waiting for review",
+     3
     ],
     [
      "too few outside changes to tell",
@@ -50338,7 +49552,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "metanorma/metanorma",
@@ -50606,7 +49820,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Conspiratio/Conspiratio.Lib",
@@ -50671,7 +49885,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "italia/publiccode-parser-action",
@@ -50751,7 +49965,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Ecodev/natural",
@@ -51098,7 +50312,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "majewsky/schwift",
@@ -51184,7 +50398,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "kmc-jp/GodUploader-graphql",
@@ -51318,7 +50532,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "vdr-projects/vdr-plugin-osdteletext",
@@ -51517,7 +50731,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Genfic/Ogma",
@@ -51862,7 +51076,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "a5hi5hx/tech_info_nepal",
@@ -52071,7 +51285,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "jamesjamail/TunnelQuestBot",
@@ -52286,7 +51500,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "aurovrata/cf7-grid-layout",
@@ -52335,124 +51549,6 @@
    "room_points": [
     [
      "0 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "no automatic checks",
-     0
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-28"
-  },
-  {
-   "repo": "linuxcaffe/tw-timelog-hook",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Writes Taskwarrior start and stop times to a file that ledger programs can read",
-   "what_zh": "把 Taskwarrior 任务起止时间写入账本软件可读的文件",
-   "language": "Python",
-   "asked_since": "2021-11-12",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 5,
-     "since": "2021-11-20",
-     "title": "enhance metadata with status (pending/ completed) and annotations.count",
-     "updated": "2021-11-20T19:18:50Z",
-     "url": "https://github.com/linuxcaffe/tw-timelog-hook/issues/5",
-     "job": "Add the task status mark and annotation count to each timeclock entry and shorten its UUID",
-     "job_zh": "在每条计时记录里加上任务状态标记和批注数，并缩短 UUID",
-     "needs": [
-      "python"
-     ],
-     "found": "timelog.install selects on-modify_timelog.py. Its task_entry still prints the plain description and full UUID on the start line. The example uses an asterisk for pending, an exclamation mark for completed and the first two UUID groups. Coordinate with issue 2.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 4,
-     "since": "2021-11-20",
-     "title": "annotate task with entry record ",
-     "updated": "2021-11-20T19:05:51Z",
-     "url": "https://github.com/linuxcaffe/tw-timelog-hook/issues/4",
-     "job": "Annotate the task with the duration and the timeclock file path when the hook logs a stopped task",
-     "job_zh": "停止计时写入记录时，给任务加一条批注，写明时长和记录文件路径",
-     "needs": [
-      "python"
-     ],
-     "found": "on-modify_timelog.py writes the file and then prints new unchanged. Append the annotation only after a successful write using the adjusted start and stop times. Keep the overlap skip path and numeric backdate annotation handling intact.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 2,
-     "since": "2021-11-12",
-     "title": "use UUID.short",
-     "updated": "2021-11-20T06:16:32Z",
-     "url": "https://github.com/linuxcaffe/tw-timelog-hook/issues/2",
-     "job": "Write the short form of the task UUID in timeclock entries instead of the full one",
-     "job_zh": "计时记录里改用任务 UUID 的短格式，不再写完整的一长串",
-     "needs": [
-      "python"
-     ],
-     "found": "on-modify_timelog.py interpolates the full UUID into comment. Issue 5 shows the intended abbreviation as the first two hyphen-separated groups. Avoid duplicate work if its broader metadata change is taken.",
-     "looked": "2026-12-27"
-    }
-   ],
-   "not_offered": [],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 6,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 1873 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
      4
     ],
     [
@@ -52669,7 +51765,87 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
+  },
+  {
+   "repo": "linuxcaffe/tw-timelog-hook",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Writes Taskwarrior start and stop times to a file that ledger programs can read",
+   "what_zh": "把 Taskwarrior 任务起止时间写入账本软件可读的文件",
+   "language": "Python",
+   "asked_since": "2021-11-20",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 4,
+     "since": "2021-11-20",
+     "title": "annotate task with entry record ",
+     "updated": "2021-11-20T19:05:51Z",
+     "url": "https://github.com/linuxcaffe/tw-timelog-hook/issues/4",
+     "job": "Annotate the task with the duration and the timeclock file path when the hook logs a stopped task",
+     "job_zh": "停止计时写入记录时，给任务加一条批注，写明时长和记录文件路径",
+     "needs": [
+      "python"
+     ],
+     "found": "on-modify_timelog.py writes the file and then prints new unchanged. Append the annotation only after a successful write using the adjusted start and stop times. Keep the overlap skip path and numeric backdate annotation handling intact.",
+     "looked": "2026-12-27"
+    }
+   ],
+   "not_offered": [],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 4,
+   "room": 6,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "2 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 1873 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "no automatic checks",
+     0
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "checked": "2026-12-29"
   },
   {
    "repo": "viur-framework/viur-cli",
@@ -52821,7 +51997,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "bitfocus/companion-module-panasonic-projector",
@@ -52891,6 +52067,113 @@
    "terms": null,
    "answers_soon": false,
    "checked": "2026-12-28"
+  },
+  {
+   "repo": "HackRVA/memberdashboard",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Tracks makerspace members and pushes door access lists to RFID readers based on paid status",
+   "what_zh": "记录创客空间会员并按付费状态向门禁读卡器下发名单",
+   "language": "Go",
+   "asked_since": "2022-01-09",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue"
+     ],
+     "number": 156,
+     "since": "2022-01-09",
+     "title": "[UI] Update the Reports page to filter by year",
+     "updated": "2022-01-09T07:09:19Z",
+     "url": "https://github.com/HackRVA/memberdashboard/issues/156",
+     "job": "Show only the selected year in the graph on the Reports page",
+     "job_zh": "让报表页的图表只显示当前选中的年份",
+     "needs": [
+      "node",
+      "go"
+     ],
+     "found": "web/src/app/pages/report/report.component.html now selects a month, not a year. report.component.ts maps the whole history. Use the selected month’s year for the history plots, keeping the month picker intact. services/report/report.go supplies Jan-06 style labels.",
+     "looked": "2026-12-27"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 122,
+     "why": "stale"
+    },
+    {
+     "number": 108,
+     "why": "stale"
+    },
+    {
+     "number": 62,
+     "why": "decision"
+    },
+    {
+     "number": 106,
+     "why": "access"
+    },
+    {
+     "number": 8,
+     "why": "unclear"
+    },
+    {
+     "number": 63,
+     "why": "decision"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 4,
+   "room": 7,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 2190 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "checked": "2026-12-29"
   },
   {
    "repo": "theflyingbirdsmc/TFB-Network",
@@ -53144,7 +52427,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "creek-service/creek-system-test",
@@ -53209,7 +52492,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "jojomatik/blockcluster",
@@ -53334,7 +52617,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "ProfessionalWiki/AutomatedValues",
@@ -53427,7 +52710,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "spdx/spdx-java-tagvalue-store",
@@ -53511,7 +52794,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "creek-service/creek-json-schema",
@@ -53571,7 +52854,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "stdlib-js/www",
@@ -53721,7 +53004,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "betagouv/espace-membre-next",
@@ -54045,7 +53328,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "nebari-dev/nebari-docker-images",
@@ -54458,7 +53741,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "OCA/vertical-abbey",
@@ -54599,7 +53882,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "fhem/fhempy-docker",
@@ -55024,7 +54307,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "testablehttpclient/TestableHttpClient",
@@ -55084,7 +54367,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "wiki-gg-oss/mediawiki-extensions-ThemeToggle",
@@ -55352,7 +54635,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "OpenVoiceOS/ovos-config",
@@ -55542,7 +54825,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "guibranco/Sankhya-SDK-dotnet",
@@ -55764,7 +55047,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "ModdersLink/Rime",
@@ -55915,7 +55198,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "OpenVoiceOS/ovos-skill-easter-eggs",
@@ -56365,7 +55648,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Cantara/realestate-metasys-cloudconnector-agent",
@@ -56430,7 +55713,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "lunakv/academyruins-api",
@@ -56562,87 +55845,6 @@
    "checked": "2026-12-27"
   },
   {
-   "repo": "skeletonkey/git-file-history-explorer",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Shows how a file changed from one saved version to the next in Git",
-   "what_zh": "逐个版本展示 Git 中文件的变化",
-   "language": "Go",
-   "asked_since": "2023-07-09",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 7,
-     "since": "2023-07-09",
-     "title": "Load the commits in the background",
-     "updated": "2023-07-09T18:44:18Z",
-     "url": "https://github.com/skeletonkey/git-file-history-explorer/issues/7",
-     "job": "Load a small batch of file commits at startup, fetch the rest in the background and test startup latency",
-     "job_zh": "启动时先加载文件的少量提交记录，在后台加载其余记录并测试启动耗时",
-     "needs": [
-      "go",
-      "c"
-     ],
-     "found": "pkg/repository/repo.go drains a go-git iterator synchronously in NewRepo, so changing a git log command will not help. app/main.go reads commit zero immediately and uses the same slice for Fyne callbacks. Publish later batches on the UI thread. README.md asks contributors to self-assign and link their branch.",
-     "looked": "2026-12-28"
-    }
-   ],
-   "not_offered": [],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 6,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 1269 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "no automatic checks",
-     0
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-28"
-  },
-  {
    "repo": "data-bomb/Silica",
    "grade": "A",
    "ways": [
@@ -56705,7 +55907,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "coliff/popover-css-inspector",
@@ -56765,7 +55967,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "oakestra/dashboard",
@@ -56851,7 +56053,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "lelutin/puppet-fail2ban",
@@ -56932,7 +56134,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "StanfordSpezi/SpeziFirebase",
@@ -57061,7 +56263,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "StanfordSpezi/SpeziAccessGuard",
@@ -57259,146 +56461,6 @@
    "checked": "2026-12-28"
   },
   {
-   "repo": "madpah/serializable",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Python library that saves and loads class objects as JSON or XML",
-   "what_zh": "把 Python 类对象存为 JSON 或 XML 并读回的库",
-   "language": "Python",
-   "asked_since": "2023-09-28",
-   "doors": [
-    {
-     "comments": 2,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 191,
-     "since": "2026-01-12",
-     "title": "feat: UnboundLocalError in from_xml() when XML element name does not map to any property",
-     "updated": "2026-01-12T15:03:06Z",
-     "url": "https://github.com/madpah/serializable/issues/191",
-     "job": "Raise a clear error in from_xml when an XML element matches no property, instead of UnboundLocalError",
-     "job_zh": "from_xml 遇到对不上任何属性的 XML 元素时，给出清楚的报错",
-     "needs": [
-      "python"
-     ],
-     "found": "In py_serializable/__init__.py the unknown child error log still references k from the earlier attribute loop. With no attributes that masks the intended ValueError. Use the child tag and test both ignored and rejected unknown elements.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 1,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 172,
-     "since": "2025-05-31",
-     "title": "feat: support native collection types",
-     "updated": "2025-06-02T11:50:27Z",
-     "url": "https://github.com/madpah/serializable/issues/172",
-     "job": "Support the built-in list[...] and set[...] type hints when detecting collection properties",
-     "job_zh": "识别集合属性时，支持 Python 自带的 list[...] 和 set[...] 写法",
-     "needs": [
-      "python"
-     ],
-     "found": "The _ARRAY_TYPES map in py_serializable/__init__.py lacks lowercase list and set. The runtime path also reads _name, which native generic aliases may lack. Cover both postponed annotations and evaluated hints.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "help wanted"
-     ],
-     "number": 23,
-     "since": "2023-09-28",
-     "title": "style: get rid of unnecessary type conversions",
-     "updated": "2025-02-09T13:39:16Z",
-     "url": "https://github.com/madpah/serializable/issues/23",
-     "job": "Remove needless type conversions, such as calling str on values that are already strings",
-     "job_zh": "去掉多余的类型转换，例如对已经是字符串的值再转一次字符串",
-     "needs": [
-      "python"
-     ],
-     "found": "Both examples still occur in py_serializable/__init__.py around lines 957 and 970. Remove redundant casts in the string and sorted container branches while retaining conversions where the input may actually be a type.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "help wanted"
-     ],
-     "number": 21,
-     "since": "2023-09-28",
-     "title": "cannot serialize tuples",
-     "updated": "2023-09-28T13:30:27Z",
-     "url": "https://github.com/madpah/serializable/issues/21",
-     "job": "Support tuples the same way as lists and sets when writing and reading JSON and XML",
-     "job_zh": "读写 JSON 和 XML 时，像列表和集合一样支持元组",
-     "needs": [
-      "python"
-     ],
-     "found": "py_serializable/__init__.py recognizes List, Set and SortedSet but no tuple in _ARRAY_TYPES. Start with homogeneous tuples as the list equivalent. Ensure both JSON and XML readers reconstruct immutable values rather than returning lists.",
-     "looked": "2026-12-27"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 8,
-     "why": "decision"
-    }
-   ],
-   "guide": "https://github.com/madpah/serializable/blob/main/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 4,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 1293 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-28"
-  },
-  {
    "repo": "SeamusFinlayson/Bubbles-for-Owlbear-Rodeo",
    "grade": "A",
    "ways": [
@@ -57526,7 +56588,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "geekwaytothewest/ruleslawyer-backend",
@@ -57731,7 +56793,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "TinyChain-Inc/b-table",
@@ -58176,7 +57238,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "guibranco/gstraccini-bot-service",
@@ -58256,7 +57318,7 @@
      0
     ],
     [
-     "2 from outside came lately",
+     "1 from outside came lately",
      1
     ],
     [
@@ -58290,8 +57352,8 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "answers_soon": true,
-   "checked": "2026-12-28"
+   "answers_soon": false,
+   "checked": "2026-12-29"
   },
   {
    "repo": "MaineDSA/membership_dashboard",
@@ -58528,7 +57590,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "JDiskMark/jdm-java",
@@ -58704,7 +57766,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "seq-code/registry",
@@ -58798,7 +57860,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "mfvanek/spring-boot-open-telemetry-demo",
@@ -58943,7 +58005,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "arjunsavel/department_papers",
@@ -59073,7 +58135,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "viur-framework/viur-shop",
@@ -59353,29 +58415,13 @@
    "what_zh": "分布式.NET应用组件库中的Kafka消息支持",
    "language": "C#",
    "asked_since": "2024-03-31",
-   "doors": [
+   "doors": [],
+   "not_offered": [
     {
-     "comments": 5,
-     "labels": [
-      "good first issue",
-      "help wanted"
-     ],
      "number": 9,
-     "since": "2024-03-31",
-     "title": "Support AWS MSK IAM SASL Signer ",
-     "updated": "2026-01-12T20:44:07Z",
-     "url": "https://github.com/FoundatioFx/Foundatio.Kafka/issues/9",
-     "job": "Let users supply their own OAuth token refresh handler in the options, so that AWS MSK IAM sign-in works",
-     "job_zh": "允许在配置项里传入自定义的 OAuth 令牌刷新处理函数，以支持 AWS MSK 的 IAM 认证",
-     "needs": [
-      "dotnet",
-      "docker"
-     ],
-     "found": "KafkaMessageBus.cs registers the same trace-only LogOAuthBearerTokenRefreshHandler in four builders. The maintainer wants that method retained and delegating to an options callback. Test with a fake signer and the local Kafka setup.",
-     "looked": "2026-12-27"
+     "why": "unread"
     }
    ],
-   "not_offered": [],
    "guide": null,
    "agents_guide": true,
    "worth": 4,
@@ -59421,7 +58467,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "ecosyste-ms/summary",
@@ -59643,7 +58689,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "OpenVoiceOS/ovos-utils",
@@ -59788,7 +58834,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "feldoh/PawnStorages",
@@ -60071,7 +59117,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Nemirtingas/mini_detour",
@@ -60261,7 +59307,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Morphclue/apollusia",
@@ -60456,7 +59502,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "kcl-lang/tree-sitter-kcl",
@@ -60678,7 +59724,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "GuilhermeStracini/apiclient-boilerplate-dotnet",
@@ -60796,7 +59842,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "YunoHost-Apps/diagramsnet_ynh",
@@ -61206,7 +60252,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "bigraph-toolkit-suite/bigraphs.bigraph-framework",
@@ -61286,72 +60332,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
-  },
-  {
-   "repo": "ZeNyfh/Zenvibe",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Discord bot that plays music and other media from various sites in voice channels",
-   "what_zh": "在语音频道播放各网站音乐和媒体的 Discord 机器人",
-   "language": "Java",
-   "asked_since": "2025-02-09",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 202,
-     "why": "decision"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 688 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-27"
+   "checked": "2026-12-29"
   },
   {
    "repo": "CAPTxTreeckle/Treeckle-3.0",
@@ -61395,7 +60376,7 @@
    ],
    "room_points": [
     [
-     "0 waiting for review",
+     "1 waiting for review",
      4
     ],
     [
@@ -61416,7 +60397,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "ewohltman/genetic-sudoku",
@@ -61497,7 +60478,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "VisualPinball/VisualPinball.Engine.PinMAME",
@@ -61642,7 +60623,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "IS3UniCologne/urban-mobility-simulation",
@@ -61856,7 +60837,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "poporonnet/kaniwriter",
@@ -61981,7 +60962,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "refactor-group/refactor-platform-fe",
@@ -62508,7 +61489,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "caret-collective/Tally",
@@ -62642,7 +61623,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "prodaric/prodaric.github.io",
@@ -62708,71 +61689,6 @@
     [
      "says how to contribute",
      1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-27"
-  },
-  {
-   "repo": "DDOSCOM/Universal-Helm-Charts",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Ready-made Helm charts for installing common services on Kubernetes",
-   "what_zh": "在Kubernetes上安装常见服务的Helm图表集",
-   "language": "Go Template",
-   "asked_since": "2026-01-19",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 30,
-     "why": "big"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 344 days ago",
-     1
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
     ]
    ],
    "ai": "none",
@@ -62861,7 +61777,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "scottbucher/Alpha",
@@ -63072,7 +61988,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "skiptools/skip-notify",
@@ -63228,7 +62144,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "fgm/drupal_redis_stats",
@@ -63625,7 +62541,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "yidika-lab/yidika",
@@ -63736,7 +62652,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "TechnologyClassroom/rig.py",
@@ -63837,113 +62753,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
-  },
-  {
-   "repo": "martinfrancois/html-cheat-sheet",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Explains HTML tags and shows editable examples beside what the browser displays",
-   "what_zh": "解释 HTML 标签，并排展示可编辑的示例代码和浏览器显示效果",
-   "language": "TypeScript",
-   "asked_since": "2026-12-20",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "bug",
-      "help wanted"
-     ],
-     "number": 85,
-     "since": "2026-12-23",
-     "title": "Snapshots of tall entries miss the entry's name, links and badge",
-     "updated": "2026-12-27T15:57:35Z",
-     "url": "https://github.com/martinfrancois/html-cheat-sheet/issues/85",
-     "job": "Fix Playwright snapshots of tall entries so the full name, links and badge are visible",
-     "job_zh": "修复长条目的 Playwright 截图，确保名称、链接和徽章完整可见",
-     "needs": [
-      "node",
-      "docker"
-     ],
-     "found": "test/e2e/visual.spec.ts only makes the header static. src/styles/global.css still reserves 5rem below entries. Reset scroll padding and hide #to-top from src/pages/index.astro in the entry test only. Refresh the 12 clipped images using the Playwright 1.66.1 container pinned by package.json. Keep the four complete desktop images unchanged.",
-     "looked": "2026-12-28"
-    },
-    {
-     "comments": 1,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 66,
-     "since": "2026-12-20",
-     "title": "sync-spec stops because three INDEX_CORRECTIONS entries are no longer needed",
-     "updated": "2026-12-27T15:57:34Z",
-     "url": "https://github.com/martinfrancois/html-cheat-sheet/issues/66",
-     "job": "Remove three obsolete index corrections, regenerate spec.json with sync-spec, add customelementregistry and update SPEC.md totals",
-     "job_zh": "删除三条旧修正，运行 sync-spec，补写 customelementregistry 条目并更新总数",
-     "needs": [
-      "node",
-      "docker"
-     ],
-     "found": "The live HTML index now links headingoffset, headingreset and slot correctly. scripts/sync-spec.ts still overrides all three. Keep the guard. The index also lists customelementregistry, absent from src/data/spec.json. test/entries.test.ts requires its YAML entry and test/spec.test.ts checks SPEC.md totals.",
-     "looked": "2026-12-28"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 9,
-     "why": "access"
-    }
-   ],
-   "guide": null,
-   "agents_guide": true,
-   "worth": 4,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 61 days ago",
-     1
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "mchigm/Game-Of-War",
@@ -64036,7 +62846,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "sharjeelfaiq/textbotonline",
@@ -64331,7 +63141,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Peternator7/strum",
@@ -64554,7 +63364,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "image-rs/image-webp",
@@ -64786,28 +63596,6 @@
      "looked": "2026-12-28"
     },
     {
-     "comments": 4,
-     "labels": [
-      "enhancement",
-      "documentation",
-      "help wanted"
-     ],
-     "number": 313,
-     "since": "2021-02-28",
-     "title": "hetcount ignores ALT-only sites (such as 1/2)",
-     "updated": "2021-06-22T20:38:21Z",
-     "url": "https://github.com/vcflib/vcflib/issues/313",
-     "job": "Count each heterozygous site once in vcfhetcount, including ALT-only genotypes such as 1/2, and update the documentation",
-     "job_zh": "让 vcfhetcount 对每个杂合位点计数一次，包括 1/2 等仅含替代等位基因的情况，并更新文档",
-     "needs": [
-      "c",
-      "python",
-      "shell"
-     ],
-     "found": "src/vcfhetcount.cpp skips genotypes where every allele is nonzero and otherwise adds the alternate allele count. Count distinct called alleles to detect heterozygosity, then increment once. The help text and doc/vcfhetcount.md still describe allele counts.",
-     "looked": "2026-12-28"
-    },
-    {
      "comments": 3,
      "labels": [
       "enhancement",
@@ -64851,6 +63639,10 @@
    ],
    "not_offered": [
     {
+     "number": 313,
+     "why": "unread"
+    },
+    {
      "number": 445,
      "why": "stale"
     },
@@ -64885,7 +63677,7 @@
      3
     ],
     [
-     "7 from outside came lately",
+     "8 from outside came lately",
      0
     ],
     [
@@ -64899,7 +63691,7 @@
    ],
    "room_points": [
     [
-     "5 waiting for review",
+     "6 waiting for review",
      2
     ],
     [
@@ -64920,134 +63712,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
-  },
-  {
-   "repo": "fulcrumgenomics/fgbio",
-   "grade": "B",
-   "ways": [
-    "public-good"
-   ],
-   "field": "science",
-   "what": "Tools for analysing genomic data, above all from high-throughput DNA sequencing",
-   "what_zh": "分析基因组数据的工具集，主要针对高通量测序",
-   "language": "Scala",
-   "asked_since": "2017-06-06",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted",
-      "needs sponsorship"
-     ],
-     "number": 244,
-     "since": "2017-06-06",
-     "title": "SamBuilder.addPair should support setting attributes on each end individually.",
-     "updated": "2025-02-21T21:59:26Z",
-     "url": "https://github.com/fulcrumgenomics/fgbio/issues/244",
-     "job": "Let SamBuilder addPair set attributes on each end of the pair individually",
-     "job_zh": "让 SamBuilder 的 addPair 能分别给两端设置属性",
-     "needs": [
-      "scala",
-      "java"
-     ],
-     "found": "SamBuilder.scala gives addPair separate bases, qualities and mapping options for each end, but applies the same attrs map to r1 and r2 before setting mate info. Keep existing attrs callers working and test shared tags alongside per-end overrides.",
-     "looked": "2026-12-28"
-    },
-    {
-     "comments": 3,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 905,
-     "since": "2023-03-25",
-     "title": "GroupReadsByUmi \"identity\" may be unnecessary?",
-     "updated": "2025-02-21T07:24:25Z",
-     "url": "https://github.com/fulcrumgenomics/fgbio/issues/905",
-     "job": "Make the identity strategy of GroupReadsByUmi override the edits option and update the docs",
-     "job_zh": "让 identity 策略自动覆盖编辑距离参数并更新文档",
-     "needs": [
-      "scala",
-      "java"
-     ],
-     "found": "GroupReadsByUmi.scala passes the default edits value of 1 to Identity.newStrategy, which requires zero. PR #1185 retains that check. Identity is selected with --strategy, not a separate --identity flag. The maintainer welcomed ignoring --edits and documenting that behavior.",
-     "looked": "2026-12-28"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 1008,
-     "why": "decision"
-    },
-    {
-     "number": 532,
-     "why": "decision"
-    },
-    {
-     "number": 571,
-     "why": "decision"
-    },
-    {
-     "number": 301,
-     "why": "unclear"
-    },
-    {
-     "number": 600,
-     "why": "big"
-    },
-    {
-     "number": 195,
-     "why": "stale"
-    }
-   ],
-   "guide": "https://github.com/fulcrumgenomics/fgbio/blob/main/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 6,
-   "room": 3,
-   "worth_points": [
-    [
-     "does public good: science",
-     3
-    ],
-    [
-     "3 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 3814 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "12 waiting for review",
-     1
-    ],
-    [
-     "0 of 3 outside changes merged within 30 days",
-     0
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "synthetichealth/synthea",
@@ -65289,7 +63954,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "soedinglab/MMseqs2",
@@ -65768,7 +64433,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Hextremist/mapredo",
@@ -65837,7 +64502,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "GarenKreiz/Geocaching-Journal",
@@ -65897,7 +64562,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "mozilla-iam/auth0-deploy",
@@ -66110,7 +64775,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Bludwarf/cuetube",
@@ -66411,7 +65076,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "mganss/AttachFromClipboard",
@@ -66865,10 +65530,6 @@
      "why": "unclear"
     },
     {
-     "number": 144,
-     "why": "unclear"
-    },
-    {
      "number": 141,
      "why": "unclear"
     },
@@ -66880,14 +65541,14 @@
    "guide": "https://github.com/dsccommunity/DscResource.Test/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 3,
-   "room": 10,
+   "room": 9,
    "worth_points": [
     [
      "public good not established",
      0
     ],
     [
-     "4 from outside came lately",
+     "5 from outside came lately",
      0
     ],
     [
@@ -66901,8 +65562,8 @@
    ],
    "room_points": [
     [
-     "1 waiting for review",
-     4
+     "2 waiting for review",
+     3
     ],
     [
      "5 of 5 outside changes merged within 30 days",
@@ -66922,7 +65583,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "mozilla-releng/scriptworker",
@@ -67210,7 +65871,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "PGMDev/Website",
@@ -67530,7 +66191,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "fredmorcos/tvrank",
@@ -67612,7 +66273,7 @@
      0
     ],
     [
-     "3 from outside came lately",
+     "4 from outside came lately",
      0
     ],
     [
@@ -67626,7 +66287,7 @@
    ],
    "room_points": [
     [
-     "5 waiting for review",
+     "6 waiting for review",
      2
     ],
     [
@@ -67647,7 +66308,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "97Afolabi/devtyping",
@@ -67707,7 +66368,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "openforis/sepal-doc",
@@ -67797,7 +66458,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "projectsveltos/classifier",
@@ -68011,7 +66672,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "metal3-io/ironic-ipa-downloader",
@@ -68250,7 +66911,67 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
+  },
+  {
+   "repo": "skeletonkey/git-file-history-explorer",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Shows how a file changed from one saved version to the next in Git",
+   "what_zh": "逐个版本展示 Git 中文件的变化",
+   "language": "Go",
+   "asked_since": "2023-07-09",
+   "doors": [],
+   "not_offered": [],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 3,
+   "room": 5,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "3 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 1269 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "2 waiting for review",
+     3
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "no automatic checks",
+     0
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "checked": "2026-12-29"
   },
   {
    "repo": "avniproject/avni-models",
@@ -68446,6 +67167,127 @@
    "terms": null,
    "answers_soon": false,
    "checked": "2026-12-27"
+  },
+  {
+   "repo": "madpah/serializable",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Python library that saves and loads class objects as JSON or XML",
+   "what_zh": "把 Python 类对象存为 JSON 或 XML 并读回的库",
+   "language": "Python",
+   "asked_since": "2023-09-28",
+   "doors": [
+    {
+     "comments": 1,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 172,
+     "since": "2025-05-31",
+     "title": "feat: support native collection types",
+     "updated": "2025-06-02T11:50:27Z",
+     "url": "https://github.com/madpah/serializable/issues/172",
+     "job": "Support the built-in list[...] and set[...] type hints when detecting collection properties",
+     "job_zh": "识别集合属性时，支持 Python 自带的 list[...] 和 set[...] 写法",
+     "needs": [
+      "python"
+     ],
+     "found": "The _ARRAY_TYPES map in py_serializable/__init__.py lacks lowercase list and set. The runtime path also reads _name, which native generic aliases may lack. Cover both postponed annotations and evaluated hints.",
+     "looked": "2026-12-27"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 23,
+     "since": "2023-09-28",
+     "title": "style: get rid of unnecessary type conversions",
+     "updated": "2025-02-09T13:39:16Z",
+     "url": "https://github.com/madpah/serializable/issues/23",
+     "job": "Remove needless type conversions, such as calling str on values that are already strings",
+     "job_zh": "去掉多余的类型转换，例如对已经是字符串的值再转一次字符串",
+     "needs": [
+      "python"
+     ],
+     "found": "Both examples still occur in py_serializable/__init__.py around lines 957 and 970. Remove redundant casts in the string and sorted container branches while retaining conversions where the input may actually be a type.",
+     "looked": "2026-12-27"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 21,
+     "since": "2023-09-28",
+     "title": "cannot serialize tuples",
+     "updated": "2023-09-28T13:30:27Z",
+     "url": "https://github.com/madpah/serializable/issues/21",
+     "job": "Support tuples the same way as lists and sets when writing and reading JSON and XML",
+     "job_zh": "读写 JSON 和 XML 时，像列表和集合一样支持元组",
+     "needs": [
+      "python"
+     ],
+     "found": "py_serializable/__init__.py recognizes List, Set and SortedSet but no tuple in _ARRAY_TYPES. Start with homogeneous tuples as the list equivalent. Ensure both JSON and XML readers reconstruct immutable values rather than returning lists.",
+     "looked": "2026-12-27"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 8,
+     "why": "decision"
+    }
+   ],
+   "guide": "https://github.com/madpah/serializable/blob/main/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 3,
+   "room": 7,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "3 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 1293 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "2 waiting for review",
+     3
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "checked": "2026-12-29"
   },
   {
    "repo": "GEWIS/parelpracht",
@@ -68653,7 +67495,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "RIT-Launch-Initiative/FSW",
@@ -68991,7 +67833,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "SCOREC/meshFields",
@@ -69085,7 +67927,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "ClockGU/clock-backend",
@@ -69110,7 +67952,7 @@
      0
     ],
     [
-     "6 from outside came lately",
+     "7 from outside came lately",
      0
     ],
     [
@@ -69124,7 +67966,7 @@
    ],
    "room_points": [
     [
-     "5 waiting for review",
+     "6 waiting for review",
      2
     ],
     [
@@ -69145,7 +67987,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "kubescape/prometheus-exporter",
@@ -69373,7 +68215,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "kubewarden/github-actions",
@@ -69789,7 +68631,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "datatug/datatug-cli",
@@ -69854,7 +68696,72 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
+  },
+  {
+   "repo": "DDOSCOM/Universal-Helm-Charts",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Ready-made Helm charts for installing common services on Kubernetes",
+   "what_zh": "在Kubernetes上安装常见服务的Helm图表集",
+   "language": "Go Template",
+   "asked_since": "2026-01-19",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 30,
+     "why": "big"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 3,
+   "room": 7,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 344 days ago",
+     1
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "checked": "2026-12-29"
   },
   {
    "repo": "RopeWiki/app",
@@ -69995,71 +68902,6 @@
    "checked": "2026-12-27"
   },
   {
-   "repo": "fgm/izidic",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Tiny dependency injection container for Go programs",
-   "what_zh": "Go程序的轻量依赖注入容器",
-   "language": "Go",
-   "asked_since": "2026-04-05",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 13,
-     "why": "stale"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 3,
-   "room": 3,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 268 days ago",
-     1
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "7 waiting for review",
-     2
-    ],
-    [
-     "0 of 6 outside changes merged within 30 days",
-     0
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-28"
-  },
-  {
    "repo": "fgm/pflagheaders",
    "grade": "B",
    "ways": [
@@ -70117,7 +68959,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Guallet/monorepo",
@@ -70322,67 +69164,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
-  },
-  {
-   "repo": "chhsiao1981/use-thunk",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "React library for managing shared state with one file per module",
-   "what_zh": "按文件分模块管理 React 全局状态的库",
-   "language": "TypeScript",
-   "asked_since": "2026-07-07",
-   "doors": [],
-   "not_offered": [],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 3,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 175 days ago",
-     1
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "mother-of-all-self-hosting/ansible-role-jitsi",
@@ -70740,7 +69522,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "pyOpenSci/pyosMeta",
@@ -70837,7 +69619,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "nais/unleash",
@@ -71032,7 +69814,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Yazhou-Li/edgesafe-vision",
@@ -71152,7 +69934,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "AGLDWG/vocpub-profile",
@@ -71330,7 +70112,72 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
+  },
+  {
+   "repo": "martinfrancois/html-cheat-sheet",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Explains HTML tags and shows editable examples beside what the browser displays",
+   "what_zh": "解释 HTML 标签，并排展示可编辑的示例代码和浏览器显示效果",
+   "language": "TypeScript",
+   "asked_since": "2026-10-29",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 9,
+     "why": "access"
+    }
+   ],
+   "guide": null,
+   "agents_guide": true,
+   "worth": 3,
+   "room": 8,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 61 days ago",
+     1
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "0 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "checked": "2026-12-29"
   },
   {
    "repo": "conda-forge/traefik-feedstock",
@@ -71390,7 +70237,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "martinfrancois/android-chrome-tabs-exporter",
@@ -71663,27 +70510,7 @@
    "what_zh": "在 Azure 上搭建含 AD、Exchange 的模拟公司网络供 IT 练习",
    "language": "PowerShell",
    "asked_since": "2026-12-02",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 15,
-     "since": "2026-12-02",
-     "title": "Lint Markdown files in the CI",
-     "updated": "2026-12-02T22:48:43Z",
-     "url": "https://github.com/sredlin/TraineeLab/issues/15",
-     "job": "Add a Markdown style check to the CI with markdownlint-cli2 and fix what it finds",
-     "job_zh": "用 markdownlint-cli2 在持续集成里检查 Markdown 格式，并修掉查出的问题",
-     "needs": [
-      "node"
-     ],
-     "found": "After PR #19, .github/workflows/validate.yml still runs Bicep and two PowerShell jobs. tests/Docs.Tests.ps1 checks links, anchors and language layout. Add a separate job to preserve required names. There are 13 Markdown files outside .claude. Disable MD013 and use siblings_only for MD024 in CHANGELOG.md.",
-     "looked": "2026-12-28"
-    }
-   ],
+   "doors": [],
    "not_offered": [
     {
      "number": 14,
@@ -71700,7 +70527,7 @@
      0
     ],
     [
-     "1 from outside came lately",
+     "2 from outside came lately",
      1
     ],
     [
@@ -71714,7 +70541,7 @@
    ],
    "room_points": [
     [
-     "0 waiting for review",
+     "1 waiting for review",
      4
     ],
     [
@@ -71735,7 +70562,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "Abdk4Moura/tunlion",
@@ -71895,7 +70722,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "jac18281828/gman",
@@ -71951,7 +70778,7 @@
    "guide": "https://github.com/jac18281828/gman/blob/main/CONTRIBUTING.md",
    "agents_guide": true,
    "worth": 3,
-   "room": 7,
+   "room": 8,
    "worth_points": [
     [
      "public good not established",
@@ -71972,8 +70799,8 @@
    ],
    "room_points": [
     [
-     "2 waiting for review",
-     3
+     "1 waiting for review",
+     4
     ],
     [
      "too few outside changes to tell",
@@ -71993,7 +70820,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "iobroker-community-adapters/ioBroker.samsung_tizen",
@@ -72224,7 +71051,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "nattokin/go-backlog",
@@ -72310,6 +71137,95 @@
    "terms": null,
    "answers_soon": false,
    "checked": "2026-12-27"
+  },
+  {
+   "repo": "dsccommunity/DscResource.Base",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Shared building blocks for writing class-based PowerShell DSC resources",
+   "what_zh": "编写PowerShell DSC类资源的通用组件",
+   "language": "PowerShell",
+   "asked_since": "2026-12-28",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 75,
+     "why": "unread"
+    },
+    {
+     "number": 74,
+     "why": "unread"
+    },
+    {
+     "number": 73,
+     "why": "unread"
+    },
+    {
+     "number": 72,
+     "why": "unread"
+    },
+    {
+     "number": 69,
+     "why": "unread"
+    },
+    {
+     "number": 71,
+     "why": "unread"
+    },
+    {
+     "number": 70,
+     "why": "unread"
+    }
+   ],
+   "guide": "https://github.com/dsccommunity/DscResource.Base/blob/main/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 3,
+   "room": 8,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "2 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 1 days ago",
+     1
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "checked": "2026-12-29"
   },
   {
    "repo": "iamkun/dayjs",
@@ -72434,7 +71350,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "tymondesigns/jwt-auth",
@@ -72748,7 +71664,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "UniversityRadioYork/2016-site",
@@ -72818,6 +71734,71 @@
    "terms": null,
    "answers_soon": false,
    "checked": "2026-12-27"
+  },
+  {
+   "repo": "fgm/izidic",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Tiny dependency injection container for Go programs",
+   "what_zh": "Go程序的轻量依赖注入容器",
+   "language": "Go",
+   "asked_since": "2026-04-05",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 13,
+     "why": "stale"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 2,
+   "room": 3,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "3 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 268 days ago",
+     1
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "8 waiting for review",
+     2
+    ],
+    [
+     "0 of 6 outside changes merged within 30 days",
+     0
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "checked": "2026-12-29"
   },
   {
    "repo": "nextflow-io/nf-ga4gh",
@@ -72964,7 +71945,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "OCA/l10n-austria",
@@ -73144,14 +72125,14 @@
    "guide": "https://github.com/yusufaf/quizaroni/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 2,
-   "room": 6,
+   "room": 8,
    "worth_points": [
     [
      "public good not established",
      0
     ],
     [
-     "5 from outside came lately",
+     "7 from outside came lately",
      0
     ],
     [
@@ -73165,8 +72146,8 @@
    ],
    "room_points": [
     [
-     "4 waiting for review",
-     2
+     "1 waiting for review",
+     4
     ],
     [
      "too few outside changes to tell",
@@ -73186,7 +72167,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "devcodex2025/password-generator",
@@ -73364,7 +72345,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "cuesoftinc/upstat",
@@ -73436,7 +72417,7 @@
      3
     ],
     [
-     "8 of 8 outside changes merged within 30 days",
+     "8 of 9 outside changes merged within 30 days",
      4
     ],
     [
@@ -73453,7 +72434,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "osmarsjunior/proton",
@@ -73785,7 +72766,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "pyronear/pyro-envdev",
@@ -73899,7 +72880,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "fabriciolelis/terraform-ecs-rds-template",
@@ -74066,7 +73047,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   },
   {
    "repo": "djeada/FullScreen-Pencil-Draw",
@@ -74080,25 +73061,6 @@
    "language": "C++",
    "asked_since": "2026-12-26",
    "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "help wanted",
-      "good first issue"
-     ],
-     "number": 189,
-     "since": "2026-12-26",
-     "title": "Mention .jpeg and .tif in the MCP save_drawing format hints",
-     "updated": "2026-12-26T12:08:52Z",
-     "url": "https://github.com/djeada/FullScreen-Pencil-Draw/issues/189",
-     "job": "List .jpeg and .tif beside .jpg and .tiff in the save_drawing description and its unsupported-format error",
-     "job_zh": "在 save_drawing 的说明和格式报错里补上 .jpeg 和 .tif 两个别名",
-     "needs": [
-      "c"
-     ],
-     "found": "src/core/document_exporter.cpp already recognizes both aliases. src/mcp/drawing_tools.cpp still gives the shorter extension list. Update both user-facing hints and cover the invalid-extension response in TestMcp without changing export behavior.",
-     "looked": "2026-12-27"
-    },
     {
      "comments": 0,
      "labels": [
@@ -74166,14 +73128,14 @@
    "guide": "https://github.com/djeada/FullScreen-Pencil-Draw/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 2,
-   "room": 8,
+   "room": 7,
    "worth_points": [
     [
      "public good not established",
      0
     ],
     [
-     "5 from outside came lately",
+     "6 from outside came lately",
      0
     ],
     [
@@ -74187,8 +73149,8 @@
    ],
    "room_points": [
     [
-     "1 waiting for review",
-     4
+     "2 waiting for review",
+     3
     ],
     [
      "too few outside changes to tell",
@@ -74208,7 +73170,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "checked": "2026-12-28"
+   "checked": "2026-12-29"
   }
  ]
 }
