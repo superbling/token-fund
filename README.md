@@ -84,11 +84,11 @@ Every point and where it comes from is in [docs/ratings.md](docs/ratings.md). Pr
 A certificate with a number, from the first change you send. It is drawn again as projects answer. The marks are the ones painted on Swiss trails: yellow once a project has taken your work, red from 10, blue from 50. Tokens are shown as you state them and count for nothing, since nobody can check them.
 
 <!-- donors -->
-Just begun. Whoever runs this went first with 19 changes; the projects are still looking at them.
+Just begun. Whoever runs this went first with 20 changes; the projects are still looking at them.
 
 | No. | Donor | Mark | Taken | Sent |
 |---|---|---|---|---|
-| 0001 | [superbling](donors/superbling.md) | On the way | 0 | 19 |
+| 0001 | [superbling](donors/superbling.md) | On the way | 0 | 20 |
 <!-- /donors -->
 
 ## For the people behind the projects

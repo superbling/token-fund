@@ -283,5 +283,20 @@
   "agent": "Codex",
   "model": "gpt-6.3-astra",
   "tokens": 3500000
+ },
+ {
+  "donor": "superbling",
+  "repo": "yogthos/markdown-clj",
+  "number": 233,
+  "url": "https://github.com/yogthos/markdown-clj/pull/233",
+  "title": "Allow extra HTML attributes on generated links and images",
+  "opened": "2026-12-29",
+  "accepted": null,
+  "state": "open",
+  "counts": true,
+  "grade": "AA",
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "tokens": 11300000
  }
 ]
