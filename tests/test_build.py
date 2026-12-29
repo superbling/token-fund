@@ -103,5 +103,34 @@ class Pages(unittest.TestCase):
         self.assertTrue(build.donor_table({build.config()["repo"].split("/")[0]: entry}, "zh").startswith("刚开张：办这件事的人自己先捐了 5 份，对方还在看。"))
 
 
+class DonorPage(unittest.TestCase):
+    """What whoever checks a certificate finds."""
+    ABOUT = {"donors": {"ann": {"en": "Ann", "zh": "安"}},
+             "projects": {"a/b": {"country": "🇮🇹 Italy", "field": "Health"}, "c/d": {"organization": "🇺🇳 United Nations", "field": "Health"}, "e/f": {"country": "🇯🇵 Japan", "field": "Games"}}}
+
+    def page(self, *rows, about=ABOUT):
+        def row(repo, number, state="open"):
+            return {"repo": repo, "url": f"https://github.com/{repo}/pull/{number}", "title": "Mend [it]", "opened": "2026-12-28", "accepted": "2026-12-29" if state == "merged" else None, "state": state}
+        return build.donor_page("ann", {"number": 7}, [row(*each) for each in rows], about, "2026-12-30").splitlines()
+
+    def test_who_and_how_much_come_first(self):
+        page = self.page(("a/b", 1, "merged"), ("a/b", 2), ("c/d", 3), ("e/f", 4), ("g/h", 5))
+        self.assertEqual(page[0], "# Ann (@ann) contributed to 4 open-source projects")
+        self.assertEqual(page[2], "**2 countries · 2 fields · 1 merged · 4 in review** · as of 30 Dec 2026")
+        self.assertIn("安（@ann）参与建设了 4 个开源项目，2 个国家，2 个行业。对方收下了 1 件，还有 4 件在等对方看。", "\n".join(page))
+
+    def test_every_change_can_be_opened_and_the_merged_ones_come_first(self):
+        lines = [line for line in self.page(("g/h", 1), ("c/d", 2, "closed"), ("a/b", 3, "merged")) if "/pull/" in line]
+        self.assertEqual(lines, [
+            "| 🇮🇹 Italy<br>Health | [a/b](https://github.com/a/b)<br>[Mend \\[it\\]](https://github.com/a/b/pull/3) | **Merged**<br>29 Dec 2026 |",
+            "| country not stated | [g/h](https://github.com/g/h)<br>[Mend \\[it\\]](https://github.com/g/h/pull/1) | In review |",
+            "| 🇺🇳 United Nations<br>Health | [c/d](https://github.com/c/d)<br>[Mend \\[it\\]](https://github.com/c/d/pull/2) | Closed, not merged |"])
+
+    def test_of_somebody_nobody_has_told_us_about(self):
+        page = self.page(("a/b", 1), about={"donors": {}, "projects": {}})
+        self.assertEqual((page[0], page[2]), ("# @ann contributed to 1 open-source project", "**0 merged · 1 in review** · as of 30 Dec 2026"))
+        self.assertIn("@ann 参与建设了 1 个开源项目。对方收下了 0 件，还有 1 件在等对方看。", "\n".join(page))
+
+
 if __name__ == "__main__":
     unittest.main()

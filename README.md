@@ -1,4 +1,4 @@
-<p align="center"><b><a href="README.zh-CN.md">看中文请点这里：简体中文说明</a></b></p>
+<p align="center"><b><a href="README.zh-CN.md">看中文请点这里：简体中文说明</a></b><br>Checking a certificate? <a href="donors/superbling.md"><b>No. 0001, Liangzi @superbling</b></a></p>
 
 <p align="center"><a href="#give-what-you-have-left"><img src="assets/sign-en.svg" width="640" alt="A yellow hiking sign. Three boards point to projects that need help and say how long they have been waiting."></a></p>
 
@@ -38,6 +38,7 @@ The latest changes a project took in. Each link opens the change itself, with ev
 
 <!-- taken -->
 - [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj/pull/233)<br>Turns Markdown text into web pages in Clojure programs<br>→ Add an option that sets extra HTML attributes per kind of element, such as rel=nofollow on every link<br>asked in Apr 2024 · taken in Dec 2026
+- [ra3xdh/qucs\_s-help](https://github.com/ra3xdh/qucs_s-help/pull/51)<br>User documentation for a circuit simulator, built as web pages, PDF and EPUB<br>→ Add the license text, a license footer and a note on how the docs are made to the LaTeX and EPUB output<br>asked in Feb 2025 · taken in Dec 2026
 - [marcofranssen/setup-kubectl](https://github.com/marcofranssen/setup-kubectl/pull/375)<br>GitHub step that installs kubectl and its plugins<br>→ Cache installed krew plugins between runs, preferably with the \@actions/tool-cache library<br>asked in Oct 2022 · taken in Dec 2026
 <!-- /taken -->
 
@@ -95,11 +96,11 @@ Every point and where it comes from is in [docs/ratings.md](docs/ratings.md). Pr
 A certificate with a number, from the first change you send. It is drawn again as projects answer. The marks are the ones painted on Swiss trails: yellow once a project has taken your work, red from 10, blue from 50. Tokens are shown as you state them and count for nothing, since nobody can check them.
 
 <!-- donors -->
-Donors so far: 1. Changes taken: 2 of 20.
+Donors so far: 1. Changes taken: 3 of 21.
 
 | No. | Donor | Mark | Taken | Sent |
 |---|---|---|---|---|
-| 0001 | [superbling](donors/superbling.md) | Yellow mark | 2 | 20 |
+| 0001 | [superbling](donors/superbling.md) | Yellow mark | 3 | 21 |
 <!-- /donors -->
 
 ## For the people behind the projects

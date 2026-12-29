@@ -1,0 +1,28 @@
+{
+ "donors": {
+  "superbling": {"en": "Liangzi", "zh": "亮子"}
+ },
+ "projects": {
+  "APDevTeam/Movecraft-Warfare": {"field": "Games"},
+  "bigraph-toolkit-suite/bigraphs.bigraph-framework": {"country": "🇩🇪 Germany", "field": "Science"},
+  "CERT-Polska/karton-dashboard": {"country": "🇵🇱 Poland", "field": "Cybersecurity"},
+  "coliff/popover-css-inspector": {"country": "🇯🇵 Japan", "field": "Web development"},
+  "dennybiasiolli/gestione-donatori": {"country": "🇮🇹 Italy", "field": "Health"},
+  "dsccommunity/DscResource.Test": {"country": "🇸🇪 Sweden", "field": "Developer tools"},
+  "es-ude/elasticAI.runtime": {"country": "🇩🇪 Germany", "field": "Electronics"},
+  "HackRVA/memberdashboard": {"country": "🇺🇸 United States", "field": "Community"},
+  "irdyansages/For_Power": {"country": "🇨🇿 Czechia", "field": "Games"},
+  "leo-aa88/PetitePass": {"country": "🇧🇷 Brazil", "field": "Cybersecurity"},
+  "LinuxSuRen/hd-home": {"country": "🇨🇳 China", "field": "Developer tools"},
+  "marcofranssen/setup-kubectl": {"country": "🇳🇱 The Netherlands", "field": "Cloud"},
+  "marvelefe/machinelearning101": {"field": "Education"},
+  "mmastrac/linktime": {"field": "Developer tools"},
+  "mulkieran/justbases": {"field": "Science"},
+  "openforis/sepal-doc": {"organization": "🇺🇳 United Nations (FAO)", "field": "Environment"},
+  "pyOpenSci/pyosMeta": {"country": "🇺🇸 United States", "field": "Science"},
+  "ra3xdh/qucs_s-help": {"field": "Electronics"},
+  "SCOREC/meshFields": {"country": "🇺🇸 United States", "field": "Science"},
+  "srebughini/JASALI": {"country": "🇮🇹 Italy", "field": "Chemical engineering"},
+  "yogthos/markdown-clj": {"country": "🇨🇦 Canada", "field": "Web development"}
+ }
+}

@@ -32,7 +32,6 @@ WORDS = {
         "donors": "| No. | Donor | Mark | Taken | Sent |", "sum": "Donors so far: {donors}. Changes taken: {accepted} of {sent}.", "begun": "Just begun. Donors so far: {donors}. Changes sent: {sent}; the projects are still looking at them.",
         "ours": "Just begun. Whoever runs this went first with {sent} changes; the projects are still looking at them.",
         "taken": "taken in {on}", "untaken": "None yet.",
-        "receipts": "| Sent | Project | Change | Grade then | Taken |", "waiting": "not yet",
     },
     "zh": {
         "raised-hand": "挂求助牌的小项目", "public-good": "公益项目", "load-bearing": "一个人撑着的底层库",
@@ -47,7 +46,6 @@ WORDS = {
         "donors": "| 编号 | 捐的人 | 标记 | 被收下 | 共交出 |", "sum": "{donors} 个人捐过，交出 {sent} 份，被收下 {accepted} 份。", "begun": "刚开张：{donors} 个人捐过，交出 {sent} 份，对方还在看。",
         "ours": "刚开张：办这件事的人自己先捐了 {sent} 份，对方还在看。",
         "taken": "{on}收下", "untaken": "还没有。",
-        "receipts": "| 交出日期 | 项目 | 内容 | 当时等级 | 收下日期 |", "waiting": "还没有",
     },
 }
 
@@ -169,7 +167,36 @@ def taken(rows, read, about, lang, count=3):
     return "\n".join(lines) or words["untaken"]
 
 
-def donor_pages(book, rows):
+def many(count, one, more):
+    return f"{count} {one if count == 1 else more}"
+
+
+def donor_page(login, entry, rows, about, today):
+    """What whoever checks a certificate wants to know: who it is, what became of the changes, and every one of them to open."""
+    date = lambda iso: f"{int(iso[8:])} {month(iso, 'en')}"
+    name, told = about["donors"].get(login), [about["projects"].get(row["repo"], {}) for row in rows]
+    countries, fields = (len({place[part] for place in told if place.get(part)}) for part in ("country", "field"))
+    projects, merged, waiting = len({row["repo"] for row in rows}), sum(bool(row["accepted"]) for row in rows), sum(row["state"] == "open" for row in rows)
+    numbers = [many(countries, "country", "countries"), many(fields, "field", "fields")] if countries else []
+    lines = []
+    for row in sorted(rows, key=lambda row: (not row["accepted"], row["state"] != "open")):
+        place = about["projects"].get(row["repo"], {})
+        where = [place.get("country") or place.get("organization") or "country not stated", *filter(None, [place.get("field")])]
+        became = f"**Merged**<br>{date(row['accepted'])}" if row["accepted"] else "In review" if row["state"] == "open" else "Closed, not merged"
+        lines.append(f"| {'<br>'.join(where)} | [{cell(row['repo'])}](https://github.com/{row['repo']})<br>[{cell(row['title'])}]({row['url']}) | {became} |")
+    return "\n".join([
+        f"# {name['en'] + f' (@{login})' if name else '@' + login} contributed to {many(projects, 'open-source project', 'open-source projects')}", "",
+        f"**{' · '.join([*numbers, f'{merged} merged', f'{waiting} in review'])}** · as of {date(today)}", "",
+        "| Where | Project and change | Status |", "|---|---|---|", *lines, "",
+        "The second link of a line opens the change in the project's own repository, with everything that was said about it. "
+        "The country is the one the project or whoever keeps it states.", "",
+        f"{name['zh'] + f'（@{login}）' if name else f'@{login} '}参与建设了 {projects} 个开源项目{f'，{countries} 个国家，{fields} 个行业' if countries else ''}。"
+        f"对方收下了 {merged} 件，还有 {waiting} 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。", "",
+        f"![Certificate No. {entry['number']:04d}](../certificates/{login}.svg)"]) + "\n"
+
+
+def donor_pages(book, rows, today):
+    about = json.loads((DATA / "about.json").read_text(encoding="utf-8"))
     for folder in ("donors", "certificates"):
         shutil.rmtree(ROOT / folder, ignore_errors=True)
         (ROOT / folder).mkdir()
@@ -179,12 +206,7 @@ def donor_pages(book, rows):
     for login, entry in book.items():
         mine = [r for r in rows if r["donor"] == login and r["counts"]]
         (ROOT / "certificates" / f"{login}.svg").write_text(certificate(login, entry, mine), encoding="utf-8")
-        words = WORDS["en"]
-        lines = [f"| {r['opened']} | [{cell(r['repo'])}](https://github.com/{r['repo']}) | [{cell(r['title'])}]({r['url']}) | {r['grade']} | {r['accepted'] or words['waiting']} |"
-                 for r in mine[::-1]]
-        (ROOT / "donors" / f"{login}.md").write_text(
-            f"# @{login}\n\n![Certificate No. {entry['number']:04d}](../certificates/{login}.svg)\n\n"
-            + "\n".join([words["receipts"], "|---|---|---|---|---|"] + lines) + "\n", encoding="utf-8")
+        (ROOT / "donors" / f"{login}.md").write_text(donor_page(login, entry, mine[::-1], about, today), encoding="utf-8")
 
 
 def donor_table(book, lang, limit=10):
@@ -226,7 +248,7 @@ def build():
     badges(listed)
     rows = json.loads((DATA / "receipts.json").read_text(encoding="utf-8")) if (DATA / "receipts.json").exists() else []
     book = json.loads((DATA / "donors.json").read_text(encoding="utf-8")) if (DATA / "donors.json").exists() else {}
-    donor_pages(book, rows)
+    donor_pages(book, rows, datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date().isoformat())  # the day it is where the fund is run
     (ROOT / "assets" / "certificate-example.svg").write_text(example("2026-12-28"), encoding="utf-8")
     for lang in ("en", "zh"):
         words = WORDS[lang]

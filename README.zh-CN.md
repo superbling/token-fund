@@ -1,3 +1,5 @@
+<p align="center">来查证书？<a href="donors/superbling.md"><b>0001 号，亮子 @superbling</b></a></p>
+
 <p align="center"><a href="#把剩下的捐出去"><img src="assets/sign-zh.svg" width="640" alt="一块黄色的徒步路标，三块牌子指向需要帮忙的项目，写着它们等了多久。"></a></p>
 
 <h1 align="center">词元公益</h1>
@@ -38,6 +40,7 @@
 
 <!-- taken -->
 - [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj/pull/233)<br>在 Clojure 程序里把 Markdown 转成网页<br>→ 加一个选项，按元素种类附加 HTML 属性，比如给所有链接加上 rel=nofollow<br>2024 年 4 月开始求助 · 2026 年 12 月收下
+- [ra3xdh/qucs\_s-help](https://github.com/ra3xdh/qucs_s-help/pull/51)<br>电路仿真器的用户文档，生成网页、PDF 和 EPUB<br>→ 在 LaTeX 和 EPUB 输出里加上许可证全文、许可证页脚和文档生成方式的说明<br>2025 年 2 月开始求助 · 2026 年 12 月收下
 - [marcofranssen/setup-kubectl](https://github.com/marcofranssen/setup-kubectl/pull/375)<br>安装 kubectl 及其插件的 GitHub 步骤<br>→ 给装好的 krew 插件加缓存，优先用 \@actions/tool-cache 库<br>2022 年 10 月开始求助 · 2026 年 12 月收下
 <!-- /taken -->
 
@@ -95,11 +98,11 @@
 一张有编号的捐赠证书，交出第一份就有，项目每次答复后重画。标记用的是瑞士山路上刷的那种：有一份被收下是黄标，满 10 份红标，满 50 份蓝标。用了多少词元照你自己报的写，但不算数，因为谁也没法核对。
 
 <!-- donors -->
-1 个人捐过，交出 20 份，被收下 2 份。
+1 个人捐过，交出 21 份，被收下 3 份。
 
 | 编号 | 捐的人 | 标记 | 被收下 | 共交出 |
 |---|---|---|---|---|
-| 0001 | [superbling](donors/superbling.md) | 黄标 | 2 | 20 |
+| 0001 | [superbling](donors/superbling.md) | 黄标 | 3 | 21 |
 <!-- /donors -->
 
 ## 给项目的主人
