@@ -221,10 +221,10 @@ class Brakes(unittest.TestCase):
 
 
 class Drawing(unittest.TestCase):
-    def find(self, *entries, jobs=None, answering=False):
+    def find(self, *entries, jobs=None, answering=False, can=()):
         with mock.patch.object(give, "todays_list", lambda: json.dumps({"projects": [{**entry, "doors": entry.get("doors", [DOOR])} for entry in entries]})), \
                 mock.patch.object(give, "machine", lambda: {"python", "docker"}), mock.patch.object(give, "still_open", lambda entry, me: {"doors": entry["doors"]}):
-            return give.find({"jobs": jobs or {}, "answering": answering}, "dona")
+            return give.find({"jobs": jobs or {}, "answering": answering, "can": list(can)}, "dona")
 
     def test_projects_with_rules_on_AI_are_left_to_people(self):
         self.assertEqual(self.find({**ENTRY, "ai": "rules"}), (None, None))
@@ -241,6 +241,12 @@ class Drawing(unittest.TestCase):
 
     def test_what_cannot_be_built_in_the_fence_is_not_drawn(self):
         self.assertEqual(self.find({**ENTRY, "doors": [{**DOOR, "needs": ["python", "docker"]}]}), (None, None))
+        self.assertEqual(self.find({**ENTRY, "doors": [{**DOOR, "needs": ["python", "docker"]}]}, can=["docker"]), (None, None))
+
+    def test_a_tool_that_can_be_fetched_into_the_folder_counts_as_there(self):
+        lisp = {**ENTRY, "doors": [{**DOOR, "needs": ["python", "clojure"]}]}
+        self.assertEqual(self.find(lisp), (None, None))
+        self.assertEqual(self.find(lisp, can=["clojure"])[1]["number"], 7)
 
     def test_one_job_at_a_time_for_a_project_and_none_twice(self):
         for state in ("yes", "sent"):

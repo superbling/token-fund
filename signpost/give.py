@@ -34,7 +34,7 @@ from . import ROOT, config
 from .agents import AgentError, agent, end_together
 from .github import GitHubError, rest
 from .pick import choose, draw, needed_mark, show, still_open, todays_list
-from .triage import machine
+from .triage import NEEDS, machine
 
 # Some build tools cannot bear a long path or one with other than plain letters; TOKEN_FUND_GIFT puts the work elsewhere.
 GIFT = pathlib.Path(os.environ.get("TOKEN_FUND_GIFT") or ROOT / "gift").resolve()
@@ -160,7 +160,7 @@ def brake(book, now=None):
 
 def find(book, me, model=None):
     """Draw a job that is free, from a project where nothing of this gift is under way."""
-    tools = machine() - {"docker", "android"}  # neither can be reached from inside the fence
+    tools = (machine() | set(book.get("can", []))) - {"docker", "android"}  # neither can be reached from inside the fence
     # Where a project has rules about AI, they ask for more of a person than a yes to a summary.
     free = [entry for entry in json.loads(todays_list())["projects"] if entry["ai"] == "none"]
     listed = choose(free, tools, way=book.get("way"), field=book.get("field"), model=model, mark=needed_mark(free, me))
@@ -500,6 +500,7 @@ def main(argv=None):
     start.add_argument("--way", choices=("raised-hand", "public-good", "load-bearing"))
     start.add_argument("--field")
     start.add_argument("--answering", action="store_true", help="first the projects that take changes from outside soon, so that you hear of the first ones")
+    start.add_argument("--can", default="", help="tools this computer lacks but the agent may fetch into the folder of the job, as in clojure,php")
     start.add_argument("--waiting", type=int, default=5, help="how many finished jobs may wait for your yes")
     start.add_argument("--per-day", type=int, default=5, help="how many may be sent in a day")
     start.add_argument("--language", default="简体中文" if (locale.getlocale()[0] or "").startswith("zh") else "English", help="what the notes for you are written in")
@@ -514,6 +515,9 @@ def main(argv=None):
         raise SystemExit("A round needs macOS or Linux; on Windows run it in WSL. One job at a time works on any computer: see start.md.")
     say = lambda words: print(f"{datetime.datetime.now():%H:%M} {words}" if wishes.step == "go" else words, flush=True)
     if wishes.step == "go":
+        can = sorted({tool.strip() for tool in wishes.can.split(",") if tool.strip()})
+        if set(can) - set(NEEDS):
+            raise SystemExit(f"--can knows {', '.join(NEEDS)}")
         end_together()
         try:
             makers = agent(wishes.agent), agent(wishes.checker)
@@ -527,7 +531,7 @@ def main(argv=None):
             elif wishes.amount:
                 book["give"] = amount(wishes.amount)
             book["plan"] = {}  # it may be another account now; the first job tells
-            book.update({"daily": wishes.daily, "way": wishes.way, "field": wishes.field, "answering": wishes.answering, "waiting": wishes.waiting, "per_day": wishes.per_day, "language": wishes.language})
+            book.update({"daily": wishes.daily, "way": wishes.way, "field": wishes.field, "answering": wishes.answering, "can": can, "waiting": wishes.waiting, "per_day": wishes.per_day, "language": wishes.language})
         tell = lambda words: wishes.tell and subprocess.run([*shlex.split(wishes.tell), words])
         patiently(lambda: go(makers, wishes.wait, say, tell), wishes.wait, say, tell)
         return
