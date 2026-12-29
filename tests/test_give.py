@@ -247,6 +247,12 @@ class Drawing(unittest.TestCase):
         seldom, often = {**ENTRY, "answers_soon": True, "takes": 0.5}, {**ENTRY, "repo": "bob/often", "answers_soon": True, "takes": 0.9, "doors": [{**DOOR, "url": "y"}]}
         self.assertEqual({self.find(seldom, often, answering=True)[0]["repo"] for _ in range(20)}, {"bob/often"})
 
+    def test_who_has_taken_one_from_this_giver_goes_before_all(self):
+        soon, friend = {**ENTRY, "answers_soon": True, "takes": 0.9}, {**ENTRY, "repo": "bob/friend", "grade": "B", "doors": [{**DOOR, "url": "y"}]}
+        for state, first in (("taken", "bob/friend"), ("declined", "ann/counter")):
+            jobs = {"b": {"url": "z", "repo": "Bob/Friend", "state": state}}
+            self.assertEqual({self.find(soon, friend, jobs=jobs, answering=True)[0]["repo"] for _ in range(20)}, {first})
+
     def test_what_cannot_be_built_in_the_fence_is_not_drawn(self):
         self.assertEqual(self.find({**ENTRY, "doors": [{**DOOR, "needs": ["python", "docker"]}]}), (None, None))
         self.assertEqual(self.find({**ENTRY, "doors": [{**DOOR, "needs": ["python", "docker"]}]}, can=["docker"]), (None, None))

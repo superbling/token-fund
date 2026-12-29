@@ -167,8 +167,9 @@ def find(book, me, model=None):
     seen = {job["url"] for job in book["jobs"].values()}
     under_way = {job["repo"].lower() for job in in_state(book, *BUSY, WITH_OWNER, YES, OUT).values()}
     drawn = draw(listed, random.SystemRandom())
-    # In two bands rather than by the odds themselves: givers who all drew the likeliest project first would do the same job.
-    likely = lambda entry: (not entry.get("answers_soon"), entry.get("takes", 0) < 0.75)
+    friends = {job["repo"].lower() for job in in_state(book, "taken").values()}
+    # In bands rather than by the odds themselves: givers who all drew the likeliest project first would do the same job.
+    likely = lambda entry: (entry["repo"].lower() not in friends, not entry.get("answers_soon"), entry.get("takes", 0) < 0.75)
     for entry in sorted(drawn, key=likely) if book.get("answering") else drawn:
         doors = [door for door in entry["doors"] if door["url"] not in seen]
         if not doors or entry["repo"].lower() in under_way:
@@ -546,7 +547,7 @@ def main(argv=None):
     start.add_argument("--checker", default="codex:gpt-6.2-astra:medium", help="who looks for faults; another model sees other things")
     start.add_argument("--way", choices=("raised-hand", "public-good", "load-bearing"))
     start.add_argument("--field")
-    start.add_argument("--answering", action="store_true", help="first the projects that take changes from outside soon, so that you hear of the first ones")
+    start.add_argument("--answering", action="store_true", help="first the projects that took a change of yours, then those that soon take changes from outside, so that you hear of the first ones")
     start.add_argument("--can", default="", help="tools this computer lacks but the agent may fetch into the folder of the job, as in clojure,php")
     start.add_argument("--waiting", type=int, default=5, help="how many finished jobs may wait for your yes")
     start.add_argument("--per-day", type=int, default=5, help="how many may be sent in a day")
