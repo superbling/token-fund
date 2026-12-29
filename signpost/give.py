@@ -32,7 +32,7 @@ import time
 
 from . import ROOT, config
 from .agents import AgentError, agent, end_together
-from .github import GitHubError, rest
+from .github import GitHubError, graphql, rest
 from .pick import choose, draw, needed_mark, show, still_open, todays_list
 from .triage import NEEDS, machine
 
@@ -471,21 +471,44 @@ def drop(keys, say):
         say(f"dropped {key}")
 
 
+def stirred(out, size=40):
+    """When each sent change was last touched, for those that were since the last look; None where the project is gone. All are asked
+    after at once: with many of them out, a look at every single one takes minutes."""
+    found, keys = {}, list(out)
+    for start in range(0, len(keys), size):
+        part, fields = keys[start:start + size], ["viewer{login}"]  # so that an answer without a single project is still an answer
+        for place, key in enumerate(part):
+            owner, name, _, number = out[key]["pr"].split("/")[3:7]
+            fields.append(f"p{place}:repository(owner:{json.dumps(owner)},name:{json.dumps(name)}){{pullRequest(number:{number}){{updatedAt state}}}}")
+        answer = graphql("query{" + " ".join(fields) + "}")
+        for place, key in enumerate(part):
+            pull = (answer.get(f"p{place}") or {}).get("pullRequest")
+            if not pull or pull["state"] != "OPEN" or pull["updatedAt"] != out[key].get("stir"):
+                found[key] = pull and pull["updatedAt"]
+    return found
+
+
 def answers(say):
     """What became of what was sent, and what people wrote since the last look."""
     with books() as book:
         out = in_state(book, OUT)
     news = []
-    for key, job in out.items():
+    for key, stir in stirred(out).items():
+        job = out[key]
+        if not stir:
+            note(key, state="dropped", why="gone", ended=today())
+            news.append((key, "dropped", []))
+            say(f"{key}: the project is gone, or no longer open to see {job['pr']}")
+            continue
         repo, number = "/".join(job["pr"].split("/")[3:5]), job["pr"].rsplit("/", 1)[1]
         pull = rest(f"repos/{repo}/pulls/{number}")
         said = [entry for path in (f"issues/{number}/comments", f"pulls/{number}/comments", f"pulls/{number}/reviews") for entry in rest(f"repos/{repo}/{path}", per_page=100)]
         fresh = [entry for entry in said if (entry.get("created_at") or entry.get("submitted_at") or "") > job["heard"] and entry["user"]["type"] == "User"
                  and entry["user"]["login"] != pull["user"]["login"] and (entry.get("body") or entry.get("state") not in (None, "COMMENTED"))]
         state = "taken" if pull["merged_at"] else "declined" if pull["state"] == "closed" else OUT
+        when = max((entry.get("created_at") or entry.get("submitted_at") for entry in fresh), default=job["heard"])
+        note(key, state=state, heard=when, stir=stir, **({"ended": today()} if state != OUT else {}))
         if fresh or state != OUT:
-            when = max((entry.get("created_at") or entry.get("submitted_at") for entry in fresh), default=job["heard"])
-            note(key, state=state, heard=when, **({"ended": today()} if state != OUT else {}))
             news.append((key, state, fresh))
             say(f"{key}: {state} {job['pr']}")
             for entry in fresh:

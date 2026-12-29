@@ -398,6 +398,62 @@ class Plan(unittest.TestCase):
         self.assertEqual(self.plan(primary=week), {"week": {"used": 43.0, "until": 9}})
 
 
+class Hearing(Gift):
+    """What the projects say to what was sent."""
+
+    def setUp(self):
+        super().setUp()
+        self.now = {}  # what GitHub shows: number -> (updated, state, merged, comments)
+        with give.books() as book:
+            for number in (1, 2, 3):
+                book["jobs"][f"ann-{number}"] = {"state": "sent", "repo": f"ann/{number}", "pr": f"https://github.com/ann/{number}/pull/{number}", "heard": "2026-12-28T00:00:00Z", "tokens": 0}
+                self.now[number] = ("2026-12-28T00:00:00Z", "OPEN", None, [])
+        self.asked = []
+
+    def answers(self):
+        self.asked = []
+
+        def graphql(query):
+            return {f"p{place}": {"pullRequest": {"updatedAt": self.now[number][0], "state": self.now[number][1]}} if number in self.now else None
+                    for place, number in enumerate(n for n in (1, 2, 3) if f"number:{n})" in query)}
+
+        def rest(path, **_):
+            self.asked.append(path)
+            number = int(path.split("/")[4])
+            _, state, merged, comments = self.now[number]
+            return {"user": {"login": "dona"}, "merged_at": merged, "state": state.lower().replace("merged", "closed")} if path.count("/") == 4 else comments if "issues" in path else []
+        with mock.patch.object(give, "graphql", graphql), mock.patch.object(give, "rest", rest):
+            return give.answers(self.said.append)
+
+    def test_only_what_moved_is_looked_at(self):
+        self.answers()  # the first look at each
+        self.assertEqual((self.answers(), self.asked), ([], []))
+        self.now[2] = ("2026-12-29T01:00:00Z", "OPEN", None, [{"created_at": "2026-12-29T01:00:00Z", "user": {"login": "ann", "type": "User"}, "body": "Nice, one question"}])
+        news = self.answers()
+        self.assertEqual([(key, state, [entry["body"] for entry in fresh]) for key, state, fresh in news], [("ann-2", "sent", ["Nice, one question"])])
+        self.assertTrue(all("ann/2" in path for path in self.asked))
+        self.assertEqual((self.answers(), self.asked), ([], []))
+
+    def test_taken_and_declined(self):
+        self.now[1], self.now[3] = ("2026-12-29T01:00:00Z", "MERGED", "2026-12-29T01:00:00Z", []), ("2026-12-29T02:00:00Z", "CLOSED", None, [])
+        self.assertEqual({key: state for key, state, _ in self.answers()}, {"ann-1": "taken", "ann-3": "declined"})
+        self.assertEqual(self.job("ann-1")["state"], "taken")
+
+    def test_a_project_that_is_gone_does_not_keep_the_others_from_being_heard(self):
+        del self.now[1]
+        self.now[2] = ("2026-12-29T01:00:00Z", "MERGED", "2026-12-29T01:00:00Z", [])
+        self.assertEqual({key: state for key, state, _ in self.answers()}, {"ann-1": "dropped", "ann-2": "taken"})
+        self.assertEqual(self.job("ann-1")["why"], "gone")
+
+    def test_a_look_that_failed_is_taken_again(self):
+        self.now[2] = ("2026-12-29T01:00:00Z", "MERGED", "2026-12-29T01:00:00Z", [])
+        with mock.patch.object(give, "graphql", lambda query: {f"p{place}": {"pullRequest": {"updatedAt": self.now[n][0], "state": self.now[n][1]}} for place, n in enumerate((1, 2, 3))}), \
+                mock.patch.object(give, "rest", mock.Mock(side_effect=give.GitHubError("no network"))):
+            with self.assertRaises(give.GitHubError):
+                give.answers(self.said.append)
+        self.assertEqual([key for key, _, _ in self.answers()], ["ann-2"])
+
+
 class Patience(unittest.TestCase):
     """Nobody is at the computer: what may pass by itself is waited for."""
 
