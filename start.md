@@ -95,7 +95,7 @@ Look at the result yourself before you show it: the page as it is rendered, the 
 2. what its people asked for, and since when
 3. what you changed, so that they could tell a friend, and what that is good for
 4. in a paragraph of its own: what you could not try or are not sure of. Do not advise a yes to something you have not seen work: say what it would take to try it, and offer that first
-5. what a yes means: it goes to the project under their name, with a note that an AI made it; everybody can see it, and a trace may stay even if it is taken back; the project decides, in days or weeks; if somebody there asks something back, you help them answer; and with the first one they get a numbered certificate, whether it is taken or not. If they have no sign-in yet: it takes a free GitHub account, no bank card, a nickname will do
+5. what a yes means: it goes to the project under their name, with a note that an AI made it; everybody can see it, and a trace may stay even if it is taken back; the project decides, in days or weeks; if somebody there asks something back, you help them answer; and with the first one they get a certificate, whether it is taken or not. If they have no sign-in yet: it takes a free GitHub account, no bank card, a nickname will do
 
 Something like this:
 
