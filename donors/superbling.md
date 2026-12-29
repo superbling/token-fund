@@ -4,7 +4,7 @@
 
 | Sent | Project | Change | Grade then | Taken |
 |---|---|---|---|---|
-| 2026-12-29 | [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj) | [Allow extra HTML attributes on generated links and images](https://github.com/yogthos/markdown-clj/pull/233) | AA | not yet |
+| 2026-12-29 | [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj) | [Allow extra HTML attributes on generated links and images](https://github.com/yogthos/markdown-clj/pull/233) | AA | 2026-12-29 |
 | 2026-12-29 | [srebughini/JASALI](https://github.com/srebughini/JASALI) | [Align TypeScript declarations with the JavaScript API](https://github.com/srebughini/JASALI/pull/25) | A | not yet |
 | 2026-12-29 | [ra3xdh/qucs\_s-help](https://github.com/ra3xdh/qucs_s-help) | [Add the license and a build note to the PDF and EPUB manuals](https://github.com/ra3xdh/qucs_s-help/pull/51) | B | not yet |
 | 2026-12-29 | [pyOpenSci/pyosMeta](https://github.com/pyOpenSci/pyosMeta) | [Build Sphinx docs with Hatch and publish them to GitHub Pages](https://github.com/pyOpenSci/pyosMeta/pull/446) | B | not yet |
