@@ -11,7 +11,7 @@ import sys
 
 from . import DATA, config, terms
 from .github import GitHubError, RateLimited, fetch_text, graphql, rest, signed_in
-from .rate import FIELDS, OPEN_AT_ONCE, SHARE, WAYS
+from .rate import FIELDS, OPEN_AT_ONCE, SHARE, SOON, WAYS
 from .scan import HELP, TRACES, free
 from .triage import NEEDS, can, machine
 
@@ -49,8 +49,11 @@ def choose(listed, tools, way=None, field=None, language=None, repo=None, model=
 
 
 def draw(listed, rng):
-    """Every project once, in random order, higher grades sooner (Efraimidis and Spirakis). One that said what it wants goes twice as far."""
-    keyed = sorted(((rng.random() ** (1 / (SHARE[e["grade"]] * (2 if e.get("terms") else 1))), i) for i, e in enumerate(listed)), reverse=True)
+    """Every project once, in random order, higher grades sooner (Efraimidis and Spirakis).
+
+    One that said what it wants goes twice as far, one that answers soon SOON times."""
+    often = lambda entry: SHARE[entry["grade"]] * (2 if entry.get("terms") else 1) * (SOON if entry.get("answers_soon") else 1)
+    keyed = sorted(((rng.random() ** (1 / often(e)), i) for i, e in enumerate(listed)), reverse=True)
     return (listed[i] for _, i in keyed)
 
 
@@ -113,7 +116,7 @@ def show(entry, found, known=True):
     asks = entry.get("terms")
     lines = [f"project   https://github.com/{repo}  (grade {entry['grade']})", f"what      {entry['what']}",
              "worth     " + "; ".join(words for words, points in entry["worth_points"] if points),
-             "room      " + "; ".join(words for words, _ in entry["room_points"]),
+             "room      " + "; ".join([words for words, _ in entry["room_points"]] + ["answers soon: somebody was at it in the last two weeks"] * bool(entry.get("answers_soon"))),
              f"guide     {entry['guide'] or 'none'}", f"AI        {rules}",
              *([f"asks for  a {asks['model']} model, a donor with the {asks['donor']} mark or higher (.github/token-fund.yml, which may say more)"] if asks else []), "", "Its open jobs. Choose one:"]
     for door in found["doors"]:

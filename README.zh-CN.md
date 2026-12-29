@@ -68,7 +68,7 @@
 - **AA** [pluginkollektiv/antivirus](https://github.com/pluginkollektiv/antivirus)<br>每天扫描 WordPress 主题文件，发现可疑代码就发邮件提醒站长<br>安全 · 2021 年 5 月开始求助 · 1 件活等人做
 <!-- /top -->
 
-拿不定主意就让 AI 抽。等级越高的项目，被抽到的次数越多。
+拿不定主意就让 AI 抽。等级越高、答复越快的项目，被抽到的次数越多。
 
 ## 项目的等级怎么来
 
@@ -83,6 +83,8 @@
 | AA | 4 倍 | 2 |
 | A | 2 倍 | 1 |
 | B | | 1 |
+
+答复快的，被抽到的机会是同级的四倍：主人这两周还在，外人交过去的多半一个月内就收下。
 
 每一分从哪来，写在 [docs/ratings.zh-CN.md](docs/ratings.zh-CN.md)。分数再低的不列，也不公开打分：人家没请我们评。
 

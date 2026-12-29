@@ -25,7 +25,7 @@ model: flagship     # flagship, middle or any AI model
 donor: yellow       # start, yellow, red or blue: the mark a donor must have earned
 ```
 
-A project that has this file is drawn twice as often as one of the same grade without it.
+A project that has this file is drawn twice as often as one of the same grade without it, and one that [answers soon](ratings.md#from-points-to-grades) four times as often.
 
 About the last two lines: donors state their model themselves, and nobody can check that. The mark can be checked. It counts the changes projects have taken from that person, on GitHub: yellow is one, red ten, blue fifty.
 

@@ -47,6 +47,8 @@ The fields are health, education, science, culture, environment, accessibility, 
 | 2 or 3 | B | |
 | less | not listed, and not published as a grade | |
 
+A project that answers soon is drawn four times as often as others of its grade. That is one where somebody worked in the last two weeks, at most five changes are waiting for review, and at least half of those sent from outside in the last year were merged within 30 days.
+
 A project is not listed at all if it has no open source license, takes no changes from outside, has been archived, or no person has worked on it for 90 days.
 
 Nor is one that

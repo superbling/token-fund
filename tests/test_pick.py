@@ -24,6 +24,11 @@ class Weights(unittest.TestCase):
         first = collections.Counter(next(pick.draw(listed, rng))["repo"] for _ in range(4000))
         self.assertAlmostEqual(first["a/top"] / first["b/low"], 8, delta=1.6)
 
+    def test_one_that_answers_soon_is_pointed_at_four_times_as_often(self):
+        listed, rng = [entry("a/soon", "A", answers_soon=True), entry("b/late", "A", answers_soon=False)], random.Random(4)
+        first = collections.Counter(next(pick.draw(listed, rng))["repo"] for _ in range(4000))
+        self.assertAlmostEqual(first["a/soon"] / first["b/late"], 4, delta=0.6)
+
     def test_every_project_is_drawn_once_before_the_list_runs_out(self):
         listed = [entry(f"x/{n}", "A") for n in range(20)]
         drawn = [e["repo"] for e in pick.draw(listed, random.Random(2))]

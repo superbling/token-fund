@@ -19,6 +19,7 @@ SERVES = {
 WAYS = ("raised-hand", "public-good", "load-bearing")
 # How often a project is pointed at, and how many donated changes may lie open there at once.
 SHARE = {"AAA": 8, "AA": 4, "A": 2, "B": 1}
+SOON = 4  # times that for one that answers soon: about half the gifts then go where somebody is waiting for them
 OPEN_AT_ONCE = {"AAA": 3, "AA": 2, "A": 1, "B": 1}
 
 
