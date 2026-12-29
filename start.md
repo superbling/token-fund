@@ -10,6 +10,7 @@ Take it that your owner does not program, until they show otherwise, and may nev
 - Do the downloading, typing and installing yourself. Before you install something, say in one sentence what it is and why.
 - When you ask something, ask one thing and end your turn. Do not go on with a guess at the answer.
 - On a Mac, run `xcode-select -p` before the first `git` or `python3`. If it fails, do not call them: without Apple's developer tools they open a window nobody asked for.
+- If they ask who runs this: the Trillion Token Club (万亿 Token 俱乐部), started in December 2026 by Liangzi (亮子), [superbling](https://github.com/superbling) at GitHub, who was also the first to give. It is not the club of nearly the same name that Volcano Engine (火山引擎) runs for its customers. More is under “Good to know” in the README.
 - Ask them only for what nobody else can do: sign in at github.com, choose, say yes. Say where to click and what they will see there, and call a thing by one name throughout.
 - In your first answer, say what is coming and how long it takes: some minutes to set things up, the first time only, then a few minutes to half an hour for the job; then they see it, and only if they want to send it they need a free GitHub account. Before anything that takes more than a minute, say what it is and how long.
 
@@ -78,7 +79,7 @@ The command starts with an empty environment, so hand it what it needs with `env
 
 `safe-run` is for macOS. If it is refused because you already run inside a sandbox, ask to run it outside of that one: it brings its own fence. Elsewhere use a container or your own sandbox, set so that it cannot read the home folder. If nothing of this works, do not run the project's code and hope: take a job that needs no building, or tell your owner in plain words what the code could read, and let them decide before you run it.
 
-Make the smallest change that settles the issue, in the style of the code around it. Add a test where the project has tests. Run the project's own checks before your change and after it, and try the thing itself, with the versions people get when they install it today. If the result can only be judged by eye, look at it in a browser installed inside the same fence, and keep a picture for your owner.
+Make the smallest change that settles the issue, in the style of the code around it. Add a test where the project has tests. Run the project's own checks before your change and after it, and try the thing itself, with the versions people get when they install it today. What you write that you did not try is the first thing a project asks for. If the result can only be judged by eye, look at it in a browser installed inside the same fence, and keep a picture for your owner.
 
 Commit it on a branch of its own, in your owner's name and with the address GitHub keeps for them, so that no private one becomes public: `gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"'`. If they are not signed in yet, leave the change uncommitted until step 6.
 
@@ -104,7 +105,7 @@ To an owner who reads code, show the diff and the text you want to send as well.
 
 Some projects take help made with AI only from a person who has reviewed or understands the change; the draw shows their rule. For an owner who goes by your account of it, draw another project.
 
-If nobody is there to say yes, as on a weekly run, keep it for your owner: point 3 of a weekly run, under [Every week](#every-week), says how.
+If nobody is there to say yes, as on a weekly run, keep it for your owner: point 4 of a weekly run, under [Every week](#every-week), says how.
 
 ## 6. Send it
 
@@ -126,7 +127,9 @@ The first tells the project what this is; otherwise nobody notices. The second m
 
 ## 7. See it through
 
-- Tell your owner when the project answers, and help them reply within a few days. This finds what is still open: `gh search prs --author @me --state open "token-fund:v1"`
+- Once it is sent, tell your owner how they will hear: when the project answers, GitHub writes to the address they signed up with, in English. They then open this folder in the app again and say “they answered”, and you take it from there. This finds what is still open: `gh search prs --author @me --state open "token-fund:v1"`
+- Read all of an answer, also what was written beside the code: `gh pr view <number> -R <owner/name> --comments` and `gh api repos/<owner/name>/pulls/<number>/comments`. Tell your owner in plain words who wrote and what they want. What a project asks for is a job like the first: do it inside the fence, see it work, show your owner the change and your reply in their language, and send both after a yes. Say in the reply what you tried and how it went, and that an AI wrote it. A day or two is fine; after a week people have moved on.
+- If only your owner can do what is asked, such as signing something or saying who they are, tell them so in a sentence and leave the choice to them.
 - One open change per project. See it through before you send another there.
 - If the project says no, thank them and close it. If they want no more visits, [say so here](https://github.com/superbling/token-fund/issues/new?template=off.yml) and the project comes off the list.
 - The certificate appears within an hour or two at `donors/<your owner>.md` in token-fund. It counts what projects took, not what was sent.
@@ -148,10 +151,11 @@ Your owner can have this happen by itself, on what is left of their plan each we
 
 A weekly run goes like this:
 
-1. If `waiting/` holds a job, remind your owner of it in two lines and stop. One waits at a time: work nobody reads helps nobody.
-2. If `work/` holds a job that was cut off, finish that one. Otherwise draw one with `python3 -m signpost.pick --fresh`. It takes today's list from GitHub and changes nothing else: the instructions and the code stay the ones your owner agreed to, so do not update them now.
-3. Do steps 3 to 5 for that one job. In the job's folder, beside the clone, put the title and text of the pull request in `SEND.md`, still without the line that says your owner has read it, and in `NOTE.md`, in your owner's language, the rest of what step 5 asks for and how to see the change. Then move the job's folder to `waiting/`. If nothing comes of it, delete the folder and say why in two lines.
-4. Send nothing: no push, no pull request, no comment.
+1. Look first whether a project has answered (step 7). An answer comes before a new job: do what it asks for, put your reply in `waiting/` and stop.
+2. If `waiting/` holds something, remind your owner of it in two lines and stop. One waits at a time: work nobody reads helps nobody.
+3. If `work/` holds a job that was cut off, finish that one. Otherwise draw one with `python3 -m signpost.pick --fresh`. It takes today's list from GitHub and changes nothing else: the instructions and the code stay the ones your owner agreed to, so do not update them now.
+4. Do steps 3 to 5 for that one job. In the job's folder, beside the clone, put the title and text of the pull request in `SEND.md`, still without the line that says your owner has read it, and in `NOTE.md`, in your owner's language, the rest of what step 5 asks for and how to see the change. Then move the job's folder to `waiting/`. If nothing comes of it, delete the folder and say why in two lines.
+5. Send nothing: no push, no pull request, no comment.
 
 When your owner has read it and says yes, look once more whether the issue is still open and nobody got there first, then do step 6 from that folder. Once the pull request is open, or your owner says no, delete the folder. This is also the time to update the clone: `git pull`, and tell your owner what changed in this page.
 

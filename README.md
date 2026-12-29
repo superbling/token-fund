@@ -97,8 +97,10 @@ You may be on the list without having heard of us. [What that means, how to say 
 
 ## Good to know
 
+- **Who runs this?** The Trillion Token Club (万亿 Token 俱乐部). Liangzi, [superbling](https://github.com/superbling) on GitHub, started it in December 2026: a post had asked people to spend the AI quota they do not use on open source projects nobody was helping, and what was missing was a signpost. Liangzi was also the first to give, and every change sent is on [this page](donors/superbling.md).
 - **Could it cost me my account?** We cannot promise that it will not. The work is done on your own computer and with your own account; what OpenAI and Anthropic forbid is letting others use it. Of using what is left to help others, neither has said yes or no. If you cannot afford to lose the account, or it is somebody else's in the family, do not give.
 - **I cannot read code. How can I say yes?** You need not. Have your agent say what it changed, what it tried and what it is not sure of, and say yes only if that convinces you. What goes out says that an AI made it, and the project decides; its people know best.
+- **What if the project answers?** GitHub writes to the address you signed up with. Open the same folder in the app again and say “they answered”. Your agent reads it to you, changes and tries what they ask for, and shows you its reply; nothing goes out before your yes.
 - **Could it harm my computer?** Trying a project means running what other people wrote. Your agent shuts it in a folder of its own, where it cannot read your other files.
 - **What you give is AI capacity.** A token is the unit AI models read and write in. Your plan gives you some every week, and what you do not use is gone; that is what you give here. No money is taken or given.
 
