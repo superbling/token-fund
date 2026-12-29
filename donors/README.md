@@ -1,7 +1,7 @@
 # Donors 捐的人
 
-Just begun. Whoever runs this went first with 20 changes; the projects are still looking at them.
+1 donors, 1 of 20 changes taken.
 
 | No. | Donor | Mark | Taken | Sent |
 |---|---|---|---|---|
-| 0001 | [superbling](superbling.md) | On the way | 0 | 20 |
+| 0001 | [superbling](superbling.md) | Yellow mark | 1 | 20 |
