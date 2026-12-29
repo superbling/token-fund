@@ -960,17 +960,13 @@
   "on": "2026-12-27"
  },
  "https://github.com/City-Bureau/city-scrapers-det/issues/2": {
-  "verdict": "ready",
-  "needs": [
-   "python"
-  ],
-  "en": "Write a Scrapy spider that collects Wayne County Airport Authority board meetings",
-  "zh": "写一个 Scrapy 爬虫，抓取韦恩县机场管理局董事会的会议信息",
-  "seen": "2021-04-07T19:26:47Z",
-  "looked": "2026-12-27",
-  "found": "No Wayne airport spider exists. The old link redirects to /business/board/ and the upcoming meeting notice and annual Board schedule are PDFs, separate from Audit Committee dates. Use wayne_airport_authority and a saved fixture for tests/spider_contract.py. The 2021 claim request never got a claimed label.",
-  "by": "GPT-6.3 Astra",
-  "on": "2026-12-27"
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-29T03:21:07Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
  },
  "https://github.com/City-Bureau/city-scrapers/issues/935": {
   "verdict": "unclear",
@@ -980,6 +976,15 @@
   "seen": "2025-03-10T04:56:59Z",
   "by": "Claude Sonnet 5.5",
   "on": "2026-12-27"
+ },
+ "https://github.com/ClaudiuHBann/UniversalConverter/issues/15": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-08-25T09:15:14Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
  },
  "https://github.com/CliMA/ClimaAtmos.jl/issues/3381": {
   "verdict": "stale",
@@ -1413,6 +1418,42 @@
   "seen": "2026-09-04T21:07:00Z",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-28"
+ },
+ "https://github.com/DarthStrom/BlackBox/issues/2": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2015-06-18T02:26:35Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
+ },
+ "https://github.com/DarthStrom/BlackBox/issues/3": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2015-06-18T02:26:21Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
+ },
+ "https://github.com/DarthStrom/BlackBox/issues/4": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2015-06-18T02:28:14Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
+ },
+ "https://github.com/DarthStrom/BlackBox/issues/6": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2015-06-18T02:34:18Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
  },
  "https://github.com/DavidePastore/liferay-journal-article-converter/issues/2": {
   "verdict": "unclear",
@@ -1935,13 +1976,13 @@
    "dotnet",
    "docker"
   ],
-  "en": "Let users supply their own OAuth token refresh handler in the options, so that AWS MSK IAM sign-in works",
-  "zh": "允许在配置项里传入自定义的 OAuth 令牌刷新处理函数，以支持 AWS MSK 的 IAM 认证",
-  "seen": "2026-01-12T20:44:07Z",
-  "looked": "2026-12-27",
-  "found": "KafkaMessageBus.cs registers the same trace-only LogOAuthBearerTokenRefreshHandler in four builders. The maintainer wants that method retained and delegating to an options callback. Test with a fake signer and the local Kafka setup.",
-  "by": "GPT-6.3 Astra",
-  "on": "2026-12-27"
+  "en": "Allow a custom OAuth token refresh handler in Kafka configuration for AWS MSK IAM",
+  "zh": "允许在 Kafka 配置中指定自定义 OAuth 令牌刷新回调，以支持 AWS MSK IAM",
+  "seen": "2026-12-28T22:00:43Z",
+  "looked": "2026-12-29",
+  "found": "KafkaMessageBus.cs wires four builders to LogOAuthBearerTokenRefreshHandler, which only logs. KafkaMessageBusOptions.cs exposes OAuth settings but no refresh callback. The maintainer wants the existing handler to invoke an optional delegate. The test broker in docker-compose.yml uses plaintext.",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
  },
  "https://github.com/FraunhoferIOSB/FROST-Manager/issues/115": {
   "verdict": "stale",
@@ -6714,6 +6755,29 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "https://github.com/aachraf94/CharityWebsite/issues/19": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-26T11:14:15Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
+ },
+ "https://github.com/aachraf94/CharityWebsite/issues/20": {
+  "verdict": "ready",
+  "needs": [
+   "node",
+   "docker"
+  ],
+  "en": "Run Playwright tests in CI for donation pledges, event registration and admin confirmation of donations",
+  "zh": "在 CI 中用 Playwright 测试认捐、活动报名和管理员确认捐赠的流程",
+  "seen": "2026-12-26T11:14:15Z",
+  "looked": "2026-12-29",
+  "found": "tests/services.test.ts exercises services directly. No Playwright suite runs in .github/workflows/ci.yml. CI already starts PostgreSQL and runs prisma/seed.ts, which creates admin@example.org with SEED_PASSWORD. The forms and confirmation labels are in French.",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
+ },
  "https://github.com/aaditya/sbrw-server/issues/1": {
   "verdict": "access",
   "needs": [],
@@ -7714,6 +7778,15 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "https://github.com/blacksmith-community/blacksmith/issues/12": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-04-22T13:29:35Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
+ },
  "https://github.com/blaylockbk/Herbie/issues/175": {
   "verdict": "stale",
   "needs": [],
@@ -8626,6 +8699,24 @@
   "found": "content/covidcast/_index.md and classic.md already set titles. The covidcast_app.html and covidcast_classic_app.html layouts under themes/delphi/layouts/_default open the app without headings. Use the Hugo page title and check available app height.",
   "by": "GPT-6.3 Astra",
   "on": "2026-12-27"
+ },
+ "https://github.com/codemonkey-uk/local_time/issues/14": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2021-12-02T08:21:26Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
+ },
+ "https://github.com/codemonkey-uk/local_time/issues/18": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2021-12-15T20:30:25Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
  },
  "https://github.com/cogent3/cogent3/issues/1621": {
   "verdict": "stale",
@@ -10207,6 +10298,62 @@
   "seen": "2025-04-20T14:34:42Z",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "https://github.com/dsccommunity/DscResource.Base/issues/69": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-28T14:11:45Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
+ },
+ "https://github.com/dsccommunity/DscResource.Base/issues/72": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-28T14:40:15Z",
+  "looked": "2026-12-29",
+  "found": "PR #68 added _exist handling on main. Open PR #54 already implements DeleteInstance() in source/Classes/010.ResourceBase.ps1 with both property branches, a localized error and a call to Set(). PR #76 separately limits comparison to _exist when absence is requested.",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
+ },
+ "https://github.com/dsccommunity/DscResource.Base/issues/73": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-28T14:40:16Z",
+  "looked": "2026-12-29",
+  "found": "On main, Test() in source/Classes/010.ResourceBase.ps1 discards the state from Get() and returns a Boolean. Open PR #54 already implements GetTestResult() with one Get() and uses New-DscResultTuple to preserve the derived resource type and return an empty string array on compliance.",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
+ },
+ "https://github.com/dsccommunity/DscResource.Base/issues/74": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-28T14:40:17Z",
+  "looked": "2026-12-29",
+  "found": "Main still has a void Set() in source/Classes/010.ResourceBase.ps1. Open PR #54 adds GetSetResult(), GetPredictedState() and tests for both preview and real changes. Maintainers have discussed splitting the PR. The issue's merged-members example also depends on purge support.",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
+ },
+ "https://github.com/dsccommunity/DscResource.Base/issues/75": {
+  "verdict": "ready",
+  "needs": [
+   "other",
+   "windows"
+  ],
+  "en": "Route resource verbose messages to DEBUG and debug messages to TRACE when running under DSC",
+  "zh": "在 DSC 下运行时，将资源的详细消息映射到 DEBUG 级别，调试消息映射到 TRACE 级别",
+  "seen": "2026-12-28T14:40:18Z",
+  "looked": "2026-12-29",
+  "found": "source/prefix.ps1 loads localization without checking DSC_TRACE_LEVEL. In 010.ResourceBase.ps1, Set() logs the new value via RB0006 even in PR #54. Hide that value under DSC, report only differing names in Test() and scope preferences to each opting-in module. The community guide asks contributors to comment before starting.",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
  },
  "https://github.com/dsccommunity/DscResource.Test/issues/100": {
   "verdict": "decision",
@@ -13520,6 +13667,30 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "https://github.com/jdhart81/hdfm-framework/issues/146": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-29T05:28:23Z",
+  "looked": "2026-12-29",
+  "found": "On December 29, pseudorex asked to take all four tests, including the square. tests/test_examples.py checks example output, leaving the edges untested. In hdfm-framework/hdfm/network.py only points strictly inside the Gabriel circle block an edge, so both square diagonals survive.",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
+ },
+ "https://github.com/jdhart81/hdfm-framework/issues/147": {
+  "verdict": "ready",
+  "needs": [
+   "none"
+  ],
+  "en": "Check for a public bridge and culvert inventory outside Vermont and report its source, reuse terms and wildlife passage fields",
+  "zh": "查找佛蒙特州以外一个州的桥涵公开清单，报告来源、再利用条款和鱼类或野生动物通行性字段",
+  "seen": "2026-12-28T23:57:28Z",
+  "looked": "2026-12-29",
+  "found": "packages/dfm-data/src/vermont.mjs reads AOPCOURSESCREEN for passage. The national loader in publicland.mjs covers public lands, not crossing inventories. Report the publisher, source link, reuse terms and exact passage fields in the issue. A documented unsuccessful search for one state also counts.",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
+ },
  "https://github.com/jdhart81/hdfm-framework/issues/21": {
   "verdict": "ready",
   "needs": [
@@ -13547,9 +13718,9 @@
   "needs": [],
   "en": null,
   "zh": null,
-  "seen": "2026-12-27T21:40:14Z",
+  "seen": "2026-12-29T01:16:25Z",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-28"
+  "on": "2026-12-29"
  },
  "https://github.com/jdhart81/hdfm-framework/issues/50": {
   "verdict": "access",
@@ -20065,17 +20236,13 @@
   "on": "2026-12-27"
  },
  "https://github.com/srebughini/JASALI/issues/18": {
-  "verdict": "ready",
-  "needs": [
-   "node"
-  ],
-  "en": "Correct the TypeScript declarations so that they match the JavaScript API and the README examples compile",
-  "zh": "修正 TypeScript 类型声明，使其与 JavaScript 接口一致，并让说明文档里的示例能编译",
-  "seen": "2026-12-22T12:22:57Z",
-  "looked": "2026-12-27",
-  "found": "src/jasali.d.ts still expects IGasMixtureComposition and omits exports including Molecule. The volunteer stepped back. Test strict README usage, bound updateGasState and optional composition keys against the packed module without changing runtime code.",
-  "by": "GPT-6.3 Astra",
-  "on": "2026-12-27"
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-29T03:21:17Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
  },
  "https://github.com/srebughini/JASALI/issues/19": {
   "verdict": "ready",
@@ -21632,19 +21799,13 @@
   "on": "2026-12-28"
  },
  "https://github.com/vcflib/vcflib/issues/313": {
-  "verdict": "ready",
-  "needs": [
-   "c",
-   "python",
-   "shell"
-  ],
-  "en": "Count each heterozygous site once in vcfhetcount, including ALT-only genotypes such as 1/2, and update the documentation",
-  "zh": "让 vcfhetcount 对每个杂合位点计数一次，包括 1/2 等仅含替代等位基因的情况，并更新文档",
-  "seen": "2021-06-22T20:38:21Z",
-  "looked": "2026-12-28",
-  "found": "src/vcfhetcount.cpp skips genotypes where every allele is nonzero and otherwise adds the alternate allele count. Count distinct called alleles to detect heterozygosity, then increment once. The help text and doc/vcfhetcount.md still describe allele counts.",
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-29T00:34:01Z",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-28"
+  "on": "2026-12-29"
  },
  "https://github.com/vcflib/vcflib/issues/360": {
   "verdict": "unclear",
@@ -22379,9 +22540,9 @@
   "needs": [],
   "en": null,
   "zh": null,
-  "seen": "2026-12-28T03:14:23Z",
+  "seen": "2026-12-28T11:56:51Z",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-28"
+  "on": "2026-12-29"
  },
  "https://github.com/zamicol/jsonflag/issues/4": {
   "verdict": "stale",

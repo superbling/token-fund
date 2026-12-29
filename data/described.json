@@ -71,6 +71,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "aachraf94/charitywebsite": {
+  "en": "Helps charities list what they need, track donation pledges and sign people up for events",
+  "zh": "帮助慈善机构公布需求、跟踪认捐情况并接受活动报名",
+  "field": "civic",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
+ },
  "aaditya/sbrw-server": {
   "en": "Game server for the Need for Speed: World client written in Node.js",
   "zh": "用 Node.js 写的极品飞车世界游戏服务器",
@@ -372,6 +380,17 @@
   "ai_read": "fb4ccf14da15",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "anaydhawan/tourneyradar": {
+  "en": "Shows upcoming in-person chess tournaments on a world map",
+  "zh": "在世界地图上标出即将举行的线下国际象棋比赛",
+  "field": null,
+  "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "Review and test the AI's work before submitting it",
+  "ai_read": "da593f2ca313",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
  },
  "andersundsehr/grumphp-config": {
   "en": "Ready-made code quality checks run on each commit for PHP and TYPO3 projects",
@@ -907,6 +926,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "blacksmith-community/blacksmith": {
+  "en": "Sets up databases and messaging services for cloud apps on request",
+  "zh": "按需为云端应用配置数据库和消息传递服务",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
  },
  "blaylockbk/herbie": {
   "en": "Downloads weather forecast data from American and European weather services, ready for analysis",
@@ -1474,6 +1501,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "claudiuhbann/universalconverter": {
+  "en": "Website for doing conversions",
+  "zh": "提供转换功能的网站",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
+ },
  "clima/climaatmos.jl": {
   "en": "Simulates the atmosphere of the whole Earth, as one part of a climate model",
   "zh": "模拟全球大气，是一套地球气候模型的大气部分",
@@ -1537,6 +1572,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "codemonkey-uk/local_time": {
+  "en": "Converts times on web pages to your local time while keeping the original times visible",
+  "zh": "把网页上的时间换算成当地时间，同时保留原文中的时间",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
  },
  "cogent3/cogent3": {
   "en": "Analyses DNA and other genetic sequences to study how they change over evolution",
@@ -1773,6 +1816,14 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "crate/cratedb-guide": {
+  "en": "Explains how to install and manage a database, load data and improve performance",
+  "zh": "介绍如何安装和管理数据库、导入数据并提升性能",
+  "field": null,
+  "serves": "company",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
+ },
  "crate/sqlalchemy-cratedb": {
   "en": "SQLAlchemy dialect for connecting Python programs to the CrateDB database",
   "zh": "让 Python 通过 SQLAlchemy 连接 CrateDB 数据库的方言",
@@ -1987,6 +2038,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "darthstrom/blackbox": {
+  "en": "Source code for a battle game",
+  "zh": "一款对战游戏的源代码",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-29"
  },
  "data-bomb/silica": {
   "en": "Mods and scripts for hosting Silica game servers",

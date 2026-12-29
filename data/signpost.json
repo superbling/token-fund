@@ -5596,7 +5596,7 @@
    "not_offered": [
     {
      "number": 2,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/City-Bureau/city-scrapers-det/blob/main/CONTRIBUTING.md",
@@ -16687,6 +16687,25 @@
     {
      "comments": 0,
      "labels": [
+      "help wanted",
+      "good first issue"
+     ],
+     "number": 147,
+     "since": "2026-12-28",
+     "title": "Find a public stream-crossing inventory for one more state",
+     "updated": "2026-12-28T23:57:28Z",
+     "url": "https://github.com/jdhart81/hdfm-framework/issues/147",
+     "job": "Check for a public bridge and culvert inventory outside Vermont and report its source, reuse terms and wildlife passage fields",
+     "job_zh": "查找佛蒙特州以外一个州的桥涵公开清单，报告来源、再利用条款和鱼类或野生动物通行性字段",
+     "needs": [
+      "none"
+     ],
+     "found": "packages/dfm-data/src/vermont.mjs reads AOPCOURSESCREEN for passage. The national loader in publicland.mjs covers public lands, not crossing inventories. Report the publisher, source link, reuse terms and exact passage fields in the issue. A documented unsuccessful search for one state also counts.",
+     "looked": "2026-12-29"
+    },
+    {
+     "comments": 0,
+     "labels": [
       "enhancement",
       "help wanted",
       "good first issue"
@@ -16708,15 +16727,11 @@
    "not_offered": [
     {
      "number": 146,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 49,
-     "why": "unread"
-    },
-    {
-     "number": 147,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 50,
@@ -17209,6 +17224,93 @@
    "terms": null,
    "answers_soon": false,
    "checked": "2026-12-27"
+  },
+  {
+   "repo": "aachraf94/CharityWebsite",
+   "grade": "AA",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "civic",
+   "what": "Helps charities list what they need, track donation pledges and sign people up for events",
+   "what_zh": "帮助慈善机构公布需求、跟踪认捐情况并接受活动报名",
+   "language": "TypeScript",
+   "asked_since": "2026-12-26",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 20,
+     "since": "2026-12-26",
+     "title": "Add end-to-end tests with Playwright",
+     "updated": "2026-12-26T11:14:15Z",
+     "url": "https://github.com/aachraf94/CharityWebsite/issues/20",
+     "job": "Run Playwright tests in CI for donation pledges, event registration and admin confirmation of donations",
+     "job_zh": "在 CI 中用 Playwright 测试认捐、活动报名和管理员确认捐赠的流程",
+     "needs": [
+      "node",
+      "docker"
+     ],
+     "found": "tests/services.test.ts exercises services directly. No Playwright suite runs in .github/workflows/ci.yml. CI already starts PostgreSQL and runs prisma/seed.ts, which creates admin@example.org with SEED_PASSWORD. The forms and confirmation labels are in French.",
+     "looked": "2026-12-29"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 19,
+     "why": "big"
+    }
+   ],
+   "guide": "https://github.com/aachraf94/CharityWebsite/blob/master/CONTRIBUTING.md",
+   "agents_guide": true,
+   "worth": 6,
+   "room": 8,
+   "worth_points": [
+    [
+     "does public good: civic",
+     3
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 3 days ago",
+     1
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "0 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "checked": "2026-12-29"
   },
   {
    "repo": "ramsey/uuid",
@@ -20005,6 +20107,83 @@
     [
      "has automatic checks",
      1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "checked": "2026-12-29"
+  },
+  {
+   "repo": "DarthStrom/BlackBox",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Source code for a battle game",
+   "what_zh": "一款对战游戏的源代码",
+   "language": "Swift",
+   "asked_since": "2015-06-18",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 6,
+     "why": "decision"
+    },
+    {
+     "number": 4,
+     "why": "decision"
+    },
+    {
+     "number": 2,
+     "why": "access"
+    },
+    {
+     "number": 3,
+     "why": "access"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 5,
+   "room": 6,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "nobody from outside came in a year",
+     2
+    ],
+    [
+     "asked for help 4212 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "0 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "no automatic checks",
+     0
     ],
     [
      "does not say how to contribute",
@@ -43625,7 +43804,7 @@
    "not_offered": [
     {
      "number": 18,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/srebughini/JASALI/blob/main/CONTRIBUTING.md",
@@ -48120,6 +48299,71 @@
    "checked": "2026-12-27"
   },
   {
+   "repo": "blacksmith-community/blacksmith",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Sets up databases and messaging services for cloud apps on request",
+   "what_zh": "按需为云端应用配置数据库和消息传递服务",
+   "language": "Go",
+   "asked_since": "2019-04-15",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 12,
+     "why": "decision"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 4,
+   "room": 7,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 2815 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "checked": "2026-12-29"
+  },
+  {
    "repo": "bbtsoftware/chocolatey-packages",
    "grade": "A",
    "ways": [
@@ -52067,6 +52311,75 @@
    "terms": null,
    "answers_soon": false,
    "checked": "2026-12-28"
+  },
+  {
+   "repo": "codemonkey-uk/local_time",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Converts times on web pages to your local time while keeping the original times visible",
+   "what_zh": "把网页上的时间换算成当地时间，同时保留原文中的时间",
+   "language": "JavaScript",
+   "asked_since": "2021-12-02",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 18,
+     "why": "access"
+    },
+    {
+     "number": 14,
+     "why": "access"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 4,
+   "room": 6,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 1853 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "no automatic checks",
+     0
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "checked": "2026-12-29"
   },
   {
    "repo": "HackRVA/memberdashboard",
@@ -58415,13 +58728,30 @@
    "what_zh": "分布式.NET应用组件库中的Kafka消息支持",
    "language": "C#",
    "asked_since": "2024-03-31",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 5,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "p3"
+     ],
      "number": 9,
-     "why": "unread"
+     "since": "2024-03-31",
+     "title": "Support AWS MSK IAM SASL Signer ",
+     "updated": "2026-12-28T22:00:43Z",
+     "url": "https://github.com/FoundatioFx/Foundatio.Kafka/issues/9",
+     "job": "Allow a custom OAuth token refresh handler in Kafka configuration for AWS MSK IAM",
+     "job_zh": "允许在 Kafka 配置中指定自定义 OAuth 令牌刷新回调，以支持 AWS MSK IAM",
+     "needs": [
+      "dotnet",
+      "docker"
+     ],
+     "found": "KafkaMessageBus.cs wires four builders to LogOAuthBearerTokenRefreshHandler, which only logs. KafkaMessageBusOptions.cs exposes OAuth settings but no refresh callback. The maintainer wants the existing handler to invoke an optional delegate. The test broker in docker-compose.yml uses plaintext.",
+     "looked": "2026-12-29"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": true,
    "worth": 4,
@@ -59097,6 +59427,71 @@
    "room_points": [
     [
      "0 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "checked": "2026-12-29"
+  },
+  {
+   "repo": "ClaudiuHBann/UniversalConverter",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Website for doing conversions",
+   "what_zh": "提供转换功能的网站",
+   "language": "C#",
+   "asked_since": "2024-08-17",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 15,
+     "why": "unclear"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 4,
+   "room": 7,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "2 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 864 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
      4
     ],
     [
@@ -63640,7 +64035,7 @@
    "not_offered": [
     {
      "number": 313,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 445,
@@ -71149,27 +71544,44 @@
    "what_zh": "编写PowerShell DSC类资源的通用组件",
    "language": "PowerShell",
    "asked_since": "2026-12-28",
-   "doors": [],
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 75,
+     "since": "2026-12-28",
+     "title": "Show verbose and debug messages in _Microsoft DSC_",
+     "updated": "2026-12-28T14:40:18Z",
+     "url": "https://github.com/dsccommunity/DscResource.Base/issues/75",
+     "job": "Route resource verbose messages to DEBUG and debug messages to TRACE when running under DSC",
+     "job_zh": "在 DSC 下运行时，将资源的详细消息映射到 DEBUG 级别，调试消息映射到 TRACE 级别",
+     "needs": [
+      "other",
+      "windows"
+     ],
+     "found": "source/prefix.ps1 loads localization without checking DSC_TRACE_LEVEL. In 010.ResourceBase.ps1, Set() logs the new value via RB0006 even in PR #54. Hide that value under DSC, report only differing names in Test() and scope preferences to each opting-in module. The community guide asks contributors to comment before starting.",
+     "looked": "2026-12-29"
+    }
+   ],
    "not_offered": [
     {
-     "number": 75,
-     "why": "unread"
-    },
-    {
      "number": 74,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 73,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 72,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 69,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 71,
@@ -72087,7 +72499,7 @@
    "not_offered": [
     {
      "number": 741,
-     "why": "unread"
+     "why": "access"
     },
     {
      "number": 423,
