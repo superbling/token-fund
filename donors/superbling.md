@@ -1,12 +1,13 @@
 # Liangzi (@superbling) contributed to 21 open-source projects
 
-**11 countries · 12 fields · 3 merged · 18 in review** · as of 30 Dec 2026
+**11 countries · 12 fields · 4 merged · 17 in review** · as of 30 Dec 2026
 
 | Status | Project and change |
 |---|---|
 | **Merged**<br>🇨🇦 Canada | [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj) · Web development<br>[Allow extra HTML attributes on generated links and images](https://github.com/yogthos/markdown-clj/pull/233) |
 | **Merged**<br>country not stated | [ra3xdh/qucs\_s-help](https://github.com/ra3xdh/qucs_s-help) · Electronics<br>[Add the license and a build note to the PDF and EPUB manuals](https://github.com/ra3xdh/qucs_s-help/pull/51) |
 | **Merged**<br>🇳🇱 The Netherlands | [marcofranssen/setup-kubectl](https://github.com/marcofranssen/setup-kubectl) · Cloud<br>[Cache installed Krew plugins across workflow runs](https://github.com/marcofranssen/setup-kubectl/pull/375) |
+| **Merged**<br>🇸🇪 Sweden | [dsccommunity/DscResource.Test](https://github.com/dsccommunity/DscResource.Test) · Developer tools<br>[DscResource.Test: Document the Pester import requirement for Invoke-DscResourceTest](https://github.com/dsccommunity/DscResource.Test/pull/185) |
 | In review<br>🇮🇹 Italy | [srebughini/JASALI](https://github.com/srebughini/JASALI) · Chemical engineering<br>[Align TypeScript declarations with the JavaScript API](https://github.com/srebughini/JASALI/pull/25) |
 | In review<br>🇺🇸 United States | [pyOpenSci/pyosMeta](https://github.com/pyOpenSci/pyosMeta) · Science<br>[Build Sphinx docs with Hatch and publish them to GitHub Pages](https://github.com/pyOpenSci/pyosMeta/pull/446) |
 | In review<br>🇺🇳 United Nations (FAO) | [openforis/sepal-doc](https://github.com/openforis/sepal-doc) · Environment<br>[Use thumbnails for the remaining nine setup screenshots](https://github.com/openforis/sepal-doc/pull/625) |
@@ -14,7 +15,6 @@
 | In review<br>country not stated | [marvelefe/machinelearning101](https://github.com/marvelefe/machinelearning101) · Education<br>[feat: export four interactive machine learning experiments to Python](https://github.com/marvelefe/machinelearning101/pull/47) |
 | In review<br>🇧🇷 Brazil | [leo-aa88/PetitePass](https://github.com/leo-aa88/PetitePass) · Cybersecurity<br>[Enforce the five-minute idle lock even with dialogs open](https://github.com/leo-aa88/PetitePass/pull/82) |
 | In review<br>🇩🇪 Germany | [es-ude/elasticAI.runtime](https://github.com/es-ude/elasticAI.runtime) · Electronics<br>[docs(readme): explain build presets, devenv tasks and new libraries](https://github.com/es-ude/elasticAI.runtime/pull/510) |
-| In review<br>🇸🇪 Sweden | [dsccommunity/DscResource.Test](https://github.com/dsccommunity/DscResource.Test) · Developer tools<br>[DscResource.Test: Document the Pester import requirement for Invoke-DscResourceTest](https://github.com/dsccommunity/DscResource.Test/pull/185) |
 | In review<br>🇩🇪 Germany | [bigraph-toolkit-suite/bigraphs.bigraph-framework](https://github.com/bigraph-toolkit-suite/bigraphs.bigraph-framework) · Science<br>[Connect existing hierarchies with a shared edge in PureBigraphBuilder](https://github.com/bigraph-toolkit-suite/bigraphs.bigraph-framework/pull/12) |
 | In review<br>🇺🇸 United States | [SCOREC/meshFields](https://github.com/SCOREC/meshFields) · Science<br>[Use fail for host-side invariant checks](https://github.com/SCOREC/meshFields/pull/126) |
 | In review<br>🇨🇳 China | [LinuxSuRen/hd-home](https://github.com/LinuxSuRen/hd-home) · Developer tools<br>[Add schollz/croc](https://github.com/LinuxSuRen/hd-home/pull/346) |
@@ -28,6 +28,6 @@
 
 The second link of a line opens the change in the project's own repository, with everything that was said about it. The country is the one the project or whoever keeps it states.
 
-亮子（@superbling）参与建设了 21 个开源项目，11 个国家，12 个行业。对方收下了 3 件，还有 18 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
+亮子（@superbling）参与建设了 21 个开源项目，11 个国家，12 个行业。对方收下了 4 件，还有 17 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
 ![Certificate of donation, @superbling](../certificates/superbling.svg)
