@@ -285,7 +285,7 @@ def shrink(folder, key):
         shutil.rmtree(place, ignore_errors=True)
 
 
-def carry(key, makers, say):
+def carry(key, makers, say, holds=lambda: False):
     """Bring one job from where it stands to the owner, or drop it. False when the plan ran out on the way."""
     maker, checker = makers
     folder = GIFT / key
@@ -303,6 +303,8 @@ def carry(key, makers, say):
         return not done.cut
 
     while True:
+        while holds():
+            time.sleep(60)
         if job["state"] in ("drawn", "faulty"):
             say(f"{'doing' if job['state'] == 'drawn' else 'mending'} {key}: {job['job']}")
             if not ask(maker, "make.md" if job["state"] == "drawn" else "mend.md", "made"):
@@ -337,8 +339,21 @@ def carry(key, makers, say):
             job.update(note(key, state="faulty", mended=job.get("mended", 0) + 1))
 
 
-def go(makers, wait, say, tell):
-    me = rest("user")
+def holder(command, say):
+    """Does the owner need the computer just now? Their own command says so, by succeeding. Said once, not every minute."""
+    before = [False]
+
+    def holds():
+        now = bool(command) and subprocess.run(command, shell=True, capture_output=True).returncode == 0
+        if now != before[0]:
+            say("asked to hold: the owner needs the computer" if now else "going on")
+        before[0] = now
+        return now
+    return holds
+
+
+def go(makers, wait, say, tell, hold=None):
+    me, holds = rest("user"), holder(hold, say)
     if not all(who.fence_holds() for who in makers):
         raise SystemExit("The fence does not hold on this computer: from inside, an agent could read your home folder. Nothing was run.")
     last, listened = None, 0
@@ -369,6 +384,11 @@ def go(makers, wait, say, tell):
             time.sleep(min(600, max(5, until - time.time() + 60)) if until else 60)
             continue
         last = None
+        if holds():
+            if not wait:
+                return
+            time.sleep(60)
+            continue
         if not going:
             entry, door = find(book, me["login"], makers[0].model)
             if not entry:
@@ -376,7 +396,7 @@ def go(makers, wait, say, tell):
                 return
             going = prepare(entry, door, me)
             say(f"drew {going} (grade {entry['grade']})")
-        carry(going, makers, say)
+        carry(going, makers, say, holds)
 
 
 def patiently(work, wait, say, tell):
@@ -505,6 +525,7 @@ def main(argv=None):
     start.add_argument("--per-day", type=int, default=5, help="how many may be sent in a day")
     start.add_argument("--language", default="简体中文" if (locale.getlocale()[0] or "").startswith("zh") else "English", help="what the notes for you are written in")
     start.add_argument("--wait", action="store_true", help="do not end when it has to rest; go on by itself")
+    start.add_argument("--hold", help="a command that succeeds while you need the computer for yourself; nothing new is begun then")
     start.add_argument("--tell", help="a command that gets a line of text when the round needs you")
     for name in ("send", "drop"):
         steps.add_parser(name).add_argument("jobs", nargs="+")
@@ -533,7 +554,7 @@ def main(argv=None):
             book["plan"] = {}  # it may be another account now; the first job tells
             book.update({"daily": wishes.daily, "way": wishes.way, "field": wishes.field, "answering": wishes.answering, "can": can, "waiting": wishes.waiting, "per_day": wishes.per_day, "language": wishes.language})
         tell = lambda words: wishes.tell and subprocess.run([*shlex.split(wishes.tell), words])
-        patiently(lambda: go(makers, wishes.wait, say, tell), wishes.wait, say, tell)
+        patiently(lambda: go(makers, wishes.wait, say, tell, wishes.hold), wishes.wait, say, tell)
         return
     try:
         {"send": lambda: send(wishes.jobs, say), "drop": lambda: drop(wishes.jobs, say), "status": lambda: status(say), "answers": lambda: answers(say)}[wishes.step]()

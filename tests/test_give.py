@@ -357,6 +357,22 @@ class Sending(Gift):
                 give.go((player, player), True, self.said.append, lambda words: None)
         self.assertEqual(self.job(key)["state"], "waiting")
 
+    def test_nothing_new_is_begun_while_the_owner_needs_the_computer(self):
+        class Slept(Exception):
+            pass
+        key, player = self.ready(), Player()
+        player.fence_holds = lambda: True
+        with give.books() as book:
+            book["jobs"][key]["state"] = "yes"
+        slept, looked = mock.Mock(side_effect=[None, Slept]), mock.Mock(return_value=("ann/counter", None))
+        with mock.patch.object(give.time, "sleep", slept), mock.patch.object(give, "find", looked), mock.patch.object(give, "send", lambda keys, say: give.note(keys[0], state="sent")), \
+                mock.patch.object(give, "answers", lambda say: []), mock.patch.object(give, "rest", lambda *_, **__: {"login": "dona", "id": 5}):
+            with self.assertRaises(Slept):
+                give.go((player, player), True, self.said.append, lambda words: None, hold="true")
+        self.assertEqual(self.job(key)["state"], "sent")  # what has its yes still goes out
+        looked.assert_not_called()
+        self.assertEqual(sum("asked to hold" in line for line in self.said), 1)
+
     def round(self):
         """One go of the round with nothing left to draw; what it told its owner."""
         told, player = [], Player()
