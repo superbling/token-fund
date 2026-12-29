@@ -114,6 +114,11 @@ class Answers(unittest.TestCase):
             self.assertFalse(rate.answers_soon({**soon, **change}, today), change)
         self.assertFalse(rate.answers_soon(soon, today + datetime.timedelta(days=1)))
 
+    def test_nine_of_nine_says_more_than_one_of_one(self):
+        odds = [rate.takes(project(settled=settled, merged_30d=merged)) for settled, merged in ((9, 9), (1, 1), (0, 0), (4, 0))]
+        self.assertEqual(odds, sorted(odds, reverse=True))
+        self.assertEqual(odds[2], 0.5)
+
 
 class Reasons(unittest.TestCase):
     def test_every_point_is_accounted_for(self):

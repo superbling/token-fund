@@ -128,10 +128,15 @@ def answers_soon(facts, today):
                 and (today - datetime.date.fromisoformat(facts["last_human_commit"])).days <= 14)
 
 
+def takes(facts):
+    """The odds that it takes a change from outside within a month, going by the last ones; even odds where there were none."""
+    return round((facts["merged_30d"] + 1) / (facts["settled"] + 2), 2)
+
+
 def soonest(rows, today=None):
-    """Rows in the order to read them: first the projects that answer soon, since help is worth most there."""
+    """Rows in the order to read them: first the projects that answer soon and take the most, since help is worth most there."""
     today = today or datetime.date.today()
-    return sorted(rows, key=lambda row: (bool(row.get("gone")) or not answers_soon(row, today), row["repo"]))
+    return sorted(rows, key=lambda row: (1, 0, row["repo"]) if row.get("gone") or not answers_soon(row, today) else (0, -takes(row), row["repo"]))
 
 
 def rate(facts, note, today=None):

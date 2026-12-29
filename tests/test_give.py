@@ -235,6 +235,10 @@ class Drawing(unittest.TestCase):
         self.assertEqual({self.find(slow, soon, answering=True)[0]["repo"] for _ in range(20)}, {"bob/slow"})
         self.assertEqual({self.find(slow, soon)[0]["repo"] for _ in range(200)}, {"ann/counter", "bob/slow"})
 
+    def test_and_among_those_who_took_nearly_everything_so_far(self):
+        seldom, often = {**ENTRY, "answers_soon": True, "takes": 0.5}, {**ENTRY, "repo": "bob/often", "answers_soon": True, "takes": 0.9, "doors": [{**DOOR, "url": "y"}]}
+        self.assertEqual({self.find(seldom, often, answering=True)[0]["repo"] for _ in range(20)}, {"bob/often"})
+
     def test_what_cannot_be_built_in_the_fence_is_not_drawn(self):
         self.assertEqual(self.find({**ENTRY, "doors": [{**DOOR, "needs": ["python", "docker"]}]}), (None, None))
 

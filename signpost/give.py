@@ -167,7 +167,9 @@ def find(book, me, model=None):
     seen = {job["url"] for job in book["jobs"].values()}
     under_way = {job["repo"].lower() for job in in_state(book, *BUSY, WITH_OWNER, YES, OUT).values()}
     drawn = draw(listed, random.SystemRandom())
-    for entry in sorted(drawn, key=lambda entry: not entry.get("answers_soon")) if book.get("answering") else drawn:
+    # In two bands rather than by the odds themselves: givers who all drew the likeliest project first would do the same job.
+    likely = lambda entry: (not entry.get("answers_soon"), entry.get("takes", 0) < 0.75)
+    for entry in sorted(drawn, key=likely) if book.get("answering") else drawn:
         doors = [door for door in entry["doors"] if door["url"] not in seen]
         if not doors or entry["repo"].lower() in under_way:
             continue
