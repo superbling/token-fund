@@ -30,4 +30,4 @@ The second link of a line opens the change in the project's own repository, with
 
 亮子（@superbling）参与建设了 21 个开源项目，11 个国家，12 个行业。对方收下了 3 件，还有 18 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
-![Certificate No. 0001](../certificates/superbling.svg)
+![Certificate of donation, @superbling](../certificates/superbling.svg)
