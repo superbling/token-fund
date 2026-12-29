@@ -181,13 +181,14 @@ def donor_page(login, entry, rows, about, today):
     lines = []
     for row in sorted(rows, key=lambda row: (not row["accepted"], row["state"] != "open")):
         place = about["projects"].get(row["repo"], {})
-        where = [place.get("country") or place.get("organization") or "country not stated", *filter(None, [place.get("field")])]
-        became = f"**Merged**<br>{date(row['accepted'])}" if row["accepted"] else "In review" if row["state"] == "open" else "Closed, not merged"
-        lines.append(f"| {'<br>'.join(where)} | [{cell(row['repo'])}](https://github.com/{row['repo']})<br>[{cell(row['title'])}]({row['url']}) | {became} |")
+        where = place.get("country") or place.get("organization") or "country not stated"
+        became = "**Merged**" if row["accepted"] else "In review" if row["state"] == "open" else "Closed, not merged"
+        what = " · ".join([f"[{cell(row['repo'])}](https://github.com/{row['repo']})", *filter(None, [place.get("field")])])
+        lines.append(f"| {became}<br>{where} | {what}<br>[{cell(row['title'])}]({row['url']}) |")  # two columns: a phone has no room for a third
     return "\n".join([
         f"# {name['en'] + f' (@{login})' if name else '@' + login} contributed to {many(projects, 'open-source project', 'open-source projects')}", "",
         f"**{' · '.join([*numbers, f'{merged} merged', f'{waiting} in review'])}** · as of {date(today)}", "",
-        "| Where | Project and change | Status |", "|---|---|---|", *lines, "",
+        "| Status | Project and change |", "|---|---|", *lines, "",
         "The second link of a line opens the change in the project's own repository, with everything that was said about it. "
         "The country is the one the project or whoever keeps it states.", "",
         f"{name['zh'] + f'（@{login}）' if name else f'@{login} '}参与建设了 {projects} 个开源项目{f'，{countries} 个国家，{fields} 个行业' if countries else ''}。"

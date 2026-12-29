@@ -122,9 +122,9 @@ class DonorPage(unittest.TestCase):
     def test_every_change_can_be_opened_and_the_merged_ones_come_first(self):
         lines = [line for line in self.page(("g/h", 1), ("c/d", 2, "closed"), ("a/b", 3, "merged")) if "/pull/" in line]
         self.assertEqual(lines, [
-            "| 🇮🇹 Italy<br>Health | [a/b](https://github.com/a/b)<br>[Mend \\[it\\]](https://github.com/a/b/pull/3) | **Merged**<br>29 Dec 2026 |",
-            "| country not stated | [g/h](https://github.com/g/h)<br>[Mend \\[it\\]](https://github.com/g/h/pull/1) | In review |",
-            "| 🇺🇳 United Nations<br>Health | [c/d](https://github.com/c/d)<br>[Mend \\[it\\]](https://github.com/c/d/pull/2) | Closed, not merged |"])
+            "| **Merged**<br>🇮🇹 Italy | [a/b](https://github.com/a/b) · Health<br>[Mend \\[it\\]](https://github.com/a/b/pull/3) |",
+            "| In review<br>country not stated | [g/h](https://github.com/g/h)<br>[Mend \\[it\\]](https://github.com/g/h/pull/1) |",
+            "| Closed, not merged<br>🇺🇳 United Nations | [c/d](https://github.com/c/d) · Health<br>[Mend \\[it\\]](https://github.com/c/d/pull/2) |"])
 
     def test_of_somebody_nobody_has_told_us_about(self):
         page = self.page(("a/b", 1), about={"donors": {}, "projects": {}})
