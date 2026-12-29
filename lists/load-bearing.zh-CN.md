@@ -11,4 +11,4 @@
 - **B** [seanmonstar/reqwest](https://github.com/seanmonstar/reqwest)<br>让 Rust 程序收发网络请求<br>→ [在 wasm 客户端中，响应地址为空或解析失败时改用请求地址](https://github.com/seanmonstar/reqwest/issues/2489)<br>2024 年 12 月开始求助
 - **B** [RobertCraigie/pyright-python](https://github.com/RobertCraigie/pyright-python)<br>用 Python 的方式安装和运行 Pyright 类型检查器<br>→ [让强制版本的环境变量支持填 github，直接用类型检查器在 GitHub 上的最新代码](https://github.com/RobertCraigie/pyright-python/issues/227)<br>2023 年 11 月开始求助
 
-2026-12-28
+2026-12-29

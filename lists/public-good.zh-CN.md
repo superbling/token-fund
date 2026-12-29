@@ -15,13 +15,13 @@
 - **AA** [stevetasticsteve/CLA\_Hub](https://github.com/stevetasticsteve/CLA_Hub)<br>帮助团队共同记录和整理学到的部落语言和文化知识<br>→ [编写并验证在 macOS 上搭建开发环境的步骤](https://github.com/stevetasticsteve/CLA_Hub/issues/8)<br>文化 · 2020 年 4 月开始求助
 - **AA** [MBKEngineers/collect](https://github.com/MBKEngineers/collect)<br>从多个政府网站抓取水文数据的 Python 脚本<br>→ [新增函数，读取 CNRFC 十天径流量预报表，可取单个站点或整张表](https://github.com/MBKEngineers/collect/issues/84)<br>→ [新增函数，抓取 CNRFC 预报点的实测流量序列并转成数据表](https://github.com/MBKEngineers/collect/issues/62)<br>环境 · 2022 年 4 月开始求助
 - **AA** [toonarmycaptain/dionysus](https://github.com/toonarmycaptain/dionysus)<br>面向教师的命令行程序，用头像、昵称或姓名绘制学生成绩图<br>→ [改用 platformdirs 库，让应用数据在各操作系统上都存到规范的位置](https://github.com/toonarmycaptain/dionysus/issues/796)<br>教育 · 2025 年 8 月开始求助
+- **AA** [AndreaBozzo/Ceres](https://github.com/AndreaBozzo/Ceres)<br>把各个开放数据门户的数据集说明汇成一个目录，并持续更新<br>→ [在 README 顶部加上下载量最低版本和文档徽章](https://github.com/AndreaBozzo/Ceres/issues/31)<br>公共事务 · 2025 年 12 月开始求助
 - **AA** [mountaindust/Planktos](https://github.com/mountaindust/Planktos)<br>模拟浮游生物等微小生物在绕过障碍物的流体中移动<br>→ [创建群体时，如果有个体的初始位置在区域之外，就提醒用户](https://github.com/mountaindust/Planktos/issues/46)<br>科研 · 2021 年 10 月开始求助
 - **AA** [arbor-sim/arbor](https://github.com/arbor-sim/arbor)<br>在高性能计算机上模拟由精细神经元模型组成的网络<br>→ [给 Python 的 recipe 方法补上返回类型链接，并附上实现示例链接](https://github.com/arbor-sim/arbor/issues/1561)<br>科研 · 2021 年 5 月开始求助
 - **AA** [HARBOR-Medical-AI/ChRIS\_ultron\_backEnd](https://github.com/HARBOR-Medical-AI/ChRIS_ultron_backEnd)<br>医疗计算平台的服务器端，管理用户、文件和处理流程<br>→ [让 pfcon 的 URL 字段接受不带点号的纯主机名地址](https://github.com/HARBOR-Medical-AI/ChRIS_ultron_backEnd/issues/505)<br>医疗 · 2023 年 4 月开始求助
 - **AA** [blaylockbk/Herbie](https://github.com/blaylockbk/Herbie)<br>下载美国和欧洲气象机构的天气预报模式数据，供研究和分析<br>→ [修正文档字符串中的格式错误，让 Sphinx 正确显示文档](https://github.com/blaylockbk/Herbie/issues/324)<br>科研 · 2024 年 6 月开始求助
 - **AA** [endlessm/godot-block-coding](https://github.com/endlessm/godot-block-coding)<br>在 Godot 游戏引擎里用拼积木的方式做游戏，不用敲代码<br>→ [避免生成的逐帧回调参数遮蔽 delta 等用户变量](https://github.com/endlessm/godot-block-coding/issues/265)<br>教育 · 2024 年 10 月开始求助
 - **AA** [openedx/frontend-app-learner-record](https://github.com/openedx/frontend-app-learner-record)<br>学习者查看项目进度和成绩、分享所获证书的网页<br>→ [把写死的 Completed 和 Partially Completed 两个标签改成可翻译的文案](https://github.com/openedx/frontend-app-learner-record/issues/457)<br>→ [创建记录链接失败时改用常驻的错误提示，并且不再弹出“链接已复制”](https://github.com/openedx/frontend-app-learner-record/issues/524)<br>教育 · 2024 年 12 月开始求助 · 还有 1 件
-- **AA** [AndreaBozzo/Ceres](https://github.com/AndreaBozzo/Ceres)<br>把各个开放数据门户的数据集说明汇成一个目录，并持续更新<br>→ [在 README 顶部加上下载量最低版本和文档徽章](https://github.com/AndreaBozzo/Ceres/issues/31)<br>公共事务 · 2025 年 12 月开始求助
 - **AA** [jdhart81/hdfm-framework](https://github.com/jdhart81/hdfm-framework)<br>沿河流和道路规划林地廊道，让老龄林重新连接起来<br>→ [改进 normalize() 的导入报错：写明要素序号、收到的图层和可用 dfm\_layer 值，并补测试](https://github.com/jdhart81/hdfm-framework/issues/21)<br>环境 · 2026 年 9 月开始求助
 - **AA** [RohanRajesh55/MediSense-AI](https://github.com/RohanRajesh55/MediSense-AI)<br>依据公开医学数据库查用药安全、找临床试验、提示危险信号<br>→ [把列出的症状同义词对加进三个运行时并补上对应测试用例](https://github.com/RohanRajesh55/MediSense-AI/issues/45)<br>医疗 · 2026 年 12 月开始求助
 - **A** [abhiksark/pythonlings](https://github.com/abhiksark/pythonlings)<br>用一个个有错的小程序教新手学 Python，边改边检查对错<br>→ [按最新规则评估 Pythonlings 能否入选 awesome-python，并写明何时重新考虑提交](https://github.com/abhiksark/pythonlings/issues/8)<br>教育 · 2026 年 6 月开始求助
@@ -35,4 +35,4 @@
 - **B** [hail-is/hail](https://github.com/hail-is/hail)<br>把计算分到多台机器上，分析超大规模的基因组数据<br>→ [让 hailctl dataproc 读取项目 ID 时遵从 --configuration](https://github.com/hail-is/hail/issues/9587)<br>→ [给只用行键索引矩阵表的情况加上清晰的报错信息](https://github.com/hail-is/hail/issues/14237)<br>科研 · 2020 年 10 月开始求助
 - **B** [consuldemocracy/consuldemocracy](https://github.com/consuldemocracy/consuldemocracy)<br>让居民提案、讨论并投票参与地方事务的公民参与平台<br>→ [自定义图片与默认图片同名时，让资源预编译优先用自定义图片，不再报错](https://github.com/consuldemocracy/consuldemocracy/issues/4882)<br>公共事务 · 2022 年 7 月开始求助
 
-2026-12-28
+2026-12-29

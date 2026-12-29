@@ -146,4 +146,4 @@
 - **B** [fabriciolelis/terraform-ecs-rds-template](https://github.com/fabriciolelis/terraform-ecs-rds-template)<br>搭建AWS静态前端、容器接口和私有MySQL的Terraform模板<br>→ [用模拟 provider 给 NAT、存储桶和监控三个选项写 Terraform 计划测试，并加进 CI](https://github.com/fabriciolelis/terraform-ecs-rds-template/issues/29)<br>→ [给 ECS 服务加上可选的自动扩缩容，上下限和目标值用变量设置，默认关闭](https://github.com/fabriciolelis/terraform-ecs-rds-template/issues/19)<br>2026 年 12 月开始求助 · 还有 3 件
 - **B** [djeada/FullScreen-Pencil-Draw](https://github.com/djeada/FullScreen-Pencil-Draw)<br>标注截图、画图表和批注PDF的绘图应用<br>→ [在 save\_drawing 的说明和格式报错里补上 .jpeg 和 .tif 两个别名](https://github.com/djeada/FullScreen-Pencil-Draw/issues/189)<br>→ [清除搜索后恢复元素库分类原先的折叠状态](https://github.com/djeada/FullScreen-Pencil-Draw/issues/185)<br>2026 年 12 月开始求助 · 还有 2 件
 
-2026-12-28
+2026-12-29
