@@ -1,6 +1,7 @@
 """Give a larger amount: one job after the other, until it is used up.
 
   python3 -m signpost.give go 100M             begin a gift, or go on with the one begun
+  python3 -m signpost.give go 100M --daily     the same amount again every day
   python3 -m signpost.give status              what has become of it, and what waits for your yes
   python3 -m signpost.give send <job> ...      your yes: opens the pull requests
   python3 -m signpost.give drop <job> ...      your no
@@ -89,6 +90,9 @@ def note(key, tokens=0, **changes):
         job = book["jobs"][key]
         job["tokens"] = job.get("tokens", 0) + tokens
         book["used"] += tokens
+        if tokens:
+            days = book.setdefault("days", {})
+            days[today()] = days.get(today(), 0) + tokens
         job.update(changes)
         return dict(job)
 
@@ -113,6 +117,10 @@ def today():
     return datetime.date.today().isoformat()
 
 
+def midnight():
+    return datetime.datetime.combine(datetime.date.today() + datetime.timedelta(days=1), datetime.time()).timestamp()
+
+
 def in_state(book, *states):
     return {key: job for key, job in book.get("jobs", {}).items() if job["state"] in states}
 
@@ -133,7 +141,10 @@ def spent(plan, now=None):
 
 def brake(book, now=None):
     """Why no new job should begin, and until when, if that is known."""
-    if book["used"] >= book["give"]:
+    if book.get("daily"):
+        if book.get("days", {}).get(today(), 0) >= book["give"]:
+            return f"today's {short(book['give'])} tokens are used up", midnight()
+    elif book["used"] >= book["give"]:
         return f"the gift of {short(book['give'])} tokens is used up", None
     waiting = in_state(book, WITH_OWNER)
     if len(waiting) >= book["waiting"]:
@@ -351,7 +362,7 @@ def go(makers, wait, say, tell):
                 if until is None:
                     tell(why)
             last = why
-            if not wait or book["used"] >= book["give"] and not held:
+            if not wait or not book.get("daily") and book["used"] >= book["give"] and not held:
                 return
             time.sleep(min(600, max(5, until - time.time() + 60)) if until else 60)
             continue
@@ -468,7 +479,9 @@ def status(say):
     if not book:
         raise SystemExit("No gift has begun. Start one with: python3 -m signpost.give go 100M")
     count = lambda *states: len(in_state(book, *states))
-    say(f"{short(book['used'])} of {short(book['give'])} tokens used; {count(OUT, 'taken', 'declined')} sent, {count('taken')} taken, {count('declined')} declined, "
+    used = f"{short(book.get('days', {}).get(today(), 0))} of today's {short(book['give'])} tokens used, {short(book['used'])} in all" if book.get("daily") \
+        else f"{short(book['used'])} of {short(book['give'])} tokens used"
+    say(f"{used}; {count(OUT, 'taken', 'declined')} sent, {count('taken')} taken, {count('declined')} declined, "
         f"{count('dropped')} dropped; {count(*BUSY, 'unfit', 'looked')} under way" + "".join(f"\n{key} has your yes and goes out on a day with room" for key in in_state(book, YES)))
     for key, job in in_state(book, WITH_OWNER).items():
         say(f"\n{key}  ({job['repo']}, grade {job['grade']}, {short(job['tokens'])} tokens)\n{written(GIFT / key, 'NOTE.md')}")
@@ -479,6 +492,7 @@ def main(argv=None):
     steps = parser.add_subparsers(dest="step", required=True)
     start = steps.add_parser("go")
     start.add_argument("amount", nargs="?", help="how many tokens, everything counted, as in 100M; only to begin")
+    start.add_argument("--daily", action="store_true", help="the amount is for every day, not for the whole gift")
     start.add_argument("--agent", default="codex", help="who does the work, as in codex:gpt-6.3-astra:high")
     start.add_argument("--checker", default="codex:gpt-6.2-astra:medium", help="who looks for faults; another model sees other things")
     start.add_argument("--way", choices=("raised-hand", "public-good", "load-bearing"))
@@ -511,7 +525,7 @@ def main(argv=None):
             elif wishes.amount:
                 book["give"] = amount(wishes.amount)
             book["plan"] = {}  # it may be another account now; the first job tells
-            book.update({"way": wishes.way, "field": wishes.field, "answering": wishes.answering, "waiting": wishes.waiting, "per_day": wishes.per_day, "language": wishes.language})
+            book.update({"daily": wishes.daily, "way": wishes.way, "field": wishes.field, "answering": wishes.answering, "waiting": wishes.waiting, "per_day": wishes.per_day, "language": wishes.language})
         tell = lambda words: wishes.tell and subprocess.run([*shlex.split(wishes.tell), words])
         patiently(lambda: go(makers, wishes.wait, say, tell), wishes.wait, say, tell)
         return

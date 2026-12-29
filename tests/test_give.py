@@ -92,6 +92,11 @@ class Round(Gift):
         self.assertIn(job["base"][:12], checker.told[0])
         self.assertNotIn("{", maker.told[0] + checker.told[0])
 
+    def test_what_a_day_took_is_on_the_books(self):
+        give.carry(self.begin(), (Player(makes()), Player(says("PASS"))), self.said.append)
+        with give.books() as book:
+            self.assertEqual((book["used"], book["days"]), (2000, {give.today(): 2000}))
+
     def test_a_look_that_was_finished_is_not_taken_twice(self):
         key = self.begin()
         makes()(give.GIFT / key)
@@ -197,6 +202,13 @@ class Brakes(unittest.TestCase):
         self.assertEqual(self.brake(plan={"hours": {"used": 61, "until": 2000}})[1], 2000)
         self.assertIn("week", self.brake(plan={"week": {"used": 85, "until": 9000}})[0])
         self.assertEqual(self.brake(plan={"hours": {"used": 99, "until": 900}}), (None, None))  # it has started anew since
+
+    def test_an_amount_for_every_day(self):
+        daily = {"daily": True, "used": 900}
+        self.assertEqual(self.brake(**daily, days={"2020-01-01": 900}), (None, None))
+        why, until = self.brake(**daily, days={give.today(): 100})
+        self.assertIn("today", why)
+        self.assertTrue(0 < until - time.time() <= 25 * 3600)  # it goes on after midnight by itself
 
     def test_what_has_its_yes_does_not_wait_for_the_owner(self):
         self.assertIsNone(self.brake([{"state": "waiting"}, {"state": "yes"}, {"state": "yes"}])[0])
@@ -322,6 +334,18 @@ class Sending(Gift):
             book["jobs"] = {"slow-1": {**job, "state": "yes", "soon": False}, key: {**job, "state": "yes", "soon": True}}
         self.assertEqual(self.round(), [f"{key}: sent"])
         self.assertEqual(self.job("slow-1")["state"], "yes")
+
+    def test_a_gift_for_every_day_does_not_end_when_enough_waits(self):
+        class Slept(Exception):
+            pass
+        key, player = self.ready(), Player()
+        player.fence_holds = lambda: True
+        with give.books() as book:
+            book.update({"daily": True, "used": 5_000_000, "waiting": 1})
+        with mock.patch.object(give.time, "sleep", mock.Mock(side_effect=Slept)), mock.patch.object(give, "rest", lambda *_, **__: {"login": "dona", "id": 5}):
+            with self.assertRaises(Slept):
+                give.go((player, player), True, self.said.append, lambda words: None)
+        self.assertEqual(self.job(key)["state"], "waiting")
 
     def round(self):
         """One go of the round with nothing left to draw; what it told its owner."""

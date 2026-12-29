@@ -30,7 +30,7 @@ If you like what you see and say yes, it hands it over, and never before. For th
 
 To leave it on, add: “and do this every week before my plan resets.” Each week it finishes one job and keeps it for you. Until you have said yes, nothing goes out and no new job is started. The app has to be open and the computer awake at that hour.
 
-To give more, name an amount: “give 100 million tokens.” Your agent starts a round that does one job after the other, with a second model to look for faults, and brings you what is ready once a day. You tick what may go out. So far this runs on Codex only.
+To give more, name an amount: “give 100 million tokens”, or that much every day. Your agent starts a round that does one job after the other, with a second model to look for faults, and brings you what is ready once a day. You tick what may go out. So far this runs on Codex only.
 
 ## Which way
 
