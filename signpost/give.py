@@ -1,4 +1,4 @@
-"""Give a larger amount: one job after the other, until it is used up.
+"""Give a larger amount: one job after the other, or several at once, until it is used up.
 
   python3 -m signpost.give go 100M             begin a gift, or go on with the one begun
   python3 -m signpost.give go 100M --daily     the same amount again every day
@@ -22,12 +22,14 @@ import json
 import locale
 import os
 import pathlib
+import queue
 import random
 import re
 import shlex
 import shutil
 import subprocess
 import sys
+import threading
 import time
 
 from . import ROOT, config
@@ -42,9 +44,11 @@ PROMPTS = pathlib.Path(__file__).parent / "prompts"
 HOST = "https://github.com"
 UNITS = {"": 1, "k": 1_000, "m": 1_000_000, "b": 1_000_000_000, "万": 10_000, "亿": 100_000_000}
 BUSY, WITH_OWNER, YES, OUT = ("drawn", "made", "faulty"), "waiting", "yes", "sent"
+BEGUN = (*BUSY, "looked", "unfit")  # with the two a job passes through between two steps
 LISTEN = 3 * 3600  # seconds between two looks at what the projects said
 PATIENCE, PAUSE = 3600, 600  # seconds a trouble is waited out, and between two tries
-ENOUGH = {"hours": 60, "week": 80}  # percent of the plan at which no new job is begun: one job can take a quarter of the hours
+ENOUGH = {"hours": 60, "week": 80}  # percent of the plan at which no new job is begun
+ONE_TAKES = 25  # percent of the hours one job can take: so much is kept back for each that is under way
 CHANGED_LINES = 400
 EAST_ASIAN = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]")
 MENDS = 1  # what is not right after that is dropped: a change that needs three looks is not a small one
@@ -130,16 +134,16 @@ def full(book):
     return sum(job.get("sent") == today() for job in book["jobs"].values()) >= book["per_day"]
 
 
-def spent(plan, now=None):
+def spent(plan, under_way=0, now=None):
     """Why nothing new should begin on this plan, and when it starts anew. What is left is for its owner's own work."""
-    for part, line in ENOUGH.items():
+    for part, line in {**ENOUGH, "hours": ENOUGH["hours"] - ONE_TAKES * under_way}.items():
         state = plan.get(part)
         if state and state["used"] >= line and state["until"] > (now or time.time()):
             return f"{state['used']:.0f}% of the {'five hours' if part == 'hours' else 'week'} of your plan is used up", state["until"]
     return None, None
 
 
-def brake(book, now=None):
+def brake(book, under_way=0, now=None):
     """Why no new job should begin, and until when, if that is known."""
     if book.get("daily"):
         if book.get("days", {}).get(today(), 0) >= book["give"]:
@@ -149,7 +153,7 @@ def brake(book, now=None):
     waiting = in_state(book, WITH_OWNER)
     if len(waiting) >= book["waiting"]:
         return f"{len(waiting)} jobs wait for your yes or no", None
-    why, until = spent(book.get("plan", {}), now)
+    why, until = spent(book.get("plan", {}), under_way, now)
     if why:
         return why, until
     ended = sorted((job for job in book["jobs"].values() if job["state"] in ("taken", "declined")), key=lambda job: job["ended"])[-3:]
@@ -165,7 +169,7 @@ def find(book, me, model=None):
     free = [entry for entry in json.loads(todays_list())["projects"] if entry["ai"] == "none"]
     listed = choose(free, tools, way=book.get("way"), field=book.get("field"), model=model, mark=needed_mark(free, me))
     seen = {job["url"] for job in book["jobs"].values()}
-    under_way = {job["repo"].lower() for job in in_state(book, *BUSY, WITH_OWNER, YES, OUT).values()}
+    under_way = {job["repo"].lower() for job in in_state(book, *BEGUN, WITH_OWNER, YES, OUT).values()}
     drawn = draw(listed, random.SystemRandom())
     friends = {job["repo"].lower() for job in in_state(book, "taken").values()}
     # In bands rather than by the odds themselves: givers who all drew the likeliest project first would do the same job.
@@ -358,62 +362,99 @@ def carry(key, makers, say, holds=lambda: False, gone=lambda key, job: False):
 
 def holder(command, say):
     """Does the owner need the computer just now? Their own command says so, by succeeding. Said once, not every minute."""
-    before = [False]
+    before, one_asks = [False], threading.Lock()
 
     def holds():
-        now = bool(command) and subprocess.run(command, shell=True, capture_output=True).returncode == 0
-        if now != before[0]:
-            say("asked to hold: the owner needs the computer" if now else "going on")
-        before[0] = now
-        return now
+        with one_asks:
+            now = bool(command) and subprocess.run(command, shell=True, capture_output=True).returncode == 0
+            if now != before[0]:
+                say("asked to hold: the owner needs the computer" if now else "going on")
+            before[0] = now
+            return now
     return holds
 
 
-def go(makers, wait, say, tell, hold=None):
+def go(makers, wait, say, tell, hold=None, at_once=1):
+    """Listen, send and draw, and have every job that was drawn carried on in a thread of its own. This one alone draws, so none is drawn twice."""
     me, holds = rest("user"), holder(hold, say)
     if not all(who.fence_holds() for who in makers):
         raise SystemExit("The fence does not hold on this computer: from inside, an agent could read your home folder. Nothing was run.")
-    last, listened = None, 0
-    while True:
-        with books() as book:
-            pass
-        if in_state(book, OUT) and time.time() - listened > LISTEN:
-            listened = time.time()
-            for key, state, fresh in answers(say):
-                tell(f"{key}: " + (f"{fresh[-1]['user']['login']} wrote" if state == OUT else state))
-            continue
-        # Who answers soon gets it first: while a job waits, somebody else may do it.
-        held = next(iter(sorted(in_state(book, YES), key=lambda key: not book["jobs"][key].get("soon"))), None)
-        if held and not full(book):
-            send([held], say)
-            tell(f"{held}: {note(held)['state']}")
-            continue
-        why, until = brake(book)
-        going = next(iter(in_state(book, *BUSY, "unfit", "looked")), None)
-        if why and not (going and until is None):  # what was begun is finished first
-            if why != last:
-                say(f"resting: {why}" + (f", until {datetime.datetime.fromtimestamp(until):%a %H:%M}" if until else ""))
-                if until is None:
-                    tell(why)
-            last = why
-            if not wait or not book.get("daily") and book["used"] >= book["give"] and not held:
-                return
-            time.sleep(min(600, max(5, until - time.time() + 60)) if until else 60)
-            continue
-        last = None
-        if holds():
-            if not wait:
-                return
-            time.sleep(60)
-            continue
-        if not going:
-            entry, door = find(book, me["login"], makers[0].model)
-            if not entry:
-                say("nothing on the list is free and fits this computer")
-                return
-            going = prepare(entry, door, me)
-            say(f"drew {going} (grade {entry['grade']})")
-        carry(going, makers, say, holds, lambda key, job: late(key, job, me["login"], say))
+    under_way, ended = set(), queue.SimpleQueue()
+
+    def bring(key):
+        trouble = None
+        try:
+            carry(key, makers, say, holds, lambda key, job: late(key, job, me["login"], say))
+        except BaseException as error:
+            trouble = error
+        ended.put((key, trouble))
+
+    last, listened, look, bare = None, 0, 0, False
+    try:
+        while True:
+            if under_way:
+                with contextlib.suppress(queue.Empty):
+                    key, trouble = ended.get(timeout=look)
+                    under_way.remove(key)
+                    bare = False
+                    if trouble:
+                        raise trouble
+            look = 0
+            with books() as book:
+                pass
+            if in_state(book, OUT) and time.time() - listened > LISTEN:
+                listened = time.time()
+                for key, state, fresh in answers(say):
+                    tell(f"{key}: " + (f"{fresh[-1]['user']['login']} wrote" if state == OUT else state))
+                continue
+            # Who answers soon gets it first: while a job waits, somebody else may do it.
+            held = next(iter(sorted(in_state(book, YES), key=lambda key: not book["jobs"][key].get("soon"))), None)
+            if held and not full(book):
+                send([held], say)
+                tell(f"{held}: {note(held)['state']}")
+                continue
+            why, until = brake(book, len(under_way))
+            going = next((key for key in in_state(book, *BEGUN) if key not in under_way), None)
+            stop = why and not (going and until is None)  # what was begun is finished first
+            enough = not going and (bare or len(in_state(book, WITH_OWNER)) + len(under_way) >= book["waiting"])
+            if under_way and (len(under_way) >= at_once or stop or enough or holds()):
+                look = 60
+                continue
+            if stop:
+                if why != last:
+                    say(f"resting: {why}" + (f", until {datetime.datetime.fromtimestamp(until):%a %H:%M}" if until else ""))
+                    if until is None:
+                        tell(why)
+                last = why
+                if not wait or not book.get("daily") and book["used"] >= book["give"] and not held:
+                    return
+                time.sleep(min(600, max(5, until - time.time() + 60)) if until else 60)
+                continue
+            last = None
+            if holds():
+                if not wait:
+                    return
+                time.sleep(60)
+                continue
+            if not going:
+                entry, door = find(book, me["login"], makers[0].model)
+                if not entry and under_way:
+                    bare = True  # until one of them has ended
+                    continue
+                if not entry:
+                    say("nothing on the list is free and fits this computer")
+                    return
+                going = prepare(entry, door, me)
+                say(f"drew {going} (grade {entry['grade']})")
+            under_way.add(going)
+            threading.Thread(target=bring, args=(going,), daemon=True).start()
+    except (AgentError, GitHubError):
+        while under_way:  # what the others have begun they finish first: the next try would take it up a second time
+            key, trouble = ended.get()
+            under_way.remove(key)
+            if trouble:
+                say(f"in trouble too, {key}: {trouble!r}")
+        raise
 
 
 def patiently(work, wait, say, tell):
@@ -540,7 +581,7 @@ def status(say):
     used = f"{short(book.get('days', {}).get(today(), 0))} of today's {short(book['give'])} tokens used, {short(book['used'])} in all" if book.get("daily") \
         else f"{short(book['used'])} of {short(book['give'])} tokens used"
     say(f"{used}; {count(OUT, 'taken', 'declined')} sent, {count('taken')} taken, {count('declined')} declined, "
-        f"{count('dropped')} dropped; {count(*BUSY, 'unfit', 'looked')} under way" + "".join(f"\n{key} has your yes and goes out on a day with room" for key in in_state(book, YES)))
+        f"{count('dropped')} dropped; {count(*BEGUN)} under way" + "".join(f"\n{key} has your yes and goes out on a day with room" for key in in_state(book, YES)))
     for key, job in in_state(book, WITH_OWNER).items():
         say(f"\n{key}  ({job['repo']}, grade {job['grade']}, {short(job['tokens'])} tokens)\n{written(GIFT / key, 'NOTE.md')}")
 
@@ -559,10 +600,11 @@ def main(argv=None):
     start.add_argument("--can", default="", help="tools this computer lacks but the agent may fetch into the folder of the job, as in clojure,php")
     start.add_argument("--waiting", type=int, default=5, help="how many finished jobs may wait for your yes")
     start.add_argument("--per-day", type=int, default=5, help="how many may be sent in a day")
+    start.add_argument("--at-once", type=int, default=1, help="how many jobs to do side by side, each for another project")
     start.add_argument("--language", default="简体中文" if (locale.getlocale()[0] or "").startswith("zh") else "English", help="what the notes for you are written in")
     start.add_argument("--wait", action="store_true", help="do not end when it has to rest; go on by itself")
     start.add_argument("--hold", help="a command that succeeds while you need the computer for yourself; nothing new is begun then")
-    start.add_argument("--cores", type=int, help="how many cores builds and tests may use, if you work on the computer meanwhile; all of them, if you do not say")
+    start.add_argument("--cores", type=int, help="how many cores the builds and tests of a job may use, if you work on the computer meanwhile; all of them, if you do not say")
     start.add_argument("--tell", help="a command that gets a line of text when the round needs you")
     for name in ("send", "drop"):
         steps.add_parser(name).add_argument("jobs", nargs="+")
@@ -571,7 +613,7 @@ def main(argv=None):
     wishes = parser.parse_args(argv)
     if os.name == "nt":
         raise SystemExit("A round needs macOS or Linux; on Windows run it in WSL. One job at a time works on any computer: see start.md.")
-    say = lambda words: print(f"{datetime.datetime.now():%H:%M} {words}" if wishes.step == "go" else words, flush=True)
+    say = lambda words: print(f"{datetime.datetime.now():%H:%M} {words}\n" if wishes.step == "go" else f"{words}\n", end="", flush=True)  # in one piece: several may speak at once
     if wishes.step == "go":
         can = sorted({tool.strip() for tool in wishes.can.split(",") if tool.strip()})
         if set(can) - set(NEEDS):
@@ -591,7 +633,7 @@ def main(argv=None):
             book["plan"] = {}  # it may be another account now; the first job tells
             book.update({"daily": wishes.daily, "way": wishes.way, "field": wishes.field, "answering": wishes.answering, "can": can, "waiting": wishes.waiting, "per_day": wishes.per_day, "language": wishes.language})
         tell = lambda words: wishes.tell and subprocess.run([*shlex.split(wishes.tell), words])
-        patiently(lambda: go(makers, wishes.wait, say, tell, wishes.hold), wishes.wait, say, tell)
+        patiently(lambda: go(makers, wishes.wait, say, tell, wishes.hold, wishes.at_once), wishes.wait, say, tell)
         return
     try:
         {"send": lambda: send(wishes.jobs, say), "drop": lambda: drop(wishes.jobs, say), "status": lambda: status(say), "answers": lambda: answers(say)}[wishes.step]()

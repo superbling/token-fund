@@ -3,6 +3,7 @@
 Everything the agent runs happens inside its own sandbox, set so that it can write to that folder alone and cannot read the
 owner's home folder, the keychain or the agent's own sign-in. The network stays open, because builds fetch things.
 """
+import atexit
 import contextlib
 import dataclasses
 import json
@@ -40,8 +41,17 @@ class Run:
     cut: bool  # stopped by us, because the plan was nearly used up
 
 
+WORKING, GATE = set(), threading.Lock()  # the agents at work, each a process group of its own
+
+
 def end_together():
-    """Told to end, end by way of the code, so that an agent at work is ended too and does not go on using the plan."""
+    """Told to end, end by way of the code and take every agent at work along, so that none goes on using the plan."""
+    def end():
+        GATE.acquire()  # and never given back: no other begins
+        for group in WORKING:
+            with contextlib.suppress(ProcessLookupError, PermissionError):
+                os.killpg(group, signal.SIGKILL)
+    atexit.register(end)
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
 
 
@@ -102,7 +112,9 @@ class Codex:
             (folder / name).mkdir(parents=True, exist_ok=True)
         command = ["codex", "exec", "--json", "--skip-git-repo-check", "--ignore-user-config", "-C", str(folder), "-m", self.model,
                    "-c", f"model_reasoning_effort={quoted(self.effort)}", "-c", 'approval_policy="never"', *self.options(folder), "-"]
-        process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", start_new_session=True)
+        with GATE:
+            process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", start_new_session=True)
+            WORKING.add(process.pid)
         state = {"thread": None, "cut": False, "over": False}
 
         def watch():
@@ -144,6 +156,8 @@ class Codex:
             state["over"] = True
             with contextlib.suppress(ProcessLookupError, PermissionError):
                 os.killpg(process.pid, signal.SIGKILL)  # nothing it started may go on writing while its work is looked at
+            with GATE:
+                WORKING.remove(process.pid)
         if state["thread"]:
             plan = self.plan(state["thread"])
             if plan and told:

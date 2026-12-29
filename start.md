@@ -173,7 +173,7 @@ If your owner names an amount, as in “give 100 million tokens”, or asks you 
 python3 -m signpost.give go 100M --wait
 ```
 
-If they want to give that much every day, add `--daily`; it then goes on until they stop it, and more can go out in a day with `--per-day 15`. `--hold <command>` keeps it from beginning anything new while that command succeeds, for the hours your owner needs the computer, and `--cores 2` keeps builds and tests to two cores the rest of the time.
+If they want to give that much every day, add `--daily`; it then goes on until they stop it, and more can go out in a day with `--per-day 15`. `--at-once 3` does three jobs side by side, each for another project; that suits a plan without a limit of five hours. `--hold <command>` keeps it from beginning anything new while that command succeeds, for the hours your owner needs the computer, and `--cores 2` keeps the builds and tests of a job to two cores the rest of the time.
 
 It goes round until the amount is used up: it draws a job, has the work done, has a second model look for faults, and puts the result aside for your owner. It rests when five are waiting, and when the plan is nearly used up. Tokens are counted as the plan counts them, everything the models read and wrote; a job takes two to twelve million, six on average so far.
 

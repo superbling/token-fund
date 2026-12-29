@@ -3,9 +3,11 @@ import io
 import json
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from unittest import mock
@@ -140,6 +142,76 @@ class Round(Gift):
         self.assertTrue(give.carry(key, (Player(makes()), Player(says("PASS"))), self.said.append))
 
 
+class Together(Gift):
+    """Several jobs at once, each for another project."""
+
+    def setUp(self):
+        super().setUp()
+        self.list = []
+        for name in ("one", "two", "three"):
+            shutil.copytree(pathlib.Path(give.HOST) / "ann" / "counter", pathlib.Path(give.HOST) / "ann" / name)
+            self.list.append(({**ENTRY, "repo": f"ann/{name}"}, {**DOOR, "url": name}))
+        self.told = []
+
+    def go(self, maker, checker, at_once, wait=False):
+        maker.fence_holds = checker.fence_holds = lambda: True
+        with mock.patch.object(give, "find", lambda *_: self.list.pop(0) if self.list else (None, None)), mock.patch.object(give, "rest", lambda *_, **__: {"login": "dona", "id": 5}), \
+                mock.patch.object(give, "still_open", lambda entry, me: {"doors": entry["doors"]}):
+            give.go((maker, checker), wait, self.said.append, self.told.append, at_once=at_once)
+
+    def states(self):
+        with give.books() as book:
+            return {job["repo"]: job["state"] for job in book["jobs"].values()}
+
+    def test_they_are_done_side_by_side(self):
+        together = threading.Barrier(3, timeout=20)  # nobody gets past it alone
+
+        def turn(folder):
+            together.wait()
+            makes()(folder)
+        self.go(Player(*[turn] * 3), Player(*[says("PASS")] * 3), at_once=3)
+        self.assertEqual(self.states(), {"ann/one": "waiting", "ann/two": "waiting", "ann/three": "waiting"})
+        with give.books() as book:
+            self.assertEqual(book["used"], 6000)
+
+    def test_a_round_that_was_not_told_so_does_one_after_the_other(self):
+        busy, most = [], []
+
+        def turn(folder):
+            busy.append(folder)
+            time.sleep(0.2)
+            most.append(len(busy))
+            makes()(folder)
+            busy.remove(folder)
+        self.go(Player(*[turn] * 3), Player(*[says("PASS")] * 3), at_once=1)
+        self.assertEqual((most, len(self.states())), ([1, 1, 1], 3))
+
+    def test_no_more_are_begun_than_may_wait_for_the_owner(self):
+        with give.books() as book:
+            book["waiting"] = 2
+        self.go(Player(*[makes()] * 3), Player(*[says("PASS")] * 3), at_once=3)
+        self.assertEqual(self.states(), {"ann/one": "waiting", "ann/two": "waiting"})
+        self.assertEqual(self.told, ["2 jobs wait for your yes or no"])
+
+    def test_when_one_is_in_trouble_the_others_finish_and_nothing_new_is_begun(self):
+        down = threading.Event()
+
+        def turn(folder):
+            if folder.name == "ann-two-7":
+                down.set()
+                raise give.AgentError("no network", 300)
+            self.assertTrue(down.wait(20))
+            time.sleep(0.5)
+            makes()(folder)
+        maker = Player(*[turn] * 2, makes())
+        with self.assertRaises(give.AgentError):
+            self.go(maker, Player(says("PASS")), at_once=2)
+        self.assertEqual(self.states(), {"ann/one": "waiting", "ann/two": "drawn"})
+        self.list.clear()
+        self.go(maker, Player(says("PASS")), at_once=2)  # the next try takes up what was left, and only that
+        self.assertEqual((self.states(), len(maker.told)), ({"ann/one": "waiting", "ann/two": "waiting"}, 3))
+
+
 class Faults(Gift):
     def found(self, turn):
         key = self.begin()
@@ -197,9 +269,9 @@ class Faults(Gift):
 
 
 class Brakes(unittest.TestCase):
-    def brake(self, jobs=(), **changes):
+    def brake(self, jobs=(), under_way=0, **changes):
         book = {"give": 100, "used": 0, "waiting": 2, "plan": {}, "jobs": {str(n): job for n, job in enumerate(jobs)}, **changes}
-        return give.brake(book, now=1000)
+        return give.brake(book, under_way, now=1000)
 
     def test_free_to_go(self):
         self.assertEqual(self.brake(), (None, None))
@@ -210,6 +282,10 @@ class Brakes(unittest.TestCase):
         self.assertEqual(self.brake(plan={"hours": {"used": 61, "until": 2000}})[1], 2000)
         self.assertIn("week", self.brake(plan={"week": {"used": 85, "until": 9000}})[0])
         self.assertEqual(self.brake(plan={"hours": {"used": 99, "until": 900}}), (None, None))  # it has started anew since
+
+    def test_what_is_under_way_will_take_its_part_of_the_hours(self):
+        plan = {"hours": {"used": 20, "until": 2000}, "week": {"used": 70, "until": 9000}}
+        self.assertEqual([self.brake(plan=plan, under_way=jobs)[1] for jobs in (0, 1, 2)], [None, None, 2000])
 
     def test_an_amount_for_every_day(self):
         daily = {"daily": True, "used": 900}
@@ -263,7 +339,7 @@ class Drawing(unittest.TestCase):
         self.assertEqual(self.find(lisp, can=["clojure"])[1]["number"], 7)
 
     def test_one_job_at_a_time_for_a_project_and_none_twice(self):
-        for state in ("yes", "sent"):
+        for state in ("looked", "unfit", "yes", "sent"):
             self.assertEqual(self.find(ENTRY, jobs={"a": {"url": "x", "repo": "Ann/Counter", "state": state}}), (None, None))
         self.assertEqual(self.find(ENTRY, jobs={"a": {"url": DOOR["url"], "repo": "ann/counter", "state": "dropped"}}), (None, None))
         self.assertEqual(self.find(ENTRY, jobs={"a": {"url": "x", "repo": "ann/counter", "state": "taken"}})[1]["number"], 7)
@@ -512,16 +588,24 @@ class Patience(unittest.TestCase):
 @unittest.skipIf(os.name == "nt", "a round runs on macOS and Linux")
 class Ending(unittest.TestCase):
     def test_an_agent_ends_with_the_program_that_runs_it(self):
+        self.ends("agents.Codex().run(folder, 'x')", 1)
+
+    def test_and_so_do_all_that_are_at_work_at_once(self):
+        self.ends("[threading.Thread(target=agents.Codex().run, args=(f'{folder}/{n}', 'x'), daemon=True).start() for n in range(3)]; queue.SimpleQueue().get(timeout=30)", 3)
+
+    def ends(self, words, agents):
         with tempfile.TemporaryDirectory() as folder:
             folder = pathlib.Path(folder).resolve()
-            (folder / "codex").write_text(f"#!/bin/sh\necho $$ > '{folder}/part'; mv '{folder}/part' '{folder}/number'\nexec sleep 30\n")
+            (folder / "codex").write_text(f"#!/bin/sh\necho $$ > '{folder}/part'$$; mv '{folder}/part'$$ '{folder}/number'$$\nexec sleep 30\n")
             (folder / "codex").chmod(0o755)
-            words = f"from signpost import agents; agents.end_together(); agents.Codex().run({str(folder / 'work')!r}, 'x')"
+            words = f"import queue, threading; from signpost import agents; folder = {str(folder / 'work')!r}; agents.end_together(); {words}"
             program = subprocess.Popen([sys.executable, "-c", words], cwd=give.ROOT, env={**os.environ, "PATH": f"{folder}:{os.environ['PATH']}"})
-            self.assertTrue(self.soon((folder / "number").exists))
+            begun = lambda: list(folder.glob("number*"))
+            self.assertTrue(self.soon(lambda: len(begun()) == agents))
             program.terminate()
             self.assertEqual(program.wait(10), 143)
-            self.assertTrue(self.soon(lambda: subprocess.run(["ps", "-p", (folder / "number").read_text().strip()], capture_output=True).returncode))
+            for number in begun():
+                self.assertTrue(self.soon(lambda: subprocess.run(["ps", "-p", number.read_text().strip()], capture_output=True).returncode))
 
     def soon(self, holds):
         for _ in range(100):
