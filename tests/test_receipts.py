@@ -21,6 +21,10 @@ class Reading(unittest.TestCase):
         talk = change(8, body="I saw token-fund:v1 mentioned somewhere, unrelated")
         self.assertIsNone(receipts.receipt(talk, "token-fund:v1", known={}))
 
+    def test_what_a_projects_bots_put_below_the_closing_line_does_not_hide_it(self):
+        below = change(9)["body"] + "\n\n<!-- Reviewable:start -->\n- - -\nThis change is [reviewable](https://reviewable.io)\n<!-- Reviewable:end -->\n"
+        self.assertEqual(receipts.receipt(change(9, body=below), "token-fund:v1", known={"own/proj": "AA"})["tokens"], 120_000)
+
     def test_work_on_ones_own_project_does_not_count(self):
         for own in (change(9, author="own"), change(9, association="MEMBER"), change(9, association="COLLABORATOR")):
             self.assertFalse(receipts.receipt(own, "token-fund:v1", known={"own/proj": "AA"})["counts"])

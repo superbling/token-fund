@@ -25,8 +25,9 @@ def tokens(words):
 
 def receipt(change, marker, known):
     """One donated change, or None when the mark is only mentioned in passing."""
-    lines = [line.strip() for line in (change["body"] or "").splitlines() if line.strip()]
-    closing = next((line for line in lines[-4:] if line.lower().startswith("donated via") and marker in line), None)
+    # Not only at the very end: some projects have bots that add to the text.
+    lines = [line.strip() for line in (change["body"] or "").splitlines()]
+    closing = next((line for line in reversed(lines) if line.lower().startswith("donated via") and marker in line), None)
     if not closing:
         return None
     written = re.search(r"Written with ([^(\n]+?) \(([^)\n]+)\)", change["body"])
