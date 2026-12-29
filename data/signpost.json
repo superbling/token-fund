@@ -1030,7 +1030,7 @@
    "not_offered": [
     {
      "number": 31,
-     "why": "unchecked"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/OstapHEP/ostap/blob/master/docs/contributing.rst",
@@ -3934,13 +3934,28 @@
    "what_zh": "根据实测数据分析结构的振动方式和衰减速度",
    "language": "Python",
    "asked_since": "2022-03-01",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "help wanted",
+      "good first issue"
+     ],
      "number": 1,
-     "why": "unchecked"
+     "since": "2022-03-01",
+     "title": "Use `mode` consistently instead of `pole` in documentation",
+     "updated": "2022-03-01T14:06:55Z",
+     "url": "https://github.com/Gunnstein/strid/issues/1",
+     "job": "Replace the term pole with mode throughout the documentation",
+     "job_zh": "将文档中的术语 pole 统一改为 mode",
+     "needs": [
+      "python"
+     ],
+     "found": "strid/stabdiag.py still describes picking modes as picking poles, and both examples directories repeat this in helpers.py. Focus on prose about Mode objects. Preserve parameter names and mathematical references to transfer function poles in strid/_fdid.py.",
+     "looked": "2026-12-29"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 8,
@@ -5203,13 +5218,30 @@
    "what_zh": "让伊斯特赛德预备学校的学生查看课表",
    "language": "Python",
    "asked_since": "2023-09-03",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 4,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "good-first-issue"
+     ],
      "number": 616,
-     "why": "unchecked"
+     "since": "2023-09-03",
+     "title": "Dark mode should be more consistent",
+     "updated": "2023-09-04T06:16:17Z",
+     "url": "https://github.com/EastsidePreparatorySchool/epschedule/issues/616",
+     "job": "Adjust dark-mode CSS variables to darken the background and brighten the central content area",
+     "job_zh": "调整深色模式的 CSS 变量，让背景更暗、中央内容区更亮",
+     "needs": [
+      "python",
+      "node"
+     ],
+     "found": "static/css/index.css gives the main panel #292929, while static/html/schedule.html gives the center #1f1f1f and card headers #121212. Adjust both dark palettes. README.md describes a credentialed launch, but main_test.py supplies test schedules and a fake datastore for app.py.",
+     "looked": "2026-12-29"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 8,
@@ -5857,13 +5889,28 @@
    "what_zh": "模拟风速随高度的变化，用于研究高空风力发电系统",
    "language": "Julia",
    "asked_since": "2025-07-05",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 1,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
      "number": 15,
-     "why": "unchecked"
+     "since": "2025-07-05",
+     "title": "Use Interpolations.jl for interpolating the 3D wind field.",
+     "updated": "2026-08-09T20:33:40Z",
+     "url": "https://github.com/OpenSourceAWE/AtmosphericModels.jl/issues/15",
+     "job": "Add cubic interpolation for all three wind components in windfield.jl and test its accuracy and performance",
+     "job_zh": "在 windfield.jl 中为三个风速分量添加三次插值并测试精度和性能",
+     "needs": [
+      "julia"
+     ],
+     "found": "src/windfield.jl routes scalar and batched calls through wind_at. It samples u, v and w by nearest point or trilinear interpolation, wrapping both horizontal axes and clamping height. test/test_windfield.jl checks a linear midpoint, so keep that mode when adding cubic sampling.",
+     "looked": "2026-12-29"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": true,
    "worth": 8,
@@ -6876,13 +6923,28 @@
    "what_zh": "绘制天体射电源分布图，并在不同坐标系之间转换位置",
    "language": "Python",
    "asked_since": "2019-02-01",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 2,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
      "number": 41,
-     "why": "unchecked"
+     "since": "2019-02-01",
+     "title": "Add plotting methods",
+     "updated": "2024-06-06T15:42:01Z",
+     "url": "https://github.com/RadioAstronomySoftwareGroup/pyradiosky/issues/41",
+     "job": "Add a method to map selected radio sources with circle sizes proportional to brightness",
+     "job_zh": "添加绘图方法，用大小与亮度成正比的圆标出所选射电源",
+     "needs": [
+      "python"
+     ],
+     "found": "SkyModel.select in src/pyradiosky/skymodel.py can subset sources but the class has no plotting method. The scatter examples in docs/tutorial.rst map Stokes I to color at one frequency. Use marker area for brightness and keep Matplotlib optional as it is currently a docs extra in pyproject.toml.",
+     "looked": "2026-12-29"
     }
    ],
+   "not_offered": [],
    "guide": "https://github.com/RadioAstronomySoftwareGroup/pyradiosky/blob/main/.github/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 7,
@@ -10204,77 +10266,6 @@
    "checked": "2026-12-29"
   },
   {
-   "repo": "OMR-PRAIG-UA-ES/kernpy",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "culture",
-   "what": "Processes digital scores for music analysis, including scores written in older forms of notation",
-   "what_zh": "处理用现代记谱法或古代有量记谱法记录的数字乐谱，供音乐分析使用",
-   "language": "Python",
-   "asked_since": "2024-11-20",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 21,
-     "why": "unchecked"
-    },
-    {
-     "number": 34,
-     "why": "unchecked"
-    }
-   ],
-   "guide": "https://github.com/OMR-PRAIG-UA-ES/kernpy/blob/main/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 7,
-   "room": 7,
-   "worth_points": [
-    [
-     "does public good: culture",
-     3
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 769 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "2 waiting for review",
-     3
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.33,
-   "checked": "2026-12-29"
-  },
-  {
    "repo": "photolith/photolith",
    "grade": "AA",
    "ways": [
@@ -10612,6 +10603,93 @@
    "answers_soon": true,
    "takes": 0.88,
    "checked": "2026-12-28"
+  },
+  {
+   "repo": "OMR-PRAIG-UA-ES/kernpy",
+   "grade": "AA",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "culture",
+   "what": "Processes digital scores for music analysis, including scores written in older forms of notation",
+   "what_zh": "处理用现代记谱法或古代有量记谱法记录的数字乐谱，供音乐分析使用",
+   "language": "Python",
+   "asked_since": "2025-02-27",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 34,
+     "since": "2025-02-27",
+     "title": "Add tokenization tests",
+     "updated": "2025-02-27T18:29:32Z",
+     "url": "https://github.com/OMR-PRAIG-UA-ES/kernpy/issues/34",
+     "job": "Add mock data and test cases for every tokenizer in test_tokenizer",
+     "job_zh": "在 test_tokenizer 中为每种分词器添加模拟数据和测试用例",
+     "needs": [
+      "python"
+     ],
+     "found": "test/test_tokenizer.py shares one mock across four output checks. Of the six concrete classes in kernpy/core/tokenizers.py, AKernTokenizer and AEKernTokenizer only get factory checks in that file. Use fresh mocks so earlier export calls cannot satisfy later assertions.",
+     "looked": "2026-12-29"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 21,
+     "why": "stale"
+    }
+   ],
+   "guide": "https://github.com/OMR-PRAIG-UA-ES/kernpy/blob/main/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 7,
+   "room": 7,
+   "worth_points": [
+    [
+     "does public good: culture",
+     3
+    ],
+    [
+     "2 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 769 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "2 waiting for review",
+     3
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "takes": 0.33,
+   "checked": "2026-12-29"
   },
   {
    "repo": "Open-EO/openeo-aggregator",
@@ -13602,7 +13680,7 @@
    "not_offered": [
     {
      "number": 329,
-     "why": "unchecked"
+     "why": "stale"
     },
     {
      "number": 251,
@@ -20700,85 +20778,6 @@
    "checked": "2026-12-27"
   },
   {
-   "repo": "KhalisFoundation/sttm-desktop",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "culture",
-   "what": "Displays Sikh scripture and translations so congregations can follow along",
-   "what_zh": "在屏幕上显示锡克教经文和译文，方便信众跟读",
-   "language": "JavaScript",
-   "asked_since": "2025-05-20",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 2092,
-     "why": "stale"
-    },
-    {
-     "number": 2099,
-     "why": "access"
-    },
-    {
-     "number": 2054,
-     "why": "big"
-    },
-    {
-     "number": 2053,
-     "why": "unchecked"
-    }
-   ],
-   "guide": "https://github.com/KhalisFoundation/sttm-desktop/blob/dev/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 6,
-   "room": 6,
-   "worth_points": [
-    [
-     "does public good: culture",
-     3
-    ],
-    [
-     "6 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 588 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "26 waiting for review",
-     0
-    ],
-    [
-     "3 of 5 outside changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.57,
-   "checked": "2026-12-29"
-  },
-  {
    "repo": "PyPSA/technology-data",
    "grade": "AA",
    "ways": [
@@ -20843,6 +20842,101 @@
    "answers_soon": false,
    "takes": 0.24,
    "checked": "2026-12-27"
+  },
+  {
+   "repo": "KhalisFoundation/sttm-desktop",
+   "grade": "AA",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "culture",
+   "what": "Displays Sikh scripture and translations so congregations can follow along",
+   "what_zh": "在屏幕上显示锡克教经文和译文，方便信众跟读",
+   "language": "JavaScript",
+   "asked_since": "2025-06-09",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 2053,
+     "since": "2025-06-09",
+     "title": "Issue with Misc slides and shabad navigation",
+     "updated": "2025-06-10T00:31:22Z",
+     "url": "https://github.com/KhalisFoundation/sttm-desktop/issues/2053",
+     "job": "Restore Anand Sahib when its quick insert is clicked again after a miscellaneous slide",
+     "job_zh": "显示临时幻灯片后，再次点击快速插入的 Anand Sahib 时恢复显示该经文",
+     "needs": [
+      "node",
+      "python"
+     ],
+     "found": "ShabadText.jsx clears isMiscSlide on a verse click even when the ID stays the same. In useSlides.js, displayAnandSahibBhog reselects ceremony 3 without clearing that flag. With the ceremony already open, the load effect does not run again. PR #2426 addressed dropped mouse clicks on another branch.",
+     "looked": "2026-12-29"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 2092,
+     "why": "stale"
+    },
+    {
+     "number": 2099,
+     "why": "access"
+    },
+    {
+     "number": 2054,
+     "why": "big"
+    }
+   ],
+   "guide": "https://github.com/KhalisFoundation/sttm-desktop/blob/dev/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 6,
+   "room": 6,
+   "worth_points": [
+    [
+     "does public good: culture",
+     3
+    ],
+    [
+     "6 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 588 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "26 waiting for review",
+     0
+    ],
+    [
+     "3 of 5 outside changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "takes": 0.57,
+   "checked": "2026-12-29"
   },
   {
    "repo": "DigitalPebble/spruce",
@@ -23087,13 +23181,28 @@
    "what_zh": "用地方议会提供的信息帮英国选民查找投票地点",
    "language": "Python",
    "asked_since": "2016-06-21",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 3,
+     "labels": [
+      "help wanted"
+     ],
      "number": 344,
-     "why": "unchecked"
+     "since": "2016-06-21",
+     "title": "Add some sort of “share this site to help others find out where to vote” thing",
+     "updated": "2026-08-16T01:30:21Z",
+     "url": "https://github.com/DemocracyClub/UK-Polling-Stations/issues/344",
+     "job": "Add sharing buttons that always share the homepage without revealing the voter’s postcode",
+     "job_zh": "添加分享按钮，只分享首页链接，避免泄露选民的邮编",
+     "needs": [
+      "python",
+      "node"
+     ],
+     "found": "polling_stations/templates/postcode_view.html includes result and feedback fragments but no sharing controls. The X link in base.html opens the club profile. Build the shared URL from the public homepage, never the request path. README.md calls for local PostGIS, npm and Playwright.",
+     "looked": "2026-12-29"
     }
    ],
+   "not_offered": [],
    "guide": "https://github.com/DemocracyClub/UK-Polling-Stations/blob/master/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 7,
@@ -37985,13 +38094,30 @@
    "what_zh": "让 Dart 和 Flutter 应用查找地点、获取导航指引并规划多站路线",
    "language": "Dart",
    "asked_since": "2021-09-26",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 2,
+     "labels": [
+      "help wanted",
+      "good first issue",
+      "low-priority",
+      "Hacktoberfest"
+     ],
      "number": 5,
-     "why": "unchecked"
+     "since": "2021-09-26",
+     "title": "TODO: Make Metadata schema class and include it into every data model it's needed in.",
+     "updated": "2022-10-05T07:16:59Z",
+     "url": "https://github.com/Dhi13man/open_route_service/issues/5",
+     "job": "Define an ORSMetadata class and use it in every response model that includes metadata",
+     "job_zh": "定义 ORSMetadata 类并在所有含元数据的响应模型中使用它",
+     "needs": [
+      "dart"
+     ],
+     "found": "matrix_data_models.dart and geojson_feature_models.dart drop metadata on parsing and serialization. directions.dart extracts routes before parsing, so preserve the top-level metadata there too. The owner allows a map for query. GeoJSON tests run offline, while the full Dart suite needs an ORS API key.",
+     "looked": "2026-12-29"
     }
    ],
+   "not_offered": [],
    "guide": "https://github.com/Dhi13man/open_route_service/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 5,
@@ -39979,19 +40105,34 @@
    "what_zh": "在 Visual Studio Code 中查看 DGML 图表，将全部或局部另存为图片",
    "language": "TypeScript",
    "asked_since": "2022-03-25",
-   "doors": [],
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 196,
+     "since": "2022-03-25",
+     "title": "Icons should be rendered in the graph",
+     "updated": "2022-03-25T04:38:15Z",
+     "url": "https://github.com/CoderAllan/vscode-dgmlviewer/issues/196",
+     "job": "Render the icons specified in DGML files on their corresponding graph nodes",
+     "job_zh": "在图中相应的节点上显示 DGML 文件指定的图标",
+     "needs": [
+      "node"
+     ],
+     "found": "src/dgmlParser.ts reads Icon on nodes and categories, but src/model/Node.ts emits no image and dgmlViewer_Template.js has no image style. In overview.dgml categories supply Windows-style relative PNG paths. Resolve them from the DGML file. The webview allows self and data images. PR #231 includes a TypeScript 7 build fix.",
+     "looked": "2026-12-29"
+    }
+   ],
    "not_offered": [
     {
-     "number": 196,
-     "why": "unchecked"
-    },
-    {
      "number": 195,
-     "why": "unchecked"
+     "why": "stale"
     },
     {
      "number": 194,
-     "why": "unchecked"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -41328,11 +41469,11 @@
    "not_offered": [
     {
      "number": 56,
-     "why": "unchecked"
+     "why": "decision"
     },
     {
      "number": 55,
-     "why": "unchecked"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/AnimeThemes/animethemes-api-docs/blob/main/CONTRIBUTING.md",
@@ -42825,12 +42966,29 @@
    "what_zh": "让证书管理软件通过 Dynu 验证域名控制权",
    "language": "Go",
    "asked_since": "2023-01-30",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
      "number": 17,
-     "why": "unchecked"
-    },
+     "since": "2023-01-30",
+     "title": "add USER to dockerfile",
+     "updated": "2023-02-09T22:50:22Z",
+     "url": "https://github.com/Dopingus/cert-manager-webhook-dynu/issues/17",
+     "job": "Set a non-root USER in the Dockerfile and adjust file permissions as needed to run the webhook",
+     "job_zh": "在 Dockerfile 中指定非 root 用户，按需调整文件权限以运行 Webhook",
+     "needs": [
+      "go",
+      "docker"
+     ],
+     "found": "The final Alpine stage in Dockerfile copies the executable to /usr/local/bin and still defaults to root. deployment.yaml already uses port 10250 and mounts /tls read-only. USER alone cannot clear every Helm policy warning. Image checks can run locally, while main_test.go requires a Dynu key and test zone.",
+     "looked": "2026-12-29"
+    }
+   ],
+   "not_offered": [
     {
      "number": 16,
      "why": "decision"
@@ -52736,15 +52894,31 @@
    "what_zh": "把 Vitest 测试结果整理成 SonarQube 能分析的报告",
    "language": "TypeScript",
    "asked_since": "2025-05-02",
-   "doors": [],
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 254,
+     "since": "2025-05-02",
+     "title": "Set up SonarQube with Docker for testing reports",
+     "updated": "2025-05-02T08:24:15Z",
+     "url": "https://github.com/AriPerkkio/vitest-sonar-reporter/issues/254",
+     "job": "Set up a local SonarQube instance in Docker for manually testing generated reports",
+     "job_zh": "用 Docker 在本地搭建 SonarQube 实例，供手动测试生成的报告",
+     "needs": [
+      "node",
+      "docker"
+     ],
+     "found": "examples/example-basic/vitest.config.ts writes sonar-report.xml and test/report.test.ts checks an XML snapshot. README.md gives the scanner property, but there is no local server or scanner setup. Run the scan from the example directory so test/math.test.ts resolves. CI automation is outside the initial request.",
+     "looked": "2026-12-29"
+    }
+   ],
    "not_offered": [
     {
      "number": 262,
      "why": "stale"
-    },
-    {
-     "number": 254,
-     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -53492,7 +53666,7 @@
     },
     {
      "number": 35,
-     "why": "unchecked"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -58527,7 +58701,7 @@
    "not_offered": [
     {
      "number": 236,
-     "why": "unchecked"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -60616,7 +60790,7 @@
     },
     {
      "number": 27,
-     "why": "unchecked"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -68627,80 +68801,6 @@
    "checked": "2026-12-28"
   },
   {
-   "repo": "10up/publisher-media-kit",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Adds a page to WordPress where publishers can show advertisers their audience and ad rates",
-   "what_zh": "在 WordPress 网站上添加向广告商介绍受众和广告价格的页面",
-   "language": "PHP",
-   "asked_since": "2021-12-01",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 229,
-     "why": "unchecked"
-    },
-    {
-     "number": 132,
-     "why": "decision"
-    },
-    {
-     "number": 171,
-     "why": "unchecked"
-    }
-   ],
-   "guide": "https://github.com/10up/publisher-media-kit/blob/develop/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 4,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 1854 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "2 waiting for review",
-     3
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-29"
-  },
-  {
    "repo": "codemonkey-uk/local_time",
    "grade": "A",
    "ways": [
@@ -69687,13 +69787,28 @@
    "what_zh": "让工程师按 UVM 标准中的部分方法测试模拟数字电路",
    "language": "SystemVerilog",
    "asked_since": "2022-03-13",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
      "number": 19,
-     "why": "unchecked"
+     "since": "2022-03-13",
+     "title": "Need tests for Semaphore implementation - ivl_uvm_semaphore",
+     "updated": "2022-03-13T04:27:53Z",
+     "url": "https://github.com/AsFigo/ivl_uvm/issues/19",
+     "job": "Add unit tests for the semaphore implementation based on IEEE 1800-2012 section 15.2",
+     "job_zh": "依据 IEEE 1800-2012 第 15.2 节为信号量实现添加单元测试",
+     "needs": [
+      "other",
+      "shell"
+     ],
+     "found": "ivl_uvm_src/ivl_uvm_semaphore.sv ends with a demo that only prints the initial count. The regression Makefile never exercises it. Include the class explicitly and check multi-key requests and blocking with a timeout. try_get currently returns the previous key count on success. Use development Icarus and vvp.",
+     "looked": "2026-12-29"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 4,
@@ -70677,84 +70792,6 @@
    "answers_soon": false,
    "takes": 0.33,
    "checked": "2026-12-27"
-  },
-  {
-   "repo": "EdricChan03/studybuddy-android",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Helps students keep track of study tasks and materials on Android phones",
-   "what_zh": "帮学生在安卓手机上管理学习任务和资料",
-   "language": "Kotlin",
-   "asked_since": "2022-06-23",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 990,
-     "why": "decision"
-    },
-    {
-     "number": 912,
-     "why": "decision"
-    },
-    {
-     "number": 616,
-     "why": "stale"
-    },
-    {
-     "number": 386,
-     "why": "unchecked"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came lately",
-     1
-    ],
-    [
-     "asked for help 1650 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-29"
   },
   {
    "repo": "abaire/nv2a_vsh_cpu",
@@ -73271,6 +73308,102 @@
    "checked": "2026-12-29"
   },
   {
+   "repo": "EdricChan03/studybuddy-android",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Helps students keep track of study tasks and materials on Android phones",
+   "what_zh": "帮学生在安卓手机上管理学习任务和资料",
+   "language": "Kotlin",
+   "asked_since": "2023-03-23",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "bug",
+      "help wanted",
+      "architecture"
+     ],
+     "number": 386,
+     "since": "2023-03-23",
+     "title": "[Bug] Updater is broken on Android 10+",
+     "updated": "2023-09-20T18:19:53Z",
+     "url": "https://github.com/EdricChan03/studybuddy-android/issues/386",
+     "job": "Fix the Android 10+ updater to check install permission, save the APK in app storage and open it in the installer",
+     "job_zh": "修复安卓 10 及以上版本的更新功能，检查安装权限，将 APK 保存到应用目录并调用安装程序",
+     "needs": [
+      "java",
+      "android"
+     ],
+     "found": "UpdatesFragment.kt checks install permission but combines intent flags with bitwise AND, losing the URI read grant. Both it and NotificationActionReceiver.kt require WRITE_EXTERNAL_STORAGE, which AndroidManifest.xml caps at API 28. Move both downloads out of public Downloads and align provider_paths.xml with the app directory.",
+     "looked": "2026-12-29"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 990,
+     "why": "decision"
+    },
+    {
+     "number": 912,
+     "why": "decision"
+    },
+    {
+     "number": 616,
+     "why": "stale"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 4,
+   "room": 7,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "nobody from outside came lately",
+     1
+    ],
+    [
+     "asked for help 1650 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "0 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2026-12-29"
+  },
+  {
    "repo": "guibranco/Sankhya-SDK-dotnet",
    "grade": "A",
    "ways": [
@@ -74705,76 +74838,6 @@
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2026-12-27"
-  },
-  {
-   "repo": "Ajatt-Tools/PasteImagesAsWebP",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Converts images pasted into Anki flashcards to smaller files to save storage space",
-   "what_zh": "自动压缩粘贴到 Anki 记忆卡片中的图片，节省存储空间",
-   "language": "Python",
-   "asked_since": "2023-07-12",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 44,
-     "why": "unchecked"
-    },
-    {
-     "number": 25,
-     "why": "stale"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 1266 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.75,
-   "checked": "2026-12-29"
   },
   {
    "repo": "data-bomb/Silica",
@@ -83527,6 +83590,97 @@
    "checked": "2026-12-29"
   },
   {
+   "repo": "10up/publisher-media-kit",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Adds a page to WordPress where publishers can show advertisers their audience and ad rates",
+   "what_zh": "在 WordPress 网站上添加向广告商介绍受众和广告价格的页面",
+   "language": "PHP",
+   "asked_since": "2026-01-05",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 229,
+     "since": "2026-01-05",
+     "title": "Warn when deactivating plugin while a media kit page is active",
+     "updated": "2026-01-06T00:54:40Z",
+     "url": "https://github.com/10up/publisher-media-kit/issues/229",
+     "job": "Warn site owners before plugin deactivation when a media kit page is published",
+     "job_zh": "如果已有发布的媒体资料页，在停用插件前提醒站点管理员页面布局可能受损",
+     "needs": [
+      "php",
+      "node",
+      "docker"
+     ],
+     "found": "In includes/core.php deactivate only deletes the pmk-page option. The page retains pmk-page post metadata even if renamed, so check that marker with publish status before the Plugins screen action. Activation also finds drafts. Checking individual blocks is optional. The PHP tests use wp-env.",
+     "looked": "2026-12-29"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 132,
+     "why": "decision"
+    },
+    {
+     "number": 171,
+     "why": "stale"
+    }
+   ],
+   "guide": "https://github.com/10up/publisher-media-kit/blob/develop/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 4,
+   "room": 7,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 1854 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "2 waiting for review",
+     3
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2026-12-29"
+  },
+  {
    "repo": "caret-collective/Tally",
    "grade": "A",
    "ways": [
@@ -84265,6 +84419,92 @@
    "terms": null,
    "answers_soon": false,
    "takes": 0.5,
+   "checked": "2026-12-29"
+  },
+  {
+   "repo": "Ajatt-Tools/PasteImagesAsWebP",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Converts images pasted into Anki flashcards to smaller files to save storage space",
+   "what_zh": "自动压缩粘贴到 Anki 记忆卡片中的图片，节省存储空间",
+   "language": "Python",
+   "asked_since": "2026-03-04",
+   "doors": [
+    {
+     "comments": 1,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 44,
+     "since": "2026-03-04",
+     "title": "Please revert to preset settings after manual conversion settings selection",
+     "updated": "2026-04-26T16:19:16Z",
+     "url": "https://github.com/Ajatt-Tools/PasteImagesAsWebP/issues/44",
+     "job": "Remember the selected preset and restore it for automatic pastes after a one-off manual conversion",
+     "job_zh": "记住所选预设，单次手动转换后让后续粘贴自动恢复使用该预设",
+     "needs": [
+      "python",
+      "shell"
+     ],
+     "found": "presets_editor.py applies slider values without remembering the selection. paste_image_dialog.py writes edits to the shared config. In on_paste_converter.py, convert_image creates its converter before the dialog and convert_mime creates it afterwards. Keep overrides local to both paths. CI uses the ajt_common submodule, Qt and cwebp.",
+     "looked": "2026-12-29"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 25,
+     "why": "stale"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 4,
+   "room": 7,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 1266 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "0 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "takes": 0.75,
    "checked": "2026-12-29"
   },
   {
@@ -88316,13 +88556,30 @@
    "what_zh": "让开发者在代码编辑器中用 GDB 暂停并检查运行中的程序",
    "language": "TypeScript",
    "asked_since": "2019-06-13",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
      "number": 101,
-     "why": "unchecked"
+     "since": "2019-06-13",
+     "title": "mac: pty support not working",
+     "updated": "2023-01-31T02:48:57Z",
+     "url": "https://github.com/eclipse-cdt-cloud/cdt-gdb-adapter/issues/101",
+     "job": "Fix pseudo-terminal initialization on macOS so the native calls and Node streams pass the existing tests",
+     "job_zh": "修复 macOS 上的伪终端初始化问题，让原生调用和 Node 数据流通过现有测试",
+     "needs": [
+      "node",
+      "c",
+      "python",
+      "mac"
+     ],
+     "found": "install.js only builds on Linux, and src/native/pty.cc throws on every other platform before tcgetattr. binding.gyp already defines MAC. file.ts now uses fs.read and fs.write in a Duplex, so the old net.Socket workaround is obsolete. pty.spec.ts checks both directions and no echo. GDBDebugSessionBase.ts also gates console support on Linux.",
+     "looked": "2026-12-29"
     }
    ],
+   "not_offered": [],
    "guide": "https://github.com/eclipse-cdt-cloud/cdt-gdb-adapter/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 3,
@@ -89283,7 +89540,7 @@
     },
     {
      "number": 177,
-     "why": "unchecked"
+     "why": "decision"
     },
     {
      "number": 168,
@@ -89291,7 +89548,7 @@
     },
     {
      "number": 120,
-     "why": "unchecked"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/gazebosim/gz-fuel-tools/blob/main/CONTRIBUTING.md",
@@ -89617,17 +89874,49 @@
    "what_zh": "生成文档网站，列出两个版本之间增删的设置和权限",
    "language": "Python",
    "asked_since": "2021-04-26",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 2,
+     "labels": [
+      "documentation",
+      "enhancement",
+      "help wanted"
+     ],
      "number": 10,
-     "why": "unchecked"
+     "since": "2021-04-26",
+     "title": "Meta tags for each option header",
+     "updated": "2023-03-27T08:55:13Z",
+     "url": "https://github.com/PurpurMC/PurpurDocs/issues/10",
+     "job": "Add option-specific preview metadata to configuration redirect pages and link each heading to its page",
+     "job_zh": "为各配置项的跳转页添加专属预览元数据，并让标题链接指向对应页面",
+     "needs": [
+      "python"
+     ],
+     "found": "overrides/main.html uses the site description for every preview. overrides/js/meta.js still pushes fragment links. PurpurWebsite now uses Astro and lacks configredirect.php. MkDocs can generate static redirect pages from the rendered heading IDs and descriptions in mkdocs/purpur/configuration.md.",
+     "looked": "2026-12-29"
     },
     {
+     "comments": 0,
+     "labels": [
+      "documentation",
+      "enhancement",
+      "help wanted"
+     ],
      "number": 9,
-     "why": "unchecked"
+     "since": "2021-04-26",
+     "title": "Collapsible Table of Contents",
+     "updated": "2021-04-26T01:00:43Z",
+     "url": "https://github.com/PurpurMC/PurpurDocs/issues/9",
+     "job": "Make nested table of contents entries collapsible with arrows while keeping heading links clickable",
+     "job_zh": "给目录添加可展开和折叠子项的箭头，保留点击标题跳转的功能",
+     "needs": [
+      "python"
+     ],
+     "found": "mkdocs.yml enables Material instant navigation and points to overrides, which has no partials/toc-item.html. overrides/js/meta.js intercepts navigation links on configuration pages. Keep each toggle separate from the heading link and check it after instant navigation.",
+     "looked": "2026-12-29"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 3,
@@ -91379,88 +91668,6 @@
    "terms": null,
    "answers_soon": true,
    "takes": 0.88,
-   "checked": "2026-12-29"
-  },
-  {
-   "repo": "SignalK/signalk-derived-data",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Uses onboard readings to calculate wind angles, tank contents and the closest distance between passing boats",
-   "what_zh": "根据船上仪表数据计算风角、罐内液体体积和船只交会时的最近距离",
-   "language": "TypeScript",
-   "asked_since": "2022-07-20",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 107,
-     "why": "stale"
-    },
-    {
-     "number": 158,
-     "why": "unchecked"
-    },
-    {
-     "number": 159,
-     "why": "big"
-    },
-    {
-     "number": 177,
-     "why": "unchecked"
-    },
-    {
-     "number": 157,
-     "why": "unchecked"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 3,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "9 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 1623 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "6 of 11 outside changes merged within 30 days",
-     3
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.54,
    "checked": "2026-12-29"
   },
   {
@@ -93300,7 +93507,26 @@
    "what_zh": "帮助网站管理用户组、缓存常用数据并记录错误",
    "language": "Python",
    "asked_since": "2023-07-24",
-   "doors": [],
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 328,
+     "since": "2023-07-24",
+     "title": "Update docs for custom attributes to add annotations",
+     "updated": "2023-07-24T16:46:31Z",
+     "url": "https://github.com/openedx/edx-django-utils/issues/328",
+     "job": "Document how to annotate custom monitoring attributes with their names and descriptions",
+     "job_zh": "在文档中说明如何用注释标明自定义监控属性的名称和描述",
+     "needs": [
+      "none"
+     ],
+     "found": "The top-level docs page only includes src/edx_django_utils/monitoring/docs/how_tos/using_custom_attributes.rst. That guide shows the setter but omits custom_attribute_name and custom_attribute_description. See monitoring/internal/middleware.py for examples. The Sphinx extension can be separate. Open edX requires disclosure of AI use.",
+     "looked": "2026-12-29"
+    }
+   ],
    "not_offered": [
     {
      "number": 454,
@@ -93309,10 +93535,6 @@
     {
      "number": 438,
      "why": "decision"
-    },
-    {
-     "number": 328,
-     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/openedx/.github/blob/master/CONTRIBUTING.md",
@@ -93892,13 +94114,29 @@
    "what_zh": "帮助编写和测试识别电脑可疑活动的规则",
    "language": "TypeScript",
    "asked_since": "2023-10-17",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "good first issue",
+      "help wanted"
+     ],
      "number": 152,
-     "why": "unchecked"
+     "since": "2023-10-17",
+     "title": "[FEATURE] Подсветка форматных строк для TABULAR нормализаций",
+     "updated": "2023-10-30T06:26:36Z",
+     "url": "https://github.com/Security-Experts-Community/vscode-xp/issues/152",
+     "job": "Highlight taxonomy fields, event fields and variables in TABULAR format strings",
+     "job_zh": "在 TABULAR 格式字符串中高亮显示分类字段、事件字段和变量",
+     "needs": [
+      "node"
+     ],
+     "found": "package.json maps .xp and three other languages to syntaxes/xp.tmLanguage.json. Its single-quoted string rule only recognizes escapes. No nxp grammar is registered. Wire the TABULAR rule into the active grammar before generic strings and reuse the existing XP scopes.",
+     "looked": "2026-12-29"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 3,
@@ -97069,15 +97307,15 @@
    "not_offered": [
     {
      "number": 168,
-     "why": "unchecked"
+     "why": "decision"
     },
     {
      "number": 169,
-     "why": "unchecked"
+     "why": "decision"
     },
     {
      "number": 185,
-     "why": "unchecked"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -97443,7 +97681,7 @@
    "not_offered": [
     {
      "number": 678,
-     "why": "unchecked"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -97643,6 +97881,104 @@
    "terms": null,
    "answers_soon": false,
    "takes": 0.73,
+   "checked": "2026-12-29"
+  },
+  {
+   "repo": "SignalK/signalk-derived-data",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Uses onboard readings to calculate wind angles, tank contents and the closest distance between passing boats",
+   "what_zh": "根据船上仪表数据计算风角、罐内液体体积和船只交会时的最近距离",
+   "language": "TypeScript",
+   "asked_since": "2025-12-29",
+   "doors": [
+    {
+     "comments": 1,
+     "labels": [
+      "help wanted",
+      "feature"
+     ],
+     "number": 177,
+     "since": "2025-12-29",
+     "title": "Approximate true wind from COG/SOG/AWA/AWS (no compass required)",
+     "updated": "2026-04-17T13:23:33Z",
+     "url": "https://github.com/SignalK/signalk-derived-data/issues/177",
+     "job": "Estimate true wind speed and direction from course and speed over ground plus apparent wind angle and speed without a compass",
+     "job_zh": "在没有罗盘时，根据对地航向、对地航速和视风角、视风速估算真风速和真风向",
+     "needs": [
+      "node"
+     ],
+     "found": "src/calcs/windGround.ts already computes the vector but requires headingTrue even for speed. headingTrue.ts needs magnetic heading and variation. Use courseOverGroundTrue as the compass-free approximation and account for competing directionTrue outputs in src/auto.ts.",
+     "looked": "2026-12-29"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 107,
+     "why": "stale"
+    },
+    {
+     "number": 158,
+     "why": "unclear"
+    },
+    {
+     "number": 159,
+     "why": "big"
+    },
+    {
+     "number": 157,
+     "why": "decision"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 3,
+   "room": 8,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "9 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 1623 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "0 waiting for review",
+     4
+    ],
+    [
+     "6 of 11 outside changes merged within 30 days",
+     3
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.54,
    "checked": "2026-12-29"
   },
   {

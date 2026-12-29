@@ -27,13 +27,13 @@
   "on": "2026-12-29"
  },
  "https://github.com/10up/publisher-media-kit/issues/171": {
-  "verdict": "ready",
-  "needs": [
-   "php"
-  ],
-  "en": "Fix the background color of “Why you should choose digital” in the 2022–2024 default WordPress themes",
-  "zh": "修复 2022 至 2024 年默认主题中“为何选择数字媒体”区块组的背景色问题",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2023-10-30T13:58:43Z",
+  "looked": "2026-12-29",
+  "found": "PR #187 shipped in 1.3.4. assets/css/frontend/components/why-digital.css sets the background, text color, margin and padding on the outer pmk-why-digital group itself, so block themes without an inner container get the spacing too.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -41,11 +41,14 @@
   "verdict": "ready",
   "needs": [
    "php",
-   "node"
+   "node",
+   "docker"
   ],
   "en": "Warn site owners before plugin deactivation when a media kit page is published",
   "zh": "如果已有发布的媒体资料页，在停用插件前提醒站点管理员页面布局可能受损",
   "seen": "2026-01-06T00:54:40Z",
+  "looked": "2026-12-29",
+  "found": "In includes/core.php deactivate only deletes the pmk-page option. The page retains pmk-page post metadata even if renamed, so check that marker with publish status before the Plugins screen action. Activation also finds drafts. Checking individual blocks is optional. The PHP tests use wp-env.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -526,11 +529,14 @@
  "https://github.com/Ajatt-Tools/PasteImagesAsWebP/issues/44": {
   "verdict": "ready",
   "needs": [
-   "python"
+   "python",
+   "shell"
   ],
   "en": "Remember the selected preset and restore it for automatic pastes after a one-off manual conversion",
   "zh": "记住所选预设，单次手动转换后让后续粘贴自动恢复使用该预设",
   "seen": "2026-04-26T16:19:16Z",
+  "looked": "2026-12-29",
+  "found": "presets_editor.py applies slider values without remembering the selection. paste_image_dialog.py writes edits to the shared config. In on_paste_converter.py, convert_image creates its converter before the dialog and convert_mime creates it afterwards. Keep overrides local to both paths. CI uses the ajt_common submodule, Qt and cwebp.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -611,13 +617,13 @@
   "on": "2026-12-29"
  },
  "https://github.com/Almenon/AREPL-backend/issues/27": {
-  "verdict": "ready",
-  "needs": [
-   "python"
-  ],
-  "en": "Display Python null values as None in evaluation results",
-  "zh": "在求值结果中将 Python 空值显示为 None",
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2018-11-07T03:11:24Z",
+  "looked": "2026-12-29",
+  "found": "arepl_pickler.py preserves None as JSON null and pythonExecutor.ts parses it. AREPL-vscode's media/jsonRenderer.js explicitly prints null and quotes strings. Maintainers should route the fix to the viewer or agree on a backend API change. Sending the string None would display quotes and lose type information.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -718,14 +724,13 @@
   "on": "2026-12-27"
  },
  "https://github.com/AlphaTiles/AlphaTiles/issues/236": {
-  "verdict": "ready",
-  "needs": [
-   "java",
-   "android"
-  ],
-  "en": "Add and document a CC tile that groups consonant digraphs across intervening diacritics without a placeholder",
-  "zh": "新增 CC 字块并编写说明，让被附加符号隔开的双字母辅音也能合并为一块，无需占位符",
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2025-07-25T14:56:00Z",
+  "looked": "2026-12-29",
+  "found": "Start.java and Validator.java have separate parsers that recognize C and PC as consonants. Validator.java rejects CC. GameActivity.java also needs to rebuild words with marks inside a digraph. Both parsers, tile classification, round-trip tests and the language pack instructions must agree.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -739,14 +744,13 @@
   "on": "2026-12-27"
  },
  "https://github.com/An7ar35/ctune/issues/35": {
-  "verdict": "ready",
-  "needs": [
-   "c",
-   "linux"
-  ],
-  "en": "Load key-value language files, list them in the Options menu and persist the selection in UI::Language",
-  "zh": "加载键值对格式的语言文件，在选项菜单中列出可用语言并将选择保存到 UI::Language",
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2025-10-25T05:44:30Z",
+  "looked": "2026-12-29",
+  "found": "Language.c indexes over 200 English strings by TextID.h enum values. Language.h only exposes a lookup. A file loader needs a key mapping, fallback and string lifetime management. Settings.c needs persistence and OptionsMenu.c needs discovery and selection callbacks like those for themes.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -773,24 +777,24 @@
   "on": "2026-12-27"
  },
  "https://github.com/AnimeThemes/animethemes-api-docs/issues/55": {
-  "verdict": "ready",
-  "needs": [
-   "none"
-  ],
-  "en": "Add UML model relationship diagrams to the Admin, Billing, Document, List and Wiki index pages",
-  "zh": "为管理、计费、文档、列表和维基的索引页添加 UML 模型关系图",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2022-11-02T18:42:54Z",
+  "looked": "2026-12-29",
+  "found": "PR #96 removed Billing and #124 renamed Wiki to Content. The remaining indexes under docs/jsonapi/reference belong to an API deprecated in #138. docs/.vitepress/theme/jsonapi-warn-plugin.js warns of its removal. The five requested namespaces no longer exist together.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
  "https://github.com/AnimeThemes/animethemes-api-docs/issues/56": {
-  "verdict": "ready",
-  "needs": [
-   "node"
-  ],
-  "en": "Generate a sitemap during the VitePress documentation build",
-  "zh": "在 VitePress 构建文档时生成站点地图",
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2022-11-02T19:10:52Z",
+  "looked": "2026-12-29",
+  "found": "package.json runs vitepress build docs. docs/.vitepress/config.js rewrites JSON API paths but has no sitemap configuration or build hook. CONTRIBUTING.md asks volunteers to comment so a member can assign the issue. It is still unassigned.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -861,6 +865,8 @@
   "en": "Set up a local SonarQube instance in Docker for manually testing generated reports",
   "zh": "用 Docker 在本地搭建 SonarQube 实例，供手动测试生成的报告",
   "seen": "2025-05-02T08:24:15Z",
+  "looked": "2026-12-29",
+  "found": "examples/example-basic/vitest.config.ts writes sonar-report.xml and test/report.test.ts checks an XML snapshot. README.md gives the scanner property, but there is no local server or scanner setup. Run the scan from the example directory so test/math.test.ts resolves. CI automation is outside the initial request.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -903,11 +909,14 @@
  "https://github.com/AsFigo/ivl_uvm/issues/19": {
   "verdict": "ready",
   "needs": [
-   "other"
+   "other",
+   "shell"
   ],
   "en": "Add unit tests for the semaphore implementation based on IEEE 1800-2012 section 15.2",
   "zh": "依据 IEEE 1800-2012 第 15.2 节为信号量实现添加单元测试",
   "seen": "2022-03-13T04:27:53Z",
+  "looked": "2026-12-29",
+  "found": "ivl_uvm_src/ivl_uvm_semaphore.sv ends with a demo that only prints the initial count. The regression Makefile never exercises it. Include the class explicitly and check multi-key requests and blocking with a timeout. try_get currently returns the previous key count on success. Use development Icarus and vvp.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -1724,24 +1733,24 @@
   "on": "2026-12-29"
  },
  "https://github.com/CoderAllan/vscode-dgmlviewer/issues/194": {
-  "verdict": "ready",
-  "needs": [
-   "node"
-  ],
-  "en": "Fix the rendering failure for the Tagging.dgml sample graph",
-  "zh": "修复 Tagging.dgml 示例图无法渲染的问题",
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2022-03-25T04:24:05Z",
+  "looked": "2026-12-29",
+  "found": "Open PR #231 explicitly fixes #194 and awaits review. The word \"you'd\" in a Tagging.dgml comment label breaks the single-quoted JavaScript generated by src/model/Node.ts. The PR uses JSON.stringify and reports all 40 nodes and 63 links rendering.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
  "https://github.com/CoderAllan/vscode-dgmlviewer/issues/195": {
-  "verdict": "ready",
-  "needs": [
-   "node"
-  ],
-  "en": "Use the CoSE layout when no graph node specifies bounds",
-  "zh": "在所有节点都未指定边界时使用 CoSE 布局",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2022-03-25T04:28:42Z",
+  "looked": "2026-12-29",
+  "found": "CHANGELOG.md records the fallback in 2.2.0 and a layout switching fix in 2.2.1. In templates/dgmlViewer_Template.js, setNetworkLayout checks nodeElements for any position and switches preset to cose when none exists before running the layout. The callsequence.dgml link now returns 404.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -1753,6 +1762,8 @@
   "en": "Render the icons specified in DGML files on their corresponding graph nodes",
   "zh": "在图中相应的节点上显示 DGML 文件指定的图标",
   "seen": "2022-03-25T04:38:15Z",
+  "looked": "2026-12-29",
+  "found": "src/dgmlParser.ts reads Icon on nodes and categories, but src/model/Node.ts emits no image and dgmlViewer_Template.js has no image style. In overview.dgml categories supply Windows-style relative PNG paths. Resolve them from the DGML file. The webview allows self and data images. PR #231 includes a TypeScript 7 build fix.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -2214,11 +2225,14 @@
  "https://github.com/DemocracyClub/UK-Polling-Stations/issues/344": {
   "verdict": "ready",
   "needs": [
-   "python"
+   "python",
+   "node"
   ],
   "en": "Add sharing buttons that always share the homepage without revealing the voter’s postcode",
   "zh": "添加分享按钮，只分享首页链接，避免泄露选民的邮编",
   "seen": "2026-08-16T01:30:21Z",
+  "looked": "2026-12-29",
+  "found": "polling_stations/templates/postcode_view.html includes result and feedback fragments but no sharing controls. The X link in base.html opens the club profile. Build the shared URL from the public homepage, never the request path. README.md calls for local PostGIS, npm and Playwright.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -2241,6 +2255,8 @@
   "en": "Define an ORSMetadata class and use it in every response model that includes metadata",
   "zh": "定义 ORSMetadata 类并在所有含元数据的响应模型中使用它",
   "seen": "2022-10-05T07:16:59Z",
+  "looked": "2026-12-29",
+  "found": "matrix_data_models.dart and geojson_feature_models.dart drop metadata on parsing and serialization. directions.dart extracts routes before parsing, so preserve the top-level metadata there too. The owner allows a map for query. GeoJSON tests run offline, while the full Dart suite needs an ORS API key.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -2254,13 +2270,13 @@
   "on": "2026-12-29"
  },
  "https://github.com/DiODeProject/MuMoT/issues/329": {
-  "verdict": "ready",
-  "needs": [
-   "python"
-  ],
-  "en": "Keep the full 1D stream plot visible when sliders redraw it at 6 by 2 inches",
-  "zh": "让滑块触发重绘后的一维流线图仍以 6 × 2 英寸完整显示",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2019-07-23T18:36:39Z",
+  "looked": "2026-12-29",
+  "found": "The 2019 notebook used nbagg. PR #417 switched mumot/__init__.py to the ipympl widget backend, now required by pyproject.toml. mumot/views.py still sets 6 by 2 inches, but the old canvas has been replaced. TestNotebooks/MiscTests/MuMoTtest_1dstream.ipynb creates the plot without exercising slider redraws.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -2460,6 +2476,8 @@
   "en": "Set a non-root USER in the Dockerfile and adjust file permissions as needed to run the webhook",
   "zh": "在 Dockerfile 中指定非 root 用户，按需调整文件权限以运行 Webhook",
   "seen": "2023-02-09T22:50:22Z",
+  "looked": "2026-12-29",
+  "found": "The final Alpine stage in Dockerfile copies the executable to /usr/local/bin and still defaults to root. deployment.yaml already uses port 10250 and mounts /tls read-only. USER alone cannot clear every Helm policy warning. Image checks can run locally, while main_test.go requires a Dynu key and test zone.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -2646,11 +2664,14 @@
  "https://github.com/EastsidePreparatorySchool/epschedule/issues/616": {
   "verdict": "ready",
   "needs": [
-   "python"
+   "python",
+   "node"
   ],
   "en": "Adjust dark-mode CSS variables to darken the background and brighten the central content area",
   "zh": "调整深色模式的 CSS 变量，让背景更暗、中央内容区更亮",
   "seen": "2023-09-04T06:16:17Z",
+  "looked": "2026-12-29",
+  "found": "static/css/index.css gives the main panel #292929, while static/html/schedule.html gives the center #1f1f1f and card headers #121212. Adjust both dark palettes. README.md describes a credentialed launch, but main_test.py supplies test schedules and a fake datastore for app.py.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -2755,6 +2776,8 @@
   "en": "Fix the Android 10+ updater to check install permission, save the APK in app storage and open it in the installer",
   "zh": "修复安卓 10 及以上版本的更新功能，检查安装权限，将 APK 保存到应用目录并调用安装程序",
   "seen": "2023-09-20T18:19:53Z",
+  "looked": "2026-12-29",
+  "found": "UpdatesFragment.kt checks install permission but combines intent flags with bitwise AND, losing the URI read grant. Both it and NotificationActionReceiver.kt require WRITE_EXTERNAL_STORAGE, which AndroidManifest.xml caps at API 28. Move both downloads out of public Downloads and align provider_paths.xml with the app directory.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -3638,11 +3661,13 @@
  "https://github.com/Gunnstein/strid/issues/1": {
   "verdict": "ready",
   "needs": [
-   "none"
+   "python"
   ],
   "en": "Replace the term pole with mode throughout the documentation",
   "zh": "将文档中的术语 pole 统一改为 mode",
   "seen": "2022-03-01T14:06:55Z",
+  "looked": "2026-12-29",
+  "found": "strid/stabdiag.py still describes picking modes as picking poles, and both examples directories repeat this in helpers.py. Focus on prose about Mode objects. Preserve parameter names and mathematical references to transfer function poles in strid/_fdid.py.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -4924,11 +4949,14 @@
  "https://github.com/KhalisFoundation/sttm-desktop/issues/2053": {
   "verdict": "ready",
   "needs": [
-   "node"
+   "node",
+   "python"
   ],
-  "en": "Restore the last selected verse or quick insert when clicked again after a miscellaneous slide",
-  "zh": "显示临时幻灯片后，再次点击上次选中的经文行或快速插入项时恢复显示",
+  "en": "Restore Anand Sahib when its quick insert is clicked again after a miscellaneous slide",
+  "zh": "显示临时幻灯片后，再次点击快速插入的 Anand Sahib 时恢复显示该经文",
   "seen": "2025-06-10T00:31:22Z",
+  "looked": "2026-12-29",
+  "found": "ShabadText.jsx clears isMiscSlide on a verse click even when the ID stays the same. In useSlides.js, displayAnandSahibBhog reselects ceremony 3 without clearing that flag. With the ceremony already open, the load effect does not run again. PR #2426 addressed dropped mouse clicks on another branch.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -6991,13 +7019,13 @@
   "on": "2026-12-27"
  },
  "https://github.com/OMR-PRAIG-UA-ES/kernpy/issues/21": {
-  "verdict": "ready",
-  "needs": [
-   "python"
-  ],
-  "en": "Guard type-only imports with TYPE_CHECKING to support Python versions before 3.9",
-  "zh": "用 TYPE_CHECKING 限制仅供类型检查的导入，以兼容 Python 3.9 之前的版本",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2025-02-27T18:37:29Z",
+  "looked": "2026-12-29",
+  "found": "pyproject.toml now requires Python 3.9 or newer. README.md advertises the same minimum and .github/workflows/run-tests.yml starts at 3.9. Guarding imports would still leave older interpreters excluded by the package metadata.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -7009,6 +7037,8 @@
   "en": "Add mock data and test cases for every tokenizer in test_tokenizer",
   "zh": "在 test_tokenizer 中为每种分词器添加模拟数据和测试用例",
   "seen": "2025-02-27T18:29:32Z",
+  "looked": "2026-12-29",
+  "found": "test/test_tokenizer.py shares one mock across four output checks. Of the six concrete classes in kernpy/core/tokenizers.py, AKernTokenizer and AEKernTokenizer only get factory checks in that file. Use fresh mocks so earlier export calls cannot satisfy later assertions.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -7544,6 +7574,8 @@
   "en": "Add cubic interpolation for all three wind components in windfield.jl and test its accuracy and performance",
   "zh": "在 windfield.jl 中为三个风速分量添加三次插值并测试精度和性能",
   "seen": "2026-08-09T20:33:40Z",
+  "looked": "2026-12-29",
+  "found": "src/windfield.jl routes scalar and batched calls through wind_at. It samples u, v and w by nearest point or trilinear interpolation, wrapping both horizontal axes and clamping height. test/test_windfield.jl checks a linear midpoint, so keep that mode when adding cubic sampling.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -7804,14 +7836,13 @@
   "on": "2026-12-29"
  },
  "https://github.com/OstapHEP/ostap/issues/31": {
-  "verdict": "ready",
-  "needs": [
-   "c",
-   "shell"
-  ],
-  "en": "Adapt the Bash environment setup script for zsh, ksh, csh and tcsh, with optional fish support",
-  "zh": "让 Bash 环境配置脚本支持 zsh、ksh、csh 和 tcsh，可选支持 fish",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2022-12-19T19:23:19Z",
+  "looked": "2026-12-29",
+  "found": "scripts/.thisostap.sh.in now supports sh, bash, ksh and zsh. scripts/.thisostap.csh.in covers csh and tcsh. scripts/CMakeLists.txt configures and installs both. The optional .thisostap.fish.in template exists but is absent from those install rules.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -8445,12 +8476,13 @@
  "https://github.com/PurpurMC/PurpurDocs/issues/10": {
   "verdict": "ready",
   "needs": [
-   "python",
-   "php"
+   "python"
   ],
   "en": "Add option-specific preview metadata to configuration redirect pages and link each heading to its page",
   "zh": "为各配置项的跳转页添加专属预览元数据，并让标题链接指向对应页面",
   "seen": "2023-03-27T08:55:13Z",
+  "looked": "2026-12-29",
+  "found": "overrides/main.html uses the site description for every preview. overrides/js/meta.js still pushes fragment links. PurpurWebsite now uses Astro and lacks configredirect.php. MkDocs can generate static redirect pages from the rendered heading IDs and descriptions in mkdocs/purpur/configuration.md.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -8462,6 +8494,8 @@
   "en": "Make nested table of contents entries collapsible with arrows while keeping heading links clickable",
   "zh": "给目录添加可展开和折叠子项的箭头，保留点击标题跳转的功能",
   "seen": "2021-04-26T01:00:43Z",
+  "looked": "2026-12-29",
+  "found": "mkdocs.yml enables Material instant navigation and points to overrides, which has no partials/toc-item.html. overrides/js/meta.js intercepts navigation links on configuration pages. Keep each toggle separate from the heading link and check it after instant navigation.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -8630,6 +8664,8 @@
   "en": "Add a method to map selected radio sources with circle sizes proportional to brightness",
   "zh": "添加绘图方法，用大小与亮度成正比的圆标出所选射电源",
   "seen": "2024-06-06T15:42:01Z",
+  "looked": "2026-12-29",
+  "found": "SkyModel.select in src/pyradiosky/skymodel.py can subset sources but the class has no plotting method. The scatter examples in docs/tutorial.rst map Stokes I to color at one frequency. Use marker area for brightness and keep Matplotlib optional as it is currently a docs extra in pyproject.toml.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -9125,6 +9161,8 @@
   "en": "Highlight taxonomy fields, event fields and variables in TABULAR format strings",
   "zh": "在 TABULAR 格式字符串中高亮显示分类字段、事件字段和变量",
   "seen": "2023-10-30T06:26:36Z",
+  "looked": "2026-12-29",
+  "found": "package.json maps .xp and three other languages to syntaxes/xp.tmLanguage.json. Its single-quoted string rule only recognizes escapes. No nxp grammar is registered. Wire the TABULAR rule into the active grammar before generic strings and reuse the existing XP scopes.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -9255,24 +9293,24 @@
   "on": "2026-12-29"
  },
  "https://github.com/SignalK/signalk-derived-data/issues/157": {
-  "verdict": "ready",
-  "needs": [
-   "node"
-  ],
-  "en": "Add an option to calculate true wind speed using speed over ground instead of speed through water",
-  "zh": "增加用对地航速代替对水航速计算真风速的选项",
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-04-17T13:23:14Z",
+  "looked": "2026-12-29",
+  "found": "windDirection.ts reserves speedTrue for STW. windGround.ts already publishes SOG-based speedOverGround. In closed PR #18 a Signal K member explicitly opposed feeding SOG estimates into TWS. Confirm the output path with maintainers before adding a switch.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
  "https://github.com/SignalK/signalk-derived-data/issues/158": {
-  "verdict": "ready",
-  "needs": [
-   "node"
-  ],
-  "en": "Calculate distance per watt-hour for electric propulsion using battery capacities and existing power estimates",
-  "zh": "利用电池容量和已有的功率估算值计算电动船每瓦时的航行距离",
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-04-17T14:38:10Z",
+  "looked": "2026-12-29",
+  "found": "src/calcs/batteryPower.ts reports signed watts per battery, with discharge negative. fuelConsumption.ts divides speed by fuel rate per engine. Distance per Wh needs speed and discharge power alone. The issue never says how capacity should affect the result or which batteries to combine for propulsion.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -9293,6 +9331,8 @@
   "en": "Estimate true wind speed and direction from course and speed over ground plus apparent wind angle and speed without a compass",
   "zh": "在没有罗盘时，根据对地航向、对地航速和视风角、视风速估算真风速和真风向",
   "seen": "2026-04-17T13:23:33Z",
+  "looked": "2026-12-29",
+  "found": "src/calcs/windGround.ts already computes the vector but requires headingTrue even for speed. headingTrue.ts needs magnetic heading and variation. Use courseOverGroundTrue as the compass-free approximation and account for competing directionTrue outputs in src/auto.ts.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -10888,13 +10928,13 @@
   "on": "2026-12-29"
  },
  "https://github.com/apache/maven-invoker-plugin/issues/678": {
-  "verdict": "ready",
-  "needs": [
-   "java"
-  ],
-  "en": "Switch to maven-executor for isolated builds with Maven 3 and 4",
-  "zh": "改用 maven-executor 隔离运行环境并支持 Maven 3 和 4",
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-12-26T23:02:35Z",
+  "looked": "2026-12-29",
+  "found": "On December 26, 2026, salonikm65 volunteered for the migration and asked for design guidance. PR #762 isolated the shell environment, but pom.xml still depends on maven-invoker and AbstractInvokerMojo.java still builds a DefaultInvocationRequest.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -14598,11 +14638,14 @@
   "needs": [
    "node",
    "c",
+   "python",
    "mac"
   ],
   "en": "Fix pseudo-terminal initialization on macOS so the native calls and Node streams pass the existing tests",
   "zh": "修复 macOS 上的伪终端初始化问题，让原生调用和 Node 数据流通过现有测试",
   "seen": "2023-01-31T02:48:57Z",
+  "looked": "2026-12-29",
+  "found": "install.js only builds on Linux, and src/native/pty.cc throws on every other platform before tcgetattr. binding.gyp already defines MAC. file.ts now uses fs.read and fs.write in a Duplex, so the old net.Socket workaround is obsolete. pty.spec.ts checks both directions and no echo. GDBDebugSessionBase.ts also gates console support on Linux.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -16258,13 +16301,13 @@
   "on": "2026-12-29"
  },
  "https://github.com/gazebosim/gz-fuel-tools/issues/120": {
-  "verdict": "ready",
-  "needs": [
-   "c"
-  ],
-  "en": "Allow model downloads by model name and owner in the CLI",
-  "zh": "支持在命令行中按模型名称和所有者下载模型",
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2020-09-11T22:48:07Z",
+  "looked": "2026-12-29",
+  "found": "src/cmd/cmdfuel.rb.in parses --owner but rejects downloads without --url. src/gz.cc receives only a URL for identification. The 2020 reply endorses owner plus name. OSRF guidance asks contributors to confirm the approach is still wanted on the issue before implementing it.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -16278,13 +16321,13 @@
   "on": "2026-12-29"
  },
  "https://github.com/gazebosim/gz-fuel-tools/issues/177": {
-  "verdict": "ready",
-  "needs": [
-   "c"
-  ],
-  "en": "Add an optional download progress callback that runs after each chunk of data arrives",
-  "zh": "添加可选的下载进度回调，每收到一块数据就调用一次",
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2021-03-29T16:15:42Z",
+  "looked": "2026-12-29",
+  "found": "RestWriteMemoryCallback in src/RestClient.cc only appends bytes. In src/FuelClient.cc, ZipFromResponse can fetch the actual archive in a second request. OSRF asks contributors to confirm the approach with maintainers before coding. The proposed callback has no maintainer response.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -20332,36 +20375,35 @@
   "on": "2026-12-27"
  },
  "https://github.com/meshery-extensions/kanvas-snapshot/issues/168": {
-  "verdict": "ready",
-  "needs": [
-   "node"
-  ],
-  "en": "Replace fixed Cypress delays with readiness checks, verify extension loading and ignore only known benign errors",
-  "zh": "用就绪检查替换 Cypress 的固定等待，确认扩展已加载，并仅忽略已知无害错误",
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-12-27T16:01:24Z",
+  "looked": "2026-12-29",
+  "found": "action.yml still runs Cypress. loadDesign.js has three fixed waits, helpers.js comments out both extension waits, and events.js suppresses all uncaught exceptions. PR #173 only checks for cyto. README.md points to Layer5's guide, which asks contributors to wait for assignment.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
  "https://github.com/meshery-extensions/kanvas-snapshot/issues/169": {
-  "verdict": "ready",
-  "needs": [
-   "node"
-  ],
-  "en": "Make Cypress wait for the design to finish loading before taking a screenshot and exiting",
-  "zh": "让 Cypress 等到设计图加载完成后再截图并退出",
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-12-27T16:01:18Z",
+  "looked": "2026-12-29",
+  "found": "In loadDesign.js, waitForDesignRender calls helpers.js's waitFor, which only returns an alias string. Fixed delays precede capture. Open PR #173 waits for win.cyto to exist but does not verify a finished render. The Layer5 guide linked from README.md requires assignment first.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
  "https://github.com/meshery-extensions/kanvas-snapshot/issues/185": {
-  "verdict": "ready",
-  "needs": [
-   "node",
-   "go"
-  ],
-  "en": "Update Go to 1.27.1 across module, CI and build settings, tidy dependencies and run builds and tests",
-  "zh": "将模块、CI 和构建配置中的 Go 升至 1.27.1，整理依赖并验证构建和测试",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-12-27T13:06:08Z",
+  "looked": "2026-12-29",
+  "found": "There is no Go module, Go source, toolchain directive or Go version pin in this repository. action.yml runs Cypress and shell scripts, and .github/workflows/playwright.yml installs Node dependencies. There is nothing to bump or tidy.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
@@ -22273,6 +22315,8 @@
   "en": "Document how to annotate custom monitoring attributes with their names and descriptions",
   "zh": "在文档中说明如何用注释标明自定义监控属性的名称和描述",
   "seen": "2023-07-24T16:46:31Z",
+  "looked": "2026-12-29",
+  "found": "The top-level docs page only includes src/edx_django_utils/monitoring/docs/how_tos/using_custom_attributes.rst. That guide shows the setter but omits custom_attribute_name and custom_attribute_description. See monitoring/internal/middleware.py for examples. The Sphinx extension can be separate. Open edX requires disclosure of AI use.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },

@@ -35,11 +35,11 @@ To give more, name an amount: “give 100 million tokens”, or that much every 
 ## Which way
 
 <!-- ways -->
-- **[Raised hands](lists/raised-hand.md)**<br>Small projects, kept for three years or more, whose owner put a “help wanted” label on an issue.<br>180 projects with 259 open jobs. The typical one has waited 3 yr 7 mo.
-- **[Public goods](lists/public-good.md)**<br>Health, schools, science, climate, public services. On the [Digital Public Goods](https://www.digitalpublicgoods.net) registry, or doing the same kind of good.<br>40 projects with 63 open jobs. The typical one has waited 3 yr 2 mo.
+- **[Raised hands](lists/raised-hand.md)**<br>Small projects, kept for three years or more, whose owner put a “help wanted” label on an issue.<br>200 projects with 280 open jobs. The typical one has waited 3 yr 7 mo.
+- **[Public goods](lists/public-good.md)**<br>Health, schools, science, climate, public services. On the [Digital Public Goods](https://www.digitalpublicgoods.net) registry, or doing the same kind of good.<br>47 projects with 70 open jobs. The typical one has waited 3 yr 3 mo.
 - **[Load-bearing](lists/load-bearing.md)**<br>Packages a lot of software depends on, which one person alone can release.<br>6 projects with 10 open jobs. The typical one has waited 4 yr 7 mo.
 
-An AI read every job before it went on the list, and held it against the code as it is now. Of 2,937 “help wanted” issues read so far, 332 passed; the others were finished long ago, wait for a decision, or say too little.
+An AI read every job before it went on the list, and held it against the code as it is now. Of 2,937 “help wanted” issues read so far, 353 passed; the others were finished long ago, wait for a decision, or say too little.
 <!-- /ways -->
 
 Some of the best placed right now:
@@ -51,12 +51,12 @@ Some of the best placed right now:
 - **AA** [numbas/numbas-extension-eukleides](https://github.com/numbas/numbas-extension-eukleides)<br>Draws interactive geometry diagrams inside maths questions for an online assessment system<br>education · asked in Jun 2020 · open jobs: 1
 - **AA** [PucelaBits/websegura](https://github.com/PucelaBits/websegura)<br>Checks whether public websites use secure connections and shows which ones may put visitors at risk<br>safety · asked in Feb 2021 · open jobs: 2
 - **AA** [glesica/mtdata](https://github.com/glesica/mtdata)<br>Script that regularly collects public data from many sources and stores it in a repository<br>civic · asked in Sep 2021 · open jobs: 6
+- **AA** [Gunnstein/strid](https://github.com/Gunnstein/strid)<br>Uses measurements to find how a structure vibrates and how quickly the vibrations fade<br>science · asked in Mar 2022 · open jobs: 1
 - **AA** [ClimateImpactLab/dodola](https://github.com/ClimateImpactLab/dodola)<br>Runs the steps that correct climate model data and bring it down to a finer local scale<br>environment · asked in Mar 2022 · open jobs: 3
-- **AA** [JuBiotech/detl](https://github.com/JuBiotech/detl)<br>Reads and analyzes raw data exports from DASware bioreactor control software<br>science · asked in Jul 2022 · open jobs: 1
+- **AA** [EastsidePreparatorySchool/epschedule](https://github.com/EastsidePreparatorySchool/epschedule)<br>Shows students at Eastside Preparatory School their schedules<br>education · asked in Sep 2023 · open jobs: 1
+- **AA** [OpenSourceAWE/AtmosphericModels.jl](https://github.com/OpenSourceAWE/AtmosphericModels.jl)<br>Models how wind speed varies with height to simulate airborne wind power systems<br>environment · asked in Jul 2025 · open jobs: 1
 - **AA** [nextcloud/privacy](https://github.com/nextcloud/privacy)<br>Shows where your data is stored and who can access it, including administrators<br>safety · asked in Nov 2019 · open jobs: 2
 - **AA** [pluginkollektiv/antivirus](https://github.com/pluginkollektiv/antivirus)<br>Scans WordPress themes daily and emails the site owner if it finds suspicious code<br>safety · asked in May 2021 · open jobs: 1
-- **AA** [MBKEngineers/collect](https://github.com/MBKEngineers/collect)<br>Python scripts that scrape water data from several government websites<br>environment · asked in Apr 2022 · open jobs: 2
-- **AA** [toonarmycaptain/dionysus](https://github.com/toonarmycaptain/dionysus)<br>Command-line program for teachers that charts student results using avatars, nicknames or names<br>education · asked in Aug 2025 · open jobs: 1
 <!-- /top -->
 
 Not sure? Let your agent draw. A project with a higher grade is drawn more often.
