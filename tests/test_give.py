@@ -315,6 +315,14 @@ class Sending(Gift):
         self.assertEqual(self.round(), [f"{key}: sent"])
         self.assertEqual(self.job(key)["state"], "sent")
 
+    def test_who_answers_soon_gets_it_first(self):
+        key = self.ready()
+        with give.books() as book:
+            book["per_day"], job = 1, book["jobs"][key]
+            book["jobs"] = {"slow-1": {**job, "state": "yes", "soon": False}, key: {**job, "state": "yes", "soon": True}}
+        self.assertEqual(self.round(), [f"{key}: sent"])
+        self.assertEqual(self.job("slow-1")["state"], "yes")
+
     def round(self):
         """One go of the round with nothing left to draw; what it told its owner."""
         told, player = [], Player()

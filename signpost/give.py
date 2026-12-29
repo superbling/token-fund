@@ -197,7 +197,7 @@ def prepare(entry, door, me):
     write(folder, "JOB.md", f"{about}\n\n{told(entry['repo'], door['number'])}\n")
     with books() as book:
         book["jobs"][key] = {"state": "drawn", "repo": entry["repo"], "number": door["number"], "url": door["url"], "grade": entry["grade"], "job": door["job"],
-                             "job_zh": door["job_zh"], "base": base, "tokens": 0, "drawn": today()}
+                             "job_zh": door["job_zh"], "soon": bool(entry.get("answers_soon")), "base": base, "tokens": 0, "drawn": today()}
     return key
 
 
@@ -337,7 +337,8 @@ def go(makers, wait, say, tell):
             for key, state, fresh in answers(say):
                 tell(f"{key}: " + (f"{fresh[-1]['user']['login']} wrote" if state == OUT else state))
             continue
-        held = next(iter(in_state(book, YES)), None)
+        # Who answers soon gets it first: while a job waits, somebody else may do it.
+        held = next(iter(sorted(in_state(book, YES), key=lambda key: not book["jobs"][key].get("soon"))), None)
         if held and not full(book):
             send([held], say)
             tell(f"{held}: {note(held)['state']}")
