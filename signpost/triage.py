@@ -21,7 +21,7 @@ import subprocess
 from . import DATA
 from .github import graphql
 from .describe import described, plain
-from .rate import GRADES, rate
+from .rate import GRADES, answers_soon, rate, soonest
 from .scan import load
 
 VERDICTS = {
@@ -106,7 +106,7 @@ def discussion(doors, size=15):
 
 def todo(count, per_project=5):
     read, about, waiting = triaged(), described(), []
-    for _, row in sorted(load().items()):
+    for row in soonest(load().values()):
         if rate(row, about.get(row["repo"].lower()))["grade"]:
             new = [d for d in row["doors"] if (read.get(d["url"]) or {}).get("seen") != d["updated"]]
             waiting += [(row, door) for door in new[:per_project]]
@@ -119,17 +119,19 @@ def todo(count, per_project=5):
 
 
 def look(count):
-    """Jobs that sound ready, from the best graded projects first, for somebody to hold against the code."""
+    """Jobs that sound ready, for somebody to hold against the code: first from projects that answer soon, then from the best graded."""
     read, about, waiting = triaged(), described(), []
     order = [name for name, _ in GRADES]
-    for _, row in sorted(load().items()):
+    rows = soonest(load().values())
+    place = {row["repo"]: (not answers_soon(row, datetime.date.today())) for row in rows}
+    for row in rows:
         grade = rate(row, about.get(row["repo"].lower()))["grade"]
         for door in row["doors"] if grade else []:
             verdict = read.get(door["url"]) or {}
             if verdict.get("seen") == door["updated"] and verdict["verdict"] == "ready" and not verdict.get("looked"):
                 waiting.append({"url": door["url"], "repo": row["repo"], "grade": grade, "language": row["language"], "title": door["title"], "asked": door["since"],
                                 "job": verdict["en"], "job_zh": verdict["zh"], "needs": verdict["needs"], "seen": door["updated"], "looked": True})
-    waiting.sort(key=lambda job: order.index(job["grade"]))
+    waiting.sort(key=lambda job: (place[job["repo"]], order.index(job["grade"])))
     print(f"{len(waiting)} jobs wait for a look at the code, {min(count, len(waiting))} in this batch")
     return waiting[:count]
 

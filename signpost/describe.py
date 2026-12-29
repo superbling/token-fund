@@ -13,7 +13,7 @@ import re
 
 from . import DATA
 from .github import graphql
-from .rate import FIELDS, SERVES, left_out, mark, unread
+from .rate import FIELDS, SERVES, left_out, mark, soonest, unread
 from .scan import load, rules_on_ai
 
 READMES = ("README.md", "readme.md", "Readme.md", "README.rst", "README", "README.txt", "README.adoc", "docs/README.md", ".github/README.md")
@@ -58,7 +58,7 @@ def rules(row):
 
 def todo(count):
     done = described()
-    open_rows = [row for _, row in sorted(load().items()) if not left_out(row) and row["doors"] and unread(row, done.get(row["repo"].lower()))]
+    open_rows = soonest(row for row in load().values() if not left_out(row) and row["doors"] and unread(row, done.get(row["repo"].lower())))
     rows = open_rows[:count]
     about = readmes([row["repo"] for row in rows])
     print(f"{len(open_rows)} projects without a description, {len(rows)} in this batch")

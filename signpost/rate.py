@@ -124,8 +124,14 @@ def _record(facts):
 def answers_soon(facts, today):
     """Its owner was at it in the last two weeks, and takes most changes from outside within a month."""
     settled, merged = facts["settled"], facts["merged_30d"]
-    return (merged > 0 and merged / settled >= 0.5 and facts["queue"] <= 5
-            and (today - datetime.date.fromisoformat(facts["last_human_commit"])).days <= 14)
+    return bool(merged and merged / settled >= 0.5 and facts["queue"] <= 5 and facts["last_human_commit"]
+                and (today - datetime.date.fromisoformat(facts["last_human_commit"])).days <= 14)
+
+
+def soonest(rows, today=None):
+    """Rows in the order to read them: first the projects that answer soon, since help is worth most there."""
+    today = today or datetime.date.today()
+    return sorted(rows, key=lambda row: (not answers_soon(row, today), row["repo"]))
 
 
 def rate(facts, note, today=None):

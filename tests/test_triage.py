@@ -1,6 +1,8 @@
+import datetime
 import unittest
+from unittest import mock
 
-from signpost import triage
+from signpost import describe, triage
 
 
 def answer(**changes):
@@ -46,6 +48,36 @@ class Doors(unittest.TestCase):
         read = {"u/1": {key: value for key, value in self.read["u/1"].items() if key not in self.looked}}
         ready, others = triage.sort_doors({"doors": self.row["doors"][:1]}, read)
         self.assertEqual((ready, others), ([], [{"number": 1, "why": "unchecked"}]))
+
+
+class Order(unittest.TestCase):
+    """What is read first: projects that answer soon, since help is worth most there."""
+
+    def setUp(self):
+        def project(repo, merged, number):
+            return {"repo": repo, "what": "x", "language": "Go", "settled": 4, "merged_30d": merged, "queue": 0, "last_human_commit": datetime.date.today().isoformat(),
+                    "doors": [{"url": f"https://github.com/{repo}/issues/{number}", "updated": "2026-02-01", "number": number, "title": "t", "labels": [], "since": "2025-01-01"}]}
+        self.rows = {row["repo"]: row for row in (project("a/slow", 0, 1), project("b/soon", 4, 2))}
+        for module in (triage, describe):
+            mock.patch.object(module, "load", lambda: self.rows).start()
+        mock.patch.object(triage, "described", dict).start()
+        mock.patch.object(triage, "rate", lambda row, note: {"grade": "A"}).start()
+        mock.patch.object(triage, "discussion", lambda doors: {door["url"]: {} for _, door in doors}).start()
+        self.addCleanup(mock.patch.stopall)
+
+    def test_jobs_by_their_words(self):
+        with mock.patch.object(triage, "triaged", dict):
+            self.assertEqual([job["url"] for job in triage.todo(1)], ["https://github.com/b/soon/issues/2"])
+
+    def test_jobs_against_the_code(self):
+        read = {row["doors"][0]["url"]: {"seen": "2026-02-01", "verdict": "ready", "en": "x", "zh": "x", "needs": ["go"]} for row in self.rows.values()}
+        with mock.patch.object(triage, "triaged", lambda: read):
+            self.assertEqual([job["repo"] for job in triage.look(1)], ["b/soon"])
+
+    def test_projects(self):
+        with mock.patch.object(describe, "described", dict), mock.patch.object(describe, "left_out", lambda row: None), mock.patch.object(describe, "unread", lambda row, note: True), \
+                mock.patch.object(describe, "readmes", lambda repos: {repo: {} for repo in repos}), mock.patch.object(describe, "rules", lambda row: {}):
+            self.assertEqual([project["repo"] for project in describe.todo(1)], ["b/soon"])
 
 
 class Machine(unittest.TestCase):
