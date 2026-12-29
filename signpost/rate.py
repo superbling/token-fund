@@ -131,7 +131,7 @@ def answers_soon(facts, today):
 def soonest(rows, today=None):
     """Rows in the order to read them: first the projects that answer soon, since help is worth most there."""
     today = today or datetime.date.today()
-    return sorted(rows, key=lambda row: (not answers_soon(row, today), row["repo"]))
+    return sorted(rows, key=lambda row: (bool(row.get("gone")) or not answers_soon(row, today), row["repo"]))
 
 
 def rate(facts, note, today=None):

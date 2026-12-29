@@ -122,16 +122,15 @@ def look(count):
     """Jobs that sound ready, for somebody to hold against the code: first from projects that answer soon, then from the best graded."""
     read, about, waiting = triaged(), described(), []
     order = [name for name, _ in GRADES]
-    rows = soonest(load().values())
-    place = {row["repo"]: (not answers_soon(row, datetime.date.today())) for row in rows}
-    for row in rows:
+    for row in soonest(load().values()):
         grade = rate(row, about.get(row["repo"].lower()))["grade"]
         for door in row["doors"] if grade else []:
             verdict = read.get(door["url"]) or {}
             if verdict.get("seen") == door["updated"] and verdict["verdict"] == "ready" and not verdict.get("looked"):
-                waiting.append({"url": door["url"], "repo": row["repo"], "grade": grade, "language": row["language"], "title": door["title"], "asked": door["since"],
-                                "job": verdict["en"], "job_zh": verdict["zh"], "needs": verdict["needs"], "seen": door["updated"], "looked": True})
-    waiting.sort(key=lambda job: (place[job["repo"]], order.index(job["grade"])))
+                waiting.append({"url": door["url"], "repo": row["repo"], "grade": grade, "soon": answers_soon(row, datetime.date.today()),
+                                "language": row["language"], "title": door["title"], "asked": door["since"], "job": verdict["en"], "job_zh": verdict["zh"],
+                                "needs": verdict["needs"], "seen": door["updated"], "looked": True})
+    waiting.sort(key=lambda job: (not job["soon"], order.index(job["grade"])))
     print(f"{len(waiting)} jobs wait for a look at the code, {min(count, len(waiting))} in this batch")
     return waiting[:count]
 
