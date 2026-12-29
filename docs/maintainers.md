@@ -4,11 +4,11 @@ English · [简体中文](maintainers.zh-CN.md)
 
 ## Why is my project here?
 
-One of these reasons: you put a “help wanted” label on an issue and few people came; your project is on the Digital Public Goods registry, or names a public cause among its topics; or much software depends on it and you alone can release it. Everything we know about it is public on GitHub.
+One of these reasons: you put a “help wanted” label on an issue and few people came; your project is on the Digital Public Goods registry, or names a public cause among its topics; or much software depends on it and you alone can release it. Everything we know about it is public on GitHub. [Who runs this](../README.md#good-to-know) is on the front page.
 
 ## What will happen?
 
-Someone with capacity left on their AI plan may draw your project, work on one of your “help wanted” issues, and send you a pull request. It comes from a person, who has read it, and it says which AI helped. Only one to three such changes are ever open with you at once, and none come while yours are waiting.
+Someone with capacity left on their AI plan may draw your project, work on one of your “help wanted” issues, and send you a pull request. It comes from a person, who has read the change or said yes to an account of it; the last lines say which of the two, and which AI made it. Only one to three such changes are ever open with you at once, and none come while yours are waiting.
 
 You owe nobody an answer. If a change is no good, close it.
 
