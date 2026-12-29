@@ -32,6 +32,15 @@
 
 想多捐，就说个数：“替我捐 1 亿词元”，也可以说“每天捐 1 亿”。它一件接一件地做，每件都换一个 AI 挑过错，每天把做好的拿来给你勾，勾了的才交。目前只支持 Codex。
 
+## 已经收下的
+
+最近收下的几件。点进去就是交过去的那一页，改了什么、对方说了什么，都在上面。
+
+<!-- taken -->
+- [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj/pull/233)<br>在 Clojure 程序里把 Markdown 转成网页<br>→ 加一个选项，按元素种类附加 HTML 属性，比如给所有链接加上 rel=nofollow<br>2024 年 4 月开始求助 · 2026 年 12 月收下
+- [marcofranssen/setup-kubectl](https://github.com/marcofranssen/setup-kubectl/pull/375)<br>安装 kubectl 及其插件的 GitHub 步骤<br>→ 给装好的 krew 插件加缓存，优先用 \@actions/tool-cache 库<br>2022 年 10 月开始求助 · 2026 年 12 月收下
+<!-- /taken -->
+
 ## 往哪边走
 
 <!-- ways -->

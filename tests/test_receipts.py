@@ -17,6 +17,10 @@ class Reading(unittest.TestCase):
         self.assertEqual((receipt["donor"], receipt["accepted"], receipt["agent"], receipt["model"], receipt["tokens"], receipt["grade"]),
                          ("ann", "2026-12-22", "Codex", "gpt-6.3-astra", 120_000, "AA"))
 
+    def test_keeps_which_issue_it_answers_and_since_when_that_asked(self):
+        answers = receipts.receipt({**change(7), "issue": "https://github.com/own/proj/issues/1", "asked": "2022-10-08"}, "token-fund:v1", known={"own/proj": "AA"})
+        self.assertEqual((answers["issue"], answers["asked"]), ("https://github.com/own/proj/issues/1", "2022-10-08"))
+
     def test_the_mark_must_be_on_the_closing_line(self):
         talk = change(8, body="I saw token-fund:v1 mentioned somewhere, unrelated")
         self.assertIsNone(receipts.receipt(talk, "token-fund:v1", known={}))

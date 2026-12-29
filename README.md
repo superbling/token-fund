@@ -32,6 +32,15 @@ To leave it on, add: “and do this every week before my plan resets.” Each we
 
 To give more, name an amount: “give 100 million tokens”, or that much every day. Your agent starts a round that does one job after the other, with a second model to look for faults, and brings you what is ready once a day. You tick what may go out. So far this runs on Codex only.
 
+## Already taken
+
+The latest changes a project took in. Each link opens the change itself, with everything that was said about it.
+
+<!-- taken -->
+- [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj/pull/233)<br>Turns Markdown text into web pages in Clojure programs<br>→ Add an option that sets extra HTML attributes per kind of element, such as rel=nofollow on every link<br>asked in Apr 2024 · taken in Dec 2026
+- [marcofranssen/setup-kubectl](https://github.com/marcofranssen/setup-kubectl/pull/375)<br>GitHub step that installs kubectl and its plugins<br>→ Cache installed krew plugins between runs, preferably with the \@actions/tool-cache library<br>asked in Oct 2022 · taken in Dec 2026
+<!-- /taken -->
+
 ## Which way
 
 <!-- ways -->
@@ -84,7 +93,7 @@ Every point and where it comes from is in [docs/ratings.md](docs/ratings.md). Pr
 A certificate with a number, from the first change you send. It is drawn again as projects answer. The marks are the ones painted on Swiss trails: yellow once a project has taken your work, red from 10, blue from 50. Tokens are shown as you state them and count for nothing, since nobody can check them.
 
 <!-- donors -->
-1 donors, 2 of 20 changes taken.
+Donors so far: 1. Changes taken: 2 of 20.
 
 | No. | Donor | Mark | Taken | Sent |
 |---|---|---|---|---|

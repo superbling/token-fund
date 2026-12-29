@@ -1,6 +1,6 @@
 # Donors 捐的人
 
-1 donors, 2 of 20 changes taken.
+Donors so far: 1. Changes taken: 2 of 20.
 
 | No. | Donor | Mark | Taken | Sent |
 |---|---|---|---|---|

@@ -80,6 +80,19 @@ class Pages(unittest.TestCase):
         shown = [e["repo"] for e in build.showcase(listed)]
         self.assertEqual(shown, ["same/0", "o0/p", "o1/p", "z/z"])
 
+    def test_what_was_taken_is_told_by_what_was_asked_for(self):
+        def row(number, accepted="2026-12-29", **more):
+            return {"repo": "a/b", "url": f"https://github.com/a/b/pull/{number}", "title": "Mend [it]", "counts": True, "accepted": accepted,
+                    "issue": f"https://github.com/a/b/issues/{number}", "asked": "2022-10-08", **more}
+        read, about = {"https://github.com/a/b/issues/1": {"en": "Keep the plugins", "zh": "把插件存起来"}}, {"a/b": {"en": "Reads things", "zh": "读东西"}}
+        self.assertEqual(build.taken([row(1), row(2, accepted=None), row(3, counts=False)], read, about, "zh"),
+                         "- [a/b](https://github.com/a/b/pull/1)<br>读东西<br>→ 把插件存起来<br>2022 年 10 月开始求助 · 2026 年 12 月收下")
+        # Nobody read this one, or it answers no issue: the change speaks for itself.
+        self.assertEqual(build.taken([row(4, issue=None, asked=None)], read, {}, "en"), "- [a/b](https://github.com/a/b/pull/4)<br>→ Mend \\[it\\]<br>taken in Dec 2026")
+        newest = build.taken([row(n, accepted=f"2026-12-0{n}") for n in range(1, 6)], read, about, "en").splitlines()
+        self.assertEqual([line.split("/pull/")[1][0] for line in newest], ["5", "4", "3"])
+        self.assertEqual(build.taken([row(1, accepted=None)], read, about, "en"), build.WORDS["en"]["untaken"])
+
     def test_no_donors_yet(self):
         self.assertIn("0001", build.donor_table({}, "zh"))
 
