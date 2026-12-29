@@ -35,9 +35,9 @@ To give more, name an amount: “give 100 million tokens”, or that much every 
 ## Which way
 
 <!-- ways -->
-- **[Raised hands](lists/raised-hand.md)**<br>Small projects, kept for three years or more, whose owner put a “help wanted” label on an issue.<br>180 projects with 259 open jobs. The typical one has waited 3 yr 7 mo.
-- **[Public goods](lists/public-good.md)**<br>Health, schools, science, climate, public services. On the [Digital Public Goods](https://www.digitalpublicgoods.net) registry, or doing the same kind of good.<br>40 projects with 63 open jobs. The typical one has waited 3 yr 2 mo.
-- **[Load-bearing](lists/load-bearing.md)**<br>Packages a lot of software depends on, which one person alone can release.<br>6 projects with 10 open jobs. The typical one has waited 4 yr 7 mo.
+- **[Raised hands](lists/raised-hand.md)**<br>Small projects, kept for three years or more, whose owner put a “help wanted” label on an issue.<br>165 projects with 243 open jobs. The typical one has waited 3 yr 8 mo.
+- **[Public goods](lists/public-good.md)**<br>Health, schools, science, climate, public services. On the [Digital Public Goods](https://www.digitalpublicgoods.net) registry, or doing the same kind of good.<br>39 projects with 61 open jobs. The typical one has waited 3 yr 1 mo.
+- **[Load-bearing](lists/load-bearing.md)**<br>Packages a lot of software depends on, which one person alone can release.<br>6 projects with 9 open jobs. The typical one has waited 4 yr 7 mo.
 
 An AI read every job before it went on the list, and held it against the code as it is now. Of 2,937 “help wanted” issues read so far, 332 passed; the others were finished long ago, wait for a decision, or say too little.
 <!-- /ways -->
