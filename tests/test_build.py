@@ -94,10 +94,16 @@ class Pages(unittest.TestCase):
         self.assertEqual(build.taken([row(1, accepted=None)], read, about, "en"), build.WORDS["en"]["untaken"])
 
     def test_no_donors_yet(self):
-        self.assertIn("0001", build.donor_table({}, "zh"))
+        self.assertEqual(build.donor_table({}, "zh"), build.WORDS["zh"]["none"])
+
+    def test_nobody_is_a_number(self):
+        book = {"zoe": {"level": "start", "since": "2026-12-28", "sent": 1, "accepted": 0}, "ann": {"level": "start", "since": "2026-12-29", "sent": 1, "accepted": 0}}
+        for lang, words in build.WORDS.items():
+            self.assertNotRegex(build.donor_table({}, lang) + build.donor_table(book, lang), r"000\d|No\.|编号")
+            self.assertRegex(build.donor_table(book, lang), r"(?s)\| \[zoe\].*\| \[ann\]")  # as many taken: whoever began first
 
     def test_nothing_taken_yet_is_no_verdict(self):
-        entry = {"number": 1, "level": "start", "since": "2026-12-28", "sent": 5, "accepted": 0}
+        entry = {"level": "start", "since": "2026-12-28", "sent": 5, "accepted": 0}
         self.assertTrue(build.donor_table({"ann": entry}, "zh").startswith("刚开张：1 个人捐过，交出 5 份，对方还在看。"))
         self.assertTrue(build.donor_table({"ann": {**entry, "accepted": 2}}, "zh").startswith("1 个人捐过，交出 5 份，被收下 2 份。"))
         self.assertTrue(build.donor_table({build.config()["repo"].split("/")[0]: entry}, "zh").startswith("刚开张：办这件事的人自己先捐了 5 份，对方还在看。"))
@@ -111,7 +117,7 @@ class DonorPage(unittest.TestCase):
     def page(self, *rows, about=ABOUT):
         def row(repo, number, state="open"):
             return {"repo": repo, "url": f"https://github.com/{repo}/pull/{number}", "title": "Mend [it]", "opened": "2026-12-28", "accepted": "2026-12-29" if state == "merged" else None, "state": state}
-        return build.donor_page("ann", {"number": 7}, [row(*each) for each in rows], about, "2026-12-30").splitlines()
+        return build.donor_page("ann", [row(*each) for each in rows], about, "2026-12-30").splitlines()
 
     def test_who_and_how_much_come_first(self):
         page = self.page(("a/b", 1, "merged"), ("a/b", 2), ("c/d", 3), ("e/f", 4), ("g/h", 5))

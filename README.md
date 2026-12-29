@@ -1,4 +1,4 @@
-<p align="center"><b><a href="README.zh-CN.md">看中文请点这里：简体中文说明</a></b><br>Checking a certificate? <a href="donors/superbling.md"><b>No. 0001, Liangzi @superbling</b></a></p>
+<p align="center"><b><a href="README.zh-CN.md">看中文请点这里：简体中文说明</a></b><br>Checking a certificate? <a href="donors/superbling.md"><b>Liangzi @superbling</b></a></p>
 
 <p align="center"><a href="#give-what-you-have-left"><img src="assets/sign-en.svg" width="640" alt="A yellow hiking sign. Three boards point to projects that need help and say how long they have been waiting."></a></p>
 
@@ -93,14 +93,14 @@ Every point and where it comes from is in [docs/ratings.md](docs/ratings.md). Pr
 
 <p align="center"><img src="assets/certificate-example.svg" width="620" alt="An example certificate: a yellow board, a donor's name, and a row of trail marks, filled where a project took the change."></p>
 
-A certificate with a number, from the first change you send. It is drawn again as projects answer. The marks are the ones painted on Swiss trails: yellow once a project has taken your work, red from 10, blue from 50. Tokens are shown as you state them and count for nothing, since nobody can check them.
+A certificate, from the first change you send. It is drawn again as projects answer. The marks are the ones painted on Swiss trails: yellow once a project has taken your work, red from 10, blue from 50. Tokens are shown as you state them and count for nothing, since nobody can check them.
 
 <!-- donors -->
 Donors so far: 1. Changes taken: 3 of 21.
 
-| No. | Donor | Mark | Taken | Sent |
-|---|---|---|---|---|
-| 0001 | [superbling](donors/superbling.md) | Yellow mark | 3 | 21 |
+| Donor | Mark | Taken | Sent |
+|---|---|---|---|
+| [superbling](donors/superbling.md) | Yellow mark | 3 | 21 |
 <!-- /donors -->
 
 ## For the people behind the projects

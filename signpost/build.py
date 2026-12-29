@@ -28,8 +28,8 @@ WORDS = {
                 "{ready:,} passed; the others were finished long ago, wait for a decision, or say too little.",
         "asked": "asked in {since}", "more": "{n} more", "open": "open jobs: {n}", "between": " · ",
         "title": "Sorted by grade, then by how long they have waited.",
-        "none": "Nobody has given yet. Certificate No. 0001 is still free.",
-        "donors": "| No. | Donor | Mark | Taken | Sent |", "sum": "Donors so far: {donors}. Changes taken: {accepted} of {sent}.", "begun": "Just begun. Donors so far: {donors}. Changes sent: {sent}; the projects are still looking at them.",
+        "none": "Nobody has given yet. The first certificate is still free.",
+        "donors": "| Donor | Mark | Taken | Sent |", "sum": "Donors so far: {donors}. Changes taken: {accepted} of {sent}.", "begun": "Just begun. Donors so far: {donors}. Changes sent: {sent}; the projects are still looking at them.",
         "ours": "Just begun. Whoever runs this went first with {sent} changes; the projects are still looking at them.",
         "taken": "taken in {on}", "untaken": "None yet.",
     },
@@ -42,8 +42,8 @@ WORDS = {
         "read": "每件活上名单之前，都由 AI 读过求助，再对过现在的代码。目前读了 {read:,} 条，留下 {ready:,} 条；其余的早就做完了，在等项目主人拿主意，或者说得太少。",
         "asked": "{since}开始求助", "more": "还有 {n} 件", "open": "{n} 件活等人做", "between": " · ",
         "title": "先按等级排，同级的谁等得久谁在前。",
-        "none": "还没有人捐过。0001 号证书还空着。",
-        "donors": "| 编号 | 捐的人 | 标记 | 被收下 | 共交出 |", "sum": "{donors} 个人捐过，交出 {sent} 份，被收下 {accepted} 份。", "begun": "刚开张：{donors} 个人捐过，交出 {sent} 份，对方还在看。",
+        "none": "还没有人捐过，头一张证书还空着。",
+        "donors": "| 捐的人 | 标记 | 被收下 | 共交出 |", "sum": "{donors} 个人捐过，交出 {sent} 份，被收下 {accepted} 份。", "begun": "刚开张：{donors} 个人捐过，交出 {sent} 份，对方还在看。",
         "ours": "刚开张：办这件事的人自己先捐了 {sent} 份，对方还在看。",
         "taken": "{on}收下", "untaken": "还没有。",
     },
@@ -171,7 +171,7 @@ def many(count, one, more):
     return f"{count} {one if count == 1 else more}"
 
 
-def donor_page(login, entry, rows, about, today):
+def donor_page(login, rows, about, today):
     """What whoever checks a certificate wants to know: who it is, what became of the changes, and every one of them to open."""
     date = lambda iso: f"{int(iso[8:])} {month(iso, 'en')}"
     name, told = about["donors"].get(login), [about["projects"].get(row["repo"], {}) for row in rows]
@@ -193,7 +193,7 @@ def donor_page(login, entry, rows, about, today):
         "The country is the one the project or whoever keeps it states.", "",
         f"{name['zh'] + f'（@{login}）' if name else f'@{login} '}参与建设了 {projects} 个开源项目{f'，{countries} 个国家，{fields} 个行业' if countries else ''}。"
         f"对方收下了 {merged} 件，还有 {waiting} 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。", "",
-        f"![Certificate No. {entry['number']:04d}](../certificates/{login}.svg)"]) + "\n"
+        f"![Certificate of donation, @{login}](../certificates/{login}.svg)"]) + "\n"
 
 
 def donor_pages(book, rows, today):
@@ -207,20 +207,20 @@ def donor_pages(book, rows, today):
     for login, entry in book.items():
         mine = [r for r in rows if r["donor"] == login and r["counts"]]
         (ROOT / "certificates" / f"{login}.svg").write_text(certificate(login, entry, mine), encoding="utf-8")
-        (ROOT / "donors" / f"{login}.md").write_text(donor_page(login, entry, mine[::-1], about, today), encoding="utf-8")
+        (ROOT / "donors" / f"{login}.md").write_text(donor_page(login, mine[::-1], about, today), encoding="utf-8")
 
 
 def donor_table(book, lang, limit=10):
     words = WORDS[lang]
     if not book:
         return words["none"]
-    ranked = sorted(book.items(), key=lambda item: (-item[1]["accepted"], item[1]["number"]))[:limit]
-    rows = [f"| {e['number']:04d} | [{cell(login)}]({'' if limit is None else 'donors/'}{login}.md) | {LEVEL_WORDS[e['level']][lang == 'zh']} | {e['accepted']} | {e['sent']} |"
+    ranked = sorted(book.items(), key=lambda item: (-item[1]["accepted"], item[1]["since"], item[0]))[:limit]
+    rows = [f"| [{cell(login)}]({'' if limit is None else 'donors/'}{login}.md) | {LEVEL_WORDS[e['level']][lang == 'zh']} | {e['accepted']} | {e['sent']} |"
             for login, e in ranked]
     accepted = sum(e["accepted"] for e in book.values())
     alone = {login.lower() for login in book} == {config()["repo"].split("/")[0].lower()}
     total = words["sum" if accepted else "ours" if alone else "begun"].format(donors=len(book), accepted=accepted, sent=sum(e["sent"] for e in book.values()))
-    return "\n".join([total, "", words["donors"], "|---|---|---|---|---|"] + rows)
+    return "\n".join([total, "", words["donors"], "|---|---|---|---|"] + rows)
 
 
 def badges(listed):

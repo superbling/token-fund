@@ -42,13 +42,11 @@ class Reading(unittest.TestCase):
 
 
 class Donors(unittest.TestCase):
-    def book(self, changes, before=None):
-        known = {"own/proj": "AA"}
-        rows = [receipts.receipt(c, "token-fund:v1", known) for c in changes]
-        return receipts.donors(rows, before or {})
+    def book(self, changes):
+        return receipts.donors([receipts.receipt(c, "token-fund:v1", {"own/proj": "AA"}) for c in changes])
 
     def test_the_first_change_sent_earns_a_certificate(self):
-        self.assertEqual(self.book([change(1)])["ann"], {"number": 1, "since": "2026-12-20", "sent": 1, "accepted": 0, "level": "start"})
+        self.assertEqual(self.book([change(1)])["ann"], {"since": "2026-12-20", "sent": 1, "accepted": 0, "level": "start"})
 
     def test_only_accepted_work_raises_the_level(self):
         sent = [change(n) for n in range(30)]
@@ -60,10 +58,9 @@ class Donors(unittest.TestCase):
         fifty = [change(n, state="merged", merged="2026-12-23") for n in range(50)]
         self.assertEqual(self.book(fifty)["ann"]["level"], "blue")
 
-    def test_numbers_never_move(self):
-        before = {"zoe": {"number": 1, "since": "2026-12-01"}}
-        book = self.book([change(1, author="bob", opened="2026-11-01"), change(2, author="zoe")], before)
-        self.assertEqual((book["zoe"]["number"], book["bob"]["number"]), (1, 2))
+    def test_the_first_change_says_since_when(self):
+        book = self.book([change(2, author="zoe"), change(1, author="zoe", opened="2026-11-01")])
+        self.assertEqual((book["zoe"]["since"], book["zoe"]["sent"]), ("2026-11-01", 2))
 
 
 class Drawing(unittest.TestCase):
@@ -72,7 +69,7 @@ class Drawing(unittest.TestCase):
                 for n in range(12)]
         rows[0]["repo"] = 'a<script>/"b"&c'
         for picture in (draw.badge("AAA"), draw.badge(None), draw.sign([("raised-hand", 3, 400)], "zh"),
-                        draw.certificate("ann<&>", {"number": 12, "since": "2026-12-20", "sent": 12, "accepted": 12, "level": "red"}, rows)):
+                        draw.certificate("ann<&>", {"since": "2026-12-20", "sent": 12, "accepted": 12, "level": "red"}, rows)):
             xml.dom.minidom.parseString(picture.encode("utf-8"))
             self.assertNotIn("<script", picture)
 

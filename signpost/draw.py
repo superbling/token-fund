@@ -113,7 +113,6 @@ def certificate(donor, entry, rows):
              f'<rect x="1.5" y="1.5" width="{width - 3}" height="{height - 3}" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>',
              f'<path d="M60 56H662L700 94L662 132H60Z" fill="{YELLOW}" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>',
              text(84, 106, config()["name"], 36, weight=700), text(650, 104, "Certificate of donation  捐赠证书", 24, "end"),
-             text(940, 104, f"No. {entry['number']:04d}", 30, "end", 700),
              text(60, 236, "@" + donor, size, weight=700),
              text(60, 292, "gave leftover AI capacity to projects that asked for help", 27),
              text(60, 330, "把用不完的 AI 额度，捐给了开口求助的项目", 27)]
@@ -144,4 +143,4 @@ def example(day):
     """The certificate shown on the front page, of nobody, for projects that do not exist."""
     sent = [("village/clinic-records", True), ("meadow/bird-counts", True), ("harbour/tide-tables", False), ("school/large-print", True), ("valley/bus-times", False)]
     rows = [{"repo": repo, "accepted": day if taken else None, "opened": day} for repo, taken in sent]
-    return certificate("your-name", {"number": 1, "level": "yellow", "accepted": 3, "sent": 5, "since": day}, rows)
+    return certificate("your-name", {"level": "yellow", "accepted": 3, "sent": 5, "since": day}, rows)

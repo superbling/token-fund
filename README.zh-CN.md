@@ -1,4 +1,4 @@
-<p align="center">来查证书？<a href="donors/superbling.md"><b>0001 号，亮子 @superbling</b></a></p>
+<p align="center">来查证书？<a href="donors/superbling.md"><b>亮子 @superbling</b></a></p>
 
 <p align="center"><a href="#把剩下的捐出去"><img src="assets/sign-zh.svg" width="640" alt="一块黄色的徒步路标，三块牌子指向需要帮忙的项目，写着它们等了多久。"></a></p>
 
@@ -95,14 +95,14 @@
 
 <p align="center"><img src="assets/certificate-example.svg" width="620" alt="证书样张：一块黄色路牌，捐的人的名字，一排路标，被收下的填成黄色。"></p>
 
-一张有编号的捐赠证书，交出第一份就有，项目每次答复后重画。标记用的是瑞士山路上刷的那种：有一份被收下是黄标，满 10 份红标，满 50 份蓝标。用了多少词元照你自己报的写，但不算数，因为谁也没法核对。
+一张捐赠证书，交出第一份就有，项目每次答复后重画。标记用的是瑞士山路上刷的那种：有一份被收下是黄标，满 10 份红标，满 50 份蓝标。用了多少词元照你自己报的写，但不算数，因为谁也没法核对。
 
 <!-- donors -->
 1 个人捐过，交出 21 份，被收下 3 份。
 
-| 编号 | 捐的人 | 标记 | 被收下 | 共交出 |
-|---|---|---|---|---|
-| 0001 | [superbling](donors/superbling.md) | 黄标 | 3 | 21 |
+| 捐的人 | 标记 | 被收下 | 共交出 |
+|---|---|---|---|
+| [superbling](donors/superbling.md) | 黄标 | 3 | 21 |
 <!-- /donors -->
 
 ## 给项目的主人

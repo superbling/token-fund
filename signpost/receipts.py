@@ -40,21 +40,14 @@ def receipt(change, marker, known):
             "tokens": tokens(closing), "issue": change.get("issue"), "asked": change.get("asked")}
 
 
-def donors(rows, before):
-    """Everyone who has sent something that counts. Certificate numbers are given once and never move."""
+def donors(rows):
+    """Everyone who has sent something that counts."""
     book = {}
     for row in sorted((r for r in rows if r and r["counts"]), key=lambda r: (r["opened"], r["url"])):
-        entry = book.setdefault(row["donor"], {"number": None, "since": row["opened"], "sent": 0, "accepted": 0})
+        entry = book.setdefault(row["donor"], {"since": row["opened"], "sent": 0, "accepted": 0})
         entry["sent"] += 1
         entry["accepted"] += bool(row["accepted"])
-    last = max((entry["number"] for entry in before.values()), default=0)
-    for login, entry in book.items():
-        if login in before:
-            entry["number"] = before[login]["number"]
-            entry["since"] = min(entry["since"], before[login]["since"])
-        else:
-            last += 1
-            entry["number"] = last
+    for entry in book.values():
         entry["level"] = next(name for name, floor in LEVELS if entry["accepted"] >= floor)
     return book
 
@@ -92,7 +85,7 @@ def update():
             kept[row["url"]] = row
     rows = sorted(kept.values(), key=lambda r: (r["opened"], r["url"]))
     (DATA / "receipts.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    book = donors(rows, read("donors.json", {}))
+    book = donors(rows)
     (DATA / "donors.json").write_text(json.dumps(book, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"receipts: {len(rows)}, donors: {len(book)}, accepted: {sum(bool(r['accepted']) for r in rows)}")
 
