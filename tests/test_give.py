@@ -524,17 +524,19 @@ class Trouble(unittest.TestCase):
     broken = {"type": "error", "message": "Reconnecting... 1/5 (exceeded retry limit, last status: 429 Too Many Requests)"}
     done = {"type": "turn.completed", "usage": {"input_tokens": 900, "output_tokens": 100}}
 
-    def run_codex(self, *events, code=0):
+    def run_codex(self, *events, code=0, **more):
         with tempfile.TemporaryDirectory() as folder:
             folder = pathlib.Path(folder).resolve()
             lines = "".join(json.dumps(event) + "\n" for event in ({"type": "thread.started", "thread_id": "t1"}, *events))
-            (folder / "codex").write_text(f"#!/bin/sh\ncat > /dev/null\ncat <<'END'\n{lines}END\nexit {code}\n")
+            (folder / "codex").write_text(f"#!/bin/sh\ncat > '{folder}/heard'\necho \"$@\" >> '{folder}/heard'\ncat <<'END'\n{lines}END\nexit {code}\n")
             (folder / "codex").chmod(0o755)
             log = folder / "home" / "sessions" / "2026" / "12" / "29" / "rollout-2026-12-29T00-00-00-t1.jsonl"
             log.parent.mkdir(parents=True)
             log.write_text(json.dumps({"payload": {"type": "token_count", "info": {"total_token_usage": {"total_tokens": 700}}}}) + "\n")
             with mock.patch.dict(os.environ, {"PATH": f"{folder}:{os.environ['PATH']}", "CODEX_HOME": str(folder / "home")}):
-                return agents.Codex().run(folder / "work", "x")
+                run = agents.Codex(**more).run(folder / "work", "x")
+                self.heard = (folder / "heard").read_text()
+                return run
 
     def test_a_connection_that_came_back_is_no_failure(self):
         self.assertEqual(self.run_codex(self.broken, self.done).tokens, 1000)
@@ -553,6 +555,14 @@ class Trouble(unittest.TestCase):
         with self.assertRaises(agents.AgentError) as caught:
             self.run_codex(self.broken, code=1)
         self.assertEqual(caught.exception.tokens, 700)
+
+    def test_somebody_who_works_there_meanwhile_keeps_the_other_cores(self):
+        self.run_codex(self.done, cores=2)
+        self.assertIn("at most 2 cores", self.heard)
+        self.assertIn('CARGO_BUILD_JOBS="2"', self.heard)
+        self.run_codex(self.done)
+        self.assertNotIn("cores", self.heard)
+        self.assertNotIn("CARGO_BUILD_JOBS", self.heard)
 
 
 class Words(unittest.TestCase):

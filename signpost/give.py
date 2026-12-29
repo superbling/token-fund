@@ -553,6 +553,7 @@ def main(argv=None):
     start.add_argument("--language", default="简体中文" if (locale.getlocale()[0] or "").startswith("zh") else "English", help="what the notes for you are written in")
     start.add_argument("--wait", action="store_true", help="do not end when it has to rest; go on by itself")
     start.add_argument("--hold", help="a command that succeeds while you need the computer for yourself; nothing new is begun then")
+    start.add_argument("--cores", type=int, help="how many cores builds and tests may use, if you work on the computer meanwhile; all of them, if you do not say")
     start.add_argument("--tell", help="a command that gets a line of text when the round needs you")
     for name in ("send", "drop"):
         steps.add_parser(name).add_argument("jobs", nargs="+")
@@ -568,7 +569,7 @@ def main(argv=None):
             raise SystemExit(f"--can knows {', '.join(NEEDS)}")
         end_together()
         try:
-            makers = agent(wishes.agent), agent(wishes.checker)
+            makers = agent(wishes.agent, cores=wishes.cores), agent(wishes.checker, cores=wishes.cores)
         except AgentError as error:
             raise SystemExit(str(error))
         with books() as book:

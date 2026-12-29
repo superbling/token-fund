@@ -21,6 +21,9 @@ TOOLS = (".cargo/bin", ".rustup", ".nvm", ".fnm", ".volta", ".bun/bin", ".deno/b
          ".local/share/mise", ".juliaup", ".ghcup", "go/bin")
 SYSTEM = {"Darwin": ("/opt/homebrew", "/usr/local", "/Library/Developer", "/Library/Java", "/Applications/Xcode.app"), "Linux": ("/opt", "/usr/local", "/home/linuxbrew")}
 
+# What common build tools take as the number of cores. Not every tool asks here, so the agent is told as well.
+CORES = ("CARGO_BUILD_JOBS", "RUST_TEST_THREADS", "CMAKE_BUILD_PARALLEL_LEVEL", "GOMAXPROCS", "DOTNET_PROCESSOR_COUNT", "PYTEST_XDIST_AUTO_NUM_WORKERS")
+
 
 class AgentError(RuntimeError):
     """What went wrong, and what had been used by then."""
@@ -50,8 +53,8 @@ class Codex:
     """OpenAI Codex, on the plan it is signed in to."""
     name = "Codex"
 
-    def __init__(self, model="gpt-6.3-astra", effort="high", line=95):
-        self.model, self.effort, self.line = model, effort, line
+    def __init__(self, model="gpt-6.3-astra", effort="high", line=95, cores=None):
+        self.model, self.effort, self.line, self.cores = model, effort, line, cores
         self.home = pathlib.Path(os.environ.get("CODEX_HOME") or pathlib.Path.home() / ".codex")
 
     def options(self, folder):
@@ -61,6 +64,8 @@ class Codex:
         own = {"PATH": os.environ["PATH"], "HOME": folder / ".home", "TMPDIR": folder / ".tmp", "LANG": os.environ.get("LANG", "en_US.UTF-8")}
         if (home / ".rustup").exists():
             own["RUSTUP_HOME"] = home / ".rustup"
+        if self.cores:
+            own.update(dict.fromkeys(CORES, self.cores))
         settings = ['default_permissions="fund"', f'permissions.fund={{extends=":workspace",filesystem={{{files}}},network={{enabled=true}}}}',
                     'shell_environment_policy={inherit="none",set={' + ",".join(f"{key}={quoted(value)}" for key, value in own.items()) + "}}"]
         return [part for setting in settings for part in ("-c", setting)]
@@ -91,6 +96,8 @@ class Codex:
     def run(self, folder, prompt, told=None):
         """told is called with the state of the plan whenever there is news of it."""
         folder = pathlib.Path(folder).resolve()
+        if self.cores:
+            prompt += f"\n\nSomebody works on this computer meanwhile. Run one build or one test run at a time, never two side by side, each on at most {self.cores} cores, as with `-j{self.cores}`.\n"
         for name in (".home", ".tmp"):
             (folder / name).mkdir(parents=True, exist_ok=True)
         command = ["codex", "exec", "--json", "--skip-git-repo-check", "--ignore-user-config", "-C", str(folder), "-m", self.model,
