@@ -298,7 +298,11 @@ def carry(key, makers, say, holds=lambda: False):
         def plan(news):
             with books() as book:
                 book["plan"] = news
-        done = who.run(folder, words, plan)
+        try:
+            done = who.run(folder, words, plan)
+        except AgentError as error:
+            note(key, error.tokens)
+            raise
         job.update(note(key, done.tokens, **({} if done.cut else {"state": state})))
         return not done.cut
 

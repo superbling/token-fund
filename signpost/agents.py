@@ -23,7 +23,11 @@ SYSTEM = {"Darwin": ("/opt/homebrew", "/usr/local", "/Library/Developer", "/Libr
 
 
 class AgentError(RuntimeError):
-    pass
+    """What went wrong, and what had been used by then."""
+
+    def __init__(self, words, tokens=0):
+        super().__init__(words)
+        self.tokens = tokens
 
 
 @dataclasses.dataclass
@@ -123,6 +127,7 @@ class Codex:
                     state["thread"] = event["thread_id"]
                 elif event.get("type") == "turn.completed":
                     tokens += event["usage"]["input_tokens"] + event["usage"]["output_tokens"]
+                    failed = None  # a connection that broke on the way and came back is told as an error too
                 elif event.get("type") in ("turn.failed", "error"):
                     failed = (event.get("error") or {}).get("message") or event.get("message")
                 elif event.get("type") == "item.completed" and event["item"].get("type") == "agent_message":
@@ -138,7 +143,7 @@ class Codex:
                 told(plan)
             tokens = tokens or self.counted(state["thread"])
         if not state["cut"] and (failed or code):
-            raise AgentError(failed or "".join(errors)[-600:] or f"codex ended with {code}")
+            raise AgentError(failed or "".join(errors)[-600:] or f"codex ended with {code}", tokens)
         return Run(tokens, said, state["cut"])
 
     def counted(self, thread):

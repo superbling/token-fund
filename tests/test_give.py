@@ -125,6 +125,14 @@ class Round(Gift):
         give.carry(key, (Player(lambda folder: (folder / "DROP.md").write_text("done\nIt is in count.py since 2024.") and None), Player()), self.said.append)
         self.assertEqual((self.job(key)["state"], self.job(key)["why"], self.job(key)["found"]), ("dropped", "done", "It is in count.py since 2024."))
 
+    def test_what_a_failed_run_took_is_on_the_books_too(self):
+        def fails(folder):
+            raise give.AgentError("no network", 300)
+        key = self.begin()
+        with self.assertRaises(give.AgentError):
+            give.carry(key, (Player(fails), Player()), self.said.append)
+        self.assertEqual((self.job(key)["state"], self.job(key)["tokens"]), ("drawn", 300))
+
     def test_a_job_cut_short_is_taken_up_again(self):
         key = self.begin()
         self.assertFalse(give.carry(key, (Player(lambda folder: True), Player()), self.said.append))
@@ -508,6 +516,43 @@ class Ending(unittest.TestCase):
                 return True
             time.sleep(0.1)
         return False
+
+
+@unittest.skipIf(os.name == "nt", "a round runs on macOS and Linux")
+class Trouble(unittest.TestCase):
+    """What Codex says of its connection, and what that means for the work."""
+    broken = {"type": "error", "message": "Reconnecting... 1/5 (exceeded retry limit, last status: 429 Too Many Requests)"}
+    done = {"type": "turn.completed", "usage": {"input_tokens": 900, "output_tokens": 100}}
+
+    def run_codex(self, *events, code=0):
+        with tempfile.TemporaryDirectory() as folder:
+            folder = pathlib.Path(folder).resolve()
+            lines = "".join(json.dumps(event) + "\n" for event in ({"type": "thread.started", "thread_id": "t1"}, *events))
+            (folder / "codex").write_text(f"#!/bin/sh\ncat > /dev/null\ncat <<'END'\n{lines}END\nexit {code}\n")
+            (folder / "codex").chmod(0o755)
+            log = folder / "home" / "sessions" / "2026" / "12" / "29" / "rollout-2026-12-29T00-00-00-t1.jsonl"
+            log.parent.mkdir(parents=True)
+            log.write_text(json.dumps({"payload": {"type": "token_count", "info": {"total_token_usage": {"total_tokens": 700}}}}) + "\n")
+            with mock.patch.dict(os.environ, {"PATH": f"{folder}:{os.environ['PATH']}", "CODEX_HOME": str(folder / "home")}):
+                return agents.Codex().run(folder / "work", "x")
+
+    def test_a_connection_that_came_back_is_no_failure(self):
+        self.assertEqual(self.run_codex(self.broken, self.done).tokens, 1000)
+
+    def test_a_connection_that_stayed_away_is_one(self):
+        with self.assertRaises(agents.AgentError) as caught:
+            self.run_codex(self.broken)
+        self.assertIn("429", str(caught.exception))
+
+    def test_a_turn_that_failed_is_one(self):
+        with self.assertRaises(agents.AgentError) as caught:
+            self.run_codex(self.broken, {"type": "turn.failed", "error": {"message": "no such model"}}, code=1)
+        self.assertEqual(str(caught.exception), "no such model")
+
+    def test_what_a_failed_run_used_is_known(self):
+        with self.assertRaises(agents.AgentError) as caught:
+            self.run_codex(self.broken, code=1)
+        self.assertEqual(caught.exception.tokens, 700)
 
 
 class Words(unittest.TestCase):
