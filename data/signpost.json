@@ -63908,6 +63908,155 @@
    "checked": "2026-12-29"
   },
   {
+   "repo": "ctidigital/magento2-configurator",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Stores Magento store settings in files so teams can share them and track changes",
+   "what_zh": "把 Magento 网店设置存入文件，方便团队共享和追踪改动",
+   "language": "PHP",
+   "asked_since": "2017-11-07",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "Help Wanted",
+      "Good First Issue"
+     ],
+     "number": 122,
+     "since": "2021-01-15",
+     "title": "Run Configurator Without a master.yaml",
+     "updated": "2026-12-17T10:37:01Z",
+     "url": "https://github.com/ctidigital/magento2-configurator/issues/122",
+     "job": "Add an option to load component files by directory name without requiring master.yaml",
+     "job_zh": "添加选项，按目录名加载对应组件的配置文件，无需 master.yaml",
+     "needs": [
+      "php"
+     ],
+     "found": "Console/Command/RunCommand.php has no directory option. Both execution paths in Model/Processor.php read app/etc/master.yaml. Directory names can use the aliases in etc/di.xml, including pages. PR #151 moves that check to Service/MasterYamlReader.php and still requires the file.",
+     "looked": "2026-12-30"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "Enhancement",
+      "Help Wanted",
+      "Good First Issue"
+     ],
+     "number": 63,
+     "since": "2017-11-07",
+     "title": "master.yaml base path should be configurable",
+     "updated": "2026-12-17T10:36:46Z",
+     "url": "https://github.com/ctidigital/magento2-configurator/issues/63",
+     "job": "Make the base path for master.yaml configurable",
+     "job_zh": "允许配置 master.yaml 的基础路径",
+     "needs": [
+      "php"
+     ],
+     "found": "Model/Processor.php now hardcodes BP plus /app/etc/master.yaml in getMasterYaml() at line 290 for both full and selective runs. PR #151 moves the same fixed path to Service/MasterYamlReader.php. Keep that default and allow tests to supply another directory.",
+     "looked": "2026-12-30"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "Help Wanted",
+      "Good First Issue"
+     ],
+     "number": 133,
+     "since": "2023-11-14",
+     "title": "Improve detection of encrypted config values (by also scanning system.xml and children)",
+     "updated": "2026-12-17T10:25:58Z",
+     "url": "https://github.com/ctidigital/magento2-configurator/issues/133",
+     "job": "Detect encrypted configuration fields declared in system.xml and its included files",
+     "job_zh": "识别 system.xml 及其引入文件中声明的加密配置字段",
+     "needs": [
+      "php"
+     ],
+     "found": "Component/Config.php calls determineEncryption() for all three scopes. PR #119 added Initial metadata checks only. Magento's Config/Model/Config/Structure.php exposes getFieldPathsByAttribute for merged system.xml fields. Preserve explicit encryption flags and account for config_path overrides.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 99,
+     "why": "stale"
+    },
+    {
+     "number": 98,
+     "why": "stale"
+    },
+    {
+     "number": 108,
+     "why": "stale"
+    },
+    {
+     "number": 104,
+     "why": "decision"
+    },
+    {
+     "number": 90,
+     "why": "decision"
+    },
+    {
+     "number": 118,
+     "why": "big"
+    },
+    {
+     "number": 111,
+     "why": "unclear"
+    }
+   ],
+   "guide": "https://github.com/ctidigital/magento2-configurator/blob/develop/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 4,
+   "room": 8,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 3540 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.67,
+   "checked": "2026-12-30"
+  },
+  {
    "repo": "adfinis/ember-uikit",
    "grade": "A",
    "ways": [
@@ -71456,124 +71605,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "ctidigital/magento2-configurator",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Stores Magento store settings in files so teams can share them and track changes",
-   "what_zh": "把 Magento 网店设置存入文件，方便团队共享和追踪改动",
-   "language": "PHP",
-   "asked_since": "2021-01-15",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "Help Wanted",
-      "Good First Issue"
-     ],
-     "number": 122,
-     "since": "2021-01-15",
-     "title": "Run Configurator Without a master.yaml",
-     "updated": "2026-12-17T10:37:01Z",
-     "url": "https://github.com/ctidigital/magento2-configurator/issues/122",
-     "job": "Add an option to load component files by directory name without requiring master.yaml",
-     "job_zh": "添加选项，按目录名加载对应组件的配置文件，无需 master.yaml",
-     "needs": [
-      "php"
-     ],
-     "found": "Console/Command/RunCommand.php has no directory option. Both execution paths in Model/Processor.php read app/etc/master.yaml. Directory names can use the aliases in etc/di.xml, including pages. PR #151 moves that check to Service/MasterYamlReader.php and still requires the file.",
-     "looked": "2026-12-30"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 63,
-     "why": "unchecked"
-    },
-    {
-     "number": 99,
-     "why": "unchecked"
-    },
-    {
-     "number": 98,
-     "why": "unchecked"
-    },
-    {
-     "number": 133,
-     "why": "unchecked"
-    },
-    {
-     "number": 108,
-     "why": "stale"
-    },
-    {
-     "number": 104,
-     "why": "decision"
-    },
-    {
-     "number": 90,
-     "why": "unchecked"
-    },
-    {
-     "number": 118,
-     "why": "big"
-    },
-    {
-     "number": 111,
-     "why": "unclear"
-    }
-   ],
-   "guide": "https://github.com/ctidigital/magento2-configurator/blob/develop/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 4,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 3540 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.67,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "boku-ilen/geodot-plugin",
    "grade": "A",
    "ways": [
@@ -75450,13 +75481,29 @@
    "what_zh": "展示各个 NuGet 软件包下载量随时间的变化",
    "language": "C#",
    "asked_since": "2022-01-03",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 3,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
      "number": 182,
-     "why": "unchecked"
+     "since": "2022-01-03",
+     "title": "[Feature Request] Monthly/weekly incremental chart",
+     "updated": "2026-07-06T01:26:23Z",
+     "url": "https://github.com/dotnet/nuget-trends/issues/182",
+     "job": "Add a chart showing new package downloads by week or month",
+     "job_zh": "添加按周或按月显示软件包新增下载量的图表",
+     "needs": [
+      "dotnet",
+      "docker"
+     ],
+     "found": "TrendChart.razor plots weekly averages of cumulative counts from ClickHouseService.cs. Subtracting those averages would misstate new downloads. Use period-end snapshots from daily_downloads with a prior baseline. PackageController.cs uses months for range only. TrendingPackages.razor shows rankings.",
+     "looked": "2026-12-30"
     }
    ],
+   "not_offered": [],
    "guide": "https://github.com/dotnet/nuget-trends/blob/main/CONTRIBUTING.md",
    "agents_guide": true,
    "worth": 4,
@@ -79788,17 +79835,49 @@
    "what_zh": "让 Laravel 应用设定允许删除数据库记录的条件",
    "language": "PHP",
    "asked_since": "2023-01-01",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 4,
+     "labels": [
+      "good first issue",
+      "help wanted",
+      "To do"
+     ],
      "number": 9,
-     "why": "unchecked"
+     "since": "2023-01-01",
+     "title": "Implement method to disable deletion check",
+     "updated": "2024-06-30T06:44:32Z",
+     "url": "https://github.com/f9webltd/laravel-deletable/issues/9",
+     "job": "Add a chainable method to skip deletion checks for the next deletion attempt",
+     "job_zh": "添加可链式调用的方法，让下一次删除操作跳过删除限制检查",
+     "needs": [
+      "php"
+     ],
+     "found": "src/Traits/RestrictsDeletion.php calls isDeletable() on every delete(). The issue's workaround lives in a user model. Implement withoutDeletableRestrictions() on the trait and consume the bypass before parent::delete() so it cannot survive a failed attempt. Tests use in-memory SQLite.",
+     "looked": "2026-12-30"
     },
     {
+     "comments": 0,
+     "labels": [
+      "good first issue",
+      "help wanted",
+      "To do"
+     ],
      "number": 12,
-     "why": "unchecked"
+     "since": "2023-04-09",
+     "title": "Add `NoneDeletableModel` trait to package",
+     "updated": "2023-04-09T13:05:06Z",
+     "url": "https://github.com/f9webltd/laravel-deletable/issues/12",
+     "job": "Add a NoneDeletableModel trait that blocks all attempts to delete a model",
+     "job_zh": "添加 NoneDeletableModel 特征，禁止删除使用该特征的模型",
+     "needs": [
+      "php"
+     ],
+     "found": "src/Exceptions/NoneDeletableModel.php is the exception. The requested trait belongs in src/Traits alongside RestrictsDeletion, with only one Traits segment in its namespace. tests/NoneDeletableUserTest.php already demonstrates the always-false override on an anonymous model.",
+     "looked": "2026-12-30"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 4,

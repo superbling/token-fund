@@ -17153,6 +17153,8 @@
   "en": "Detect encrypted configuration fields declared in system.xml and its included files",
   "zh": "识别 system.xml 及其引入文件中声明的加密配置字段",
   "seen": "2026-12-17T10:25:58Z",
+  "looked": "2026-12-30",
+  "found": "Component/Config.php calls determineEncryption() for all three scopes. PR #119 added Initial metadata checks only. Magento's Config/Model/Config/Structure.php exposes getFieldPathsByAttribute for merged system.xml fields. Preserve explicit encryption flags and account for config_path overrides.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -17164,39 +17166,41 @@
   "en": "Make the base path for master.yaml configurable",
   "zh": "允许配置 master.yaml 的基础路径",
   "seen": "2026-12-17T10:36:46Z",
+  "looked": "2026-12-30",
+  "found": "Model/Processor.php now hardcodes BP plus /app/etc/master.yaml in getMasterYaml() at line 290 for both full and selective runs. PR #151 moves the same fixed path to Service/MasterYamlReader.php. Keep that default and allow tests to supply another directory.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
  "https://github.com/ctidigital/magento2-configurator/issues/90": {
-  "verdict": "ready",
-  "needs": [
-   "none"
-  ],
-  "en": "Add a sample configuration key and value showing how to specify an encrypted setting",
-  "zh": "添加一组示例配置键值，展示如何配置加密项",
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-12-17T10:21:28Z",
+  "looked": "2026-12-30",
+  "found": "Samples/Components/Configuration/global.yaml lacks an encrypted example, but open PR #151 already pairs payment/gateway/api_key with a sample value and encryption: 1 in .skills/configurator-config/SKILL.md. The issue does not specify a file.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
  "https://github.com/ctidigital/magento2-configurator/issues/98": {
-  "verdict": "ready",
-  "needs": [
-   "php"
-  ],
-  "en": "Allow category creation to specify a page layout such as one or two columns",
-  "zh": "支持在创建分类时指定单栏或双栏等页面布局",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-12-17T10:36:18Z",
+  "looked": "2026-12-30",
+  "found": "Component/Categories.php passes unlisted YAML keys to setCustomAttribute before saving. Magento defines page_layout as a category EAV attribute in CategorySetup.php, so use page_layout with 1column or 2columns-left directly on the category.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
  "https://github.com/ctidigital/magento2-configurator/issues/99": {
-  "verdict": "ready",
-  "needs": [
-   "php"
-  ],
-  "en": "Allow a CMS block to be assigned when creating a category",
-  "zh": "支持在创建分类时指定 CMS 区块",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-12-17T10:36:28Z",
+  "looked": "2026-12-30",
+  "found": "Merged PR #100 added cms_block in Component/Categories.php. It looks up a CMS block by title and saves its ID as landing_page. Samples/Components/Categories/categories.yaml shows the syntax.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -18033,11 +18037,13 @@
   "verdict": "ready",
   "needs": [
    "dotnet",
-   "node"
+   "docker"
   ],
   "en": "Add a chart showing new package downloads by week or month",
   "zh": "添加按周或按月显示软件包新增下载量的图表",
   "seen": "2026-07-06T01:26:23Z",
+  "looked": "2026-12-30",
+  "found": "TrendChart.razor plots weekly averages of cumulative counts from ClickHouseService.cs. Subtracting those averages would misstate new downloads. Use period-end snapshots from daily_downloads with a prior baseline. PackageController.cs uses months for range only. TrendingPackages.razor shows rankings.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -19824,6 +19830,8 @@
   "en": "Add a NoneDeletableModel trait that blocks all attempts to delete a model",
   "zh": "添加 NoneDeletableModel 特征，禁止删除使用该特征的模型",
   "seen": "2023-04-09T13:05:06Z",
+  "looked": "2026-12-30",
+  "found": "src/Exceptions/NoneDeletableModel.php is the exception. The requested trait belongs in src/Traits alongside RestrictsDeletion, with only one Traits segment in its namespace. tests/NoneDeletableUserTest.php already demonstrates the always-false override on an anonymous model.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -19835,6 +19843,8 @@
   "en": "Add a chainable method to skip deletion checks for the next deletion attempt",
   "zh": "添加可链式调用的方法，让下一次删除操作跳过删除限制检查",
   "seen": "2024-06-30T06:44:32Z",
+  "looked": "2026-12-30",
+  "found": "src/Traits/RestrictsDeletion.php calls isDeletable() on every delete(). The issue's workaround lives in a user model. Implement withoutDeletableRestrictions() on the trait and consume the bypass before parent::delete() so it cannot survive a failed attempt. Tests use in-memory SQLite.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
