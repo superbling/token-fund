@@ -38,6 +38,30 @@ Every call you make is paid for again with all you have read so far. So put what
 CODEX_WAITS = WAIT + """: an empty `write_stdin` waits up to 300000 ms at a time, and a script in `exec` can repeat that until the command has ended, while `wait` with a `yield_time_ms` of 1800000 waits for the script. Look in after five minutes only on one that fetches or unpacks something, which may hang for good: `playwright install` older than 1.60 does so on Node 26 once it has fetched the browser, and `unzip` then does the rest.
 """
 
+# Where other work on the computer waits in a line, TOKEN_FUND_TURN is the command that runs what it is given when there is room. The agent
+# cannot reach it from inside its sandbox, so it puts `turn` before a build: that leaves the line in the folder, and whoever watches the agent
+# has it run, behind the same sandbox. Of what lies in the folder only the name of the request is taken.
+TURN = r"""#!/bin/sh
+quote() { printf "'%s' " "$(printf %s "$1" | sed "s/'/'\\\\''/g")"; }
+at=$(dirname "$0")/$(date +%s)-$$
+{
+  export -p
+  printf 'cd %s || exit\n' "$(quote "$PWD")"
+  if [ $# -eq 1 ]; then printf '%s\n' "$1"; else for word; do quote "$word"; done; echo; fi
+} > "$at.part"
+mv "$at.part" "$at.ask"
+until [ -e "$at.end" ]; do touch "$at.ask"; sleep 1; done
+cat "$at.out"
+exit "$(cat "$at.end")"
+"""
+TAKEN = """/bin/sh "$0.ask" > "$0.out" 2>&1 < /dev/null; echo $? > "$0.part"; mv "$0.part" "$0.end\""""
+REFUSED = """[ -e "$0.end" ] || { printf '%s\\n' "$2" >> "$0.out"; echo "$1" > "$0.part"; mv "$0.part" "$0.end"; }"""
+GONE = 120  # seconds without a sign of the one who asked
+TURNS = """
+
+Somebody works on this computer meanwhile, so what is heavy waits for its turn. Put `turn` before every command that installs, compiles, checks the whole project or runs tests, with the whole line in quotes: `turn 'npm ci && npm test' | tail -60`. It waits up to an hour until there is room, runs the line where you are, with your environment and behind the same fence, then prints what it said and ends with the same code; 75 means that there was no room, so do something else and ask again. Put what belongs together into one line, a server that a test needs too, and ask for one at a time, each on at most %s cores. Reading, searching, writing and git need no turn.
+"""
+
 
 class AgentError(RuntimeError):
     """What went wrong, what had been used by then, and the conversation it was in."""
@@ -56,6 +80,7 @@ class Run:
 
 WORKING, GATE = {}, threading.Lock()  # the agents at work, each a process group of its own, and the folder it works in
 HOMES = set()  # what lies in the owner's home folder for them meanwhile
+WAITING = set()  # what stands in line for them, or runs outside of them
 LIBPROC = None  # loaded on demand so the module imports on Linux and Windows too
 
 
@@ -106,6 +131,8 @@ def end_together():
         for group in WORKING:
             with contextlib.suppress(ProcessLookupError, PermissionError):
                 os.killpg(group, signal.SIGKILL)
+        for line in list(WAITING):
+            line.terminate()
         for home in list(HOMES):
             shutil.rmtree(home, ignore_errors=True)
         if WORKING:
@@ -130,11 +157,12 @@ class Agent:
 
     def __init__(self, model, effort, line=95, cores=None):
         self.model, self.effort, self.line, self.cores = model, effort, line, cores
+        self.turn = shlex.split(os.environ.get("TOKEN_FUND_TURN", ""))
 
     def own(self, folder):
         """The environment of what it runs."""
         home = pathlib.Path.home()
-        own = {"PATH": os.environ["PATH"], "HOME": folder / ".home", "TMPDIR": folder / ".tmp", "LANG": os.environ.get("LANG", "en_US.UTF-8")}
+        own = {"PATH": f"{folder / '.turn'}:{os.environ['PATH']}" if self.turn else os.environ["PATH"], "HOME": folder / ".home", "TMPDIR": folder / ".tmp", "LANG": os.environ.get("LANG", "en_US.UTF-8")}
         if (home / ".rustup").exists():
             own["RUSTUP_HOME"] = home / ".rustup"
         if self.cores:
@@ -145,12 +173,61 @@ class Agent:
         """told is called with the state of the plan whenever there is news of it."""
         folder = pathlib.Path(folder).resolve()
         prompt += self.waits
-        if self.cores:
+        if self.turn:
+            self.fenced(folder, [])  # an agent without such a fence says so before it starts
+            if not shutil.which(self.turn[0]):
+                raise AgentError(f"TOKEN_FUND_TURN names {self.turn[0]}, and there is no such command")
+            prompt += TURNS % (self.cores or "all")
+            self.lay(folder / ".turn")
+        elif self.cores:
             prompt += f"\n\nSomebody works on this computer meanwhile. Run one build or one test run at a time, never two side by side, each on at most {self.cores} cores, as with `-j{self.cores}`.\n"
         for name in (".home", ".tmp"):
             (folder / name).mkdir(parents=True, exist_ok=True)
         with self.ready(folder, prompt) as (command, words, more):
             return self.watched(folder, command, words, more, told)
+
+    def lay(self, place):
+        """Put `turn` where the agent finds it, whatever an earlier run left there."""
+        if place.is_symlink() or place.is_file():
+            place.unlink()
+        shutil.rmtree(place, ignore_errors=True)
+        place.mkdir()
+        (place / "turn").write_text(TURN, encoding="utf-8")
+        (place / "turn").chmod(0o755)
+
+    def fenced(self, folder, command):
+        """The same command behind the fence of the agent."""
+        raise AgentError(f"{self.name} has no fence to run a turn behind; leave TOKEN_FUND_TURN out")
+
+    def turns(self, folder, over):
+        """Have run what the agent put `turn` before, until the agent is done."""
+        def stop(one):
+            one.terminate()
+            with contextlib.suppress(subprocess.TimeoutExpired):
+                one.wait(10)
+            one.kill()
+            WAITING.discard(one)
+
+        asked, place = {}, folder / ".turn"
+        while not over.wait(1):
+            for name in os.listdir(place) if place.is_dir() else ():
+                at = f".turn/{name[:-4]}"
+                if re.fullmatch(r"\d+-\d+\.ask", name) and at not in asked:
+                    line = f"cd {shlex.quote(str(folder))} && {shlex.join(self.fenced(folder, ['/bin/sh', '-c', TAKEN, at]))}"
+                    asked[at] = subprocess.Popen([*self.turn, line], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, start_new_session=True)
+                    WAITING.add(asked[at])
+            for at, one in asked.items():
+                if one not in WAITING:
+                    continue
+                sign = folder / f"{at}.ask"
+                if one.poll() is not None:
+                    WAITING.discard(one)
+                    if one.returncode:
+                        subprocess.run(self.fenced(folder, ["/bin/sh", "-c", REFUSED, at, str(one.returncode), one.stderr.read()[-600:].strip()]), cwd=folder)
+                elif not sign.exists() or time.time() - sign.lstat().st_mtime > GONE:
+                    stop(one)
+        for one in WAITING.intersection(asked.values()):
+            stop(one)
 
     def watched(self, folder, command, words, more, told, before=0):
         """before is what the conversation had used, where one is gone on with."""
@@ -173,9 +250,11 @@ class Agent:
             process.stdin.write(words)
             process.stdin.close()
 
-        errors = []
+        errors, turns = [], threading.Thread(target=self.turns, args=(folder, over), daemon=True)
         for work in (watch, feed, lambda: errors.extend(process.stderr)):
             threading.Thread(target=work, daemon=True).start()
+        if self.turn:
+            turns.start()
         try:
             for line in process.stdout:
                 with contextlib.suppress(ValueError):
@@ -186,6 +265,8 @@ class Agent:
             with contextlib.suppress(ProcessLookupError, PermissionError):
                 os.killpg(process.pid, signal.SIGKILL)
             process.wait()
+            if self.turn:
+                turns.join()
             sweep(folder)  # nothing it started may go on writing while its work is looked at
             with GATE:
                 del WORKING[process.pid]
@@ -222,6 +303,9 @@ class Codex(Agent):
         settings = ['default_permissions="fund"', f'permissions.fund={{extends=":workspace",filesystem={{{files}}},network={{enabled=true}}}}',
                     'shell_environment_policy={inherit="none",set={' + ",".join(f"{key}={quoted(value)}" for key, value in self.own(folder).items()) + "}}"]
         return [part for setting in settings for part in ("-c", setting)]
+
+    def fenced(self, folder, command):
+        return ["env", f"CODEX_HOME={self.home}", "codex", "sandbox", *self.options(folder), *command]
 
     def fence_holds(self):
         """Try to read a file in the home folder from inside. Nothing is run for a stranger before this has failed."""

@@ -110,6 +110,60 @@ class Sweep(unittest.TestCase):
         self.assertEqual(events, [("rmtree", pathlib.Path("/tmp/home2"))])
 
 
+@unittest.skipIf(os.name == "nt", "a round runs on macOS and Linux")
+class Turns(unittest.TestCase):
+    """What is heavy is handed out of the fence, and run behind the same one when there is room."""
+
+    def play(self, script, room="exec /bin/sh -c \"$1\"", meanwhile=None):
+        """An agent that runs a script. room is how the computer deals with a line it is given; what the agent wrote down comes back."""
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = pathlib.Path(temp.name).resolve()
+        self.job = self.root / "a job"
+        self.job.mkdir()
+        if meanwhile:
+            meanwhile(self.job)
+        (self.root / "room").write_text(f"#!/bin/sh\n{room}\n")
+
+        class Player(agents.Agent):
+            fenced = lambda self, folder, command: command
+
+            @contextlib.contextmanager
+            def ready(self, folder, prompt):
+                yield ["/bin/sh", "-c", script], prompt, {"cwd": folder, "env": self.own(folder)}
+
+        with mock.patch.dict(os.environ, {"TOKEN_FUND_TURN": f"/bin/sh '{self.root / 'room'}'"}):
+            Player("m", "high", cores=2).run(self.job, "work")
+        said = self.job / "said"
+        return said.read_text().splitlines() if said.exists() else []
+
+    def test_a_line_runs_where_and_as_it_was_asked_and_ends_the_same_way(self):
+        said = self.play("""mkdir "it's"; cd "it's"; WORD='two  words' turn 'echo "$WORD"; pwd; echo wrong >&2; exit 7' > ../said; echo $? >> ../said
+                            turn printf '%s|' "a b" "c'd" >> ../said""")
+        self.assertEqual(said, ["two  words", str(self.job / "it's"), "wrong", "7", "a b|c'd|"])
+
+    def test_no_room_is_said_and_not_waited_for_for_ever(self):
+        self.assertEqual(self.play("turn 'touch ran' > said; echo $? >> said", room="echo all full >&2; exit 75"), ["all full", "75"])
+        self.assertFalse((self.job / "ran").exists())
+
+    def test_a_fence_or_a_command_that_is_not_there_is_said_at_once(self):
+        with mock.patch.dict(os.environ, {"TOKEN_FUND_TURN": "/no/such/queue run"}), tempfile.TemporaryDirectory() as job:
+            with self.assertRaisesRegex(agents.AgentError, "/no/such/queue"):
+                agents.Codex().run(job, "work")
+            with self.assertRaisesRegex(agents.AgentError, "no fence"):
+                type("Plain", (agents.Agent,), {"name": "Plain"})("m", "high").run(job, "work")
+
+    def test_what_an_agent_leaves_behind_does_not_go_on(self):
+        self.play("turn 'echo $$ > running; exec sleep 30' & for i in $(seq 100); do [ -s running ] && break; sleep 0.1; done")
+        pid = int((self.job / "running").read_text())
+        self.assertTrue(soon(lambda: not alive(pid)))
+
+    def test_nothing_is_written_by_way_of_what_an_earlier_run_planted(self):
+        elsewhere = lambda job: ((job.parent / "elsewhere").mkdir(), (job / ".turn").symlink_to(job.parent / "elsewhere"))
+        self.assertEqual(self.play("turn 'echo fine' > said", meanwhile=elsewhere), ["fine"])
+        self.assertEqual(list((self.root / "elsewhere").iterdir()), [])
+
+
 class Guard(unittest.TestCase):
     def test_objection_table(self):
         with tempfile.TemporaryDirectory() as raw:
