@@ -464,6 +464,14 @@ class Sending(Gift):
         self.assertEqual((self.job(key)["state"], self.job(key)["pr"]), ("sent", "https://github.com/ann/counter/pull/8"))
         self.assertFalse((give.GIFT / key / "project").exists())
 
+    def test_an_agent_s_signature_stays_the_last_line(self):
+        key = self.ready()
+        give.write(give.GIFT / key, "SEND.md", "Count backwards\n\nAdds `back`, with a test.\n\nCloses #7.\n\n\U0001f916 Codex\n")
+        self.send(key)
+        lines = (give.GIFT / key / "SENT.md").read_text(encoding="utf-8").strip().splitlines()
+        self.assertEqual((lines[-1], sum("\U0001f916" in line for line in lines)), ("\U0001f916 Codex", 1))
+        self.assertTrue(any(line.startswith("Donated via token-fund:v1") for line in lines[:-1]))
+
     def test_a_word_first_where_the_project_wants_one(self):
         key = self.ready()
         give.write(give.GIFT / key, "FIRST.md", "I would like to work on this.")

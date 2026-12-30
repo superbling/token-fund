@@ -670,7 +670,8 @@ def send(keys, say, standing=False):
             say(f"not sent, {key}: the project has moved on; the round fits the change to it and asks you again")
             continue
         title, text = written(folder, "SEND.md").split("\n", 1)
-        write(folder, "SENT.md", f"{text.strip()}\n\n{closing(book, job, me['login'])}\n")
+        text, signed = re.fullmatch(r"(.*?)(\n+\U0001f916[^\n]*)?", text.strip(), re.S).groups("")  # some projects want an agent's texts to end with it
+        write(folder, "SENT.md", f"{text}\n\n{closing(book, job, me['login'])}{signed}\n")
         run("gh", "repo", "fork", job["repo"], "--clone=false", "--default-branch-only")
         fork = f"{me['login']}/{job['repo'].split('/')[1]}"
         run("git", "push", "--quiet", f"{HOST}/{fork}.git", branch, folder=clean)
