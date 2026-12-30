@@ -9,4 +9,4 @@ Packages a lot of software depends on, which one person alone can release. Sorte
 - **B** [seanmonstar/reqwest](https://github.com/seanmonstar/reqwest)<br>Sends web requests from Rust programs<br>→ [Fall back to the request URL when the fetch response URL is empty or fails to parse in the wasm client](https://github.com/seanmonstar/reqwest/issues/2489)<br>asked in Dec 2024
 - **B** [RobertCraigie/pyright-python](https://github.com/RobertCraigie/pyright-python)<br>Installs and runs the Pyright type checker for Python code<br>→ [Let the forced-version setting accept the value github, to run the type checker built from its latest source](https://github.com/RobertCraigie/pyright-python/issues/227)<br>asked in Nov 2023
 
-2026-12-29
+2026-12-30

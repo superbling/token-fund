@@ -188,4 +188,4 @@
 - **B** [fabriciolelis/terraform-ecs-rds-template](https://github.com/fabriciolelis/terraform-ecs-rds-template)<br>搭建AWS静态前端、容器接口和私有MySQL的Terraform模板<br>→ [用模拟 provider 给 NAT、存储桶和监控三个选项写 Terraform 计划测试，并加进 CI](https://github.com/fabriciolelis/terraform-ecs-rds-template/issues/29)<br>→ [给 ECS 服务加上可选的自动扩缩容，上下限和目标值用变量设置，默认关闭](https://github.com/fabriciolelis/terraform-ecs-rds-template/issues/19)<br>2026 年 12 月开始求助 · 还有 3 件
 - **B** [IngloriousCoderz/inglorious-forge](https://github.com/IngloriousCoderz/inglorious-forge)<br>让开发者用同一套工具制作网站、网页应用和多人游戏<br>→ [根据实体加速度为精灵部件添加弹簧式跟随摆动，并在文档中给出示例](https://github.com/IngloriousCoderz/inglorious-forge/issues/144)<br>→ [停止输入后让实体在摩擦力作用下滑行，速度越快滑得越远，并支持可选的粒子效果](https://github.com/IngloriousCoderz/inglorious-forge/issues/143)<br>2026 年 12 月开始求助 · 还有 1 件
 
-2026-12-29
+2026-12-30

@@ -49,4 +49,4 @@ Health, schools, science, climate, public services. On the [Digital Public Goods
 - **B** [hail-is/hail](https://github.com/hail-is/hail)<br>Analyses very large sets of genomic data by spreading the work over many computers<br>→ [Make hailctl dataproc start use the gcloud configuration given with --configuration when it reads the project ID](https://github.com/hail-is/hail/issues/9587)<br>→ [Raise a clear error message when a matrix table is indexed with only row keys](https://github.com/hail-is/hail/issues/14237)<br>science · asked in Oct 2020
 - **B** [consuldemocracy/consuldemocracy](https://github.com/consuldemocracy/consuldemocracy)<br>Web platform for citizen participation where residents propose, debate and vote on local government matters<br>→ [Make asset precompilation prefer a custom image over the default one of the same name instead of failing](https://github.com/consuldemocracy/consuldemocracy/issues/4882)<br>civic · asked in Jul 2022
 
-2026-12-29
+2026-12-30

@@ -49,4 +49,4 @@
 - **B** [hail-is/hail](https://github.com/hail-is/hail)<br>把计算分到多台机器上，分析超大规模的基因组数据<br>→ [让 hailctl dataproc 读取项目 ID 时遵从 --configuration](https://github.com/hail-is/hail/issues/9587)<br>→ [给只用行键索引矩阵表的情况加上清晰的报错信息](https://github.com/hail-is/hail/issues/14237)<br>科研 · 2020 年 10 月开始求助
 - **B** [consuldemocracy/consuldemocracy](https://github.com/consuldemocracy/consuldemocracy)<br>让居民提案、讨论并投票参与地方事务的公民参与平台<br>→ [自定义图片与默认图片同名时，让资源预编译优先用自定义图片，不再报错](https://github.com/consuldemocracy/consuldemocracy/issues/4882)<br>公共事务 · 2022 年 7 月开始求助
 
-2026-12-29
+2026-12-30
