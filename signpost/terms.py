@@ -9,7 +9,7 @@ import re
 
 MARKS = ("start", "yellow", "red", "blue")
 MODELS = ("any", "middle", "flagship")
-FLAGSHIP = re.compile(r"(?i)^(?:gpt-6\.[2-9]-astra|claude-(?:opus-5-[5-9]|fable-5-\d))(?:$|[-:@\[])")
+FLAGSHIP = re.compile(r"(?i)^(?:gpt-6\.[2-9]-astra|claude-(?:opus-5-[5-9]|fable-5-\d)|gemini-4-(?:carbon|neon))(?:$|[-:@\[])")
 MIDDLE = re.compile(r"(?i)^(?:gpt-6(?:\.\d)?-(?:astra|sol|terra)|claude-(?:opus|sonnet)-[45]-\d)(?:$|[-:@\[])")
 
 

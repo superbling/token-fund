@@ -73,7 +73,7 @@ class Terms(unittest.TestCase):
         return bool(pick.choose([entry("a/a", "AA", terms=terms.read(asked))], {"python"}, **donor))
 
     def test_the_model(self):
-        for model, fits in (("claude-opus-5-5", True), ("gpt-6.3-astra", True), ("claude-sonnet-5-5", False), ("gpt-6-luna", False), (None, False)):
+        for model, fits in (("claude-opus-5-5", True), ("gpt-6.3-astra", True), ("gemini-4-neon", True), ("gemini-4-carbon", True), ("gemini-4-hydrogen", False), ("claude-sonnet-5-5", False), ("gpt-6-luna", False), (None, False)):
             self.assertEqual(self.fits("model: flagship", model=model), fits, model)
         self.assertTrue(self.fits("model: middle", model="claude-sonnet-5-5"))
         self.assertTrue(self.fits("model: any"))
