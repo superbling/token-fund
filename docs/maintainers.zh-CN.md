@@ -63,4 +63,4 @@ donor: yellow       # start、yellow、red、blue：捐的人至少要有哪种�
 
 ## 不在名单上？
 
-给一个问题挂上“help wanted”。有开源许可证的项目里，做了三年以上、50 star 以内的会自动被找到；话题里写着公益事业的（比如 `civic-tech`、`healthcare`、`accessibility`），多大都会被找到。别的需要人手的项目，你自己或者用它的人都可以[推荐上来](https://github.com/superbling/token-fund/issues/new?template=on.yml)。
+给一个问题挂上“help wanted”。有开源许可证的项目里，做了三年以上、200 star 以内的会自动被找到；话题里写着公益事业的（比如 `civic-tech`、`healthcare`、`accessibility`），多大都会被找到。别的需要人手的项目，你自己或者用它的人都可以[推荐上来](https://github.com/superbling/token-fund/issues/new?template=on.yml)。

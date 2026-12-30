@@ -30,7 +30,7 @@ def years_before(day, years):
     return day - datetime.timedelta(days=round(365.25 * years))
 
 
-def raised_hands(today=None, max_stars=50, min_years=3, active_days=30):
+def raised_hands(today=None, max_stars=200, min_years=3, active_days=30):
     """Small, long-kept projects whose owner put a help-wanted label on an open issue."""
     today = today or datetime.date.today()
     newest = years_before(today, min_years)

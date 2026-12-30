@@ -63,4 +63,4 @@ Any one of these, and you are off with the next daily update:
 
 ## Not on the list?
 
-Label an issue “help wanted”. Projects with an open source license are found by themselves if they have been kept for three years or more and have up to fifty stars, or, at any size, if their topics name a public cause (`civic-tech`, `healthcare`, `accessibility` and so on). Anything else that needs hands can be [put forward](https://github.com/superbling/token-fund/issues/new?template=on.yml), by you or by someone who relies on it.
+Label an issue “help wanted”. Projects with an open source license are found by themselves if they have been kept for three years or more and have up to two hundred stars, or, at any size, if their topics name a public cause (`civic-tech`, `healthcare`, `accessibility` and so on). Anything else that needs hands can be [put forward](https://github.com/superbling/token-fund/issues/new?template=on.yml), by you or by someone who relies on it.
