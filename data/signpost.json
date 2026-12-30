@@ -23966,15 +23966,31 @@
    "what_zh": "在云端重建科研计算集群，让研究人员使用熟悉的软件",
    "language": "HCL",
    "asked_since": "2024-05-30",
-   "doors": [],
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "documentation",
+      "help wanted"
+     ],
+     "number": 310,
+     "since": "2024-05-30",
+     "title": "Write a more in depth tutorial on how to use hieradata",
+     "updated": "2024-05-30T13:19:08Z",
+     "url": "https://github.com/ComputeCanada/magic_castle/issues/310",
+     "job": "Write a tutorial showing how to configure clusters using YAML files and hieradata variables",
+     "job_zh": "编写教程，演示如何使用 YAML 文件和 hieradata 变量配置集群",
+     "needs": [
+      "none"
+     ],
+     "found": "docs/README.md sections 4.14 and 4.15 list YAML snippets and directory layouts separately. Show one worked example from a shared setting to a prefix or hostname override. common/variables.tf validates YAML and common/provision/main.tf tracks changes for the next apply.",
+     "looked": "2026-12-30"
+    }
+   ],
    "not_offered": [
     {
      "number": 453,
      "why": "decision"
-    },
-    {
-     "number": 310,
-     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -25319,15 +25335,35 @@
    "what_zh": "测试软件能否正确核验数字证书的信任链",
    "language": "C++",
    "asked_since": "2025-11-13",
-   "doors": [],
+   "doors": [
+    {
+     "comments": 4,
+     "labels": [
+      "good first issue",
+      "help wanted"
+     ],
+     "number": 513,
+     "since": "2025-11-13",
+     "title": "Provide test cases as PKCS #7 alongside JSON",
+     "updated": "2025-11-19T04:27:10Z",
+     "url": "https://github.com/C2SP/x509-limbo/issues/513",
+     "job": "Add a postprocessor that exports each applicable JSON test case as a named binary PKCS #7 certificate chain",
+     "job_zh": "添加后处理工具，将适用的 JSON 测试用例分别导出为按用例命名的二进制 PKCS #7 证书链",
+     "needs": [
+      "python",
+      "go",
+      "rust",
+      "c",
+      "docker"
+     ],
+     "found": "limbo/_cli.py has extract for one JSON case only. Reuse Limbo.model_validate_json and the certificate fields in limbo/models.py for a local export using cryptography's pkcs7.serialize_certificates. Keep limbo.json unchanged and account for names shared across namespaces.",
+     "looked": "2026-12-30"
+    }
+   ],
    "not_offered": [
     {
      "number": 565,
      "why": "unclear"
-    },
-    {
-     "number": 513,
-     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -106514,11 +106550,33 @@
    "what_zh": "生成参考手册，说明程序如何调用其他软件的功能",
    "language": "Python",
    "asked_since": "2016-08-16",
-   "doors": [],
+   "doors": [
+    {
+     "comments": 1,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 59,
+     "since": "2016-08-16",
+     "title": "Add a way to check for undocumented API",
+     "updated": "2016-08-18T00:54:53Z",
+     "url": "https://github.com/hotdoc/hotdoc/issues/59",
+     "job": "Warn during documentation generation when an API symbol lacks a documentation comment",
+     "job_zh": "生成文档时对缺少文档注释的 API 符号发出警告",
+     "needs": [
+      "python",
+      "c",
+      "node"
+     ],
+     "found": "hotdoc/core/tree.py fills in an empty Comment in __fetch_comment. Check for a missing database comment before that fallback, only for symbols resolved onto pages. Use a separate, opt-in warning code so existing fatal-warning builds stay quiet. hotdoc/utils/loggable.py supports code filtering.",
+     "looked": "2026-12-30"
+    }
+   ],
    "not_offered": [
     {
      "number": 177,
-     "why": "unchecked"
+     "why": "stale"
     },
     {
      "number": 148,
@@ -106527,10 +106585,6 @@
     {
      "number": 78,
      "why": "unclear"
-    },
-    {
-     "number": 59,
-     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -107141,7 +107195,7 @@
     },
     {
      "number": 231,
-     "why": "unchecked"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -107548,84 +107602,6 @@
    "terms": null,
    "answers_soon": true,
    "takes": 0.96,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "10up/ads-txt",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Lets publishers edit and check lists of authorized ad sellers in WordPress",
-   "what_zh": "让发布者在 WordPress 中编辑和检查获准销售广告位的商家名单",
-   "language": "PHP",
-   "asked_since": "2017-12-07",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 2,
-     "why": "big"
-    },
-    {
-     "number": 63,
-     "why": "decision"
-    },
-    {
-     "number": 69,
-     "why": "unchecked"
-    },
-    {
-     "number": 121,
-     "why": "unchecked"
-    }
-   ],
-   "guide": "https://github.com/10up/ads-txt/blob/develop/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 3,
-   "room": 9,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "6 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 3310 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "3 waiting for review",
-     3
-    ],
-    [
-     "3 of 5 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.57,
    "checked": "2026-12-30"
   },
   {
@@ -112476,15 +112452,31 @@
    "what_zh": "让用 Rust 和 C 编写的程序互相调用函数",
    "language": "C",
    "asked_since": "2021-02-01",
-   "doors": [],
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 19,
+     "since": "2021-02-01",
+     "title": "Need some beginner documentation",
+     "updated": "2021-05-06T20:00:50Z",
+     "url": "https://github.com/libffi-rs/libffi-rs/issues/19",
+     "job": "Add a beginner example showing how a struct keeps a Rust callback and its FFI wrappers alive",
+     "job_zh": "添加入门示例，展示如何用结构体管理 Rust 回调及其 FFI 封装的生命周期",
+     "needs": [
+      "rust",
+      "c"
+     ],
+     "found": "libffi-rs/src/high/mod.rs shows borrowed code pointers and an owning ClosureOnce3, but no struct for a reusable callback. Closure1::new borrows the adapter and code_ptr() borrows the wrapper. Show a scoped owner and borrow the pointer on demand to avoid storing references into the same struct.",
+     "looked": "2026-12-30"
+    }
+   ],
    "not_offered": [
     {
      "number": 57,
      "why": "decision"
-    },
-    {
-     "number": 19,
-     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -112634,6 +112626,116 @@
     ],
     [
      "asked for help 2116 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "3 waiting for review",
+     3
+    ],
+    [
+     "3 of 5 people from outside had their changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.57,
+   "checked": "2026-12-30"
+  },
+  {
+   "repo": "10up/ads-txt",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Lets publishers edit and check lists of authorized ad sellers in WordPress",
+   "what_zh": "让发布者在 WordPress 中编辑和检查获准销售广告位的商家名单",
+   "language": "PHP",
+   "asked_since": "2021-03-22",
+   "doors": [
+    {
+     "comments": 1,
+     "labels": [
+      "help wanted",
+      "needs:documentation"
+     ],
+     "number": 69,
+     "since": "2021-03-22",
+     "title": "FR - Filter on ads.txt file location for multisite with redirects",
+     "updated": "2025-01-16T13:13:50Z",
+     "url": "https://github.com/10up/ads-txt/issues/69",
+     "job": "Add and document a filter that sets the file path for reading and saving each subsite’s ads.txt",
+     "job_zh": "添加过滤器以设置各子站点读写 ads.txt 的路径，并编写使用说明",
+     "needs": [
+      "php",
+      "node",
+      "docker"
+     ],
+     "found": "inc/admin.php reads post content and inc/save.php updates a managed WordPress post. The ads_txt_content filter in inc/helpers.php only changes output. Keep post storage as the default and document that subsites still need redirects to their physical files.",
+     "looked": "2026-12-30"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 121,
+     "since": "2022-12-14",
+     "title": "Add action to automate creation of release pull request.",
+     "updated": "2025-01-16T13:13:41Z",
+     "url": "https://github.com/10up/ads-txt/issues/121",
+     "job": "Add a GitHub Actions workflow that opens a pull request when a branch starting with release/ is pushed",
+     "job_zh": "添加 GitHub Actions 工作流，在推送以 release/ 开头的分支时自动创建拉取请求",
+     "needs": [
+      "none"
+     ],
+     "found": "CONTRIBUTING.md directs release branches into develop. .github/workflows/repo-automator.yml only handles pushes to develop. The example uses branch creation and a missing body template. Match release/ at the start and avoid duplicate PRs on later pushes.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 2,
+     "why": "big"
+    },
+    {
+     "number": 63,
+     "why": "decision"
+    }
+   ],
+   "guide": "https://github.com/10up/ads-txt/blob/develop/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 3,
+   "room": 9,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "6 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 3310 days ago",
      2
     ],
     [
@@ -113226,76 +113328,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "OpenRIAServices/OpenRiaServices",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Helps internet-connected apps track edits, undo them or save them all at once",
-   "what_zh": "帮助联网应用跟踪和撤销改动，或一次保存所有改动",
-   "language": "C#",
-   "asked_since": "2021-05-27",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 505,
-     "why": "unchecked"
-    },
-    {
-     "number": 285,
-     "why": "big"
-    }
-   ],
-   "guide": "https://github.com/OpenRIAServices/OpenRiaServices/blob/main/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 3,
-   "room": 10,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "3 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 2043 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "2 of 3 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.6,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "majewsky/schwift",
    "grade": "B",
    "ways": [
@@ -113512,13 +113544,27 @@
    "what_zh": "读取浏览器建立音视频通话时交换的设置",
    "language": "Rust",
    "asked_since": "2021-06-16",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 3,
+     "labels": [
+      "help wanted"
+     ],
      "number": 253,
-     "why": "unchecked"
+     "since": "2021-06-16",
+     "title": "Unknown rtcpfb feedback type: \"rrtr“ ?",
+     "updated": "2021-09-08T18:18:30Z",
+     "url": "https://github.com/mozilla/webrtc-sdp/issues/253",
+     "job": "Teach the SDP parser to recognize rrtr in rtcp-fb attributes and test the reported input",
+     "job_zh": "让 SDP 解析器识别 rtcp-fb 属性中的 rrtr，并用报告中的输入测试",
+     "needs": [
+      "rust"
+     ],
+     "found": "src/attribute_type.rs rejects rrtr. Append the feedback variant to preserve glue code numbering, update Display and the no-parameter match, and round-trip rtcp-fb:111 rrtr in src/attribute_type_tests.rs. Mozilla bug 1729757 also tracks separate Firefox sipcc work.",
+     "looked": "2026-12-30"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 3,
@@ -117712,13 +117758,28 @@
    "what_zh": "让 Go 程序在 MDBX 数据库中存取数据",
    "language": "C",
    "asked_since": "2022-09-12",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
      "number": 81,
-     "why": "unchecked"
+     "since": "2022-09-12",
+     "title": "support MDBX_INTEGERKEY",
+     "updated": "2022-09-12T05:29:13Z",
+     "url": "https://github.com/erigontech/mdbx-go/issues/81",
+     "job": "Add MDBX_INTEGERKEY support to the Go bindings and test numeric key ordering",
+     "job_zh": "为 Go 绑定添加 MDBX_INTEGERKEY 支持并测试整数键的排序",
+     "needs": [
+      "go",
+      "c"
+     ],
+     "found": "mdbx/txn.go forwards DBI flags but omits IntegerKey and calls it unusable. libmdbx/mdbx.h already defines MDBX_INTEGERKEY for aligned, native-endian keys of one fixed width, 32 or 64 bits. Test cursor order with values such as 1 and 256. The linked LMDB PR changes a much wider API.",
+     "looked": "2026-12-30"
     }
    ],
+   "not_offered": [],
    "guide": "https://github.com/erigontech/mdbx-go/blob/master/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 3,
@@ -118317,7 +118378,7 @@
    "not_offered": [
     {
      "number": 51,
-     "why": "unchecked"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/oras-project/rust-oci-client/blob/main/CONTRIBUTING.md",
@@ -124455,6 +124516,95 @@
    "checked": "2026-12-30"
   },
   {
+   "repo": "OpenRIAServices/OpenRiaServices",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Helps internet-connected apps track edits, undo them or save them all at once",
+   "what_zh": "帮助联网应用跟踪和撤销改动，或一次保存所有改动",
+   "language": "C#",
+   "asked_since": "2024-05-10",
+   "doors": [
+    {
+     "comments": 5,
+     "labels": [
+      "bug",
+      "help wanted",
+      "Area-Code Generation",
+      "Workaround-Confirmed"
+     ],
+     "number": 505,
+     "since": "2024-05-10",
+     "title": "Duplicate CodeGen Bug when building more than once",
+     "updated": "2024-06-14T15:30:45Z",
+     "url": "https://github.com/OpenRIAServices/OpenRiaServices/issues/505",
+     "job": "Normalize generated source paths so repeated C# and VB builds compile each file only once",
+     "job_zh": "统一生成的源文件路径，避免重复构建 C# 和 VB 项目时重复编译同一文件",
+     "needs": [
+      "dotnet",
+      "windows"
+     ],
+     "found": "OpenRiaServices.Client.CodeGen.targets uses KeepDuplicates=false, but CreateOpenRiaClientFilesTask.cs emits full paths while SDK globs use relative ones. Test consecutive builds with default compile items enabled. CONTRIBUTING.md asks for a comment before investigating. CI uses Windows and SQL LocalDB.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 285,
+     "why": "big"
+    }
+   ],
+   "guide": "https://github.com/OpenRIAServices/OpenRiaServices/blob/main/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 3,
+   "room": 10,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "3 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 2043 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "2 of 3 people from outside had their changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.6,
+   "checked": "2026-12-30"
+  },
+  {
    "repo": "ruyisdk/ruyi",
    "grade": "B",
    "ways": [
@@ -124952,13 +125102,29 @@
    "what_zh": "帮助玩家制作和编辑《我的世界》附加包",
    "language": "TypeScript",
    "asked_since": "2024-06-18",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "bug",
+      "good first issue",
+      "help wanted"
+     ],
      "number": 1132,
-     "why": "unchecked"
+     "since": "2024-06-18",
+     "title": "Social icons are outdated",
+     "updated": "2024-07-09T05:22:19Z",
+     "url": "https://github.com/bridge-core/editor/issues/1132",
+     "job": "Update the Discord and Twitter social button icons",
+     "job_zh": "更新 Discord 和 Twitter 社交按钮的图标",
+     "needs": [
+      "node"
+     ],
+     "found": "CONTRIBUTING.md targets dev. Its v2.7.54 src/components/Windows/Socials/Main.vue still uses mdi-discord and mdi-twitter after PR #1139. The v3 prerelease on main has text-only buttons in Socials.vue, so work on dev.",
+     "looked": "2026-12-30"
     }
    ],
+   "not_offered": [],
    "guide": "https://github.com/bridge-core/editor/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 3,
@@ -137020,7 +137186,7 @@
     },
     {
      "number": 630,
-     "why": "unchecked"
+     "why": "decision"
     },
     {
      "number": 628,
@@ -137036,7 +137202,7 @@
     },
     {
      "number": 634,
-     "why": "unchecked"
+     "why": "big"
     }
    ],
    "guide": "https://github.com/sonic182/aiosonic/blob/master/CONTRIBUTING.md",
@@ -138130,7 +138296,7 @@
    "not_offered": [
     {
      "number": 136,
-     "why": "unchecked"
+     "why": "access"
     }
    ],
    "guide": null,

@@ -47,11 +47,13 @@
  "https://github.com/10up/ads-txt/issues/121": {
   "verdict": "ready",
   "needs": [
-   "php"
+   "none"
   ],
   "en": "Add a GitHub Actions workflow that opens a pull request when a branch starting with release/ is pushed",
   "zh": "添加 GitHub Actions 工作流，在推送以 release/ 开头的分支时自动创建拉取请求",
   "seen": "2025-01-16T13:13:41Z",
+  "looked": "2026-12-30",
+  "found": "CONTRIBUTING.md directs release branches into develop. .github/workflows/repo-automator.yml only handles pushes to develop. The example uses branch creation and a missing body template. Match release/ at the start and avoid duplicate PRs on later pushes.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -76,11 +78,15 @@
  "https://github.com/10up/ads-txt/issues/69": {
   "verdict": "ready",
   "needs": [
-   "php"
+   "php",
+   "node",
+   "docker"
   ],
   "en": "Add and document a filter that sets the file path for reading and saving each subsite’s ads.txt",
   "zh": "添加过滤器以设置各子站点读写 ads.txt 的路径，并编写使用说明",
   "seen": "2025-01-16T13:13:50Z",
+  "looked": "2026-12-30",
+  "found": "inc/admin.php reads post content and inc/save.php updates a managed WordPress post. The ads_txt_content filter in inc/helpers.php only changes output. Keep post storage as the default and document that subsites still need redirects to their physical files.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -2975,11 +2981,17 @@
  "https://github.com/C2SP/x509-limbo/issues/513": {
   "verdict": "ready",
   "needs": [
-   "python"
+   "python",
+   "go",
+   "rust",
+   "c",
+   "docker"
   ],
   "en": "Add a postprocessor that exports each applicable JSON test case as a named binary PKCS #7 certificate chain",
   "zh": "添加后处理工具，将适用的 JSON 测试用例分别导出为按用例命名的二进制 PKCS #7 证书链",
   "seen": "2025-11-19T04:27:10Z",
+  "looked": "2026-12-30",
+  "found": "limbo/_cli.py has extract for one JSON case only. Reuse Limbo.model_validate_json and the certificate fields in limbo/models.py for a local export using cryptography's pkcs7.serialize_certificates. Keep limbo.json unchanged and account for names shared across namespaces.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -3959,6 +3971,8 @@
   "en": "Write a tutorial showing how to configure clusters using YAML files and hieradata variables",
   "zh": "编写教程，演示如何使用 YAML 文件和 hieradata 变量配置集群",
   "seen": "2024-05-30T13:19:08Z",
+  "looked": "2026-12-30",
+  "found": "docs/README.md sections 4.14 and 4.15 list YAML snippets and directory layouts separately. Show one worked example from a shared setting to a prefix or hostname override. common/variables.tf validates YAML and common/provision/main.tf tracks changes for the next apply.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -13894,11 +13908,14 @@
  "https://github.com/OpenRIAServices/OpenRiaServices/issues/505": {
   "verdict": "ready",
   "needs": [
-   "dotnet"
+   "dotnet",
+   "windows"
   ],
   "en": "Normalize generated source paths so repeated C# and VB builds compile each file only once",
   "zh": "统一生成的源文件路径，避免重复构建 C# 和 VB 项目时重复编译同一文件",
   "seen": "2024-06-14T15:30:45Z",
+  "looked": "2026-12-30",
+  "found": "OpenRiaServices.Client.CodeGen.targets uses KeepDuplicates=false, but CreateOpenRiaClientFilesTask.cs emits full paths while SDK globs use relative ones. Test consecutive builds with default compile items enabled. CONTRIBUTING.md asks for a comment before investigating. CI uses Windows and SQL LocalDB.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -15425,13 +15442,13 @@
   "on": "2026-12-29"
  },
  "https://github.com/Rickedb/OpenProtocolInterpreter/issues/136": {
-  "verdict": "ready",
-  "needs": [
-   "dotnet"
-  ],
-  "en": "Fix packing and parsing of MID 0106 and MID 0107 for revisions 2 through 4, including revision 4 special value lengths",
-  "zh": "修复 MID 0106 和 0107 第 2 至 4 版的打包与解析及第 4 版特殊值长度计算",
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-12-14T03:47:03Z",
+  "looked": "2026-12-30",
+  "found": "PowerMACS/Mid0106.cs and Mid0107.cs still index missing revisions and miscount the revision 4 tail. Withdrawn PR #149 adapted revision 1 samples. The maintainer requests real packages for round trips. Tables 178–181 in docs/OpenProtocol_Specification.pdf give layouts, but I found no actual revision 4 packet to satisfy that requirement without a capture.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -19574,6 +19591,8 @@
   "en": "Update the Discord and Twitter social button icons",
   "zh": "更新 Discord 和 Twitter 社交按钮的图标",
   "seen": "2024-07-09T05:22:19Z",
+  "looked": "2026-12-30",
+  "found": "CONTRIBUTING.md targets dev. Its v2.7.54 src/components/Windows/Socials/Main.vue still uses mdi-discord and mdi-twitter after PR #1139. The v3 prerelease on main has text-only buttons in Socials.vue, so work on dev.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -23745,6 +23764,8 @@
   "en": "Add MDBX_INTEGERKEY support to the Go bindings and test numeric key ordering",
   "zh": "为 Go 绑定添加 MDBX_INTEGERKEY 支持并测试整数键的排序",
   "seen": "2022-09-12T05:29:13Z",
+  "looked": "2026-12-30",
+  "found": "mdbx/txn.go forwards DBI flags but omits IntegerKey and calls it unusable. libmdbx/mdbx.h already defines MDBX_INTEGERKEY for aligned, native-endian keys of one fixed width, 32 or 64 bits. Test cursor order with values such as 1 and 256. The linked LMDB PR changes a much wider API.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -26379,25 +26400,28 @@
   "on": "2026-12-30"
  },
  "https://github.com/hotdoc/hotdoc/issues/177": {
-  "verdict": "ready",
-  "needs": [
-   "python",
-   "c"
-  ],
-  "en": "Allow explicit LLVM library and header paths when the C extension cannot find llvm-config",
-  "zh": "允许在 C 扩展找不到 llvm-config 时手动指定 LLVM 库和头文件路径",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2019-07-11T16:19:26Z",
+  "looked": "2026-12-30",
+  "found": "Merged PR #293 added the LLVM_CONFIG environment override in hotdoc/extensions/c/c_extension.py. Point it at the versioned executable on FreeBSD. It still needs a working tool, but this solves the original alternative-name problem.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
  "https://github.com/hotdoc/hotdoc/issues/59": {
   "verdict": "ready",
   "needs": [
-   "python"
+   "python",
+   "c",
+   "node"
   ],
   "en": "Warn during documentation generation when an API symbol lacks a documentation comment",
   "zh": "生成文档时对缺少文档注释的 API 符号发出警告",
   "seen": "2016-08-18T00:54:53Z",
+  "looked": "2026-12-30",
+  "found": "hotdoc/core/tree.py fills in an empty Comment in __fetch_comment. Check for a missing database comment before that fallback, only for symbols resolved onto pages. Use a separate, opt-in warning code so existing fatal-warning builds stay quiet. hotdoc/utils/loggable.py supports code filtering.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -28574,6 +28598,8 @@
   "en": "Add a beginner example showing how a struct keeps a Rust callback and its FFI wrappers alive",
   "zh": "添加入门示例，展示如何用结构体管理 Rust 回调及其 FFI 封装的生命周期",
   "seen": "2021-05-06T20:00:50Z",
+  "looked": "2026-12-30",
+  "found": "libffi-rs/src/high/mod.rs shows borrowed code pointers and an owning ClosureOnce3, but no struct for a reusable callback. Closure1::new borrows the adapter and code_ptr() borrows the wrapper. Show a scoped owner and borrow the pointer on demand to avoid storing references into the same struct.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -31227,6 +31253,8 @@
   "en": "Teach the SDP parser to recognize rrtr in rtcp-fb attributes and test the reported input",
   "zh": "让 SDP 解析器识别 rtcp-fb 属性中的 rrtr，并用报告中的输入测试",
   "seen": "2021-09-08T18:18:30Z",
+  "looked": "2026-12-30",
+  "found": "src/attribute_type.rs rejects rrtr. Append the feedback variant to preserve glue code numbering, update Display and the no-parameter match, and round-trip rtcp-fb:111 rrtr in src/attribute_type_tests.rs. Mozilla bug 1729757 also tracks separate Firefox sipcc work.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -32832,13 +32860,13 @@
   "on": "2026-12-27"
  },
  "https://github.com/oras-project/rust-oci-client/issues/51": {
-  "verdict": "ready",
-  "needs": [
-   "rust"
-  ],
-  "en": "Add a client method to list artifacts referencing a manifest through the OCI Referrers API",
-  "zh": "添加客户端方法，通过 OCI Referrers 接口列出引用指定清单的制品",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2022-12-12T22:53:39Z",
+  "looked": "2026-12-30",
+  "found": "src/client/discovery.rs implements pull_referrers with artifact type filtering and tag fallback. src/blocking.rs exposes it too. tests/listing_pagination.rs exercises multi-page responses.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -36497,13 +36525,13 @@
   "on": "2026-12-30"
  },
  "https://github.com/slawkens/myaac/issues/231": {
-  "verdict": "ready",
-  "needs": [
-   "php"
-  ],
-  "en": "Move FAQ management to the admin panel and leave the public FAQ page read-only",
-  "zh": "将常见问题管理功能移至后台，前台页面仅展示常见问题",
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2023-10-10T16:52:22Z",
+  "looked": "2026-12-30",
+  "found": "On develop, system/pages/faq.php still contains the six write actions and FAQ class. Moving those out of the 198-line page, splitting the two Twig templates (128 lines), and wiring admin permissions and navigation likely exceeds 300 changed lines. system/src/Models/FAQ.php already exists.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -36654,13 +36682,13 @@
   "on": "2026-12-30"
  },
  "https://github.com/sonic182/aiosonic/issues/630": {
-  "verdict": "ready",
-  "needs": [
-   "python"
-  ],
-  "en": "Resolve IPv4 and IPv6 addresses and use Happy Eyeballs to connect when one address is unreachable",
-  "zh": "同时解析 IPv4 和 IPv6 地址，使用 Happy Eyeballs 在部分地址不可达时建立连接",
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-12-28T15:22:19Z",
+  "looked": "2026-12-30",
+  "found": "aiosonic/resolver.py defaults to IPv4, connectors.py picks one random result and connection.py tries it once. PR #664 closed unmerged. On December 11 packetcanvas claimed the work and on December 28 Pxys-io requested feedback on a fallback design and offered to implement it.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -36674,13 +36702,13 @@
   "on": "2026-12-30"
  },
  "https://github.com/sonic182/aiosonic/issues/634": {
-  "verdict": "ready",
-  "needs": [
-   "python"
-  ],
-  "en": "Add opt-in WebSocket permessage-deflate with negotiated settings, decompression limits and uncompressed fallback",
-  "zh": "为 WebSocket 添加可选的逐消息压缩，支持参数协商、解压大小限制和无压缩回退",
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-10-12T06:51:15Z",
+  "looked": "2026-12-30",
+  "found": "aiosonic/web_socket_client.py discards RSV1 and limits wire bytes. PR #587 covers HTTP only. Negotiating parameters, tracking deflate state in both directions across fragments, limiting inflated output and testing takeover and fallback with tests/nodeapps/ws-server.mjs likely exceed 300 changed lines.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },

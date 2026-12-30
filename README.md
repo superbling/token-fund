@@ -45,11 +45,11 @@ The latest changes a project took in. Each link opens the change itself, with ev
 ## Which way
 
 <!-- ways -->
-- **[Raised hands](lists/raised-hand.md)**<br>Small projects, kept for three years or more, whose owner put a “help wanted” label on an issue.<br>204 projects with 289 open jobs. The typical one has waited 3 yr 9 mo.
-- **[Public goods](lists/public-good.md)**<br>Health, schools, science, climate, public services. On the [Digital Public Goods](https://www.digitalpublicgoods.net) registry, or doing the same kind of good.<br>47 projects with 69 open jobs. The typical one has waited 3 yr 4 mo.
+- **[Raised hands](lists/raised-hand.md)**<br>Small projects, kept for three years or more, whose owner put a “help wanted” label on an issue.<br>213 projects with 299 open jobs. The typical one has waited 3 yr 9 mo.
+- **[Public goods](lists/public-good.md)**<br>Health, schools, science, climate, public services. On the [Digital Public Goods](https://www.digitalpublicgoods.net) registry, or doing the same kind of good.<br>49 projects with 71 open jobs. The typical one has waited 3 yr 1 mo.
 - **[Load-bearing](lists/load-bearing.md)**<br>Packages a lot of software depends on, which one person alone can release.<br>5 projects with 7 open jobs. The typical one has waited 5 yr.
 
-An AI read every job before it went on the list, and held it against the code as it is now. Of 4,123 “help wanted” issues read so far, 434 passed; the others were finished long ago, wait for a decision, or say too little.
+An AI read every job before it went on the list, and held it against the code as it is now. Of 4,123 “help wanted” issues read so far, 444 passed; the others were finished long ago, wait for a decision, or say too little.
 <!-- /ways -->
 
 Some of the best placed right now:
