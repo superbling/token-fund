@@ -3,6 +3,7 @@
   "superbling": {"en": "Liangzi", "zh": "亮子"}
  },
  "places": {
+  "🇮🇳 India": ["BHĀRAT", "印度"],
   "🇧🇷 Brazil": ["BRASIL", "巴西"],
   "🇨🇦 Canada": ["CANADA", "加拿大"],
   "🇨🇳 China": ["CHINA", "中国"],
@@ -73,6 +74,7 @@
   "robotpy/robotpy-installer": {"field": "Robotics", "zh": "竞赛机器人工具"},
   "SCOREC/meshFields": {"country": "🇺🇸 United States", "field": "Science", "zh": "工程仿真工具"},
   "SignalK/signalk-derived-data": {"field": "Sailing", "zh": "船用仪表换算插件"},
+  "sraodev/universal-bluetooth-sdk": {"country": "🇮🇳 India", "field": "Developer tools", "zh": "蓝牙通信工具"},
   "srebughini/JASALI": {"country": "🇮🇹 Italy", "field": "Chemical engineering", "zh": "气体计算库"},
   "UltraStar-Deluxe/ultrastar-deluxe.github.io": {"field": "Music", "zh": "电脑唱歌游戏"},
   "vegastrike/Assets-Production": {"field": "Games", "zh": "开源太空游戏"},
