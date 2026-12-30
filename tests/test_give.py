@@ -349,9 +349,11 @@ class Brakes(unittest.TestCase):
                 self.assertIsNotNone(give.spent({"week": {"used": 85, "until": 2000}}, now=1000, who=FakeAgy())[0])
             for bad in ("abc", "codex=abc", "bogus=70", "codex=70,bogus=80", "codex=", "70,codex=80", "-5", "codex=101"):
                 with mock.patch.dict(os.environ, {"TOKEN_FUND_WEEK": bad}):
-                    with self.assertRaises(SystemExit) as caught:
-                        give.main(["go", "100M"])
-                    self.assertIn("TOKEN_FUND_WEEK", str(caught.exception))
+                    with self.assertRaisesRegex(SystemExit, "TOKEN_FUND_WEEK"):
+                        give.week_lines()
+                    if os.name != "nt":  # there a round is turned down before it looks at this
+                        with self.assertRaisesRegex(SystemExit, "TOKEN_FUND_WEEK"):
+                            give.main(["go", "100M"])
 
     def test_and_of_the_amount_as_much_as_one_took_so_far(self):
         jobs = [{"state": "sent", "tokens": 20}, {"state": "dropped", "tokens": 10}, {"state": "made", "tokens": 5}, {"state": "drawn"}]
