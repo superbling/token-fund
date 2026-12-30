@@ -92,12 +92,6 @@
   ]
  },
  {
-  "repo": "1Computer1/riichi-tracker",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "1kastner/conflowgen",
   "ways": [
    "raised-hand"
@@ -324,12 +318,6 @@
  },
  {
   "repo": "a3rev/a3-lazy-load",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "a5hi5hx/tech_info_nepal",
   "ways": [
    "raised-hand"
   ]
@@ -931,6 +919,12 @@
   ]
  },
  {
+  "repo": "AgregoreWeb/extension-agregore-renderer",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "AgriculturalModelExchangeInitiative/SoilTemperatureModels",
   "ways": [
    "raised-hand"
@@ -986,12 +980,6 @@
   "package": "terser",
   "registry": "rubygems",
   "dependents": 8588
- },
- {
-  "repo": "AI-Planning/macq",
-  "ways": [
-   "raised-hand"
-  ]
  },
  {
   "repo": "ai/nanoid",
@@ -1133,12 +1121,6 @@
   "package": "bigdecimal",
   "registry": "cargo",
   "dependents": 12274
- },
- {
-  "repo": "Akuli/jou",
-  "ways": [
-   "raised-hand"
-  ]
  },
  {
   "repo": "Akuukis/sepraisal",
@@ -1393,12 +1375,6 @@
   ]
  },
  {
-  "repo": "AlisonLanski/IPEDSuploadables",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "ALive-research/Slicer-Liver",
   "ways": [
    "raised-hand"
@@ -1430,12 +1406,6 @@
  },
  {
   "repo": "aljawaid/TemplateManager",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "allen505/save-for-later",
   "ways": [
    "raised-hand"
   ]
@@ -1666,6 +1636,12 @@
   "package": "uuid-utils",
   "registry": "pypi",
   "dependents": 15938
+ },
+ {
+  "repo": "amirhoseinsalimi/music-tool-bot",
+  "ways": [
+   "raised-hand"
+  ]
  },
  {
   "repo": "Amka78/owl-of-athena",
@@ -1980,15 +1956,6 @@
   "package": "error-stack-parser-es",
   "registry": "npm",
   "dependents": 227678
- },
- {
-  "repo": "antfu-collective/install-pkg",
-  "ways": [
-   "load-bearing"
-  ],
-  "package": "@antfu/install-pkg",
-  "registry": "npm",
-  "dependents": 105853
  },
  {
   "repo": "antfu/strip-literal",
@@ -2424,9 +2391,9 @@
   "dependents": 546170
  },
  {
-  "repo": "ArcInstitute/ScreenPro2",
+  "repo": "ArctosDB/arctos",
   "ways": [
-   "raised-hand"
+   "cause"
   ]
  },
  {
@@ -2804,18 +2771,12 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "predicates-tree",
+  "package": "predicates-core",
   "registry": "cargo",
-  "dependents": 24410
+  "dependents": 24494
  },
  {
   "repo": "AssetRipper/TypeTreeDumps",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "associatedemployers/safely-api",
   "ways": [
    "raised-hand"
   ]
@@ -2927,12 +2888,6 @@
  },
  {
   "repo": "atsams-rs/atsamx7x-rust",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "AuburnSounds/audio-formats",
   "ways": [
    "raised-hand"
   ]
@@ -3057,6 +3012,12 @@
   ]
  },
  {
+  "repo": "Avoduhcado/MAvogine",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "Avogadro/two.avogadro.cc",
   "ways": [
    "raised-hand",
@@ -3071,12 +3032,6 @@
  },
  {
   "repo": "AWikia/SkinEvelution",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "aws-cloudformation/cloudformation-cli-java-plugin",
   "ways": [
    "raised-hand"
   ]
@@ -3113,12 +3068,6 @@
  },
  {
   "repo": "aws/jsii-rosetta",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "awskii/hunkee",
   "ways": [
    "raised-hand"
   ]
@@ -3256,6 +3205,12 @@
   ]
  },
  {
+  "repo": "b9org/b9",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "babaissarkar/frost-mage",
   "ways": [
    "raised-hand"
@@ -3287,6 +3242,12 @@
  },
  {
   "repo": "backdrop-contrib/colorbox",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "backdrop-contrib/gdpr_cookies",
   "ways": [
    "raised-hand"
   ]
@@ -3460,12 +3421,6 @@
   ]
  },
  {
-  "repo": "bazel-contrib/.github",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "bazel-contrib/rules_aws",
   "ways": [
    "raised-hand"
@@ -3569,6 +3524,12 @@
   "package": "BDBOAuth1Manager",
   "registry": "cocoapods",
   "dependents": 3380
+ },
+ {
+  "repo": "bdezonia/zorbage-viewer",
+  "ways": [
+   "raised-hand"
+  ]
  },
  {
   "repo": "bdlukaa/system_theme",
@@ -3779,12 +3740,6 @@
   "dependents": 6725
  },
  {
-  "repo": "BenPru/novus300_Rs485",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "BenRogersWPG/VSCode-Transparent-Minimap",
   "ways": [
    "raised-hand",
@@ -3958,9 +3913,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "expound/expound",
+  "package": "expound",
   "registry": "clojars",
-  "dependents": 4
+  "dependents": 516
  },
  {
   "repo": "bheisler/TinyTemplate",
@@ -4089,12 +4044,6 @@
  },
  {
   "repo": "Bioconductor/txdbmaker",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "bioDS/beast-phylonco",
   "ways": [
    "raised-hand"
   ]
@@ -4528,12 +4477,6 @@
   ]
  },
  {
-  "repo": "blueprintnotincluded/blueprintnotincluded",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "BlueQuartzSoftware/simplnx",
   "ways": [
    "raised-hand"
@@ -4861,6 +4804,12 @@
   ]
  },
  {
+  "repo": "brain-slam/slam",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "brainandforce/NormalForms.jl",
   "ways": [
    "raised-hand"
@@ -4988,6 +4937,12 @@
   "package": "semver",
   "registry": "hackage",
   "dependents": 325
+ },
+ {
+  "repo": "BrendonButler/Shops",
+  "ways": [
+   "raised-hand"
+  ]
  },
  {
   "repo": "brewsci/homebrew-bio",
@@ -5126,18 +5081,6 @@
  },
  {
   "repo": "brightway-lca/brightway-documentation",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "brightway-lca/brightway2-calc",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "brightway-lca/bw_temporalis",
   "ways": [
    "raised-hand"
   ]
@@ -5417,12 +5360,6 @@
  },
  {
   "repo": "c2corg/c2c_ui",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "c2siorg/imagelab",
   "ways": [
    "raised-hand"
   ]
@@ -6441,12 +6378,6 @@
   ]
  },
  {
-  "repo": "chriskyfung/My-PowerShell-Scripts",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "ChrisNeedham24/microcosm",
   "ways": [
    "raised-hand"
@@ -6633,12 +6564,6 @@
   ]
  },
  {
-  "repo": "ckormanyos/mandelbrot",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "ckruse/CFPropertyList",
   "ways": [
    "load-bearing"
@@ -6684,12 +6609,6 @@
   ]
  },
  {
-  "repo": "classtranscribe/FrontEnd",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "ClaudiuHBann/UniversalConverter",
   "ways": [
    "raised-hand"
@@ -6709,12 +6628,6 @@
   "package": "clean-css",
   "registry": "npm",
   "dependents": 7904637
- },
- {
-  "repo": "CleanCut/headtail",
-  "ways": [
-   "raised-hand"
-  ]
  },
  {
   "repo": "CleverCloud/documentation",
@@ -6785,9 +6698,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "potemkin",
+  "package": "potemkin/potemkin",
   "registry": "clojars",
-  "dependents": 466
+  "dependents": 8
  },
  {
   "repo": "clj-commons/pretty",
@@ -6875,6 +6788,12 @@
  },
  {
   "repo": "clue/clue.engineering",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "clue/reactphp-mdns",
   "ways": [
    "raised-hand"
   ]
@@ -7016,12 +6935,6 @@
   "ways": [
    "raised-hand",
    "cause"
-  ]
- },
- {
-  "repo": "codeforjapan/JibungotoPlanet",
-  "ways": [
-   "raised-hand"
   ]
  },
  {
@@ -7198,12 +7111,6 @@
   ]
  },
  {
-  "repo": "Colorado-State-University-Stasevich-Lab/croparray",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "colyseus/docs",
   "ways": [
    "raised-hand"
@@ -7318,6 +7225,12 @@
   ]
  },
  {
+  "repo": "CompLin/nheengatu",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "CompOmics/psm_utils",
   "ways": [
    "raised-hand"
@@ -7376,6 +7289,12 @@
  },
  {
   "repo": "concepticon/concepticon-data",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "concordia-fsae/firmware",
   "ways": [
    "raised-hand"
   ]
@@ -7634,12 +7553,6 @@
  },
  {
   "repo": "Contour-Document-Imaging/contours-ai-example",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "contour-terminal/termbench-pro",
   "ways": [
    "raised-hand"
   ]
@@ -8214,12 +8127,6 @@
  },
  {
   "repo": "cuppett/mysql-dba-operator",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "curio-team/currapp3",
   "ways": [
    "raised-hand"
   ]
@@ -8920,12 +8827,6 @@
   ]
  },
  {
-  "repo": "davidlynch19k82-gmail-com/expert-computing-machine",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "DavidMercier/NIMS",
   "ways": [
    "raised-hand"
@@ -9264,12 +9165,6 @@
   ]
  },
  {
-  "repo": "deepanshs/mrsimulator",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "deepayan/lattice",
   "ways": [
    "load-bearing"
@@ -9282,12 +9177,6 @@
   "repo": "deeptools/HiCExplorer",
   "ways": [
    "cause"
-  ]
- },
- {
-  "repo": "DeepWaterIMR/BioticExplorer",
-  "ways": [
-   "raised-hand"
   ]
  },
  {
@@ -9489,12 +9378,6 @@
   ]
  },
  {
-  "repo": "desihub/desisim",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "desihub/desispec",
   "ways": [
    "raised-hand"
@@ -9656,6 +9539,13 @@
   ]
  },
  {
+  "repo": "dgidb/dgidb-v5",
+  "ways": [
+   "raised-hand",
+   "cause"
+  ]
+ },
+ {
   "repo": "dginev/ar5iv-css",
   "ways": [
    "raised-hand"
@@ -9681,12 +9571,6 @@
  },
  {
   "repo": "DhanushNehru/HarmonyCode",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "Dhi13man/nordigen_integration",
   "ways": [
    "raised-hand"
   ]
@@ -10350,6 +10234,12 @@
   ]
  },
  {
+  "repo": "dracidoupe/graveyard",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "dracor-org/dracor-api",
   "ways": [
    "raised-hand"
@@ -10544,6 +10434,12 @@
   ]
  },
  {
+  "repo": "dsccommunity/dsccommunity.org",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "dsccommunity/DscResource.Base",
   "ways": [
    "raised-hand"
@@ -10593,12 +10489,18 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "ts-morph",
+  "package": "@ts-morph/common",
   "registry": "npm",
-  "dependents": 215977
+  "dependents": 188821
  },
  {
   "repo": "DSLFoundry/mbeddr.cpp",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "dsp-mods/DSP-game-speed",
   "ways": [
    "raised-hand"
   ]
@@ -10875,6 +10777,12 @@
  },
  {
   "repo": "e0404/photonPencilBeamKernelCalc",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "e107inc/twofactorauth",
   "ways": [
    "raised-hand"
   ]
@@ -11297,6 +11205,12 @@
  },
  {
   "repo": "Edirom/edirom-edition-schema",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "edison-fw/xFSTK",
   "ways": [
    "raised-hand"
   ]
@@ -12068,6 +11982,12 @@
   ]
  },
  {
+  "repo": "epics-base/pvDataCPP",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "epics-base/pvxs",
   "ways": [
    "raised-hand"
@@ -12450,12 +12370,6 @@
   ]
  },
  {
-  "repo": "ethz-asl/lpp",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "etjump/etjump",
   "ways": [
    "raised-hand"
@@ -12500,12 +12414,6 @@
   "goals": [
    "SDG9",
    "SDG16"
-  ]
- },
- {
-  "repo": "euskadi31/vscode-json-pretty-printer",
-  "ways": [
-   "raised-hand"
   ]
  },
  {
@@ -12957,12 +12865,6 @@
   ]
  },
  {
-  "repo": "falconmedia/magento2-supplier-inventory",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "FalkAlexander/PasswordSafe",
   "ways": [
    "raised-hand"
@@ -13004,12 +12906,6 @@
  },
  {
   "repo": "fastbolt/entity-importer",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "fastdatascience/drug_named_entity_recognition",
   "ways": [
    "raised-hand"
   ]
@@ -13135,12 +13031,6 @@
   "repo": "federicodiluca/vocabe",
   "ways": [
    "cause"
-  ]
- },
- {
-  "repo": "fedora-infra/mdapi",
-  "ways": [
-   "raised-hand"
   ]
  },
  {
@@ -13594,6 +13484,12 @@
   ]
  },
  {
+  "repo": "flathub/org.texstudio.TeXstudio",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "flcdrg/au-packages",
   "ways": [
    "raised-hand"
@@ -13862,6 +13758,12 @@
   ]
  },
  {
+  "repo": "Forien/foundryvtt-forien-armoury",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "forkiesassds/PictureMode",
   "ways": [
    "raised-hand"
@@ -14066,12 +13968,6 @@
   ]
  },
  {
-  "repo": "fredrikekre/Prometheus.jl",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "FreeCAD/FreeCAD-snap",
   "ways": [
    "raised-hand"
@@ -14102,13 +13998,13 @@
   ]
  },
  {
-  "repo": "FreeDSx/SASL",
+  "repo": "Freelancer-Sirius-Revival/FLSR",
   "ways": [
    "raised-hand"
   ]
  },
  {
-  "repo": "Freelancer-Sirius-Revival/FLSR",
+  "repo": "FreeOps-Tools/LogIQ",
   "ways": [
    "raised-hand"
   ]
@@ -14264,6 +14160,12 @@
   ]
  },
  {
+  "repo": "fulcrumgenomics/fgbio",
+  "ways": [
+   "cause"
+  ]
+ },
+ {
   "repo": "funcool/buddy-hashers",
   "ways": [
    "load-bearing"
@@ -14386,18 +14288,6 @@
  },
  {
   "repo": "G2-Games/lbee-utils",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "ga4gh/beacon",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "ga4gh/tool-registry-service-schemas",
   "ways": [
    "raised-hand"
   ]
@@ -14630,6 +14520,12 @@
  },
  {
   "repo": "GatoGraphQL/ExtensionStarter",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "GatsbyCentral/gatsby-plugin-htaccess-redirects",
   "ways": [
    "raised-hand"
   ]
@@ -15021,6 +14917,12 @@
   ]
  },
  {
+  "repo": "getsentry/json-schema-diff",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "getshlink/shlink-importer",
   "ways": [
    "raised-hand"
@@ -15058,6 +14960,12 @@
  },
  {
   "repo": "ghimiredhikura/Install-OpenCV-with-Tesseract-Windows",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "Ghislain1/ZoeProg",
   "ways": [
    "raised-hand"
   ]
@@ -15649,6 +15557,12 @@
   ]
  },
  {
+  "repo": "gravataLonga/ninja",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "gravity-ui/landing",
   "ways": [
    "raised-hand"
@@ -15725,12 +15639,6 @@
   "package": "schemars",
   "registry": "cargo",
   "dependents": 91625
- },
- {
-  "repo": "gridap/GridapPETSc.jl",
-  "ways": [
-   "raised-hand"
-  ]
  },
  {
   "repo": "gridcoin-community/Gridcoin-Site",
@@ -16543,12 +16451,6 @@
   ]
  },
  {
-  "repo": "hddevteam/ServerMonitor-for-UWP",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "HDest-Community/Ugly-as-Sin",
   "ways": [
    "raised-hand"
@@ -16721,6 +16623,12 @@
  },
  {
   "repo": "hershel-theodore-layton/portable-hack-ast-linters",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "hertzg/metekcity",
   "ways": [
    "raised-hand"
   ]
@@ -16905,6 +16813,12 @@
  },
  {
   "repo": "homalg-project/FunctorCategories",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "home-assistant-community-themes/material-dark-green",
   "ways": [
    "raised-hand"
   ]
@@ -17426,12 +17340,6 @@
   ]
  },
  {
-  "repo": "hyunbin7303/HBlog",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "I-TECH-UW/OpenELIS-Global-2",
   "ways": [
    "public-good"
@@ -17858,12 +17766,6 @@
   "dependents": 77484
  },
  {
-  "repo": "iLPdev/prs",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "IlyaSemenov/graphql-orm",
   "ways": [
    "raised-hand"
@@ -17940,6 +17842,12 @@
   ]
  },
  {
+  "repo": "imixs/imixs-archive",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "ImpactMojo/ImpactMojo",
   "ways": [
    "cause"
@@ -17949,12 +17857,6 @@
   "repo": "imperialCHEPI/healthgps",
   "ways": [
    "raised-hand",
-   "cause"
-  ]
- },
- {
-  "repo": "ImperialCollegeLondon/carbon",
-  "ways": [
    "cause"
   ]
  },
@@ -18053,6 +17955,12 @@
   "dependents": 78645
  },
  {
+  "repo": "Infiland/TheColorfulCreature",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "informatics-isi-edu/chaise",
   "ways": [
    "raised-hand"
@@ -18066,12 +17974,6 @@
  },
  {
   "repo": "informatics-isi-edu/ermrestjs",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "Informatievlaanderen/command-handling",
   "ways": [
    "raised-hand"
   ]
@@ -18096,12 +17998,6 @@
  },
  {
   "repo": "Informatievlaanderen/redis-populator",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "Informatievlaanderen/timestamp-jsonconverter",
   "ways": [
    "raised-hand"
   ]
@@ -18899,6 +18795,12 @@
  },
  {
   "repo": "jaeyson/ex_typesense",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "jai-dewani/blogs",
   "ways": [
    "raised-hand"
   ]
@@ -19839,6 +19741,12 @@
   ]
  },
  {
+  "repo": "johnSamilin/rosplata-back",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "johnsonandjohnson/openmrs-distro-cfl",
   "ways": [
    "public-good"
@@ -20264,12 +20172,6 @@
   ]
  },
  {
-  "repo": "juanep97/iop4",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "jubalh/gontributions",
   "ways": [
    "raised-hand"
@@ -20385,12 +20287,6 @@
  },
  {
   "repo": "JuliaDiff/ChainRulesTestUtils.jl",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "JuliaEarth/ExtremeStats.jl",
   "ways": [
    "raised-hand"
   ]
@@ -20661,6 +20557,12 @@
  },
  {
   "repo": "kachick/times_kachick",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "kafka4beam/sasl_auth",
   "ways": [
    "raised-hand"
   ]
@@ -20942,12 +20844,6 @@
   ]
  },
  {
-  "repo": "kejhy93/java-group-junit5",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "kelkalot/simpleaudit",
   "ways": [
    "public-good"
@@ -21219,12 +21115,6 @@
  },
  {
   "repo": "Kinto/kinto-wizard",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "kipr/botui",
   "ways": [
    "raised-hand"
   ]
@@ -21973,12 +21863,6 @@
   ]
  },
  {
-  "repo": "ladybug-tools/honeybee-energy",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "ladybug-tools/honeybee-radiance",
   "ways": [
    "raised-hand"
@@ -22562,12 +22446,6 @@
   ]
  },
  {
-  "repo": "lincolnloop/pyuwsgi-wheels",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "lindycollection/www.lindycollection.com",
   "ways": [
    "raised-hand"
@@ -22593,12 +22471,6 @@
  },
  {
   "repo": "linode/linode-cosi-driver",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "LinqLover/XmasDecorations",
   "ways": [
    "raised-hand"
   ]
@@ -22815,12 +22687,6 @@
  },
  {
   "repo": "lmorchard/fossilizer",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "lnls-fac/apsuite",
   "ways": [
    "raised-hand"
   ]
@@ -23078,12 +22944,6 @@
   ]
  },
  {
-  "repo": "LucaFontanot/dbd-map-overlay",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "LucasSantana-Dev/Lucky",
   "ways": [
    "raised-hand"
@@ -23097,6 +22957,12 @@
  },
  {
   "repo": "ludat/conferer",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "ludwig-framework/ludwig",
   "ways": [
    "raised-hand"
   ]
@@ -23621,12 +23487,6 @@
   ]
  },
  {
-  "repo": "marcofranssen/setup-kubectl",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "marcofranssen/terraform-provider-curl",
   "ways": [
    "raised-hand"
@@ -23640,6 +23500,12 @@
  },
  {
   "repo": "marcransome/flog",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "marcus-grant/infra",
   "ways": [
    "raised-hand"
   ]
@@ -23898,12 +23764,6 @@
  },
  {
   "repo": "MateusMolina/obsidian-git-file-explorer",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "mathcodes/contentfordevelopers",
   "ways": [
    "raised-hand"
   ]
@@ -24323,6 +24183,18 @@
   "package": "clipr",
   "registry": "cran",
   "dependents": 2163
+ },
+ {
+  "repo": "mdolab/baseclasses",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "mdolab/complexify",
+  "ways": [
+   "raised-hand"
+  ]
  },
  {
   "repo": "mdp/rotp",
@@ -25665,6 +25537,12 @@
   ]
  },
  {
+  "repo": "momentohq/momento-cli",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "monarch-initiative/monarch-app",
   "ways": [
    "raised-hand"
@@ -25809,12 +25687,6 @@
   "repo": "Morphclue/apollusia",
   "ways": [
    "raised-hand"
-  ]
- },
- {
-  "repo": "mortbopet/Ripes",
-  "ways": [
-   "cause"
   ]
  },
  {
@@ -26166,12 +26038,6 @@
  },
  {
   "repo": "Mte90/GH-License",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "mthomason/MAD",
   "ways": [
    "raised-hand"
   ]
@@ -27349,6 +27215,12 @@
   ]
  },
  {
+  "repo": "NicolasMahn/AV_Stuttgart",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "NIFU-NO/saros",
   "ways": [
    "raised-hand"
@@ -27497,12 +27369,6 @@
  },
  {
   "repo": "NikV2/CoffeeProtectAPI",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "NIME-conference/NIME-bibliography",
   "ways": [
    "raised-hand"
   ]
@@ -28202,12 +28068,6 @@
   ]
  },
  {
-  "repo": "o3de/ROSConDemo",
-  "ways": [
-   "cause"
-  ]
- },
- {
   "repo": "OAGi/Score",
   "ways": [
    "raised-hand"
@@ -28635,6 +28495,12 @@
   "repo": "OHDSI/Hades",
   "ways": [
    "raised-hand"
+  ]
+ },
+ {
+  "repo": "ohs-foundation/kotlin-fhir",
+  "ways": [
+   "cause"
   ]
  },
  {
@@ -29135,12 +29001,6 @@
   ]
  },
  {
-  "repo": "opencollective/opencollective",
-  "ways": [
-   "cause"
-  ]
- },
- {
   "repo": "opencrvs/opencrvs-core",
   "ways": [
    "public-good"
@@ -29208,12 +29068,6 @@
  },
  {
   "repo": "openedx/edx-rest-api-client",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "openedx/edx-search",
   "ways": [
    "raised-hand"
   ]
@@ -29994,6 +29848,12 @@
   "dependents": 13956
  },
  {
+  "repo": "OrelSokolov/ruby-try",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "org-id/register",
   "ways": [
    "raised-hand"
@@ -30060,6 +29920,12 @@
   ]
  },
  {
+  "repo": "ory/cli",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "os-autoinst/openqa-mon",
   "ways": [
    "raised-hand"
@@ -30093,12 +29959,6 @@
   "repo": "OSGeo/grass",
   "ways": [
    "cause"
-  ]
- },
- {
-  "repo": "OSGeo/PROJ-JNI",
-  "ways": [
-   "raised-hand"
   ]
  },
  {
@@ -30270,6 +30130,12 @@
   ]
  },
  {
+  "repo": "outl1ne/nova-media-hub",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "outloudvi/info-pride",
   "ways": [
    "raised-hand"
@@ -30430,7 +30296,7 @@
   ]
  },
  {
-  "repo": "pactflow/pact-cypress-adapter",
+  "repo": "padsproj/pads-haskell",
   "ways": [
    "raised-hand"
   ]
@@ -30722,12 +30588,6 @@
   "dependents": 337
  },
  {
-  "repo": "patternfly-yew/patternfly-yew-quickstart",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "pattobrien/sidecar",
   "ways": [
    "raised-hand"
@@ -30845,6 +30705,12 @@
   "dependents": 63959
  },
  {
+  "repo": "pd-externals/command",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "PDAL/java",
   "ways": [
    "raised-hand"
@@ -30918,6 +30784,12 @@
   ]
  },
  {
+  "repo": "pelias/config",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "penguineer/DesktopPanel",
   "ways": [
    "raised-hand"
@@ -30974,12 +30846,6 @@
  },
  {
   "repo": "pepperize/cdk-autoscaling-gitlab-runner",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "pepperize/cdk-github",
   "ways": [
    "raised-hand"
   ]
@@ -31213,12 +31079,6 @@
   ]
  },
  {
-  "repo": "PhilterPaper/Text-KnuthPlass",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "phivk/trialogue",
   "ways": [
    "raised-hand"
@@ -31238,12 +31098,6 @@
  },
  {
   "repo": "phokz/mod-auth-external",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "photolith/photolith",
   "ways": [
    "raised-hand"
   ]
@@ -31544,19 +31398,7 @@
   ]
  },
  {
-  "repo": "platformio/platform-freescalekinetis",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "platformio/platform-nordicnrf51",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "platformio/platform-nxplpc",
+  "repo": "platformio/platform-sifive",
   "ways": [
    "raised-hand"
   ]
@@ -32249,6 +32091,24 @@
   ]
  },
  {
+  "repo": "proveuswrong/contracts-tp",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "proveuswrong/subgraph-tp",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "proveuswrong/webapp-tp",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "ProyectoRespira/respira-webapp",
   "ways": [
    "raised-hand"
@@ -32432,12 +32292,6 @@
   "dependents": 31325
  },
  {
-  "repo": "public-transport/gtfs-via-postgres",
-  "ways": [
-   "cause"
-  ]
- },
- {
   "repo": "public-transport/hafas-client",
   "ways": [
    "cause"
@@ -32546,6 +32400,12 @@
   "package": "clone",
   "registry": "npm",
   "dependents": 5631728
+ },
+ {
+  "repo": "pwatson100/symbaroum",
+  "ways": [
+   "raised-hand"
+  ]
  },
  {
   "repo": "py5coding/thonny-py5mode",
@@ -33374,12 +33234,6 @@
   ]
  },
  {
-  "repo": "rcos/rcos_io",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "RcppCore/RcppArmadillo",
   "ways": [
    "load-bearing"
@@ -33471,12 +33325,6 @@
  },
  {
   "repo": "recp/gpu",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "red-data-tools/red-colors",
   "ways": [
    "raised-hand"
   ]
@@ -33576,12 +33424,6 @@
   "package": "style-to-object",
   "registry": "npm",
   "dependents": 682186
- },
- {
-  "repo": "remram44/matrix-helm",
-  "ways": [
-   "raised-hand"
-  ]
  },
  {
   "repo": "RemyRylan/json-schema-typed",
@@ -34004,12 +33846,6 @@
   ]
  },
  {
-  "repo": "risclog-solution/risclog.sqlalchemy",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "RISE-UNIBAS/humanities_data_benchmark",
   "ways": [
    "cause"
@@ -34172,12 +34008,6 @@
   "dependents": 4012617
  },
  {
-  "repo": "robashaw/libecpint",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "RobertCraigie/pyright-python",
   "ways": [
    "load-bearing"
@@ -34212,12 +34042,6 @@
  },
  {
   "repo": "roboticslab-uc3m/vision",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "robotology/wb-toolbox",
   "ways": [
    "raised-hand"
   ]
@@ -34350,6 +34174,15 @@
   "ways": [
    "raised-hand"
   ]
+ },
+ {
+  "repo": "rollbar/rollbar-gem",
+  "ways": [
+   "load-bearing"
+  ],
+  "package": "rollbar",
+  "registry": "rubygems",
+  "dependents": 3680
  },
  {
   "repo": "rollbar/rollbar-redux-middleware",
@@ -35011,6 +34844,12 @@
   "dependents": 11632770
  },
  {
+  "repo": "Ryo-9399/mc_canvas",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "ryukzak/wrench",
   "ways": [
    "cause"
@@ -35279,6 +35118,12 @@
   ]
  },
  {
+  "repo": "SamuelQuinones/password-generator",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "samurwin/smudesign-portfolio",
   "ways": [
    "raised-hand"
@@ -35347,12 +35192,6 @@
  },
  {
   "repo": "sangria-graphql/sangria-graphql.github.io",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "sankichi92/LiveLog",
   "ways": [
    "raised-hand"
   ]
@@ -35523,12 +35362,6 @@
   ]
  },
  {
-  "repo": "save-the-shoes/save-the-shoes",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "savvas-paragkamian/crete-soil-health",
   "ways": [
    "raised-hand"
@@ -35602,9 +35435,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "slingshot/slingshot",
+  "package": "slingshot",
   "registry": "clojars",
-  "dependents": 7
+  "dependents": 1020
  },
  {
   "repo": "schaerfo/dtakt-fahrplan",
@@ -36106,6 +35939,12 @@
   ]
  },
  {
+  "repo": "Sebbs128/firewall",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "sebhildebrandt/systeminformation",
   "ways": [
    "load-bearing"
@@ -36173,12 +36012,6 @@
  },
  {
   "repo": "seijinrosen/rspy",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "seL4/camkes-tool",
   "ways": [
    "raised-hand"
   ]
@@ -36576,6 +36409,12 @@
   "dependents": 630560
  },
  {
+  "repo": "Siedlerchr/types-ol-ext",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "Sienna-Platform/PowerNetworkMatrices.jl",
   "ways": [
    "raised-hand",
@@ -36602,6 +36441,12 @@
  },
  {
   "repo": "sigmagamma/portl",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "sign-language-processing/signwriting",
   "ways": [
    "raised-hand"
   ]
@@ -37587,6 +37432,12 @@
   ]
  },
  {
+  "repo": "SonyPradana/ConvertCode",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "Soostone/katip",
   "ways": [
    "load-bearing"
@@ -37870,18 +37721,6 @@
   ]
  },
  {
-  "repo": "spiral/boot",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "spiral/dotenv-bridge",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "spiral/testing",
   "ways": [
    "raised-hand"
@@ -37985,12 +37824,6 @@
  },
  {
   "repo": "SQFvm/language-server",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "sqlitecloud/sqlitecloud-py",
   "ways": [
    "raised-hand"
   ]
@@ -38209,36 +38042,6 @@
   ]
  },
  {
-  "repo": "StanfordSpezi/SpeziAccessGuard",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "StanfordSpezi/SpeziChat",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "StanfordSpezi/SpeziFirebase",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "StanfordSpezi/SpeziHealthKit",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "StanfordSpezi/SpeziOnboarding",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "star-bnl/star-sw",
   "ways": [
    "raised-hand"
@@ -38416,6 +38219,12 @@
  },
  {
   "repo": "StellarFw/stellar",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "stephenjohnlimb/vscode-ek9-ls",
   "ways": [
    "raised-hand"
   ]
@@ -38835,9 +38644,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "diehard/diehard",
+  "package": "diehard",
   "registry": "clojars",
-  "dependents": 0
+  "dependents": 28
  },
  {
   "repo": "sunpy/mpl-animators",
@@ -38939,13 +38748,6 @@
  {
   "repo": "sustainable-computing-io/kepler",
   "ways": [
-   "cause"
-  ]
- },
- {
-  "repo": "sustainable-computing-io/kepler-doc",
-  "ways": [
-   "raised-hand",
    "cause"
   ]
  },
@@ -39147,12 +38949,6 @@
  },
  {
   "repo": "systemli/ansible-role-mariadb",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "systopia/de.systopia.campaign",
   "ways": [
    "raised-hand"
   ]
@@ -39554,12 +39350,6 @@
   ]
  },
  {
-  "repo": "tdelmas/typed_floats",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "tdulcet/Distributed-Computing-Scripts",
   "ways": [
    "raised-hand"
@@ -39812,12 +39602,6 @@
   "dependents": 2593
  },
  {
-  "repo": "testablehttpclient/TestableHttpClient",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "teutonet/teutonet-helm-charts",
   "ways": [
    "raised-hand"
@@ -39883,12 +39667,6 @@
  },
  {
   "repo": "Thaddeus-Maximus/everycalc",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "thathoff/kirby-oauth",
   "ways": [
    "raised-hand"
   ]
@@ -40022,15 +39800,6 @@
   ]
  },
  {
-  "repo": "theKashey/aria-hidden",
-  "ways": [
-   "load-bearing"
-  ],
-  "package": "aria-hidden",
-  "registry": "npm",
-  "dependents": 1305424
- },
- {
   "repo": "theKashey/react-remove-scroll",
   "ways": [
    "load-bearing"
@@ -40047,6 +39816,15 @@
   "package": "use-callback-ref",
   "registry": "npm",
   "dependents": 1355009
+ },
+ {
+  "repo": "theKashey/use-sidecar",
+  "ways": [
+   "load-bearing"
+  ],
+  "package": "use-sidecar",
+  "registry": "npm",
+  "dependents": 1355006
  },
  {
   "repo": "thekid/dialog",
@@ -40203,6 +39981,12 @@
  },
  {
   "repo": "TheStonedTurtle/Loot-Logger",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "thetonk/ElearnObot",
   "ways": [
    "raised-hand"
   ]
@@ -40585,12 +40369,6 @@
   "package": "faraday-follow_redirects",
   "registry": "rubygems",
   "dependents": 3268
- },
- {
-  "repo": "titanscouting/red-alliance-api",
-  "ways": [
-   "raised-hand"
-  ]
  },
  {
   "repo": "tituspijean/flarum-ext-auth-ldap",
@@ -41175,12 +40953,6 @@
   ]
  },
  {
-  "repo": "tulip/oplogtoredis",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "tum-ei-eda/mlonmcu",
   "ways": [
    "raised-hand"
@@ -41444,12 +41216,6 @@
   ]
  },
  {
-  "repo": "ucfopen/canvasapi",
-  "ways": [
-   "cause"
-  ]
- },
- {
   "repo": "ucfopen/UDOIT",
   "ways": [
    "cause"
@@ -41507,12 +41273,6 @@
   ]
  },
  {
-  "repo": "ukaea/ReMKiT1D",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "ultimate-pa/hanfor",
   "ways": [
    "raised-hand"
@@ -41538,6 +41298,12 @@
  },
  {
   "repo": "UltiRequiem/ranmess",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "UltiRequiem/react-run",
   "ways": [
    "raised-hand"
   ]
@@ -41844,12 +41610,6 @@
  },
  {
   "repo": "UniversitaDellaCalabria/uniTicket",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "Universite-Gustave-Eiffel/NoiseCaptureClient",
   "ways": [
    "raised-hand"
   ]
@@ -42498,13 +42258,13 @@
   ]
  },
  {
-  "repo": "virtual-labs/engineers-forum",
+  "repo": "viridian1138/SimpleAlgebra_V2",
   "ways": [
    "raised-hand"
   ]
  },
  {
-  "repo": "VirtualProgrammingLab/viplab-vue-frontend",
+  "repo": "virtual-labs/engineers-forum",
   "ways": [
    "raised-hand"
   ]
@@ -43001,9 +42761,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "cljfmt",
+  "package": "cljfmt/cljfmt",
   "registry": "clojars",
-  "dependents": 121
+  "dependents": 3
  },
  {
   "repo": "weavejester/compojure",
@@ -43067,12 +42827,6 @@
   "package": "ansis",
   "registry": "npm",
   "dependents": 267859
- },
- {
-  "repo": "webdriverio-community/wdio-testrail-reporter",
-  "ways": [
-   "raised-hand"
-  ]
  },
  {
   "repo": "webdriverio/query-selector-shadow-dom",
@@ -43145,6 +42899,12 @@
   "package": "html-escaper",
   "registry": "npm",
   "dependents": 7632663
+ },
+ {
+  "repo": "websavers/WHMCS-Name-Server-Tracker",
+  "ways": [
+   "raised-hand"
+  ]
  },
  {
   "repo": "websockets/ws",
@@ -43432,6 +43192,12 @@
   "dependents": 20732
  },
  {
+  "repo": "WillemSleegers/tidystats-Google-Docs-add-in",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "WilliamsStudentsOnline/wso-react",
   "ways": [
    "raised-hand"
@@ -43670,6 +43436,12 @@
   ]
  },
  {
+  "repo": "Wottrich/android-smart-checklist",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "wpswings/membership-for-woocommerce",
   "ways": [
    "raised-hand"
@@ -43683,6 +43455,12 @@
  },
  {
   "repo": "wrav/oembed",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "wrbl606/floating",
   "ways": [
    "raised-hand"
   ]
@@ -43922,6 +43700,12 @@
   "dependents": 40799
  },
  {
+  "repo": "yak-was-here/remote-jackbox-player",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "yakaz/yamerl",
   "ways": [
    "load-bearing"
@@ -43968,12 +43752,6 @@
  },
  {
   "repo": "yasiupl/nadajniki",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "yaul-org/libyaul-build-scripts",
   "ways": [
    "raised-hand"
   ]
@@ -44370,6 +44148,12 @@
  },
  {
   "repo": "zappee/spring-box",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "zapPilot/all-weather-frontend",
   "ways": [
    "raised-hand"
   ]
