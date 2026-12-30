@@ -229,125 +229,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "qiime2/q2-longitudinal",
-   "grade": "AAA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "science",
-   "what": "Plugin for microbiome analysis software that compares paired samples and changes over time",
-   "what_zh": "微生物组分析软件的插件，用于比较配对样本和随时间的变化",
-   "language": "Python",
-   "asked_since": "2018-08-13",
-   "doors": [
-    {
-     "comments": 1,
-     "labels": [
-      "help wanted",
-      "low-priority",
-      "diff:1|beginner",
-      "good first issue",
-      "lang:python",
-      "scope:0|this-project",
-      "src:forum",
-      "time:1|short",
-      "type:improvement",
-      "weight:0|someday",
-      "Hacktoberfest"
-     ],
-     "number": 114,
-     "since": "2018-08-13",
-     "title": "ENH: make `group-column` optional in `pairwise-distances`",
-     "updated": "2022-08-18T19:11:05Z",
-     "url": "https://github.com/qiime2/q2-longitudinal/issues/114",
-     "job": "Make the group column optional in pairwise distances, plotting all samples together without statistics",
-     "job_zh": "让配对距离分析的分组列变为可选，不填时把所有样本画在一起、不做统计",
-     "needs": [
-      "python"
-     ],
-     "found": "In q2_longitudinal/_longitudinal.py pairwise_distances still requires group_column, indexes metadata by it and enables both group tests. The neighboring pairwise_differences already accepts None. Preserve the pairs.tsv download and test the single pooled boxplot. The 2022 offer produced no matching PR.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "help wanted",
-      "good first issue"
-     ],
-     "number": 151,
-     "since": "2020-02-05",
-     "title": "`anova` should report omnibus test results",
-     "updated": "2020-05-19T17:34:42Z",
-     "url": "https://github.com/qiime2/q2-longitudinal/issues/151",
-     "job": "Show the overall model statistics, at least the F statistic and the p-value, in the ANOVA report",
-     "job_zh": "在方差分析结果里展示整体模型的统计量，至少包括 F 值和 p 值",
-     "needs": [
-      "python"
-     ],
-     "found": "In q2_longitudinal/_longitudinal.py the ordinary ANOVA branch fits lm but passes only the per-term anova_lm table to _visualize_anova in _utilities.py. Pass lm.fvalue and lm.f_pvalue separately for the report. The repeated-measures branch uses AnovaRM and has no such fitted OLS model.",
-     "looked": "2026-12-27"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 156,
-     "why": "decision"
-    },
-    {
-     "number": 64,
-     "why": "decision"
-    }
-   ],
-   "guide": "https://github.com/qiime2/.github/blob/main/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 8,
-   "room": 8,
-   "worth_points": [
-    [
-     "does public good: science",
-     3
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 3353 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "JustinGOSSES/wellioviz",
    "grade": "AAA",
    "ways": [
@@ -7020,111 +6901,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "nextcloud/privacy",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "safety",
-   "what": "Shows where your data is stored and who can access it, including administrators",
-   "what_zh": "显示数据存放在哪里，以及哪些人有权访问，包括管理员",
-   "language": "JavaScript",
-   "asked_since": "2019-11-20",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted",
-      "1. to develop"
-     ],
-     "number": 494,
-     "since": "2020-08-29",
-     "title": "Include group shares in \"Who has access to your data?\"",
-     "updated": "2026-02-22T14:56:00Z",
-     "url": "https://github.com/nextcloud/privacy/issues/494",
-     "job": "Show groups alongside individual recipients in the privacy report, including when all shares are with groups",
-     "job_zh": "在隐私报告中同时列出个人和群组接收者，即使只分享给群组也要显示",
-     "needs": [
-      "node",
-      "php"
-     ],
-     "found": "src/components/ShareAccess.vue lists recipients, not files. It accepts only share_type 0 and filters the current UID before checking type. Keep group IDs distinct from user IDs, including matching names. Nextcloud requires AI disclosure, human review and live testing.",
-     "looked": "2026-12-29"
-    },
-    {
-     "comments": 3,
-     "labels": [
-      "enhancement",
-      "help wanted",
-      "1. to develop"
-     ],
-     "number": 260,
-     "since": "2019-11-20",
-     "title": "Data/backups could be sharded across several jurisdictions",
-     "updated": "2024-05-18T06:45:35Z",
-     "url": "https://github.com/nextcloud/privacy/issues/260",
-     "job": "Allow multiple countries to be selected and displayed for data and backup storage",
-     "job_zh": "允许为数据和备份的存储位置选择并显示多个国家",
-     "needs": [
-      "node",
-      "php"
-     ],
-     "found": "DataLocation.vue selects and highlights one country. AdminController.php stores readableLocation as a string and WhereIsYourDataSettings.php passes it straight through. Preserve existing single codes when loading multiple locations. Nextcloud requires AI disclosure, human review and live testing.",
-     "looked": "2026-12-29"
-    }
-   ],
-   "not_offered": [],
-   "guide": "https://github.com/nextcloud/.github/blob/master/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 7,
-   "room": 8,
-   "worth_points": [
-    [
-     "does public good: safety",
-     3
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 2597 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "rules",
-   "ai_rule": "Disclose AI in the PR and AI-drafted messages, add Assisted-by: AGENT_NAME:MODEL_VERSION to affected commits, check licenses, review, clean up and test code, and personally test behavior changes live",
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.67,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "City-Bureau/city-scrapers-det",
    "grade": "AA",
    "ways": [
@@ -7875,27 +7651,7 @@
    "what_zh": "每天扫描 WordPress 主题文件，发现可疑代码就发邮件提醒站长",
    "language": "PHP",
    "asked_since": "2021-05-28",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 114,
-     "since": "2021-05-28",
-     "title": "exclude comments from theme file scan",
-     "updated": "2021-05-28T16:22:53Z",
-     "url": "https://github.com/pluginkollektiv/antivirus/issues/114",
-     "job": "Skip PHP comments in theme scans while preserving code on mixed lines and comment markers in strings",
-     "job_zh": "扫描主题文件时跳过 PHP 注释，保留同行代码和字符串中的注释符号",
-     "needs": [
-      "php"
-     ],
-     "found": "inc/class-antivirus-checkinternals.php feeds raw file lines to _check_file_line. The dismissal hash includes the line index and displayed snippet. Preserve line positions across multiline comments and keep quoted markers intact. tests/test-checkinternals.php covers theme scans.",
-     "looked": "2026-12-29"
-    }
-   ],
+   "doors": [],
    "not_offered": [],
    "guide": "https://github.com/pluginkollektiv/.github/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
@@ -7907,7 +7663,7 @@
      3
     ],
     [
-     "1 from outside came lately",
+     "2 from outside came lately",
      1
     ],
     [
@@ -7921,7 +7677,7 @@
    ],
    "room_points": [
     [
-     "0 waiting for review",
+     "1 waiting for review",
      4
     ],
     [
@@ -18830,7 +18586,7 @@
    "guide": null,
    "agents_guide": false,
    "worth": 6,
-   "room": 6,
+   "room": 7,
    "worth_points": [
     [
      "does public good: civic",
@@ -18851,12 +18607,12 @@
    ],
    "room_points": [
     [
-     "5 waiting for review",
+     "6 waiting for review",
      2
     ],
     [
-     "5 of 9 people from outside had their changes merged within 30 days",
-     3
+     "2 of 3 people from outside had their changes merged within 30 days",
+     4
     ],
     [
      "has automatic checks",
@@ -18871,8 +18627,8 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "answers_soon": true,
-   "takes": 0.55,
+   "answers_soon": false,
+   "takes": 0.6,
    "checked": "2026-12-30"
   },
   {
@@ -19215,7 +18971,7 @@
    ],
    "room_points": [
     [
-     "0 waiting for review",
+     "1 waiting for review",
      4
     ],
     [
@@ -22578,7 +22334,7 @@
    "guide": "https://github.com/italia/design-scuole-wordpress-theme/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 6,
-   "room": 7,
+   "room": 8,
    "worth_points": [
     [
      "does public good: education",
@@ -22599,12 +22355,12 @@
    ],
    "room_points": [
     [
-     "5 waiting for review",
+     "6 waiting for review",
      2
     ],
     [
-     "5 of 9 people from outside had their changes merged within 30 days",
-     3
+     "3 of 5 people from outside had their changes merged within 30 days",
+     4
     ],
     [
      "has automatic checks",
@@ -22619,8 +22375,8 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "answers_soon": true,
-   "takes": 0.55,
+   "answers_soon": false,
+   "takes": 0.57,
    "checked": "2026-12-30"
   },
   {
@@ -23798,7 +23554,7 @@
    ],
    "room_points": [
     [
-     "4 waiting for review",
+     "5 waiting for review",
      2
     ],
     [
@@ -24036,7 +23792,7 @@
      4
     ],
     [
-     "14 of 15 people from outside had their changes merged within 30 days",
+     "3 of 3 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -24053,7 +23809,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "takes": 0.88,
+   "takes": 0.8,
    "checked": "2026-12-30"
   },
   {
@@ -24337,7 +24093,7 @@
      3
     ],
     [
-     "23 from outside came lately",
+     "24 from outside came lately",
      0
     ],
     [
@@ -24351,7 +24107,7 @@
    ],
    "room_points": [
     [
-     "8 waiting for review",
+     "9 waiting for review",
      2
     ],
     [
@@ -24853,125 +24609,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "openedx/frontend-app-learner-record",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "education",
-   "what": "Web page where learners see their progress and grades in study programs and share their certificates",
-   "what_zh": "学习者查看项目进度和成绩、分享所获证书的网页",
-   "language": "JavaScript",
-   "asked_since": "2024-12-03",
-   "doors": [
-    {
-     "comments": 1,
-     "labels": [
-      "help wanted",
-      "good first issue"
-     ],
-     "number": 457,
-     "since": "2024-12-03",
-     "title": "Help wanted: Extract \"Completed\" and \"Partially Completed\" into i18n messages",
-     "updated": "2026-06-10T02:31:41Z",
-     "url": "https://github.com/openedx/frontend-app-learner-record/issues/457",
-     "job": "Move the hard-coded Completed and Partially Completed labels into translatable messages",
-     "job_zh": "把写死的 Completed 和 Partially Completed 两个标签改成可翻译的文案",
-     "needs": [
-      "node"
-     ],
-     "found": "src/components/ProgramRecordsList/ProgramRecordsList.jsx lines 30 and 32 still set program.status to the plain strings. Only PR 685 tried it and was closed unmerged in Nov 2026; one student claim from June 2026 is stale. Open edX AI policy allows Claude with disclosure in the PR.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 1,
-     "labels": [
-      "help wanted"
-     ],
-     "number": 524,
-     "since": "2025-04-22",
-     "title": "Better alerting for failure when creating a program record link",
-     "updated": "2026-06-09T14:18:53Z",
-     "url": "https://github.com/openedx/frontend-app-learner-record/issues/524",
-     "job": "Show a lasting danger alert instead of a toast when creating a record link fails, and drop the Link copied tooltip then",
-     "job_zh": "创建记录链接失败时改用常驻的错误提示，并且不再弹出“链接已复制”",
-     "needs": [
-      "node"
-     ],
-     "found": "src/components/ProgramRecord/ProgramRecordActions.jsx: the catch in handleProgramUrlCreate sets showCreateLinkAlert, rendered as a self-closing Toast at about line 200, and handleCopyEvent is called after the request regardless of failure so the Link copied tooltip also shows. Paragon Alert not used yet. Only a June 2026 claim, no PR. Open edX AI policy requires disclosure.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "documentation",
-      "help wanted"
-     ],
-     "number": 536,
-     "since": "2025-05-09",
-     "title": "update README/package.json for Tutor based development",
-     "updated": "2025-05-09T20:15:55Z",
-     "url": "https://github.com/openedx/frontend-app-learner-record/issues/536",
-     "job": "Add a dev script to package.json and document in the README how to develop this app against Tutor",
-     "job_zh": "在 package.json 里加上 dev 脚本，并在 README 写明怎样配合 Tutor 开发",
-     "needs": [
-      "node"
-     ],
-     "found": "package.json scripts have start but no dev script, and README.rst never mentions Tutor. Issue points at the tutor-credentials README and the frontend-app-learning dev script as models. Cannot be run against Tutor by a volunteer without it, but the change is a script plus a README section. No PR.",
-     "looked": "2026-12-27"
-    }
-   ],
-   "not_offered": [],
-   "guide": "https://github.com/openedx/.github/blob/master/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 6,
-   "room": 9,
-   "worth_points": [
-    [
-     "does public good: education",
-     3
-    ],
-    [
-     "5 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 757 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "2 of 5 people from outside had their changes merged within 30 days",
-     3
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "rules",
-   "ai_rule": "Use only Copilot, Claude, OpenAI, Amazon or Google tools, say so in the pull request, and review, check and be able to explain everything you send",
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.43,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "ResearchObject/ro-crate",
    "grade": "AA",
    "ways": [
@@ -25013,7 +24650,7 @@
    "guide": "https://github.com/ResearchObject/ro-crate/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 6,
-   "room": 8,
+   "room": 7,
    "worth_points": [
     [
      "does public good: science",
@@ -25038,8 +24675,8 @@
      2
     ],
     [
-     "10 of 15 people from outside had their changes merged within 30 days",
-     4
+     "6 of 11 people from outside had their changes merged within 30 days",
+     3
     ],
     [
      "has automatic checks",
@@ -25055,7 +24692,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "takes": 0.65,
+   "takes": 0.54,
    "checked": "2026-12-30"
   },
   {
@@ -29386,7 +29023,7 @@
    ],
    "room_points": [
     [
-     "10 waiting for review",
+     "11 waiting for review",
      1
     ],
     [
@@ -29453,89 +29090,6 @@
    "room_points": [
     [
      "7 waiting for review",
-     2
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "cellarium-ai/cellarium-ml",
-   "grade": "A",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "science",
-   "what": "Uses multiple computers to train and test models on data from individual cells",
-   "what_zh": "用多台计算机根据单细胞数据训练和测试模型",
-   "language": "Jupyter Notebook",
-   "asked_since": "2023-09-22",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "good first issue",
-      "help wanted"
-     ],
-     "number": 87,
-     "since": "2023-09-22",
-     "title": "Read `shard_size` and `last_shard_size` from files if `None`",
-     "updated": "2024-01-10T04:16:49Z",
-     "url": "https://github.com/cellarium-ai/cellarium-ml/issues/87",
-     "job": "Infer missing shard_size and last_shard_size from the first and last files when limits are absent",
-     "job_zh": "未指定 limits 时，读取首尾文件以补全常规分片和最后一个分片的大小",
-     "needs": [
-      "python"
-     ],
-     "found": "In cellarium/ml/data/distributed_anndata.py, missing shard_size raises before the schema read, and an omitted last size assumes equal shards. Reuse the first read for a single file. Update test_init_shard_size in tests/dataloader/test_distributed_anndata.py, which currently asserts the equal-size fallback.",
-     "looked": "2026-12-29"
-    }
-   ],
-   "not_offered": [],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 7,
-   "room": 5,
-   "worth_points": [
-    [
-     "does public good: science",
-     3
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 1195 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "5 waiting for review",
      2
     ],
     [
@@ -30839,6 +30393,68 @@
    "terms": null,
    "answers_soon": false,
    "takes": 0.44,
+   "checked": "2026-12-30"
+  },
+  {
+   "repo": "cellarium-ai/cellarium-ml",
+   "grade": "A",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "science",
+   "what": "Uses multiple computers to train and test models on data from individual cells",
+   "what_zh": "用多台计算机根据单细胞数据训练和测试模型",
+   "language": "Jupyter Notebook",
+   "asked_since": "2023-09-22",
+   "doors": [],
+   "not_offered": [],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 6,
+   "room": 5,
+   "worth_points": [
+    [
+     "does public good: science",
+     3
+    ],
+    [
+     "3 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 1195 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "6 waiting for review",
+     2
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "takes": 0.5,
    "checked": "2026-12-30"
   },
   {
@@ -43636,72 +43252,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "AviVahl/ts-tools",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Runs TypeScript programs directly in Node.js without a separate conversion step",
-   "what_zh": "让 Node.js 直接运行 TypeScript 程序，省去单独转换的步骤",
-   "language": "TypeScript",
-   "asked_since": "2021-06-03",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 210,
-     "why": "unchecked"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 5,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 2036 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "kivan117/kgb",
    "grade": "A",
    "ways": [
@@ -50203,67 +49753,6 @@
     [
      "does not say how to contribute",
      0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "sebastienrousseau/talkwave",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Chat assistant for developers, run from the command line or a web page, using AI language models",
-   "what_zh": "面向开发者的聊天助手，可在命令行或网页使用，连接大语言模型",
-   "language": "Python",
-   "asked_since": "2023-04-11",
-   "doors": [],
-   "not_offered": [],
-   "guide": "https://github.com/sebastienrousseau/talkwave/blob/main/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 5,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 1359 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
     ]
    ],
    "ai": "none",
@@ -61127,7 +60616,7 @@
      1
     ],
     [
-     "19 of 61 people from outside had their changes merged within 30 days",
+     "7 of 19 people from outside had their changes merged within 30 days",
      2
     ],
     [
@@ -61144,7 +60633,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "takes": 0.32,
+   "takes": 0.38,
    "checked": "2026-12-30"
   },
   {
@@ -62524,7 +62013,7 @@
      0
     ],
     [
-     "17 of 39 people from outside had their changes merged within 30 days",
+     "16 of 30 people from outside had their changes merged within 30 days",
      3
     ],
     [
@@ -62541,7 +62030,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "takes": 0.44,
+   "takes": 0.53,
    "checked": "2026-12-30"
   },
   {
@@ -64038,7 +63527,7 @@
    ],
    "room_points": [
     [
-     "56 waiting for review",
+     "60 waiting for review",
      0
     ],
     [
@@ -64294,6 +63783,159 @@
    "terms": null,
    "answers_soon": false,
    "takes": 0.5,
+   "checked": "2026-12-30"
+  },
+  {
+   "repo": "vcflib/vcflib",
+   "grade": "A",
+   "ways": [
+    "public-good"
+   ],
+   "field": "science",
+   "what": "Reads and edits the files in which geneticists record differences between genomes",
+   "what_zh": "读取和编辑记录基因组差异的文件",
+   "language": "C++",
+   "asked_since": "2017-05-05",
+   "doors": [
+    {
+     "comments": 2,
+     "labels": [
+      "bug",
+      "help wanted"
+     ],
+     "number": 195,
+     "since": "2017-05-05",
+     "title": "vcffilter doesn't like >=  or <=",
+     "updated": "2022-12-12T12:47:26Z",
+     "url": "https://github.com/vcflib/vcflib/issues/195",
+     "job": "Fix vcffilter crashes on greater-than-or-equal and less-than-or-equal comparisons and include matching boundary values",
+     "job_zh": "修复 vcffilter 在大于等于和小于等于比较时的崩溃，确保包含边界值",
+     "needs": [
+      "c",
+      "python",
+      "shell"
+     ],
+     "found": "src/Variant.cpp tokenizes operators one character at a time, so an inclusive comparison produces two binary operators. Update RuleToken and precedence in src/Variant.h too. Test decimal QUAL boundaries in test/pytest/vcffilter.md.",
+     "looked": "2026-12-28"
+    },
+    {
+     "comments": 3,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 261,
+     "since": "2019-09-15",
+     "title": "vcfhethomratio does not accept stdin as input",
+     "updated": "2021-04-14T20:49:44Z",
+     "url": "https://github.com/vcflib/vcflib/issues/261",
+     "job": "Read from standard input in vcfhethomratio when no input file is specified",
+     "job_zh": "让 vcfhethomratio 在未指定输入文件时从标准输入读取数据",
+     "needs": [
+      "c",
+      "python",
+      "shell"
+     ],
+     "found": "src/vcfhethomratio.cpp already reads stdin for an explicit dash but constructs a string from argv[1] even when no argument exists. Route that case to the same stream while preserving help and named files.",
+     "looked": "2026-12-28"
+    },
+    {
+     "comments": 1,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 291,
+     "since": "2020-06-25",
+     "title": "QUAL gets changed from unknown (.) to zero.",
+     "updated": "2021-02-10T09:36:34Z",
+     "url": "https://github.com/vcflib/vcflib/issues/291",
+     "job": "Preserve a missing VCF QUAL value as a dot when writing records back out and keep numeric zero distinct",
+     "job_zh": "写回 VCF 记录时将缺失的 QUAL 值保留为点号，与数值零区分开",
+     "needs": [
+      "c",
+      "python",
+      "shell"
+     ],
+     "found": "src/Variant.cpp sends QUAL through src/convert.h into a double and writes var.quality unconditionally. A dot loses its identity. Closed PR #466 addressed an empty column, leaving dots as zero. Test a dot and a true zero in consecutive records.",
+     "looked": "2026-12-28"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 313,
+     "why": "decision"
+    },
+    {
+     "number": 445,
+     "why": "stale"
+    },
+    {
+     "number": 428,
+     "why": "decision"
+    },
+    {
+     "number": 104,
+     "why": "stale"
+    },
+    {
+     "number": 412,
+     "why": "decision"
+    },
+    {
+     "number": 360,
+     "why": "unclear"
+    },
+    {
+     "number": 367,
+     "why": "decision"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 6,
+   "room": 4,
+   "worth_points": [
+    [
+     "does public good: science",
+     3
+    ],
+    [
+     "8 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 4118 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "6 waiting for review",
+     2
+    ],
+    [
+     "1 of 6 people from outside had their changes merged within 30 days",
+     1
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "takes": 0.25,
    "checked": "2026-12-30"
   },
   {
@@ -65756,7 +65398,7 @@
    ],
    "room_points": [
     [
-     "25 waiting for review",
+     "26 waiting for review",
      0
     ],
     [
@@ -67685,24 +67327,6 @@
      ],
      "found": "docs/Home.md has a Tools section, but docs/Loudness-Normalization.md only covers Manager’s ReplayGain scanner. The March 2026 release notes say Manager and Creator left the Windows installer. YASS has no entry. Include where to get each tool separately.",
      "looked": "2026-12-29"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "help wanted"
-     ],
-     "number": 2,
-     "since": "2017-03-20",
-     "title": "add screenshots to new website",
-     "updated": "2017-03-20T15:33:58Z",
-     "url": "https://github.com/UltraStar-Deluxe/ultrastar-deluxe.github.io/issues/2",
-     "job": "Add the existing screenshots from the repository to the website",
-     "job_zh": "将仓库中已有的截图添加到网站上",
-     "needs": [
-      "ruby"
-     ],
-     "found": "images/screenshots contains 26 JPEGs, including song_selection.jpg and song_score.jpg. Neither index.html nor about.md displays them. A Jekyll page with a title and menu set to main will appear automatically through _includes/header.html.",
-     "looked": "2026-12-29"
     }
    ],
    "not_offered": [
@@ -67721,7 +67345,7 @@
      0
     ],
     [
-     "1 from outside came lately",
+     "2 from outside came lately",
      1
     ],
     [
@@ -67735,7 +67359,7 @@
    ],
    "room_points": [
     [
-     "0 waiting for review",
+     "1 waiting for review",
      4
     ],
     [
@@ -67755,8 +67379,8 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "answers_soon": false,
-   "takes": 0.5,
+   "answers_soon": true,
+   "takes": 0.67,
    "checked": "2026-12-30"
   },
   {
@@ -70665,7 +70289,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "takes": 0.5,
+   "takes": 0.67,
    "checked": "2026-12-30"
   },
   {
@@ -73694,7 +73318,7 @@
    "guide": null,
    "agents_guide": false,
    "worth": 4,
-   "room": 7,
+   "room": 6,
    "worth_points": [
     [
      "public good not established",
@@ -73719,8 +73343,8 @@
      3
     ],
     [
-     "26 of 48 people from outside had their changes merged within 30 days",
-     3
+     "too few came from outside to tell",
+     2
     ],
     [
      "has automatic checks",
@@ -73735,8 +73359,8 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "answers_soon": true,
-   "takes": 0.54,
+   "answers_soon": false,
+   "takes": 0.5,
    "checked": "2026-12-30"
   },
   {
@@ -81003,88 +80627,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "CycloneDX/cyclonedx-php-library",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Helps PHP apps work with standard lists of the parts that make up a computer system",
-   "what_zh": "帮助 PHP 应用处理标准格式的计算机系统组件清单",
-   "language": "PHP",
-   "asked_since": "2021-11-13",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 545,
-     "why": "big"
-    },
-    {
-     "number": 242,
-     "why": "unchecked"
-    },
-    {
-     "number": 339,
-     "why": "unchecked"
-    },
-    {
-     "number": 451,
-     "why": "unchecked"
-    },
-    {
-     "number": 16,
-     "why": "decision"
-    }
-   ],
-   "guide": "https://github.com/CycloneDX/cyclonedx-php-library/blob/master/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 4,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 1873 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "micro-ROS/micro_ros_diagnostics",
    "grade": "A",
    "ways": [
@@ -82215,7 +81757,7 @@
    "guide": "https://github.com/WoWs-Builder-Team/WoWs-ShipBuilder/blob/development/.github/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 4,
-   "room": 10,
+   "room": 8,
    "worth_points": [
     [
      "public good not established",
@@ -82240,8 +81782,8 @@
      4
     ],
     [
-     "4 of 4 people from outside had their changes merged within 30 days",
-     4
+     "too few came from outside to tell",
+     2
     ],
     [
      "has automatic checks",
@@ -82257,7 +81799,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "takes": 0.83,
+   "takes": 0.75,
    "checked": "2026-12-30"
   },
   {
@@ -88628,6 +88170,67 @@
    "checked": "2026-12-30"
   },
   {
+   "repo": "sebastienrousseau/talkwave",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Chat assistant for developers, run from the command line or a web page, using AI language models",
+   "what_zh": "面向开发者的聊天助手，可在命令行或网页使用，连接大语言模型",
+   "language": "Python",
+   "asked_since": "2023-04-11",
+   "doors": [],
+   "not_offered": [],
+   "guide": "https://github.com/sebastienrousseau/talkwave/blob/main/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 4,
+   "room": 8,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 1359 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2026-12-30"
+  },
+  {
    "repo": "Escodoo/crm-addons",
    "grade": "A",
    "ways": [
@@ -88757,91 +88360,6 @@
    "terms": null,
    "answers_soon": false,
    "takes": 0.33,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "themeldingwars/RIN.WebAPI",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Replacement web server that lets the client of an online shooter game connect and load its data",
-   "what_zh": "让一款在线射击游戏客户端连接并读取数据的替代网络服务器",
-   "language": "C#",
-   "asked_since": "2023-04-21",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "help wanted"
-     ],
-     "number": 3,
-     "since": "2023-04-21",
-     "title": "Create CI action and simple unit tests",
-     "updated": "2023-04-21T19:04:59Z",
-     "url": "https://github.com/themeldingwars/RIN.WebAPI/issues/3",
-     "job": "Add core API unit tests and run them in the existing pull request workflow",
-     "job_zh": "为核心接口补单元测试，并在现有的拉取请求工作流中运行",
-     "needs": [
-      "dotnet"
-     ],
-     "found": ".github/workflows/ci.yml already runs on pull requests and restores, builds and publishes both APIs but never runs tests. Add a small test project to RIN.WebAPI/RIN.WebAPI.sln and invoke dotnet test in that workflow. DevTestController.cs is not a test suite.",
-     "looked": "2026-12-27"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 1,
-     "why": "access"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 1807 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "2 waiting for review",
-     3
-    ],
-    [
-     "4 of 5 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.71,
    "checked": "2026-12-30"
   },
   {
@@ -100555,86 +100073,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "g-plane/raffia",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Breaks down web page style rules written in CSS, Sass, SCSS or Less",
-   "what_zh": "解析用四种样式语言编写的网页样式文件",
-   "language": "Rust",
-   "asked_since": "2025-04-08",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "help wanted"
-     ],
-     "number": 9,
-     "since": "2025-04-08",
-     "title": "Valid Less map syntax fails to parse",
-     "updated": "2025-06-09T00:07:37Z",
-     "url": "https://github.com/g-plane/raffia/issues/9",
-     "job": "Fix the Less parser to accept map keys that start with digits and add a regression test",
-     "job_zh": "修复 Less 解析器无法识别数字开头的映射键的问题，并添加回归测试",
-     "needs": [
-      "rust"
-     ],
-     "found": "raffia/src/parser/stmt.rs has no statement branch for numeric keys and parses declaration names as InterpolableIdent. Preserve the leading zero in 01 and cover it alongside _01 in raffia/tests/ast/less. The PR template allows reviewed AI assistance but requires a manually written description.",
-     "looked": "2026-12-30"
-    }
-   ],
-   "not_offered": [],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 631 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "nextcloud/workflow_script",
    "grade": "A",
    "ways": [
@@ -100972,89 +100410,6 @@
    "terms": null,
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "jupyterhub/action-k3s-helm",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Sets up Kubernetes for automated tasks on GitHub, including network controls and app installation tools",
-   "what_zh": "为 GitHub 自动化任务搭建 Kubernetes 环境，配备网络管理和应用安装工具",
-   "language": null,
-   "asked_since": "2025-05-19",
-   "doors": [
-    {
-     "comments": 3,
-     "labels": [
-      "help wanted",
-      "maintenance"
-     ],
-     "number": 123,
-     "since": "2025-05-19",
-     "title": "Intermittent failure caused by failing to fetch: calico manifest, k3s checksum",
-     "updated": "2025-12-01T07:46:09Z",
-     "url": "https://github.com/jupyterhub/action-k3s-helm/issues/123",
-     "job": "Retry failed downloads of the Calico manifest and the k3s checksum",
-     "job_zh": "在 Calico 清单或 k3s 校验和下载失败时自动重试",
-     "needs": [
-      "shell",
-      "linux",
-      "docker"
-     ],
-     "found": "action.yml fetches calico.yaml once. The k3s installer itself downloads the checksum, so retrying only the curl that fetches the installer misses that failure. JupyterHub requires AI disclosure and human review and forbids autonomous PR submission.",
-     "looked": "2026-12-29"
-    }
-   ],
-   "not_offered": [],
-   "guide": "https://github.com/jupyterhub/.github/blob/main/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 4,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 590 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "rules",
-   "ai_rule": "Disclose each AI tool, how you used it and what it generated, explain your changes and related code, check copyright, submit yourself and write your own messages except for translation",
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.67,
    "checked": "2026-12-30"
   },
   {
@@ -102577,7 +101932,7 @@
    "guide": "https://github.com/wintercms/.github/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 4,
-   "room": 8,
+   "room": 6,
    "worth_points": [
     [
      "public good not established",
@@ -102602,8 +101957,8 @@
      3
     ],
     [
-     "3 of 4 people from outside had their changes merged within 30 days",
-     4
+     "too few came from outside to tell",
+     2
     ],
     [
      "no automatic checks",
@@ -104890,195 +104245,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "OpenFn/lightning",
-   "grade": "B",
-   "ways": [
-    "public-good"
-   ],
-   "field": "civic",
-   "what": "Automates workflows and links information systems for governments and aid organisations",
-   "what_zh": "为政府和公益组织自动化工作流程并打通信息系统",
-   "language": "Elixir",
-   "asked_since": "2024-06-19",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "help wanted"
-     ],
-     "number": 2211,
-     "since": "2024-06-19",
-     "title": "Don't require ws-worker keys to run migrations in prod",
-     "updated": "2024-06-19T12:37:45Z",
-     "url": "https://github.com/OpenFn/lightning/issues/2211",
-     "job": "Let database migrations run in production without the worker keys being set",
-     "job_zh": "让生产环境在没有配置 worker 密钥时也能单独运行数据库迁移",
-     "needs": [
-      "elixir",
-      "node",
-      "docker"
-     ],
-     "found": "config/runtime.exs invokes Lightning.Config.Bootstrap.configure. lib/lightning/config/bootstrap.ex requires worker_key! and WORKER_SECRET before Lightning.Release.migrate runs. Defer those checks for migration-only startup while keeping normal production boot strict. Test both paths.",
-     "looked": "2026-12-27"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 2503,
-     "why": "decision"
-    },
-    {
-     "number": 1867,
-     "why": "decision"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 8,
-   "room": 3,
-   "worth_points": [
-    [
-     "on the Digital Public Goods registry",
-     5
-    ],
-    [
-     "9 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 1029 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "41 waiting for review",
-     0
-    ],
-    [
-     "2 of 6 people from outside had their changes merged within 30 days",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.38,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "seanmonstar/reqwest",
-   "grade": "B",
-   "ways": [
-    "load-bearing"
-   ],
-   "field": null,
-   "what": "Sends web requests from Rust programs",
-   "what_zh": "让 Rust 程序收发网络请求",
-   "language": "Rust",
-   "asked_since": "2024-12-01",
-   "doors": [
-    {
-     "comments": 2,
-     "labels": [
-      "E-pr-welcome",
-      "A-wasm"
-     ],
-     "number": 2489,
-     "since": "2024-12-01",
-     "title": "RelativeUrlWithoutBase error while parsing successful response url",
-     "updated": "2024-12-03T00:12:28Z",
-     "url": "https://github.com/seanmonstar/reqwest/issues/2489",
-     "job": "Fall back to the request URL when the fetch response URL is empty or fails to parse in the wasm client",
-     "job_zh": "在 wasm 客户端中，响应地址为空或解析失败时改用请求地址",
-     "needs": [
-      "rust"
-     ],
-     "found": "src/wasm/client.rs still calls expect_throw on js_resp.url() with req.url() available. Keep valid redirect URLs. PR #3124 changes only the native URL path. Opaque no-cors responses can still have status zero. .github/PULL_REQUEST_TEMPLATE requires a human to write the PR description, docs and comments.",
-     "looked": "2026-12-28"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 3121,
-     "why": "stale"
-    },
-    {
-     "number": 2011,
-     "why": "stale"
-    },
-    {
-     "number": 2157,
-     "why": "stale"
-    },
-    {
-     "number": 2189,
-     "why": "decision"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 8,
-   "room": 3,
-   "worth_points": [
-    [
-     "194,728 repositories depend on it",
-     4
-    ],
-    [
-     "one person alone can release it",
-     1
-    ],
-    [
-     "asked for help 3463 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "92 waiting for review",
-     0
-    ],
-    [
-     "18 of 59 people from outside had their changes merged within 30 days",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.31,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "Peternator7/strum",
    "grade": "B",
    "ways": [
@@ -105369,159 +104535,6 @@
    "terms": null,
    "answers_soon": false,
    "takes": 0.2,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "vcflib/vcflib",
-   "grade": "B",
-   "ways": [
-    "public-good"
-   ],
-   "field": "science",
-   "what": "Reads and edits the files in which geneticists record differences between genomes",
-   "what_zh": "读取和编辑记录基因组差异的文件",
-   "language": "C++",
-   "asked_since": "2017-05-05",
-   "doors": [
-    {
-     "comments": 2,
-     "labels": [
-      "bug",
-      "help wanted"
-     ],
-     "number": 195,
-     "since": "2017-05-05",
-     "title": "vcffilter doesn't like >=  or <=",
-     "updated": "2022-12-12T12:47:26Z",
-     "url": "https://github.com/vcflib/vcflib/issues/195",
-     "job": "Fix vcffilter crashes on greater-than-or-equal and less-than-or-equal comparisons and include matching boundary values",
-     "job_zh": "修复 vcffilter 在大于等于和小于等于比较时的崩溃，确保包含边界值",
-     "needs": [
-      "c",
-      "python",
-      "shell"
-     ],
-     "found": "src/Variant.cpp tokenizes operators one character at a time, so an inclusive comparison produces two binary operators. Update RuleToken and precedence in src/Variant.h too. Test decimal QUAL boundaries in test/pytest/vcffilter.md.",
-     "looked": "2026-12-28"
-    },
-    {
-     "comments": 3,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 261,
-     "since": "2019-09-15",
-     "title": "vcfhethomratio does not accept stdin as input",
-     "updated": "2021-04-14T20:49:44Z",
-     "url": "https://github.com/vcflib/vcflib/issues/261",
-     "job": "Read from standard input in vcfhethomratio when no input file is specified",
-     "job_zh": "让 vcfhethomratio 在未指定输入文件时从标准输入读取数据",
-     "needs": [
-      "c",
-      "python",
-      "shell"
-     ],
-     "found": "src/vcfhethomratio.cpp already reads stdin for an explicit dash but constructs a string from argv[1] even when no argument exists. Route that case to the same stream while preserving help and named files.",
-     "looked": "2026-12-28"
-    },
-    {
-     "comments": 1,
-     "labels": [
-      "help wanted"
-     ],
-     "number": 291,
-     "since": "2020-06-25",
-     "title": "QUAL gets changed from unknown (.) to zero.",
-     "updated": "2021-02-10T09:36:34Z",
-     "url": "https://github.com/vcflib/vcflib/issues/291",
-     "job": "Preserve a missing VCF QUAL value as a dot when writing records back out and keep numeric zero distinct",
-     "job_zh": "写回 VCF 记录时将缺失的 QUAL 值保留为点号，与数值零区分开",
-     "needs": [
-      "c",
-      "python",
-      "shell"
-     ],
-     "found": "src/Variant.cpp sends QUAL through src/convert.h into a double and writes var.quality unconditionally. A dot loses its identity. Closed PR #466 addressed an empty column, leaving dots as zero. Test a dot and a true zero in consecutive records.",
-     "looked": "2026-12-28"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 313,
-     "why": "decision"
-    },
-    {
-     "number": 445,
-     "why": "stale"
-    },
-    {
-     "number": 428,
-     "why": "decision"
-    },
-    {
-     "number": 104,
-     "why": "stale"
-    },
-    {
-     "number": 412,
-     "why": "decision"
-    },
-    {
-     "number": 360,
-     "why": "unclear"
-    },
-    {
-     "number": 367,
-     "why": "decision"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 6,
-   "room": 3,
-   "worth_points": [
-    [
-     "does public good: science",
-     3
-    ],
-    [
-     "8 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 4118 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "6 waiting for review",
-     2
-    ],
-    [
-     "0 of 5 people from outside had their changes merged within 30 days",
-     0
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.14,
    "checked": "2026-12-30"
   },
   {
@@ -107259,7 +106272,7 @@
      2
     ],
     [
-     "22 of 30 people from outside had their changes merged within 30 days",
+     "6 of 7 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -107276,7 +106289,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "takes": 0.72,
+   "takes": 0.78,
    "checked": "2026-12-30"
   },
   {
@@ -107469,7 +106482,7 @@
      2
     ],
     [
-     "4 of 7 people from outside had their changes merged within 30 days",
+     "2 of 4 people from outside had their changes merged within 30 days",
      3
     ],
     [
@@ -107485,8 +106498,8 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "answers_soon": true,
-   "takes": 0.56,
+   "answers_soon": false,
+   "takes": 0.5,
    "checked": "2026-12-30"
   },
   {
@@ -107848,27 +106861,7 @@
    "what_zh": "在竞赛机器人控制器上安装 Python 和软件包并部署机器人程序，可离线使用",
    "language": "Python",
    "asked_since": "2017-01-31",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 6,
-     "since": "2017-01-31",
-     "title": "Add test suite",
-     "updated": "2017-01-31T03:48:15Z",
-     "url": "https://github.com/robotpy/robotpy-installer/issues/6",
-     "job": "Add a fake SSH server made with paramiko and test the installer's SSH controller against it",
-     "job_zh": "用 paramiko 搭一个假的 SSH 服务器，对着它测试安装器的 SSH 控制器",
-     "needs": [
-      "python"
-     ],
-     "found": "There are fifteen test files by now, run on three systems, but nothing tests SshController in sshcontroller.py: the tests mock the client or use LocalController. In October 2025 the maintainer asked again, in pull request 153, for a fake SSH server made with paramiko, which is a dependency already.",
-     "looked": "2026-12-27"
-    }
-   ],
+   "doors": [],
    "not_offered": [],
    "guide": null,
    "agents_guide": false,
@@ -107880,7 +106873,7 @@
      0
     ],
     [
-     "7 from outside came lately",
+     "8 from outside came lately",
      0
     ],
     [
@@ -107894,7 +106887,7 @@
    ],
    "room_points": [
     [
-     "4 waiting for review",
+     "5 waiting for review",
      2
     ],
     [
@@ -108034,7 +107027,7 @@
      2
     ],
     [
-     "5 of 8 people from outside had their changes merged within 30 days",
+     "4 of 6 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -108051,77 +107044,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "takes": 0.6,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "AcademySoftwareFoundation/rawtoaces",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Converts raw camera photos to the ACES format for consistent color handling",
-   "what_zh": "把相机原始照片转换成 ACES 格式，便于统一处理色彩",
-   "language": "C++",
-   "asked_since": "2017-06-05",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 69,
-     "why": "big"
-    },
-    {
-     "number": 100,
-     "why": "unchecked"
-    }
-   ],
-   "guide": "https://github.com/AcademySoftwareFoundation/rawtoaces/blob/main/CONTRIBUTING.md",
-   "agents_guide": true,
-   "worth": 3,
-   "room": 9,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "7 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 3495 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "3 waiting for review",
-     3
-    ],
-    [
-     "29 of 38 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.75,
+   "takes": 0.62,
    "checked": "2026-12-30"
   },
   {
@@ -108663,7 +107586,7 @@
    "guide": null,
    "agents_guide": false,
    "worth": 3,
-   "room": 6,
+   "room": 5,
    "worth_points": [
     [
      "public good not established",
@@ -108688,8 +107611,8 @@
      1
     ],
     [
-     "3 of 5 people from outside had their changes merged within 30 days",
-     4
+     "2 of 4 people from outside had their changes merged within 30 days",
+     3
     ],
     [
      "has automatic checks",
@@ -108705,7 +107628,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "takes": 0.57,
+   "takes": 0.5,
    "checked": "2026-12-30"
   },
   {
@@ -109645,80 +108568,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "jupyterhub/mybinder.org-user-guide",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Explains how to turn a collection of code files into notebooks you can run in a browser",
-   "what_zh": "介绍如何把一组代码文件变成能在浏览器里运行的交互式笔记本",
-   "language": "Python",
-   "asked_since": "2018-10-06",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 150,
-     "why": "unchecked"
-    },
-    {
-     "number": 125,
-     "why": "decision"
-    },
-    {
-     "number": 141,
-     "why": "decision"
-    }
-   ],
-   "guide": "https://github.com/jupyterhub/mybinder.org-user-guide/blob/main/CONTRIBUTING.rst",
-   "agents_guide": false,
-   "worth": 3,
-   "room": 9,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "3 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 3007 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "2 of 3 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "no automatic checks",
-     0
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.6,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "5calls/ios",
    "grade": "B",
    "ways": [
@@ -109776,7 +108625,7 @@
      4
     ],
     [
-     "2 of 6 people from outside had their changes merged within 30 days",
+     "too few came from outside to tell",
      2
     ],
     [
@@ -109793,7 +108642,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "takes": 0.38,
+   "takes": 0.5,
    "checked": "2026-12-30"
   },
   {
@@ -109899,97 +108748,6 @@
    "terms": null,
    "answers_soon": false,
    "takes": 0.33,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "ros2/system_tests",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Checks how parts of ROS 2 work together, including how they send and secure messages",
-   "what_zh": "测试 ROS 2 各部分能否协同工作，包括能否安全收发消息",
-   "language": "C++",
-   "asked_since": "2018-12-06",
-   "doors": [
-    {
-     "comments": 1,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 318,
-     "since": "2018-12-06",
-     "title": "authentication plugin tests",
-     "updated": "2018-12-19T16:34:29Z",
-     "url": "https://github.com/ros2/system_tests/issues/318",
-     "job": "Test successful node creation with the authentication plugin configured correctly",
-     "job_zh": "添加测试，验证正确配置认证插件后可成功创建节点",
-     "needs": [
-      "c",
-      "python"
-     ],
-     "found": "Secure pub/sub already existed in 0.6.0. In test_security/test/test_invalid_secure_node_creation_c.cpp all four cases still expect failure, leaving the rcl_node_init success branch unused. PR #604 covers access control. Enable SECURITY and use the valid /publisher enclave from sros_artifacts.cmake. OSRF requires AI disclosure.",
-     "looked": "2026-12-29"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 396,
-     "why": "big"
-    },
-    {
-     "number": 317,
-     "why": "decision"
-    }
-   ],
-   "guide": "https://github.com/ros2/system_tests/blob/rolling/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 3,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "7 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 2946 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "6 waiting for review",
-     2
-    ],
-    [
-     "11 of 15 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "no automatic checks",
-     0
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.71,
    "checked": "2026-12-30"
   },
   {
@@ -110707,7 +109465,7 @@
      3
     ],
     [
-     "1 of 3 people from outside had their changes merged within 30 days",
+     "too few came from outside to tell",
      2
     ],
     [
@@ -110724,7 +109482,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "takes": 0.4,
+   "takes": 0.5,
    "checked": "2026-12-30"
   },
   {
@@ -112297,7 +111055,7 @@
    "guide": "https://github.com/AllYarnsAreBeautiful/ayab-desktop/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 3,
-   "room": 6,
+   "room": 8,
    "worth_points": [
     [
      "public good not established",
@@ -112322,8 +111080,8 @@
      2
     ],
     [
-     "4 of 11 people from outside had their changes merged within 30 days",
-     2
+     "3 of 5 people from outside had their changes merged within 30 days",
+     4
     ],
     [
      "has automatic checks",
@@ -112339,7 +111097,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "takes": 0.38,
+   "takes": 0.57,
    "checked": "2026-12-30"
   },
   {
@@ -115117,105 +113875,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "edgexfoundry/device-snmp-go",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Reads from and controls network switches over SNMP for an edge computing platform",
-   "what_zh": "通过SNMP读取并控制网络交换机的边缘设备服务",
-   "language": "Go",
-   "asked_since": "2021-07-19",
-   "doors": [
-    {
-     "comments": 1,
-     "labels": [
-      "help wanted"
-     ],
-     "number": 386,
-     "since": "2026-02-28",
-     "title": "Bug: Global SNMP singleton causes all devices to use the first device's connection (multi-device timeout issue)",
-     "updated": "2026-03-02T03:35:53Z",
-     "url": "https://github.com/edgexfoundry/device-snmp-go/issues/386",
-     "job": "Give each SNMP device its own client and connection instead of sharing the first device's",
-     "job_zh": "让每台 SNMP 设备使用自己的客户端和连接，不再共用第一台设备的",
-     "needs": [
-      "go"
-     ],
-     "found": "snmpdriver.go keeps one package-level client and snmpclient.go sends everything through the shared g.Default, so the first address wins. HandleWriteCommands even has a fixed address. A bare GoSNMP struct lacks the version, timeout and retries that g.Default sets. UpdateDevice, RemoveDevice and Stop must drop old clients. Commits need a sign-off.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 4,
-     "labels": [
-      "bug",
-      "help wanted"
-     ],
-     "number": 119,
-     "since": "2021-07-19",
-     "title": "SNMP device not reachable : \"Request timeout\"",
-     "updated": "2024-09-12T08:54:55Z",
-     "url": "https://github.com/edgexfoundry/device-snmp-go/issues/119",
-     "job": "Read SNMP devices with the community string from the device profile instead of the hard-coded one",
-     "job_zh": "读取 SNMP 设备时改用设备配置里的 community 字符串，不再写死",
-     "needs": [
-      "go"
-     ],
-     "found": "Profiles under cmd/res/profiles specify community per resource. GetValues in internal/driver/snmpclient.go still assigns COMMUNITY_ACCESS at connection creation. Exercise two profile values with a local simulator and coordinate with the shared-client fix in issue 386.",
-     "looked": "2026-12-27"
-    }
-   ],
-   "not_offered": [],
-   "guide": "https://github.com/edgexfoundry/device-snmp-go/blob/main/.github/Contributing.md",
-   "agents_guide": false,
-   "worth": 3,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "3 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 2269 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "The-New-Platinum-Team/PlatinumQuest-Dev",
    "grade": "B",
    "ways": [
@@ -116296,7 +114955,7 @@
      4
     ],
     [
-     "14 of 18 people from outside had their changes merged within 30 days",
+     "9 of 11 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -116313,7 +114972,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "takes": 0.75,
+   "takes": 0.77,
    "checked": "2026-12-30"
   },
   {
@@ -118147,84 +116806,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "CycloneDX/cyclonedx-javascript-library",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Helps JavaScript apps work with standard lists of the parts that make up a computer system",
-   "what_zh": "帮助 JavaScript 应用处理标准格式的计算机系统组件清单",
-   "language": "TypeScript",
-   "asked_since": "2022-04-15",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 231,
-     "why": "refused"
-    },
-    {
-     "number": 418,
-     "why": "big"
-    },
-    {
-     "number": 417,
-     "why": "big"
-    },
-    {
-     "number": 61,
-     "why": "big"
-    }
-   ],
-   "guide": "https://github.com/CycloneDX/cyclonedx-javascript-library/blob/main/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 3,
-   "room": 6,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "6 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 1720 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "6 waiting for review",
-     2
-    ],
-    [
-     "1 of 4 people from outside had their changes merged within 30 days",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.33,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "ForNeVeR/TruePath",
    "grade": "B",
    "ways": [
@@ -118454,7 +117035,7 @@
      3
     ],
     [
-     "13 of 15 people from outside had their changes merged within 30 days",
+     "4 of 4 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -118471,7 +117052,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "takes": 0.82,
+   "takes": 0.83,
    "checked": "2026-12-30"
   },
   {
@@ -119063,6 +117644,84 @@
    "checked": "2026-12-30"
   },
   {
+   "repo": "SignalK/signalk-derived-data",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Uses onboard readings to calculate wind angles, tank contents and the closest distance between passing boats",
+   "what_zh": "根据船上仪表数据计算风角、罐内液体体积和船只交会时的最近距离",
+   "language": "TypeScript",
+   "asked_since": "2022-07-20",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 107,
+     "why": "stale"
+    },
+    {
+     "number": 158,
+     "why": "unclear"
+    },
+    {
+     "number": 159,
+     "why": "big"
+    },
+    {
+     "number": 157,
+     "why": "decision"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 3,
+   "room": 8,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "9 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 1624 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "4 of 7 people from outside had their changes merged within 30 days",
+     3
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.56,
+   "checked": "2026-12-30"
+  },
+  {
    "repo": "fujidana/vscode-igorpro",
    "grade": "B",
    "ways": [
@@ -119122,67 +117781,6 @@
     [
      "no automatic checks",
      0
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "97Afolabi/devtyping",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Web app for practising touch typing aimed at software developers",
-   "what_zh": "面向程序员的网页版盲打练习应用",
-   "language": "TypeScript",
-   "asked_since": "2022-08-29",
-   "doors": [],
-   "not_offered": [],
-   "guide": "https://github.com/97Afolabi/devtyping/blob/main/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 3,
-   "room": 6,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "3 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 1584 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "7 waiting for review",
-     2
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
     ],
     [
      "says how to contribute",
@@ -119930,7 +118528,7 @@
    "guide": "https://github.com/oras-project/rust-oci-client/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 3,
-   "room": 7,
+   "room": 8,
    "worth_points": [
     [
      "public good not established",
@@ -119955,8 +118553,8 @@
      2
     ],
     [
-     "17 of 33 people from outside had their changes merged within 30 days",
-     3
+     "15 of 25 people from outside had their changes merged within 30 days",
+     4
     ],
     [
      "has automatic checks",
@@ -119972,7 +118570,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "takes": 0.51,
+   "takes": 0.59,
    "checked": "2026-12-30"
   },
   {
@@ -121086,7 +119684,7 @@
    "guide": "https://github.com/VilledeMontreal/angular-ui/blob/master/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 3,
-   "room": 7,
+   "room": 5,
    "worth_points": [
     [
      "public good not established",
@@ -121111,8 +119709,8 @@
      1
     ],
     [
-     "6 of 8 people from outside had their changes merged within 30 days",
-     4
+     "too few came from outside to tell",
+     2
     ],
     [
      "has automatic checks",
@@ -121128,7 +119726,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "takes": 0.7,
+   "takes": 0.75,
    "checked": "2026-12-30"
   },
   {
@@ -121479,6 +120077,91 @@
     [
      "3 waiting for review",
      3
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2026-12-30"
+  },
+  {
+   "repo": "themeldingwars/RIN.WebAPI",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Replacement web server that lets the client of an online shooter game connect and load its data",
+   "what_zh": "让一款在线射击游戏客户端连接并读取数据的替代网络服务器",
+   "language": "C#",
+   "asked_since": "2023-04-21",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 3,
+     "since": "2023-04-21",
+     "title": "Create CI action and simple unit tests",
+     "updated": "2023-04-21T19:04:59Z",
+     "url": "https://github.com/themeldingwars/RIN.WebAPI/issues/3",
+     "job": "Add core API unit tests and run them in the existing pull request workflow",
+     "job_zh": "为核心接口补单元测试，并在现有的拉取请求工作流中运行",
+     "needs": [
+      "dotnet"
+     ],
+     "found": ".github/workflows/ci.yml already runs on pull requests and restores, builds and publishes both APIs but never runs tests. Add a small test project to RIN.WebAPI/RIN.WebAPI.sln and invoke dotnet test in that workflow. DevTestController.cs is not a test suite.",
+     "looked": "2026-12-27"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 1,
+     "why": "access"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 3,
+   "room": 5,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "3 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 1807 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "6 waiting for review",
+     2
     ],
     [
      "too few came from outside to tell",
@@ -121859,7 +120542,7 @@
      3
     ],
     [
-     "13 of 15 people from outside had their changes merged within 30 days",
+     "3 of 4 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -121876,7 +120559,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "takes": 0.82,
+   "takes": 0.67,
    "checked": "2026-12-30"
   },
   {
@@ -122300,100 +120983,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "openedx/edx-toggles",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Helps programmers switch features of an online course platform on and off and report their status",
-   "what_zh": "在线课程平台的功能开关工具，可设置开关并汇报状态",
-   "language": "Python",
-   "asked_since": "2023-07-03",
-   "doors": [
-    {
-     "comments": 11,
-     "labels": [
-      "help wanted",
-      "good first issue"
-     ],
-     "number": 290,
-     "since": "2023-07-03",
-     "title": "Enhance BaseToggle with additional enabled/disabled toggle methods",
-     "updated": "2024-03-19T16:46:06Z",
-     "url": "https://github.com/openedx/edx-toggles/issues/290",
-     "job": "Add is_disabled, is_toggled_on and is_toggled_off methods to the base toggle class, with tests and docs",
-     "job_zh": "给基础开关类加上 is_disabled、is_toggled_on 和 is_toggled_off 方法",
-     "needs": [
-      "python"
-     ],
-     "found": "PR #293 closed unmerged and the maintainer invited a takeover. src/edx_toggles/toggles/internal/base.py still exposes only is_enabled for state checks. Document the helpers under Accessing toggles in docs/how_to/implement_the_right_toggle_type.rst. CourseWaffleFlag lives in edx-platform. Open edX requires AI disclosure and human review.",
-     "looked": "2026-12-28"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 315,
-     "why": "decision"
-    },
-    {
-     "number": 284,
-     "why": "big"
-    },
-    {
-     "number": 286,
-     "why": "decision"
-    }
-   ],
-   "guide": "https://github.com/openedx/.github/blob/master/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 3,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "3 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 1280 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "rules",
-   "ai_rule": "Use only Copilot, Claude, OpenAI, Amazon or Google tools, say so in the pull request, and review, check and be able to explain everything you send",
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.75,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "10up/Ad-Refresh-Control",
    "grade": "B",
    "ways": [
@@ -122518,113 +121107,6 @@
    "terms": null,
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "edgexfoundry/device-mqtt-go",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Feeds messages from an MQTT channel into EdgeX as readings from a device or sensor",
-   "what_zh": "把 MQTT 频道中的消息作为设备或传感器读数传给 EdgeX",
-   "language": "Go",
-   "asked_since": "2023-07-11",
-   "doors": [
-    {
-     "comments": 5,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 655,
-     "since": "2023-12-15",
-     "title": "bad device value need detail and response error message",
-     "updated": "2024-02-20T07:08:49Z",
-     "url": "https://github.com/edgexfoundry/device-mqtt-go/issues/655",
-     "job": "Include the device name and profile in incoming MQTT value conversion error logs",
-     "job_zh": "在收到的 MQTT 数据转换失败时记录设备名称和配置文件信息",
-     "needs": [
-      "go",
-      "shell"
-     ],
-     "found": "In internal/driver/incominglistener.go the newResult error log only prints the error. The topic already supplies deviceName. The SDK exposes GetDeviceByName for a cached profile lookup. Keep the original error if lookup fails. The working group requires separate review for an MQTT reply topic.",
-     "looked": "2026-12-29"
-    },
-    {
-     "comments": 2,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 616,
-     "since": "2023-07-11",
-     "title": "No support for certificate based secure communication  ",
-     "updated": "2023-07-12T11:37:25Z",
-     "url": "https://github.com/edgexfoundry/device-mqtt-go/issues/616",
-     "job": "Load client certificates and keys from the secret store for MQTT client authentication",
-     "job_zh": "从密钥存储中读取客户端证书和私钥，用于 MQTT 客户端身份验证",
-     "needs": [
-      "go",
-      "shell"
-     ],
-     "found": "In internal/driver/config.go, SetCredentials accepts only none and usernamepassword and GetCredentials requests just those two fields. In internal/driver/driver.go, getMqttClient passes the broker scheme to Paho but never configures a client certificate. cmd/res/configuration.yaml still lists only the two modes.",
-     "looked": "2026-12-29"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 162,
-     "why": "stale"
-    }
-   ],
-   "guide": "https://github.com/edgexfoundry/device-mqtt-go/blob/main/.github/Contributing.md",
-   "agents_guide": false,
-   "worth": 3,
-   "room": 10,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "4 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 2333 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "2 of 3 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.6,
    "checked": "2026-12-30"
   },
   {
@@ -122765,95 +121247,6 @@
    ],
    "ai": "none",
    "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "openedx/edx-django-utils",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Helps websites manage user groups, save frequently used data and track errors",
-   "what_zh": "帮助网站管理用户组、缓存常用数据并记录错误",
-   "language": "Python",
-   "asked_since": "2023-07-24",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "help wanted"
-     ],
-     "number": 328,
-     "since": "2023-07-24",
-     "title": "Update docs for custom attributes to add annotations",
-     "updated": "2023-07-24T16:46:31Z",
-     "url": "https://github.com/openedx/edx-django-utils/issues/328",
-     "job": "Document how to annotate custom monitoring attributes with their names and descriptions",
-     "job_zh": "在文档中说明如何用注释标明自定义监控属性的名称和描述",
-     "needs": [
-      "none"
-     ],
-     "found": "The top-level docs page only includes src/edx_django_utils/monitoring/docs/how_tos/using_custom_attributes.rst. That guide shows the setter but omits custom_attribute_name and custom_attribute_description. See monitoring/internal/middleware.py for examples. The Sphinx extension can be separate. Open edX requires disclosure of AI use.",
-     "looked": "2026-12-29"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 454,
-     "why": "decision"
-    },
-    {
-     "number": 438,
-     "why": "decision"
-    }
-   ],
-   "guide": "https://github.com/openedx/.github/blob/master/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 3,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "6 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 1255 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "2 waiting for review",
-     3
-    ],
-    [
-     "3 of 6 people from outside had their changes merged within 30 days",
-     3
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "rules",
-   "ai_rule": "Use only Microsoft Copilot, Claude, OpenAI, AWS or Google, disclose meaningful AI use in the pull request, credit coauthors where applicable, and check and understand everything you submit",
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
@@ -125315,84 +123708,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "CycloneDX/cyclonedx-node-yarn",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Lists the software packages used in a project managed with Yarn",
-   "what_zh": "列出用 Yarn 管理的项目所用的软件包",
-   "language": "JavaScript",
-   "asked_since": "2024-03-15",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 246,
-     "why": "unchecked"
-    },
-    {
-     "number": 252,
-     "why": "decision"
-    },
-    {
-     "number": 129,
-     "why": "unchecked"
-    },
-    {
-     "number": 51,
-     "why": "unchecked"
-    }
-   ],
-   "guide": "https://github.com/CycloneDX/cyclonedx-node-yarn/blob/main/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 3,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "3 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 1020 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "2 waiting for review",
-     3
-    ],
-    [
-     "1 of 3 people from outside had their changes merged within 30 days",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.4,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "pyOpenSci/pyosMeta",
    "grade": "B",
    "ways": [
@@ -126386,7 +124701,7 @@
    "guide": "https://github.com/bridge-core/editor/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 3,
-   "room": 7,
+   "room": 8,
    "worth_points": [
     [
      "public good not established",
@@ -126411,8 +124726,8 @@
      2
     ],
     [
-     "6 of 11 people from outside had their changes merged within 30 days",
-     3
+     "2 of 3 people from outside had their changes merged within 30 days",
+     4
     ],
     [
      "has automatic checks",
@@ -126428,7 +124743,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "takes": 0.54,
+   "takes": 0.6,
    "checked": "2026-12-30"
   },
   {
@@ -126627,133 +124942,6 @@
    "terms": null,
    "answers_soon": true,
    "takes": 0.57,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "spenserblack/gengo",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Identifies the programming languages in a set of files and shows how much of each is used",
-   "what_zh": "识别一组文件所用的编程语言并统计各语言的占比",
-   "language": "Rust",
-   "asked_since": "2024-07-11",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "help wanted",
-      "good first issue"
-     ],
-     "number": 414,
-     "since": "2024-07-11",
-     "title": "Add heuristics for Perl, Prolog, and Raku",
-     "updated": "2024-07-11T12:31:46Z",
-     "url": "https://github.com/spenserblack/gengo/issues/414",
-     "job": "Add content-based heuristics to distinguish Perl, Prolog and Raku in .pl files",
-     "job_zh": "根据文件内容判断 .pl 文件使用的是 Perl、Prolog 还是 Raku",
-     "needs": [
-      "rust",
-      "ruby"
-     ],
-     "found": "gengo-language/languages.yaml lists .pl for all three languages without heuristics. Perl has priority 75, so test files without shebangs to exercise content matching in gengo-language/src/lib.rs. Add samples under samples-test/samples. docs/AI_POLICY.md asks for human review before submission. Fetch test/javascript for the full Cargo suite. CI checks the YAML with Ruby.",
-     "looked": "2026-12-29"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "help wanted",
-      "good first issue"
-     ],
-     "number": 413,
-     "since": "2024-07-11",
-     "title": "Add heuristics for FORTRAN Legacy and Forth",
-     "updated": "2024-07-11T12:31:00Z",
-     "url": "https://github.com/spenserblack/gengo/issues/413",
-     "job": "Add heuristics to distinguish legacy Fortran from Forth in .f files",
-     "job_zh": "根据文件内容区分 .f 文件中的旧版 Fortran 和 Forth",
-     "needs": [
-      "rust",
-      "ruby"
-     ],
-     "found": "gengo-language/languages.yaml gives .f to Forth and FORTRAN Legacy without content rules. Add regexes there and samples under samples-test/samples. Forth rules also affect .fs, so check both extensions. docs/AI_POLICY.md asks for human review before submission. Fetch test/javascript for the full Cargo suite. CI checks the YAML with Ruby.",
-     "looked": "2026-12-29"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "help wanted",
-      "good first issue"
-     ],
-     "number": 412,
-     "since": "2024-07-11",
-     "title": "Add heuristics for F# and Forth",
-     "updated": "2024-07-11T12:30:18Z",
-     "url": "https://github.com/spenserblack/gengo/issues/412",
-     "job": "Add heuristics to distinguish F# from Forth in .fs files",
-     "job_zh": "根据文件内容区分 .fs 文件中的 F# 和 Forth",
-     "needs": [
-      "rust",
-      "ruby"
-     ],
-     "found": "In gengo-language/languages.yaml both F# and Forth claim .fs without heuristics. Language::pick in gengo-language/src/lib.rs falls back to priority. Test both languages and check .f too, since Forth shares that extension with FORTRAN Legacy. docs/AI_POLICY.md asks for human review before submission. Fetch test/javascript for the full Cargo suite. CI checks the YAML with Ruby.",
-     "looked": "2026-12-29"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 22,
-     "why": "big"
-    }
-   ],
-   "guide": "https://github.com/spenserblack/gengo/blob/main/docs/CONTRIBUTING.md",
-   "agents_guide": true,
-   "worth": 3,
-   "room": 10,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "5 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 1237 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "4 of 4 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "rules",
-   "ai_rule": "Understand, review and clean up the changes yourself before submitting them and apply your own judgment when addressing issues or feedback",
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.83,
    "checked": "2026-12-30"
   },
   {
@@ -127334,89 +125522,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "AlmaLinux/almalinux.org",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Publishes news, newsletters and event details for a Linux distribution",
-   "what_zh": "发布一个 Linux 发行版的新闻、通讯和活动信息",
-   "language": "HTML",
-   "asked_since": "2024-09-10",
-   "doors": [
-    {
-     "comments": 5,
-     "labels": [
-      "enhancement",
-      "good first issue",
-      "help wanted"
-     ],
-     "number": 632,
-     "since": "2024-09-10",
-     "title": "add breadcrumbs to the certification pages",
-     "updated": "2026-10-16T16:28:01Z",
-     "url": "https://github.com/AlmaLinux/almalinux.org/issues/632",
-     "job": "Generate compact breadcrumbs from page metadata at the top of event pages using the existing site style",
-     "job_zh": "根据页面元数据在活动页顶部自动生成符合网站风格的紧凑面包屑导航",
-     "needs": [
-      "node",
-      "python"
-     ],
-     "found": "PR #1136 removed most certification subpages. The maintainer confirmed only events remain. layouts/event-day/single.html starts with the hero and has no breadcrumbs. README.md places event files at the content root, so use their front matter for the event label. AGENTS.md requires the Python translation check and disclosure of AI help.",
-     "looked": "2026-12-30"
-    }
-   ],
-   "not_offered": [],
-   "guide": "https://github.com/AlmaLinux/.github/blob/main/CONTRIBUTING.md",
-   "agents_guide": true,
-   "worth": 3,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "6 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 841 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "5 waiting for review",
-     2
-    ],
-    [
-     "3 of 3 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.8,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "ngraves95/attacktimer",
    "grade": "B",
    "ways": [
@@ -127730,7 +125835,7 @@
      4
     ],
     [
-     "13 of 19 people from outside had their changes merged within 30 days",
+     "7 of 11 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -127747,7 +125852,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "takes": 0.67,
+   "takes": 0.62,
    "checked": "2026-12-30"
   },
   {
@@ -128201,7 +126306,7 @@
    "guide": null,
    "agents_guide": false,
    "worth": 3,
-   "room": 5,
+   "room": 6,
    "worth_points": [
     [
      "public good not established",
@@ -128226,8 +126331,8 @@
      2
     ],
     [
-     "6 of 16 people from outside had their changes merged within 30 days",
-     2
+     "2 of 4 people from outside had their changes merged within 30 days",
+     3
     ],
     [
      "has automatic checks",
@@ -128243,7 +126348,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": false,
-   "takes": 0.39,
+   "takes": 0.5,
    "checked": "2026-12-30"
   },
   {
@@ -131860,170 +129965,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "kitswas/VirtualGamePad-PC",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Lets Windows and Linux computers receive controls from a virtual gamepad",
-   "what_zh": "让 Windows 和 Linux 电脑接收虚拟游戏手柄的操作指令",
-   "language": "C++",
-   "asked_since": "2025-12-19",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 21,
-     "why": "unchecked"
-    }
-   ],
-   "guide": null,
-   "agents_guide": true,
-   "worth": 3,
-   "room": 10,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "3 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 376 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "2 of 3 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.6,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "SignalK/signalk-derived-data",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Uses onboard readings to calculate wind angles, tank contents and the closest distance between passing boats",
-   "what_zh": "根据船上仪表数据计算风角、罐内液体体积和船只交会时的最近距离",
-   "language": "TypeScript",
-   "asked_since": "2025-12-29",
-   "doors": [
-    {
-     "comments": 1,
-     "labels": [
-      "help wanted",
-      "feature"
-     ],
-     "number": 177,
-     "since": "2025-12-29",
-     "title": "Approximate true wind from COG/SOG/AWA/AWS (no compass required)",
-     "updated": "2026-04-17T13:23:33Z",
-     "url": "https://github.com/SignalK/signalk-derived-data/issues/177",
-     "job": "Estimate true wind speed and direction from course and speed over ground plus apparent wind angle and speed without a compass",
-     "job_zh": "在没有罗盘时，根据对地航向、对地航速和视风角、视风速估算真风速和真风向",
-     "needs": [
-      "node"
-     ],
-     "found": "src/calcs/windGround.ts already computes the vector but requires headingTrue even for speed. headingTrue.ts needs magnetic heading and variation. Use courseOverGroundTrue as the compass-free approximation and account for competing directionTrue outputs in src/auto.ts.",
-     "looked": "2026-12-29"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 107,
-     "why": "stale"
-    },
-    {
-     "number": 158,
-     "why": "unclear"
-    },
-    {
-     "number": 159,
-     "why": "big"
-    },
-    {
-     "number": 157,
-     "why": "decision"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 3,
-   "room": 9,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "8 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 1624 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "8 of 13 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.6,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "Lemkinator/GetIcon",
    "grade": "B",
    "ways": [
@@ -132472,7 +130413,7 @@
    ],
    "room_points": [
     [
-     "2 waiting for review",
+     "3 waiting for review",
      3
     ],
     [
@@ -134504,127 +132445,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "Yazhou-Li/edgesafe-vision",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Building blocks for camera systems that spot safety events with AI, raise alarms and report faults",
-   "what_zh": "搭建摄像头安全监控的工具包，用 AI 识别事件、报警和排查故障",
-   "language": "Python",
-   "asked_since": "2026-09-29",
-   "doors": [
-    {
-     "comments": 2,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 7,
-     "since": "2026-09-29",
-     "title": "[Feature] Extend EdgeSafe Doctor with OS service checks",
-     "updated": "2026-09-29T22:17:46Z",
-     "url": "https://github.com/Yazhou-Li/edgesafe-vision/issues/7",
-     "job": "Add read-only checks of systemd units and Windows scheduled tasks to the diagnostic tool",
-     "job_zh": "给诊断工具加上只读检查，查看 systemd 服务和 Windows 计划任务的状态",
-     "needs": [
-      "python",
-      "linux",
-      "windows"
-     ],
-     "found": "src/edgesafe/doctor.py accepts HTTP, TCP and file targets and serializes CheckResult objects into evidence. The claim was released and PR #25 closed unmerged. Its review calls for validating spaced task names on Windows and distinguishing Running from Ready or Disabled. .github/workflows/ci.yml now includes Windows.",
-     "looked": "2026-12-28"
-    },
-    {
-     "comments": 2,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 8,
-     "since": "2026-09-29",
-     "title": "[Feature] Add an optional containerized demo stack",
-     "updated": "2026-09-29T22:17:44Z",
-     "url": "https://github.com/Yazhou-Li/edgesafe-vision/issues/8",
-     "job": "Build an optional Docker demo with a fake event source, a message broker and the consumer, started by one command",
-     "job_zh": "做一套可选的 Docker 演示：模拟事件源、消息服务和处理程序，一条命令启动",
-     "needs": [
-      "python",
-      "docker"
-     ],
-     "found": "examples/end_to_end_demo.py feeds fixtures straight to the parser in src/edgesafe/adapters/mqtt.py. The claim was released and PR #27 closed unmerged. Keep the Compose test opt-in, ensure cleanup even on startup failure, and record a real run showing MQTT delivery, deterministic output and teardown.",
-     "looked": "2026-12-28"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "help wanted"
-     ],
-     "number": 15,
-     "since": "2026-09-29",
-     "title": "[Community test] Run the 3-minute showcase on Windows, macOS, or Linux",
-     "updated": "2026-09-29T08:13:15Z",
-     "url": "https://github.com/Yazhou-Li/edgesafe-vision/issues/15",
-     "job": "Run the three-minute showcase on your own system and report which commands passed and where it got confusing",
-     "job_zh": "在自己的系统上跑一遍三分钟演示，报告哪些命令通过、哪里让人困惑",
-     "needs": [
-      "python"
-     ],
-     "found": "Nobody has reported yet. The commands are all there (docs/SHOWCASE.md, examples/end_to_end_demo.py, edgesafe-doctor, scripts/package_skill.py) and need no camera, graphics card or account. The result is a comment, not code. Linux and Windows run in their checks already, so a report from a Mac adds the most.",
-     "looked": "2026-12-27"
-    }
-   ],
-   "not_offered": [],
-   "guide": "https://github.com/Yazhou-Li/edgesafe-vision/blob/main/.github/CONTRIBUTING.md",
-   "agents_guide": true,
-   "worth": 3,
-   "room": 6,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 92 days ago",
-     1
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "8 waiting for review",
-     2
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "rules",
-   "ai_rule": "Say that AI helped, review and understand the code, add fitting tests, and raise the problem in an issue before you start",
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.33,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "MysterionRise/adaptive-knowledge-graph",
    "grade": "B",
    "ways": [
@@ -134836,72 +132656,6 @@
    "terms": null,
    "answers_soon": true,
    "takes": 0.67,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "martinfrancois/html-cheat-sheet",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Explains HTML tags and shows editable examples beside what the browser displays",
-   "what_zh": "解释 HTML 标签，并排展示可编辑的示例代码和浏览器显示效果",
-   "language": "TypeScript",
-   "asked_since": "2026-10-29",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 9,
-     "why": "access"
-    }
-   ],
-   "guide": "https://github.com/martinfrancois/html-cheat-sheet/blob/main/CONTRIBUTING.md",
-   "agents_guide": true,
-   "worth": 3,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 62 days ago",
-     1
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.5,
    "checked": "2026-12-30"
   },
   {
@@ -135401,48 +133155,55 @@
    "what_zh": "把 RenderMan 格式的三维场景描述渲染成逼真图像",
    "language": "C++",
    "asked_since": "2026-12-03",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted",
-      "good first issue"
-     ],
-     "number": 50,
-     "since": "2026-12-03",
-     "title": "Set the number of render threads from the command line",
-     "updated": "2026-12-03T03:58:04Z",
-     "url": "https://github.com/jac18281828/gman/issues/50",
-     "job": "Add a command line option that sets the number of render threads",
-     "job_zh": "加一个命令行选项，用来指定渲染线程数",
-     "needs": [
-      "c"
-     ],
-     "found": "gman/gmancommandline.cpp has no thread flag. Set the fallback in libgman/gmanparallel.cpp so parallelWorkers and both parallelFor overloads agree. Keep explicit counts first. The denoiser now receives requestedWorkers too. AGENTS.md specifies macOS or Linux for the four checks.",
-     "looked": "2026-12-28"
-    }
-   ],
+   "doors": [],
    "not_offered": [
     {
-     "number": 243,
+     "number": 275,
      "why": "unread"
     },
     {
-     "number": 47,
-     "why": "big"
+     "number": 274,
+     "why": "unread"
     },
     {
-     "number": 46,
-     "why": "big"
+     "number": 273,
+     "why": "unread"
     },
     {
-     "number": 45,
-     "why": "decision"
+     "number": 272,
+     "why": "unread"
     },
     {
-     "number": 44,
-     "why": "big"
+     "number": 270,
+     "why": "unread"
+    },
+    {
+     "number": 269,
+     "why": "unread"
+    },
+    {
+     "number": 268,
+     "why": "unread"
+    },
+    {
+     "number": 267,
+     "why": "unread"
+    },
+    {
+     "number": 266,
+     "why": "unread"
+    },
+    {
+     "number": 265,
+     "why": "unread"
+    },
+    {
+     "number": 264,
+     "why": "unread"
+    },
+    {
+     "number": 263,
+     "why": "unread"
     }
    ],
    "guide": "https://github.com/jac18281828/gman/blob/main/CONTRIBUTING.md",
@@ -135469,7 +133230,7 @@
    ],
    "room_points": [
     [
-     "0 waiting for review",
+     "1 waiting for review",
      4
     ],
     [
@@ -138149,30 +135910,8 @@
    "what": "Sends data over Bluetooth on Linux and simulates a connection without Bluetooth hardware",
    "what_zh": "在 Linux 上通过蓝牙发送数据，也能在没有蓝牙硬件时模拟连接",
    "language": "Go",
-   "asked_since": "2026-09-05",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 39,
-     "since": "2026-09-05",
-     "title": "CLI: centralize configurable product identity and compatibility names",
-     "updated": "2026-09-05T20:38:46Z",
-     "url": "https://github.com/sraodev/universal-bluetooth-sdk/issues/39",
-     "job": "Centralize CLI and daemon names, aliases and support windows in a validated configuration while preserving defaults",
-     "job_zh": "集中配置并校验命令行工具和守护进程的名称、别名及支持期限，保留默认行为",
-     "needs": [
-      "go",
-      "python",
-      "c"
-     ],
-     "found": "PR #38 made ubt canonical. cli/ubtctl/app.go already passes ProgramName to commands and MCP, but main.go still chooses the alias, commands/registry.go hardcodes 0.x, and ai/prompt.go and ai/tools.go name ubtd directly. CONTRIBUTING.md asks for an approach comment. The issue also requests two PR diagrams.",
-     "looked": "2026-12-29"
-    }
-   ],
+   "asked_since": "2026-08-30",
+   "doors": [],
    "not_offered": [
     {
      "number": 30,
@@ -138213,7 +135952,7 @@
      0
     ],
     [
-     "6 from outside came lately",
+     "7 from outside came lately",
      0
     ],
     [
@@ -138227,7 +135966,7 @@
    ],
    "room_points": [
     [
-     "2 waiting for review",
+     "3 waiting for review",
      3
     ],
     [
@@ -138791,14 +136530,14 @@
    "guide": "https://github.com/yusufaf/quizaroni/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 2,
-   "room": 7,
+   "room": 6,
    "worth_points": [
     [
      "public good not established",
      0
     ],
     [
-     "10 from outside came lately",
+     "11 from outside came lately",
      0
     ],
     [
@@ -138812,8 +136551,8 @@
    ],
    "room_points": [
     [
-     "3 waiting for review",
-     3
+     "5 waiting for review",
+     2
     ],
     [
      "too few came from outside to tell",
@@ -139069,7 +136808,7 @@
    "guide": "https://github.com/yeixio/air-mixer/blob/master/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 2,
-   "room": 6,
+   "room": 7,
    "worth_points": [
     [
      "public good not established",
@@ -139090,8 +136829,8 @@
    ],
    "room_points": [
     [
-     "4 waiting for review",
-     2
+     "3 waiting for review",
+     3
     ],
     [
      "too few came from outside to tell",
@@ -139750,7 +137489,7 @@
      4
     ],
     [
-     "4 of 5 people from outside had their changes merged within 30 days",
+     "2 of 3 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -139767,7 +137506,7 @@
    "invites_agents": false,
    "terms": null,
    "answers_soon": true,
-   "takes": 0.71,
+   "takes": 0.6,
    "checked": "2026-12-30"
   },
   {
@@ -140063,7 +137802,7 @@
      0
     ],
     [
-     "3 from outside came lately",
+     "4 from outside came lately",
      0
     ],
     [
@@ -140077,7 +137816,7 @@
    ],
    "room_points": [
     [
-     "2 waiting for review",
+     "3 waiting for review",
      3
     ],
     [
@@ -140232,26 +137971,6 @@
      "comments": 0,
      "labels": [
       "enhancement",
-      "help wanted",
-      "terraform"
-     ],
-     "number": 29,
-     "since": "2026-12-18",
-     "title": "Add terraform test for the NAT, bucket and monitoring branches",
-     "updated": "2026-12-18T15:13:08Z",
-     "url": "https://github.com/fabriciolelis/terraform-ecs-rds-template/issues/29",
-     "job": "Add Terraform plan tests with mock providers for the NAT, bucket and monitoring options, and run them in CI",
-     "job_zh": "用模拟 provider 给 NAT、存储桶和监控三个选项写 Terraform 计划测试，并加进 CI",
-     "needs": [
-      "other"
-     ],
-     "found": "modules/vpc/main.tf uses element for private routes, modules/ecs/main.tf conditionally adds S3 permissions and modules/rds/main.tf gates monitoring. No plan tests exist. Add provider mocks and run them in both validate matrix jobs in .github/workflows/ci.yml.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
       "help wanted"
      ],
      "number": 19,
@@ -140328,6 +138047,10 @@
    ],
    "not_offered": [
     {
+     "number": 29,
+     "why": "unread"
+    },
+    {
      "number": 20,
      "why": "decision"
     },
@@ -140339,7 +138062,7 @@
    "guide": "https://github.com/fabriciolelis/terraform-ecs-rds-template/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 2,
-   "room": 6,
+   "room": 7,
    "worth_points": [
     [
      "public good not established",
@@ -140360,8 +138083,8 @@
    ],
    "room_points": [
     [
-     "4 waiting for review",
-     2
+     "2 waiting for review",
+     3
     ],
     [
      "too few came from outside to tell",
@@ -140891,6 +138614,10 @@
    "doors": [],
    "not_offered": [
     {
+     "number": 80,
+     "why": "unread"
+    },
+    {
      "number": 72,
      "why": "decision"
     },
@@ -140902,7 +138629,7 @@
    "guide": "https://github.com/dsccommunity/DscResource.Base/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 2,
-   "room": 7,
+   "room": 8,
    "worth_points": [
     [
      "public good not established",
@@ -140923,8 +138650,8 @@
    ],
    "room_points": [
     [
-     "2 waiting for review",
-     3
+     "1 waiting for review",
+     4
     ],
     [
      "too few came from outside to tell",
