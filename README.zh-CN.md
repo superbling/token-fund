@@ -47,11 +47,11 @@
 ## 往哪边走
 
 <!-- ways -->
-- **[挂求助牌的小项目](lists/raised-hand.zh-CN.md)**<br>做了三年以上的小项目，主人自己给问题挂了“求助”（help wanted）标签。<br>171 个项目，246 件活，一般等了 3 年 8 个月。
-- **[公益项目](lists/public-good.zh-CN.md)**<br>医疗、教育、科研、气候、公共服务。在[数字公益产品登记册](https://www.digitalpublicgoods.net)上，或者做的是同一类好事。<br>44 个项目，66 件活，一般等了 3 年 4 个月。
+- **[挂求助牌的小项目](lists/raised-hand.zh-CN.md)**<br>做了三年以上的小项目，主人自己给问题挂了“求助”（help wanted）标签。<br>175 个项目，255 件活，一般等了 3 年 8 个月。
+- **[公益项目](lists/public-good.zh-CN.md)**<br>医疗、教育、科研、气候、公共服务。在[数字公益产品登记册](https://www.digitalpublicgoods.net)上，或者做的是同一类好事。<br>46 个项目，69 件活，一般等了 3 年 4 个月。
 - **[一个人撑着的底层库](lists/load-bearing.zh-CN.md)**<br>很多软件都依赖它，却只有一个人能发新版。<br>6 个项目，8 件活，一般等了 4 年 7 个月。
 
-每件活上名单之前，都由 AI 读过求助，再对过现在的代码。目前读了 2,937 条，留下 353 条；其余的早就做完了，在等项目主人拿主意，或者说得太少。
+每件活上名单之前，都由 AI 读过求助，再对过现在的代码。目前读了 3,171 条，留下 359 条；其余的早就做完了，在等项目主人拿主意，或者说得太少。
 <!-- /ways -->
 
 眼下排在前面的几个：
@@ -64,11 +64,11 @@
 - **AA** [PucelaBits/websegura](https://github.com/PucelaBits/websegura)<br>检查公共网站有没有用安全连接，列出可能让访客有风险的网站<br>安全 · 2021 年 2 月开始求助 · 2 件活等人做
 - **AA** [Gunnstein/strid](https://github.com/Gunnstein/strid)<br>根据实测数据分析结构的振动方式和衰减速度<br>科研 · 2022 年 3 月开始求助 · 1 件活等人做
 - **AA** [ClimateImpactLab/dodola](https://github.com/ClimateImpactLab/dodola)<br>校正气候模型数据的偏差，并细化到更小的地区<br>环境 · 2022 年 3 月开始求助 · 3 件活等人做
+- **AA** [CRSU-Apps/MetaInsight](https://github.com/CRSU-Apps/MetaInsight)<br>汇总多项医学研究的结果，比较不同疗法并显示排名<br>医疗 · 2023 年 2 月开始求助 · 1 件活等人做
 - **AA** [EastsidePreparatorySchool/epschedule](https://github.com/EastsidePreparatorySchool/epschedule)<br>让伊斯特赛德预备学校的学生查看课表<br>教育 · 2023 年 9 月开始求助 · 1 件活等人做
 - **AA** [OpenSourceAWE/AtmosphericModels.jl](https://github.com/OpenSourceAWE/AtmosphericModels.jl)<br>模拟风速随高度的变化，用于研究高空风力发电系统<br>环境 · 2025 年 7 月开始求助 · 1 件活等人做
 - **AA** [nextcloud/privacy](https://github.com/nextcloud/privacy)<br>显示数据存放在哪里，以及哪些人有权访问，包括管理员<br>安全 · 2019 年 11 月开始求助 · 2 件活等人做
 - **AA** [pluginkollektiv/antivirus](https://github.com/pluginkollektiv/antivirus)<br>每天扫描 WordPress 主题文件，发现可疑代码就发邮件提醒站长<br>安全 · 2021 年 5 月开始求助 · 1 件活等人做
-- **AA** [MBKEngineers/collect](https://github.com/MBKEngineers/collect)<br>从多个政府网站抓取水文数据的 Python 脚本<br>环境 · 2022 年 4 月开始求助 · 2 件活等人做
 <!-- /top -->
 
 拿不定主意就让 AI 抽。等级越高、答复越快的项目，被抽到的次数越多。

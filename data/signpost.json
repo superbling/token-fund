@@ -1164,7 +1164,7 @@
    "not_offered": [
     {
      "number": 744,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": "https://github.com/BaseAdresseNationale/mes-adresses/blob/master/CONTRIBUTING.md",
@@ -1869,11 +1869,11 @@
    "not_offered": [
     {
      "number": 210,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 12,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -2683,11 +2683,11 @@
    "not_offered": [
     {
      "number": 143,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 112,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -4588,13 +4588,28 @@
    "what_zh": "汇总多项医学研究的结果，比较不同疗法并显示排名",
    "language": "R",
    "asked_since": "2023-02-10",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
      "number": 16,
-     "why": "unread"
+     "since": "2023-02-10",
+     "title": "Network plot extension",
+     "updated": "2023-02-10T13:07:08Z",
+     "url": "https://github.com/CRSU-Apps/MetaInsight/issues/16",
+     "job": "Order treatments by rank in both network plot styles in the ranking panel while keeping the summary panel unchanged",
+     "job_zh": "在排名面板的两种网络图中按名次排列干预措施，保持概览面板不变",
+     "needs": [
+      "r",
+      "other"
+     ],
+     "found": "Both Shiny panels already call summary_network in R/summary_network_f.R. Neither netgraph call sets seq. Pass the SUCRA order from inst/shiny/modules/bayes_ranking.R for both styles and leave the summary panel unchanged. The old plot.R is gone. CI uses JAGS 5 and browser tests.",
+     "looked": "2026-12-30"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 8,
@@ -6738,19 +6753,19 @@
    "not_offered": [
     {
      "number": 426,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 385,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 388,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 379,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/ODNZSL/nzsl-online/blob/main/CONTRIBUTING.md",
@@ -7420,15 +7435,15 @@
    "not_offered": [
     {
      "number": 192,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 162,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 75,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -9112,11 +9127,11 @@
    "not_offered": [
     {
      "number": 1,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 42,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/Dorset-Council-UK/GIFramework-Maps/blob/main/CONTRIBUTING.md",
@@ -9789,7 +9804,7 @@
    "not_offered": [
     {
      "number": 368,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/Molara-Lab/Molara/blob/main/CONTRIBUTING.md",
@@ -10067,7 +10082,7 @@
    "not_offered": [
     {
      "number": 358,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": "https://github.com/GeospatialResearch/Digital-Twins/blob/master/CONTRIBUTING.md",
@@ -10327,7 +10342,7 @@
    "not_offered": [
     {
      "number": 25,
-     "why": "unread"
+     "why": "unclear"
     }
    ],
    "guide": "https://github.com/ETSInitiative/PETSIRD/blob/main/CONTRIBUTING.md",
@@ -12965,7 +12980,7 @@
    "not_offered": [
     {
      "number": 378,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -13381,7 +13396,7 @@
    "not_offered": [
     {
      "number": 76,
-     "why": "unread"
+     "why": "unclear"
     }
    ],
    "guide": "https://github.com/AFM-SPM/AFMReader/blob/main/docs/contributing.md",
@@ -14790,7 +14805,7 @@
    "not_offered": [
     {
      "number": 116,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -15050,7 +15065,7 @@
     },
     {
      "number": 109,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/SainsburyWellcomeCentre/aeon_mecha/blob/main/contributing.md",
@@ -16177,7 +16192,7 @@
    "what": "Lets university students share and rate study notes and past exams and review their instructors",
    "what_zh": "让大学生分享和评价学习笔记与历年试卷，并给教师打分",
    "language": "Python",
-   "asked_since": "2012-10-25",
+   "asked_since": "2012-08-19",
    "doors": [
     {
      "comments": 0,
@@ -16220,6 +16235,27 @@
      ],
      "found": "After PR #726, QuoteList in apps/lecturers/views.py sorts by date or net votes. Lecturer is only a filter. Add lecturer__last_name and lecturer__first_name ordering to sort_options. ListingMixin in apps/front/listing.py uses the first option as default.",
      "looked": "2026-12-29"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "Type: Feature",
+      "Size: M",
+      "help wanted"
+     ],
+     "number": 69,
+     "since": "2012-08-19",
+     "title": "Newsfeeds auf Startseite",
+     "updated": "2026-12-02T19:30:33Z",
+     "url": "https://github.com/studentenportal/web/issues/69",
+     "job": "Show feeds of the latest quotes and documents on the home page",
+     "job_zh": "在首页分别展示最新语录和最新文档",
+     "needs": [
+      "python",
+      "docker"
+     ],
+     "found": "Home in apps/front/views.py supplies upcoming events only. The news in front/home.html is static. QuoteFeed sorts by date and DocumentFeed by upload_date within a category. Keep QuoteList's login restriction and the download rules for exams and private files in mind.",
+     "looked": "2026-12-30"
     }
    ],
    "not_offered": [
@@ -16254,10 +16290,6 @@
     {
      "number": 75,
      "why": "big"
-    },
-    {
-     "number": 69,
-     "why": "unread"
     }
    ],
    "guide": "https://github.com/studentenportal/web/blob/master/docs/CONTRIBUTING.md",
@@ -17142,11 +17174,11 @@
    "not_offered": [
     {
      "number": 1497,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 982,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -20682,7 +20714,7 @@
    "not_offered": [
     {
      "number": 199,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -21417,11 +21449,11 @@
    "not_offered": [
     {
      "number": 394,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 396,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -21609,73 +21641,6 @@
    "checked": "2026-12-29"
   },
   {
-   "repo": "NMRLipids/FAIRMD_lipids",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "science",
-   "what": "Gives researchers access to simulations of how atoms move in biological lipid membranes",
-   "what_zh": "供研究人员查阅生物脂质膜中原子运动的模拟数据",
-   "language": "Python",
-   "asked_since": "2025-12-08",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 410,
-     "why": "unread"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 6,
-   "room": 7,
-   "worth_points": [
-    [
-     "does public good: science",
-     3
-    ],
-    [
-     "3 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 387 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "2 waiting for review",
-     3
-    ],
-    [
-     "5 of 11 outside changes merged within 30 days",
-     3
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.46,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "steineggerlab/folddisco",
    "grade": "AA",
    "ways": [
@@ -21744,6 +21709,89 @@
    "answers_soon": false,
    "takes": 0.3,
    "checked": "2026-12-27"
+  },
+  {
+   "repo": "NMRLipids/FAIRMD_lipids",
+   "grade": "AA",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "science",
+   "what": "Gives researchers access to simulations of how atoms move in biological lipid membranes",
+   "what_zh": "供研究人员查阅生物脂质膜中原子运动的模拟数据",
+   "language": "Python",
+   "asked_since": "2026-01-05",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "good first issue",
+      "help wanted"
+     ],
+     "number": 410,
+     "since": "2026-01-05",
+     "title": "Implement id_list in compute_databank",
+     "updated": "2026-01-05T09:15:50Z",
+     "url": "https://github.com/NMRLipids/FAIRMD_lipids/issues/410",
+     "job": "Expose the existing id_list option through the compute_databank command line",
+     "job_zh": "让 compute_databank 命令行支持已有的 id_list 参数",
+     "needs": [
+      "python",
+      "other"
+     ],
+     "found": "src/fairmd/lipids/bin/compute_databank.py passes only id_range at all six run_analysis calls. utils.py already intersects range and list filters. Follow the comma-separated --idlist convention in evaluate_quality.py. Full package tests in tox.ini require GROMACS.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 6,
+   "room": 7,
+   "worth_points": [
+    [
+     "does public good: science",
+     3
+    ],
+    [
+     "3 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 387 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "2 waiting for review",
+     3
+    ],
+    [
+     "5 of 11 outside changes merged within 30 days",
+     3
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "takes": 0.46,
+   "checked": "2026-12-30"
   },
   {
    "repo": "rcedgar/reseek",
@@ -22896,7 +22944,7 @@
    "not_offered": [
     {
      "number": 158,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -23632,11 +23680,11 @@
    "not_offered": [
     {
      "number": 10,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 11,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -23765,11 +23813,11 @@
    "not_offered": [
     {
      "number": 95,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 42,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -24424,7 +24472,7 @@
    "not_offered": [
     {
      "number": 147,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/LAAC-LSCP/ChildProject/blob/master/CONTRIBUTING.md",
@@ -25488,11 +25536,11 @@
    "not_offered": [
     {
      "number": 45,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 15,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": null,
@@ -25696,7 +25744,7 @@
    "not_offered": [
     {
      "number": 100,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -26101,11 +26149,11 @@
    "not_offered": [
     {
      "number": 1,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 2,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -26314,7 +26362,7 @@
    "not_offered": [
     {
      "number": 287,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/SynBioDex/SBOL-utilities/blob/develop/CONTRIBUTING.md",
@@ -26447,7 +26495,7 @@
    "not_offered": [
     {
      "number": 2089,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -26647,7 +26695,7 @@
    "not_offered": [
     {
      "number": 253,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/LibriVox/librivox-catalog/blob/master/CONTRIBUTING.md",
@@ -27806,7 +27854,7 @@
    "not_offered": [
     {
      "number": 14,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -28934,7 +28982,7 @@
    "not_offered": [
     {
      "number": 32,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -29140,7 +29188,7 @@
    "not_offered": [
     {
      "number": 19,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -29378,11 +29426,11 @@
    "not_offered": [
     {
      "number": 259,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 216,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/BlythMeister/Gallifrey/blob/master/.github/CONTRIBUTING.md",
@@ -30000,7 +30048,7 @@
    "not_offered": [
     {
      "number": 32,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/Meteor-Community-Packages/.github/blob/main/CONTRIBUTING.md",
@@ -30152,7 +30200,7 @@
     },
     {
      "number": 111,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": "https://github.com/DotNetRu/App/blob/develop/CONTRIBUTING.md",
@@ -30487,11 +30535,11 @@
    "not_offered": [
     {
      "number": 67,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 41,
-     "why": "unread"
+     "why": "unclear"
     }
    ],
    "guide": null,
@@ -30689,19 +30737,19 @@
    "not_offered": [
     {
      "number": 964,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 901,
-     "why": "unread"
+     "why": "access"
     },
     {
      "number": 670,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 760,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/ManageIQ/.github/blob/master/CONTRIBUTING.md",
@@ -31059,7 +31107,7 @@
    "not_offered": [
     {
      "number": 53,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -32163,23 +32211,23 @@
     },
     {
      "number": 23,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 22,
-     "why": "unread"
+     "why": "access"
     },
     {
      "number": 21,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 8,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 3,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -32315,7 +32363,7 @@
    "not_offered": [
     {
      "number": 1,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -32900,7 +32948,7 @@
    "not_offered": [
     {
      "number": 18,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/SecUSo/privacy-friendly-interval-timer/blob/master/CONTRIBUTING.md",
@@ -34002,7 +34050,7 @@
    "not_offered": [
     {
      "number": 36,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -36106,7 +36154,7 @@
    "not_offered": [
     {
      "number": 5,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -38121,7 +38169,7 @@
    "not_offered": [
     {
      "number": 1,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": null,
@@ -39792,7 +39840,7 @@
    "not_offered": [
     {
      "number": 105,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -40046,7 +40094,7 @@
    "not_offered": [
     {
      "number": 127,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -40244,7 +40292,7 @@
    "not_offered": [
     {
      "number": 4,
-     "why": "unread"
+     "why": "unclear"
     }
    ],
    "guide": null,
@@ -40983,7 +41031,7 @@
    "not_offered": [
     {
      "number": 260,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -42463,19 +42511,19 @@
    "not_offered": [
     {
      "number": 8,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 2,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 3,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 1,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -42621,7 +42669,7 @@
    "not_offered": [
     {
      "number": 7,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": "https://github.com/IGNF/road2/blob/main/CONTRIBUTING.md",
@@ -42687,7 +42735,7 @@
    "not_offered": [
     {
      "number": 416,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/LLazyEmail/.github/blob/main/docs/contributing.md",
@@ -43285,7 +43333,7 @@
    "not_offered": [
     {
      "number": 8,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -44789,116 +44837,6 @@
    "checked": "2026-12-29"
   },
   {
-   "repo": "AndreVallestero/gui-toolkit-benchmarks",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Compares how different ways of building app interfaces affect app size, startup time and memory use",
-   "what_zh": "比较用不同界面组件开发的应用的大小、启动时间和内存占用",
-   "language": "Python",
-   "asked_since": "2023-04-16",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 53,
-     "why": "unread"
-    },
-    {
-     "number": 50,
-     "why": "unread"
-    },
-    {
-     "number": 46,
-     "why": "unread"
-    },
-    {
-     "number": 39,
-     "why": "unread"
-    },
-    {
-     "number": 40,
-     "why": "unread"
-    },
-    {
-     "number": 38,
-     "why": "unread"
-    },
-    {
-     "number": 29,
-     "why": "unread"
-    },
-    {
-     "number": 28,
-     "why": "unread"
-    },
-    {
-     "number": 11,
-     "why": "unread"
-    },
-    {
-     "number": 10,
-     "why": "unread"
-    },
-    {
-     "number": 9,
-     "why": "unread"
-    },
-    {
-     "number": 6,
-     "why": "unread"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 5,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 1354 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-29"
-  },
-  {
    "repo": "fabianmakila/WebhookLogger",
    "grade": "A",
    "ways": [
@@ -45340,7 +45278,7 @@
    "not_offered": [
     {
      "number": 11,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -45834,7 +45772,7 @@
    "not_offered": [
     {
      "number": 349,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/HullSeals/HalpyBOT/blob/master/CONTRIBUTING.md",
@@ -46222,6 +46160,196 @@
    "checked": "2026-12-28"
   },
   {
+   "repo": "AndreVallestero/gui-toolkit-benchmarks",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Compares how different ways of building app interfaces affect app size, startup time and memory use",
+   "what_zh": "比较用不同界面组件开发的应用的大小、启动时间和内存占用",
+   "language": "Python",
+   "asked_since": "2023-07-07",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue"
+     ],
+     "number": 46,
+     "since": "2023-07-14",
+     "title": "Add graphics library column",
+     "updated": "2023-07-14T14:17:15Z",
+     "url": "https://github.com/AndreVallestero/gui-toolkit-benchmarks/issues/46",
+     "job": "Record each toolkit’s graphics library in metadata.json and show it in a benchmark table column",
+     "job_zh": "在 metadata.json 中记录各工具包的图形库，并在基准测试表中新增一列显示",
+     "needs": [
+      "python",
+      "c",
+      "docker",
+      "linux"
+     ],
+     "found": "utils/benchmark.py reads mode, platform_lib and website from metadata.json. The platform library can differ from the renderer, as iced uses winit and enables glow. utils/publish.py reads saved utils/result.json, so cover existing rows and check the hard-coded memory sort index when adding the column.",
+     "looked": "2026-12-30"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue"
+     ],
+     "number": 38,
+     "since": "2023-07-12",
+     "title": "Add vizia bench",
+     "updated": "2023-07-12T20:12:19Z",
+     "url": "https://github.com/AndreVallestero/gui-toolkit-benchmarks/issues/38",
+     "job": "Add a Vizia benchmark following the existing GUI toolkit benchmarks",
+     "job_zh": "参照现有图形界面工具包的基准测试，为 Vizia 添加同类测试",
+     "needs": [
+      "python",
+      "rust",
+      "c",
+      "docker",
+      "linux"
+     ],
+     "found": "No Vizia entry exists under toolkits/Rust. The iced example has a 512 by 512 window, a stripped Cargo release build, two Dockerfiles and metadata.json. utils/benchmark.py discovers directories automatically. Single mode tests one toolkit without updating utils/result.json.",
+     "looked": "2026-12-30"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "bug",
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 29,
+     "since": "2023-07-11",
+     "title": "Use sandboxing for electron",
+     "updated": "2023-07-11T19:13:54Z",
+     "url": "https://github.com/AndreVallestero/gui-toolkit-benchmarks/issues/29",
+     "job": "Enable sandboxing for the Electron benchmark",
+     "job_zh": "为 Electron 基准测试启用沙箱",
+     "needs": [
+      "python",
+      "node",
+      "c",
+      "docker",
+      "linux"
+     ],
+     "found": "toolkits/JavaScript/electron/bench.dockerfile launches Electron 25 with --no-sandbox and sets no non-root user. src/main.js creates a plain BrowserWindow. Check that the app can run as a non-root user with the X11 socket mounted by utils/benchmark.py when removing the flag.",
+     "looked": "2026-12-30"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue"
+     ],
+     "number": 28,
+     "since": "2023-07-07",
+     "title": "Create JavaFX bench",
+     "updated": "2023-07-11T19:13:54Z",
+     "url": "https://github.com/AndreVallestero/gui-toolkit-benchmarks/issues/28",
+     "job": "Add a JavaFX benchmark following the existing GUI toolkit benchmarks",
+     "job_zh": "参照现有图形界面工具包的基准测试，为 JavaFX 添加同类测试",
+     "needs": [
+      "python",
+      "java",
+      "c",
+      "docker",
+      "linux"
+     ],
+     "found": "toolkits/Java contains only Swing. Its src/app.java opens a 512 by 512 window with a button. Follow its metadata.json and two Dockerfiles, supplying JavaFX modules at compile time and runtime. utils/benchmark.py discovers new toolkit folders automatically.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 53,
+     "why": "unclear"
+    },
+    {
+     "number": 50,
+     "why": "unclear"
+    },
+    {
+     "number": 39,
+     "why": "unclear"
+    },
+    {
+     "number": 40,
+     "why": "unclear"
+    },
+    {
+     "number": 11,
+     "why": "unchecked"
+    },
+    {
+     "number": 10,
+     "why": "unchecked"
+    },
+    {
+     "number": 9,
+     "why": "unclear"
+    },
+    {
+     "number": 6,
+     "why": "unclear"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 5,
+   "room": 7,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "nobody from outside came in a year",
+     2
+    ],
+    [
+     "asked for help 1354 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "0 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2026-12-29"
+  },
+  {
    "repo": "Forien/foundryvtt-forien-armoury",
    "grade": "A",
    "ways": [
@@ -46236,7 +46364,7 @@
    "not_offered": [
     {
      "number": 29,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": null,
@@ -47005,13 +47133,28 @@
    "what_zh": "记录生日并以伊斯兰历和公历实时显示年龄的网页应用",
    "language": "TypeScript",
    "asked_since": "2023-08-29",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 1,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
      "number": 2,
-     "why": "unread"
+     "since": "2023-08-29",
+     "title": "Remove border bottom form last birthday group",
+     "updated": "2026-12-29T14:42:24Z",
+     "url": "https://github.com/AbdelrahmanBayoumi/age-tracker-app/issues/2",
+     "job": "Remove the bottom border from only the final birthday group",
+     "job_zh": "仅移除最后一个生日分组的底部边框",
+     "needs": [
+      "node"
+     ],
+     "found": "birthday-list.component.html repeats app-birthday-group hosts. In birthday-group.component.scss the unconditional ::after draws every divider. Apply :not(:last-of-type) to the host, since each inner div is already last. The December comment tested the selector in isolation and offered no PR.",
+     "looked": "2026-12-30"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 5,
@@ -47697,7 +47840,7 @@
    "not_offered": [
     {
      "number": 39,
-     "why": "unread"
+     "why": "unclear"
     }
    ],
    "guide": "https://github.com/FreeOps-Tools/LogIQ/blob/main/CONTRIBUTING.md",
@@ -49033,7 +49176,7 @@
    "not_offered": [
     {
      "number": 10,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -49616,7 +49759,7 @@
    "not_offered": [
     {
      "number": 15,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": "https://github.com/FabianRolfMatthiasNoll/MyMangaDB/blob/master/CONTRIBUTING.md",
@@ -50718,7 +50861,7 @@
    "not_offered": [
     {
      "number": 35,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": "https://github.com/Infiland/TheColorfulCreature/blob/main/CONTRIBUTING.md",
@@ -50784,7 +50927,7 @@
    "not_offered": [
     {
      "number": 4,
-     "why": "unread"
+     "why": "unclear"
     }
    ],
    "guide": null,
@@ -52111,7 +52254,7 @@
    "not_offered": [
     {
      "number": 38,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -52197,19 +52340,19 @@
     },
     {
      "number": 508,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 509,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 510,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 511,
-     "why": "unread"
+     "why": "unclear"
     }
    ],
    "guide": "https://github.com/LandOfTheRair/.github/blob/main/CONTRIBUTING.md",
@@ -52822,7 +52965,7 @@
    "not_offered": [
     {
      "number": 14,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/SciML/.github/blob/master/CONTRIBUTING.md",
@@ -53355,31 +53498,31 @@
     },
     {
      "number": 382,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 381,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 380,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 379,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 378,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 377,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 376,
-     "why": "unread"
+     "why": "unclear"
     }
    ],
    "guide": "https://github.com/KodywithaK/dqx-offline-localization/blob/main/docs/CONTRIBUTING.md",
@@ -54978,7 +55121,7 @@
    "not_offered": [
     {
      "number": 2,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 1,
@@ -55048,7 +55191,7 @@
    "not_offered": [
     {
      "number": 64,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -57800,19 +57943,19 @@
    "not_offered": [
     {
      "number": 1617,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 1504,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 1149,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 1146,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/SciCatProject/frontend/blob/master/CONTRIBUTING.md",
@@ -58842,7 +58985,7 @@
    "not_offered": [
     {
      "number": 357,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -59789,7 +59932,7 @@
    "not_offered": [
     {
      "number": 10,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": null,
@@ -60093,43 +60236,43 @@
    "not_offered": [
     {
      "number": 431,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 14,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 594,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 440,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 499,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 478,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 525,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 533,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 553,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 451,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/ManageIQ/.github/blob/master/CONTRIBUTING.md",
@@ -60589,7 +60732,7 @@
    "not_offered": [
     {
      "number": 42,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -60787,11 +60930,11 @@
    "not_offered": [
     {
      "number": 80,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 51,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/pelias/.github/blob/master/CONTRIBUTING.md",
@@ -61726,11 +61869,11 @@
    "not_offered": [
     {
      "number": 339,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 163,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -63461,27 +63604,27 @@
     },
     {
      "number": 853,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 541,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 540,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 498,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 664,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 374,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/ManageIQ/.github/blob/master/CONTRIBUTING.md",
@@ -64296,7 +64439,7 @@
    "not_offered": [
     {
      "number": 22,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -65881,7 +66024,7 @@
    "not_offered": [
     {
      "number": 193,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 186,
@@ -65905,7 +66048,7 @@
     },
     {
      "number": 114,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": "https://github.com/ForNeVeR/Fenrir/blob/master/CONTRIBUTING.md",
@@ -65971,7 +66114,7 @@
    "not_offered": [
     {
      "number": 37,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -66586,11 +66729,11 @@
     },
     {
      "number": 447,
-     "why": "unread"
+     "why": "access"
     },
     {
      "number": 58,
-     "why": "unread"
+     "why": "unclear"
     }
    ],
    "guide": null,
@@ -66656,7 +66799,7 @@
    "not_offered": [
     {
      "number": 168,
-     "why": "unread"
+     "why": "unclear"
     }
    ],
    "guide": "https://github.com/ChanTsune/django-boost/blob/master/CONTRIBUTING.md",
@@ -67387,7 +67530,7 @@
    "not_offered": [
     {
      "number": 50,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -67905,23 +68048,23 @@
    "not_offered": [
     {
      "number": 161,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 315,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 296,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 297,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 278,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 277,
@@ -69051,7 +69194,7 @@
    "not_offered": [
     {
      "number": 56,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -69117,7 +69260,7 @@
    "not_offered": [
     {
      "number": 86,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -69801,7 +69944,7 @@
    "not_offered": [
     {
      "number": 30,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/AWikia/SkinEvelution/blob/main/CONTRIBUTING.md",
@@ -70501,23 +70644,23 @@
    "not_offered": [
     {
      "number": 545,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 242,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 339,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 451,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 16,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/CycloneDX/cyclonedx-php-library/blob/master/CONTRIBUTING.md",
@@ -71869,35 +72012,35 @@
    "not_offered": [
     {
      "number": 183,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 217,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 122,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 102,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 190,
-     "why": "unread"
+     "why": "access"
     },
     {
      "number": 182,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 176,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 103,
-     "why": "unread"
+     "why": "unclear"
     }
    ],
    "guide": "https://github.com/KenEucker/biketag-vue/blob/production/contributing.md",
@@ -71963,7 +72106,7 @@
    "not_offered": [
     {
      "number": 31,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -73545,15 +73688,15 @@
    "not_offered": [
     {
      "number": 197,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 150,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 117,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/AprilSylph/Palettes-for-Tumblr/blob/master/CONTRIBUTING.md",
@@ -74970,7 +75113,7 @@
    "not_offered": [
     {
      "number": 166,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -75779,7 +75922,7 @@
    "not_offered": [
     {
      "number": 241,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": "https://github.com/CycloneClub/Everglow/blob/1.4.4/CONTRIBUTING.md",
@@ -77860,7 +78003,7 @@
    "not_offered": [
     {
      "number": 5,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": null,
@@ -79200,7 +79343,7 @@
    "not_offered": [
     {
      "number": 142,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 139,
@@ -81584,7 +81727,7 @@
    "not_offered": [
     {
      "number": 393,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/SpaceCowMedia/commander-spellbook-backend/blob/master/CONTRIBUTING.md",
@@ -82821,15 +82964,15 @@
    "not_offered": [
     {
      "number": 698,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 308,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 306,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/NodeSecure/scanner/blob/master/CONTRIBUTING.md",
@@ -83088,7 +83231,7 @@
    "not_offered": [
     {
      "number": 136,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -83154,7 +83297,7 @@
    "not_offered": [
     {
      "number": 155,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/ChrisNeedham24/microcosm/blob/main/CONTRIBUTING.md",
@@ -85796,7 +85939,7 @@
    "not_offered": [
     {
      "number": 450,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": "https://github.com/NeoCoderMatrix86/AudioCuesheetEditor/blob/development/CONTRIBUTING.md",
@@ -87614,7 +87757,7 @@
    "not_offered": [
     {
      "number": 43,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/AprilSylph/Filtering-Plus/blob/main/CONTRIBUTING.md",
@@ -91092,11 +91235,11 @@
     },
     {
      "number": 160,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 32,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -91243,7 +91386,7 @@
    "not_offered": [
     {
      "number": 11,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -91309,11 +91452,11 @@
    "not_offered": [
     {
      "number": 26,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 3,
-     "why": "unread"
+     "why": "unclear"
     }
    ],
    "guide": "https://github.com/ManageIQ/manageiq-schema/blob/master/CONTRIBUTING.md",
@@ -92802,6 +92945,186 @@
    "checked": "2026-12-29"
   },
   {
+   "repo": "dsccommunity/DscResource.Test",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Tests that check PowerShell DSC projects against community quality guidelines",
+   "what_zh": "按社区质量准则检查PowerShell DSC项目的测试",
+   "language": "PowerShell",
+   "asked_since": "2020-01-02",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 168,
+     "since": "2025-08-10",
+     "title": "`ModuleManifest`: Add checks for public functions and aliases",
+     "updated": "2025-08-11T15:01:59Z",
+     "url": "https://github.com/dsccommunity/DscResource.Test/issues/168",
+     "job": "Add module manifest tests that check that the right public functions and aliases are exported",
+     "job_zh": "给模块清单测试加上检查，确认导出的公开函数和别名都正确",
+     "needs": [
+      "other"
+     ],
+     "found": "source/Tests/QA/ModuleManifest.common.v5.Tests.ps1 checks manifest validity and DscResourcesToExport but lacks equivalent checks for public functions and aliases. Compare the v4 suite and cover missing and unintended exports with Pester fixtures.",
+     "looked": "2026-12-27"
+    },
+    {
+     "comments": 2,
+     "labels": [
+      "bug",
+      "help wanted"
+     ],
+     "number": 121,
+     "since": "2022-04-01",
+     "title": "Should expand relative paths in Pester path properties",
+     "updated": "2022-06-06T12:56:53Z",
+     "url": "https://github.com/dsccommunity/DscResource.Test/issues/121",
+     "job": "Expand relative paths in the Pester path properties of the build configuration to absolute paths",
+     "job_zh": "把构建配置中 Pester 的相对路径属性展开为绝对路径",
+     "needs": [
+      "other"
+     ],
+     "found": "source/tasks/Invoke_HQRM_Tests.build.ps1 resolves DscTestOutputFolder but casts Pester values without resolving paths. Handle scalar and array paths before conversion, preserving absolute paths. The example already includes output/testResults, so avoid duplicating that prefix. RequiredModules.psd1 lists Sampler.",
+     "looked": "2026-12-28"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 92,
+     "since": "2021-01-04",
+     "title": "Common Tests - File Formatting: References missing cmdlets",
+     "updated": "2021-01-04T10:33:55Z",
+     "url": "https://github.com/dsccommunity/DscResource.Test/issues/92",
+     "job": "Restore the missing encoding cmdlets and add Set-SourceEncoding to convert schemas to UTF-8 and scripts to ASCII",
+     "job_zh": "补齐编码命令并添加 Set-SourceEncoding，将架构文件转为 UTF-8、脚本转为 ASCII",
+     "needs": [
+      "other"
+     ],
+     "found": "FileFormatting.common.v4.Tests.ps1 and FileFormatting.common.v5.Tests.ps1 still suggest missing commands and reverse the issue's encoding guidance for MOF and scripts. Get-TextFilesList.ps1 and Test-FileInUnicode.ps1 can help with discovery, though the latter only checks for zero bytes. DSC guidelines ask contributors to comment before starting.",
+     "looked": "2026-12-28"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted",
+      "tests"
+     ],
+     "number": 78,
+     "since": "2020-06-01",
+     "title": "Integration test to verify the HQRM test actually run",
+     "updated": "2020-08-16T07:10:54Z",
+     "url": "https://github.com/dsccommunity/DscResource.Test/issues/78",
+     "job": "Add an integration test that verifies HQRM tests run in a dependent repository",
+     "job_zh": "添加集成测试，验证依赖仓库确实执行了 HQRM 测试",
+     "needs": [
+      "other",
+      "windows"
+     ],
+     "found": "ExecutionPolicy.Integration.Tests.ps1 is the only integration suite. Invoke-DscResourceTest.Tests.ps1 mocks Invoke-Pester. Run Invoke_HQRM_Tests.build.ps1 against a small consumer fixture and check the exported Pester results for executed tests. PR #179 only tightened failure reporting. CI runs integration on Windows. DSC guidelines ask contributors to comment before starting.",
+     "looked": "2026-12-28"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted",
+      "tests"
+     ],
+     "number": 55,
+     "since": "2020-01-02",
+     "title": "Move QA test for Markdown style \"Common Tests - Validate Markdown Files\"",
+     "updated": "2020-01-02T11:09:05Z",
+     "url": "https://github.com/dsccommunity/DscResource.Test/issues/55",
+     "job": "Move the Markdown style test into the shared QA suite and document how to run it with npm",
+     "job_zh": "将 Markdown 格式检查移入公共测试套件，并说明如何用 npm 运行",
+     "needs": [
+      "other",
+      "node"
+     ],
+     "found": "The old Gulp test is parked in source/potential/Tests/MarkdownFiles.common.Tests.ps1. Active tests in source/Tests/QA check links and encoding only. Follow the Pester 5 layout, warn and skip if npm is missing, and put the usage note in the DSC Community site guidelines. The guide asks contributors to comment when starting.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 170,
+     "why": "decision"
+    },
+    {
+     "number": 160,
+     "why": "big"
+    },
+    {
+     "number": 146,
+     "why": "unclear"
+    },
+    {
+     "number": 141,
+     "why": "unclear"
+    },
+    {
+     "number": 100,
+     "why": "decision"
+    }
+   ],
+   "guide": "https://github.com/dsccommunity/DscResource.Test/blob/main/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 3,
+   "room": 9,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "6 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 2554 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "2 waiting for review",
+     3
+    ],
+    [
+     "5 of 5 outside changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.86,
+   "checked": "2026-12-30"
+  },
+  {
    "repo": "i2mint/stream2py",
    "grade": "B",
    "ways": [
@@ -93205,170 +93528,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "dsccommunity/DscResource.Test",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Tests that check PowerShell DSC projects against community quality guidelines",
-   "what_zh": "按社区质量准则检查PowerShell DSC项目的测试",
-   "language": "PowerShell",
-   "asked_since": "2020-06-01",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 168,
-     "since": "2025-08-10",
-     "title": "`ModuleManifest`: Add checks for public functions and aliases",
-     "updated": "2025-08-11T15:01:59Z",
-     "url": "https://github.com/dsccommunity/DscResource.Test/issues/168",
-     "job": "Add module manifest tests that check that the right public functions and aliases are exported",
-     "job_zh": "给模块清单测试加上检查，确认导出的公开函数和别名都正确",
-     "needs": [
-      "other"
-     ],
-     "found": "source/Tests/QA/ModuleManifest.common.v5.Tests.ps1 checks manifest validity and DscResourcesToExport but lacks equivalent checks for public functions and aliases. Compare the v4 suite and cover missing and unintended exports with Pester fixtures.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 2,
-     "labels": [
-      "bug",
-      "help wanted"
-     ],
-     "number": 121,
-     "since": "2022-04-01",
-     "title": "Should expand relative paths in Pester path properties",
-     "updated": "2022-06-06T12:56:53Z",
-     "url": "https://github.com/dsccommunity/DscResource.Test/issues/121",
-     "job": "Expand relative paths in the Pester path properties of the build configuration to absolute paths",
-     "job_zh": "把构建配置中 Pester 的相对路径属性展开为绝对路径",
-     "needs": [
-      "other"
-     ],
-     "found": "source/tasks/Invoke_HQRM_Tests.build.ps1 resolves DscTestOutputFolder but casts Pester values without resolving paths. Handle scalar and array paths before conversion, preserving absolute paths. The example already includes output/testResults, so avoid duplicating that prefix. RequiredModules.psd1 lists Sampler.",
-     "looked": "2026-12-28"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 92,
-     "since": "2021-01-04",
-     "title": "Common Tests - File Formatting: References missing cmdlets",
-     "updated": "2021-01-04T10:33:55Z",
-     "url": "https://github.com/dsccommunity/DscResource.Test/issues/92",
-     "job": "Restore the missing encoding cmdlets and add Set-SourceEncoding to convert schemas to UTF-8 and scripts to ASCII",
-     "job_zh": "补齐编码命令并添加 Set-SourceEncoding，将架构文件转为 UTF-8、脚本转为 ASCII",
-     "needs": [
-      "other"
-     ],
-     "found": "FileFormatting.common.v4.Tests.ps1 and FileFormatting.common.v5.Tests.ps1 still suggest missing commands and reverse the issue's encoding guidance for MOF and scripts. Get-TextFilesList.ps1 and Test-FileInUnicode.ps1 can help with discovery, though the latter only checks for zero bytes. DSC guidelines ask contributors to comment before starting.",
-     "looked": "2026-12-28"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "help wanted",
-      "tests"
-     ],
-     "number": 78,
-     "since": "2020-06-01",
-     "title": "Integration test to verify the HQRM test actually run",
-     "updated": "2020-08-16T07:10:54Z",
-     "url": "https://github.com/dsccommunity/DscResource.Test/issues/78",
-     "job": "Add an integration test that verifies HQRM tests run in a dependent repository",
-     "job_zh": "添加集成测试，验证依赖仓库确实执行了 HQRM 测试",
-     "needs": [
-      "other",
-      "windows"
-     ],
-     "found": "ExecutionPolicy.Integration.Tests.ps1 is the only integration suite. Invoke-DscResourceTest.Tests.ps1 mocks Invoke-Pester. Run Invoke_HQRM_Tests.build.ps1 against a small consumer fixture and check the exported Pester results for executed tests. PR #179 only tightened failure reporting. CI runs integration on Windows. DSC guidelines ask contributors to comment before starting.",
-     "looked": "2026-12-28"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 170,
-     "why": "decision"
-    },
-    {
-     "number": 160,
-     "why": "big"
-    },
-    {
-     "number": 146,
-     "why": "unclear"
-    },
-    {
-     "number": 141,
-     "why": "unclear"
-    },
-    {
-     "number": 100,
-     "why": "decision"
-    },
-    {
-     "number": 55,
-     "why": "unread"
-    }
-   ],
-   "guide": "https://github.com/dsccommunity/DscResource.Test/blob/main/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 3,
-   "room": 9,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "6 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 2554 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "2 waiting for review",
-     3
-    ],
-    [
-     "5 of 5 outside changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.86,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "gazebosim/gz-fuel-tools",
    "grade": "B",
    "ways": [
@@ -93601,15 +93760,15 @@
    "not_offered": [
     {
      "number": 150,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 222,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 122,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/EGI-Federation/documentation/blob/main/CONTRIBUTING.md",
@@ -93807,7 +93966,7 @@
    "not_offered": [
     {
      "number": 2,
-     "why": "unread"
+     "why": "unclear"
     }
    ],
    "guide": null,
@@ -94168,7 +94327,7 @@
    "not_offered": [
     {
      "number": 14,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 12,
@@ -94520,7 +94679,7 @@
    "not_offered": [
     {
      "number": 5,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -94889,7 +95048,7 @@
    "not_offered": [
     {
      "number": 4,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -95223,7 +95382,7 @@
    "not_offered": [
     {
      "number": 16,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -95680,19 +95839,19 @@
    "not_offered": [
     {
      "number": 231,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 418,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 417,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 61,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": "https://github.com/CycloneDX/cyclonedx-javascript-library/blob/main/CONTRIBUTING.md",
@@ -96473,27 +96632,27 @@
    "not_offered": [
     {
      "number": 104,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 149,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 69,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 106,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 99,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 98,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -98785,11 +98944,11 @@
    "not_offered": [
     {
      "number": 261,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 22,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/NCAR/HPC-Docs/blob/main/docs/contributing.md",
@@ -99064,11 +99223,11 @@
    "not_offered": [
     {
      "number": 7,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 25,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -99484,19 +99643,19 @@
    "not_offered": [
     {
      "number": 246,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 252,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 129,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 51,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/CycloneDX/cyclonedx-node-yarn/blob/main/CONTRIBUTING.md",
@@ -103084,7 +103243,7 @@
    "not_offered": [
     {
      "number": 21,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -103343,7 +103502,7 @@
    "not_offered": [
     {
      "number": 32,
-     "why": "unread"
+     "why": "unclear"
     }
    ],
    "guide": null,
@@ -103409,7 +103568,7 @@
    "not_offered": [
     {
      "number": 41,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -103808,7 +103967,7 @@
    "not_offered": [
     {
      "number": 147,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": "https://github.com/Guallet/monorepo/blob/develop/CONTRIBUTING.md",
@@ -105212,19 +105371,19 @@
    "not_offered": [
     {
      "number": 76,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 160,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 75,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 77,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": "https://github.com/MysterionRise/adaptive-knowledge-graph/blob/main/CONTRIBUTING.md",
@@ -106093,19 +106252,19 @@
     },
     {
      "number": 3771,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 3770,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 3769,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 3768,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/LucasSantana-Dev/Lucky/blob/main/CONTRIBUTING.md",
@@ -106463,7 +106622,7 @@
    "not_offered": [
     {
      "number": 178,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/SciML/.github/blob/master/CONTRIBUTING.md",
@@ -106975,11 +107134,11 @@
    "not_offered": [
     {
      "number": 934,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 1060,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -107585,7 +107744,7 @@
    "not_offered": [
     {
      "number": 22,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -107651,7 +107810,7 @@
    "not_offered": [
     {
      "number": 29,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -108751,23 +108910,23 @@
     },
     {
      "number": 79,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 78,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 77,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 56,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 55,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 54,
