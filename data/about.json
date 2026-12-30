@@ -71,6 +71,7 @@
   "SignalK/signalk-derived-data": {"field": "Sailing", "zh": "船用仪表换算插件"},
   "srebughini/JASALI": {"country": "🇮🇹 Italy", "field": "Chemical engineering", "zh": "气体计算库"},
   "UltraStar-Deluxe/ultrastar-deluxe.github.io": {"field": "Music", "zh": "电脑唱歌游戏"},
+  "vegastrike/Assets-Production": {"field": "Games", "zh": "开源太空游戏"},
   "wintercms/wn-sitemap-plugin": {"country": "🇨🇦 Canada", "field": "Web development", "zh": "网站地图插件"},
   "yogthos/markdown-clj": {"country": "🇨🇦 Canada", "field": "Web development", "zh": "网页排版小库"}
  }
