@@ -25,6 +25,12 @@ SYSTEM = {"Darwin": ("/opt/homebrew", "/usr/local", "/Library/Developer", "/Libr
 # What common build tools take as the number of cores. Not every tool asks here, so the agent is told as well.
 CORES = ("CARGO_BUILD_JOBS", "RUST_TEST_THREADS", "CMAKE_BUILD_PARALLEL_LEVEL", "GOMAXPROCS", "DOTNET_PROCESSOR_COUNT", "PYTEST_XDIST_AUTO_NUM_WORKERS")
 
+# Looking in on a slow test run once a minute was two fifths of what checking a change used.
+WAIT = """
+
+Every call you make is paid for again with all you have read so far. So put what belongs together into one call, and wait for a build or a test run to its end in one go, not by looking in on it: an empty `write_stdin` waits up to 300000 ms at a time, and a script in `exec` can repeat that until the command has ended, while `wait` with a `yield_time_ms` of 1800000 waits for the script.
+"""
+
 
 class AgentError(RuntimeError):
     """What went wrong, and what had been used by then."""
@@ -106,6 +112,7 @@ class Codex:
     def run(self, folder, prompt, told=None):
         """told is called with the state of the plan whenever there is news of it."""
         folder = pathlib.Path(folder).resolve()
+        prompt += WAIT
         if self.cores:
             prompt += f"\n\nSomebody works on this computer meanwhile. Run one build or one test run at a time, never two side by side, each on at most {self.cores} cores, as with `-j{self.cores}`.\n"
         for name in (".home", ".tmp"):

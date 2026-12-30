@@ -676,6 +676,12 @@ class Trouble(unittest.TestCase):
             self.run_codex(self.broken, code=1)
         self.assertEqual(caught.exception.tokens, 700)
 
+    def test_a_long_test_run_is_waited_for_in_one_go(self):
+        """Looking in on it every minute pays for all that was read before, each time."""
+        self.run_codex(self.done)
+        self.assertIn("to its end in one go", self.heard)
+        self.assertIn("300000", self.heard)
+
     def test_somebody_who_works_there_meanwhile_keeps_the_other_cores(self):
         self.run_codex(self.done, cores=2)
         self.assertIn("at most 2 cores", self.heard)

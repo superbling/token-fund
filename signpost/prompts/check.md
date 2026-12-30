@@ -5,7 +5,7 @@ This folder holds `JOB.md` (what the project asked for), `project/` (the clone w
 Look at `git -C project diff {base}..HEAD` and at the code around it, and find out:
 
 - Does it settle what the issue asks, and nothing else?
-- What does it break? Run the project's checks yourself. Try the cases people who use this project will meet: empty input, two at once, an old version, the setting left out, the newest version of what one has to install. Look at what people will see in the whole page, not by itself, wide and at 390 pixels: does it still fit?
+- What does it break? Run the project's checks yourself; where many packages share one repository, those of the packages the change touches and of the ones that use them. Try the cases people who use this project will meet: empty input, two at once, an old version, the setting left out, the newest version of what one has to install. Look at what people will see in the whole page, not by itself, wide and at 390 pixels: does it still fit?
 - Is it as small as the wish was? Code that guards against what nobody here will meet is a fault too.
 - Is every sentence in `SEND.md` and `NOTE.md` true? Do again what they say was done.
 - Does it keep to the contributing guide, `AGENTS.md` and the project's rules on AI in `JOB.md`?
@@ -23,4 +23,4 @@ Sort what you find into two kinds.
 
 Write `CHECK.md`: the first line only `PASS` if there is no must, only `FAIL` if there is one. Then the musts, each with the file, the line and what shows it. Then at most five notes, one line each. Do not raise a note to a must because you found no must: most good changes have none, and every needless repair makes a small gift bigger and harder to take.
 
-If there is a `BEFORE.md`, the change was mended after an earlier look, and that file holds what was found then. This is the last look: `FAIL` only if a must in it is not settled, or if the mending broke something.
+If there is a `BEFORE.md`, the change was mended after an earlier look, and that file holds what was found then. This is the last look: `FAIL` only if a must in it is not settled, or if the mending broke something. There is no mending after it, so the first must you can prove decides: write it down and stop there.
