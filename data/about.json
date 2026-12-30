@@ -38,6 +38,7 @@
  },
  "projects": {
   "APDevTeam/Movecraft-Warfare": {"field": "Games", "zh": "我的世界插件"},
+  "authier-pm/authier": {"country": "🇨🇿 Czechia", "field": "Cybersecurity", "zh": "开源密码管理器"},
   "b0n541/jskat": {"country": "🇩🇪 Germany", "field": "Games", "zh": "斯卡特纸牌"},
   "bigraph-toolkit-suite/bigraphs.bigraph-framework": {"country": "🇩🇪 Germany", "field": "Science", "zh": "系统建模工具"},
   "CERT-Polska/karton-dashboard": {"country": "🇵🇱 Poland", "field": "Cybersecurity", "zh": "网络应急中心"},
