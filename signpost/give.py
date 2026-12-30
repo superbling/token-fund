@@ -20,6 +20,7 @@ import contextlib
 import datetime
 import json
 import locale
+import math
 import os
 import pathlib
 import queue
@@ -47,7 +48,9 @@ BUSY, WITH_OWNER, YES, OUT = ("drawn", "made", "faulty"), "waiting", "yes", "sen
 BEGUN = (*BUSY, "looked", "unfit")  # with the two a job passes through between two steps
 LISTEN = 3 * 3600  # seconds between two looks at what the projects said
 PATIENCE, PAUSE = 3600, 600  # seconds a trouble is waited out, and between two tries
-ENOUGH = {"hours": 60, "week": 80}  # percent of the plan at which no new job is begun
+APART = 600  # seconds between two that go out: an account was suspended right after the same words on three pull requests within seconds (news.ycombinator.com/item?id=50259246)
+# Percent of the plan at which no new job is begun. Who shares the plan with others draws the line of the week lower with TOKEN_FUND_WEEK.
+ENOUGH = {"hours": 60, "week": int(os.environ.get("TOKEN_FUND_WEEK") or 80)}
 ONE_TAKES = 25  # percent of the hours one job can take: so much is kept back for each that is under way
 CHANGED_LINES = 400
 EAST_ASIAN = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]")
@@ -130,8 +133,11 @@ def in_state(book, *states):
 
 
 def full(book):
-    """Has as much gone out today as may? Many at once look like spam, to GitHub and to the projects."""
-    return sum(job.get("sent") == today() for job in book["jobs"].values()) >= book["per_day"]
+    """When the next may go out, if not now. Many at once look like spam, to GitHub and to the projects."""
+    if sum(job.get("sent") == today() for job in book["jobs"].values()) >= book["per_day"]:
+        return f"on another day, {book['per_day']} a day is the most"
+    left = book.get("went", 0) + APART - time.time()
+    return f"in {math.ceil(left / 60)} minutes, since another went out a moment ago" if left > 0 else None
 
 
 def spent(plan, under_way=0, now=None):
@@ -500,9 +506,9 @@ def send(keys, say, standing=False):
         if standing:
             job["standing"] = True
             note(key, standing=True)
-        if full(book):
+        if when := full(book):
             note(key, state=YES)
-            say(f"{key} goes out on another day, {book['per_day']} a day is the most. The round sends it then; without a round, say this again")
+            say(f"{key} goes out {when}. The round sends it then; without a round, say this again")
             continue
         if late(key, job, me["login"], say):
             continue
@@ -524,6 +530,8 @@ def send(keys, say, standing=False):
             run("gh", "issue", "comment", job["number"], "-R", job["repo"], "--body-file", folder / "FIRST.md")
         url = run("gh", "pr", "create", "-R", job["repo"], "--base", base, "--head", f"{me['login']}:{branch}", "--title", title.strip("# ").strip(),
                   "--body-file", folder / "SENT.md").strip().splitlines()[-1]
+        with books() as book:
+            book["went"] = time.time()
         note(key, state=OUT, pr=url, sent=today(), heard=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
         shrink(folder, key)
         say(f"sent {key}: {url}")
@@ -592,7 +600,7 @@ def status(say):
     used = f"{short(book.get('days', {}).get(today(), 0))} of today's {short(book['give'])} tokens used, {short(book['used'])} in all" if book.get("daily") \
         else f"{short(book['used'])} of {short(book['give'])} tokens used"
     say(f"{used}; {count(OUT, 'taken', 'declined')} sent, {count('taken')} taken, {count('declined')} declined, "
-        f"{count('dropped')} dropped; {count(*BEGUN)} under way" + "".join(f"\n{key} has your yes and goes out on a day with room" for key in in_state(book, YES)))
+        f"{count('dropped')} dropped; {count(*BEGUN)} under way" + "".join(f"\n{key} has your yes and goes out when there is room" for key in in_state(book, YES)))
     for key, job in in_state(book, WITH_OWNER).items():
         say(f"\n{key}  ({job['repo']}, grade {job['grade']}, {short(job['tokens'])} tokens)\n{written(GIFT / key, 'NOTE.md')}")
 

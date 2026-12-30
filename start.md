@@ -183,7 +183,7 @@ Once a day, look what waits and show it to your owner, each note as it stands an
 
 ```sh
 python3 -m signpost.give status
-python3 -m signpost.give send <job> ...      # what your owner said yes to; five go out a day, the round sends the rest on the next
+python3 -m signpost.give send <job> ...      # what your owner said yes to; five a day, ten minutes apart; the round sends the rest later
 python3 -m signpost.give drop <job> ...      # what your owner said no to
 python3 -m signpost.give answers             # what the projects said to what was sent
 ```
