@@ -1,6 +1,6 @@
-# Liangzi (@superbling) contributed to 24 open-source projects
+# Liangzi (@superbling) contributed to 26 open-source projects
 
-**11 countries · 13 fields · 4 merged · 21 in review** · as of 30 Dec 2026 · [passport](#passport)
+**11 countries · 15 fields · 4 merged · 23 in review** · as of 30 Dec 2026 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|
@@ -11,7 +11,9 @@
 | In review<br>🇨🇦 Canada | [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj) · Web development<br>[Restrict URL protocols in Markdown links and images by default](https://github.com/yogthos/markdown-clj/pull/234) |
 | In review<br>🇨🇦 Canada | [wintercms/wn-sitemap-plugin](https://github.com/wintercms/wn-sitemap-plugin) · Web development<br>[Let child themes inherit the parent sitemap definition](https://github.com/wintercms/wn-sitemap-plugin/pull/33) |
 | In review<br>🇺🇸 United States | [mozilla/probe-scraper](https://github.com/mozilla/probe-scraper) · Web browsers<br>[Allow setting a start date for Glean commits in repositories.yaml (fixes \#316)](https://github.com/mozilla/probe-scraper/pull/1120) |
+| In review<br>🇩🇪 Germany | [iLCSoft/LCIO](https://github.com/iLCSoft/LCIO) · Particle physics<br>[Read and write whole vectors in the SIO handlers](https://github.com/iLCSoft/LCIO/pull/232) |
 | In review<br>🇩🇪 Germany | [b0n541/jskat](https://github.com/b0n541/jskat) · Games<br>[Take both skat cards into the hand before discarding](https://github.com/b0n541/jskat/pull/277) |
+| In review<br>🇺🇸 United States | [NWACus/avy](https://github.com/NWACus/avy) · Public safety<br>[Refresh weather station readings on app resume and pull-to-refresh](https://github.com/NWACus/avy/pull/1316) |
 | In review<br>🇮🇹 Italy | [srebughini/JASALI](https://github.com/srebughini/JASALI) · Chemical engineering<br>[Align TypeScript declarations with the JavaScript API](https://github.com/srebughini/JASALI/pull/25) |
 | In review<br>🇺🇸 United States | [pyOpenSci/pyosMeta](https://github.com/pyOpenSci/pyosMeta) · Science<br>[Build Sphinx docs with Hatch and publish them to GitHub Pages](https://github.com/pyOpenSci/pyosMeta/pull/446) |
 | In review<br>🇺🇳 United Nations (FAO) | [openforis/sepal-doc](https://github.com/openforis/sepal-doc) · Environment<br>[Use thumbnails for the remaining nine setup screenshots](https://github.com/openforis/sepal-doc/pull/625) |
@@ -32,7 +34,7 @@
 
 The second link of a line opens the change in the project's own repository, with everything that was said about it. The country is the one the project or whoever keeps it states.
 
-亮子（@superbling）参与建设了 24 个开源项目，11 个国家，13 个行业。对方收下了 4 件，还有 21 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
+亮子（@superbling）参与建设了 26 个开源项目，11 个国家，15 个行业。对方收下了 4 件，还有 23 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
 ## Passport
 
