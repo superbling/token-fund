@@ -150,7 +150,8 @@ class Turns(unittest.TestCase):
 
     def test_a_quick_one_takes_the_other_line_on_one_core(self):
         script = "turn --quick 'echo cores $GOMAXPROCS' > said; turn 'echo cores $GOMAXPROCS' >> said"
-        self.assertEqual(self.play(script, quick="echo quick >> seen; exec /bin/sh -c \"$1\""), ["cores 1", "cores 2"])
+        self.assertEqual(self.play(script, quick="echo quick >> \"$0.used\"; exec /bin/sh -c \"$1\""), ["cores 1", "cores 2"])
+        self.assertEqual((self.root / "quick.used").read_text(), "quick\n")
         self.assertEqual(self.play(script), ["cores 1", "cores 2"])  # where there is no such line it takes the usual one
 
     def test_a_fence_or_a_command_that_is_not_there_is_said_at_once(self):
