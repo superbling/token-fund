@@ -1285,6 +1285,7 @@
    "repo": "public-convenience-ltd/toiletmap",
    "grade": "AAA",
    "ways": [
+    "raised-hand",
     "public-good"
    ],
    "field": "civic",
@@ -18468,6 +18469,7 @@
    "repo": "arbor-sim/arbor",
    "grade": "AA",
    "ways": [
+    "raised-hand",
     "public-good"
    ],
    "field": "science",
@@ -32433,158 +32435,6 @@
    "checked": "2026-12-29"
   },
   {
-   "repo": "randyoyarzabal/reach",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Sends SSH commands to many network devices or servers at once, picking hosts with quick filters",
-   "what_zh": "通过 SSH 一次向多台网络设备或服务器发命令，可即时筛选主机",
-   "language": "Python",
-   "asked_since": "2018-10-30",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 37,
-     "since": "2018-10-30",
-     "title": "Add enable/disable host flag support",
-     "updated": "2018-10-31T15:53:46Z",
-     "url": "https://github.com/randyoyarzabal/reach/issues/37",
-     "job": "Support an optional Enabled column in the inventory file and skip hosts that are set to No",
-     "job_zh": "支持清单文件里可选的 Enabled 列，跳过标为 No 的主机",
-     "needs": [
-      "python"
-     ],
-     "found": "reachlib/BaseREOSSHWorker.py loops through the inventory and applies FILTER_STRING only. Skip explicit No rows before processing, keeping inventories without the column usable. A configurable column name is optional.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 36,
-     "since": "2018-10-30",
-     "title": "Sudo (-u) should also support a password",
-     "updated": "2018-10-31T15:53:29Z",
-     "url": "https://github.com/randyoyarzabal/reach/issues/36",
-     "job": "Let the sudo option take an encrypted password, and keep that password off the screen and out of the logs",
-     "job_zh": "让 sudo 选项支持加密后的密码，并保证密码不出现在屏幕和日志里",
-     "needs": [
-      "python",
-      "docker"
-     ],
-     "found": "reach.py still documents passwordless sudo only. BaseREOSSHWorker.py uses the same flag for normal and simulated runs. Preserve the existing flag, cover prompt and error handling in a local test fixture and verify all outputs redact the secret.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 39,
-     "since": "2018-10-30",
-     "title": "Enhance results screen / HOST_DISPLAY_FORMAT",
-     "updated": "2018-10-31T15:52:47Z",
-     "url": "https://github.com/randyoyarzabal/reach/issues/39",
-     "job": "Make the text shown before each host fully configurable, keeping Processing host as the default",
-     "job_zh": "让每台主机前显示的提示文字可以完全自定义，默认仍是 Processing host",
-     "needs": [
-      "python"
-     ],
-     "found": "BaseREOSSHWorker.py hardcodes the prefix in __get_process_str and again in its log message. SSHWorkerConfig.py defaults HOST_DISPLAY_FORMAT to empty. Test the custom and fallback forms in normal and simulated output.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 41,
-     "since": "2018-10-30",
-     "title": "Re-implement --cipher_text= (useful for batch)",
-     "updated": "2018-10-31T15:52:22Z",
-     "url": "https://github.com/randyoyarzabal/reach/issues/41",
-     "job": "Let the cipher text option also take the password on the command line, so it can be used in batch jobs",
-     "job_zh": "让生成密文的选项也能直接在命令行里带上密码，方便批处理使用",
-     "needs": [
-      "python"
-     ],
-     "found": "reach.py declares cipher_text as a no-argument option and prompts interactively. Preserve that behavior for the bare flag and test the requested batch form separately. Note in the docs that command arguments may be visible in shell history and process listings.",
-     "looked": "2026-12-27"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 35,
-     "why": "big"
-    },
-    {
-     "number": 40,
-     "why": "unclear"
-    },
-    {
-     "number": 38,
-     "why": "unclear"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 5,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 2983 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "Dsek-LTH/mataDor",
    "grade": "A",
    "ways": [
@@ -32816,27 +32666,13 @@
    "what_zh": "根据网址列表填充 Redis 缓存",
    "language": "C#",
    "asked_since": "2018-12-18",
-   "doors": [
+   "doors": [],
+   "not_offered": [
     {
-     "comments": 0,
-     "labels": [
-      "help wanted"
-     ],
      "number": 1,
-     "since": "2018-12-18",
-     "title": "Update README",
-     "updated": "2018-12-18T16:27:05Z",
-     "url": "https://github.com/Informatievlaanderen/redis-populator/issues/1",
-     "job": "Add a section to the README that explains how to use the tool",
-     "job_zh": "在 README 里补上使用方法一节",
-     "needs": [
-      "none"
-     ],
-     "found": "README.md explains the Redis hash compression field but skips from that to contributing. Use src/Be.Vlaanderen.Basisregisters.Redis.Populator/Program.cs for configuration sources, command-line overrides, timeout and repeat interval. Include a minimal run with sample URLs.",
-     "looked": "2026-12-27"
+     "why": "unread"
     }
    ],
-   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 5,
@@ -40753,90 +40589,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "nfrechette/acl-js",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Compresses and plays back 3D character animations in web browsers using WebAssembly",
-   "what_zh": "用 WebAssembly 在浏览器中压缩和播放三维动画",
-   "language": "JavaScript",
-   "asked_since": "2022-03-24",
-   "doors": [
-    {
-     "comments": 3,
-     "labels": [
-      "bug",
-      "help wanted",
-      "good first issue"
-     ],
-     "number": 28,
-     "since": "2022-03-24",
-     "title": "Using acl-js with Node.js",
-     "updated": "2022-03-26T15:02:52Z",
-     "url": "https://github.com/nfrechette/acl-js/issues/28",
-     "job": "Explain in the README how to import and initialise the module from Node.js, with a working example",
-     "job_zh": "在 README 里写清怎样在 Node.js 中导入和初始化这个模块，并附可运行的示例",
-     "needs": [
-      "node",
-      "python",
-      "c"
-     ],
-     "found": "acl-js/package.json already declares module type and encoder.js now imports track_array.js. README.md still needs an ES module example awaiting isReady before compression. docs/development_setup.md describes the Python, CMake and Emscripten build if testing locally.",
-     "looked": "2026-12-27"
-    }
-   ],
-   "not_offered": [],
-   "guide": "https://github.com/nfrechette/acl-js/blob/develop/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 5,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 1742 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "samgermain/create-animation-from-svgs",
    "grade": "A",
    "ways": [
@@ -48607,72 +48359,6 @@
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2026-12-28"
-  },
-  {
-   "repo": "scm-manager/scm-mail-plugin",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Gives other plugins of a source code hosting server a way to send e-mails",
-   "what_zh": "为代码托管服务器的其他插件提供发送电子邮件的接口",
-   "language": "Java",
-   "asked_since": "2023-12-27",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 53,
-     "why": "stale"
-    }
-   ],
-   "guide": "https://github.com/scm-manager/.github/blob/master/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 5,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 1099 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "no automatic checks",
-     0
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-27"
   },
   {
    "repo": "quadnix/octo",
@@ -63012,6 +62698,139 @@
    "checked": "2026-12-28"
   },
   {
+   "repo": "randyoyarzabal/reach",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Sends SSH commands to many network devices or servers at once, picking hosts with quick filters",
+   "what_zh": "通过 SSH 一次向多台网络设备或服务器发命令，可即时筛选主机",
+   "language": "Python",
+   "asked_since": "2018-10-30",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 36,
+     "since": "2018-10-30",
+     "title": "Sudo (-u) should also support a password",
+     "updated": "2018-10-31T15:53:29Z",
+     "url": "https://github.com/randyoyarzabal/reach/issues/36",
+     "job": "Let the sudo option take an encrypted password, and keep that password off the screen and out of the logs",
+     "job_zh": "让 sudo 选项支持加密后的密码，并保证密码不出现在屏幕和日志里",
+     "needs": [
+      "python",
+      "docker"
+     ],
+     "found": "reach.py still documents passwordless sudo only. BaseREOSSHWorker.py uses the same flag for normal and simulated runs. Preserve the existing flag, cover prompt and error handling in a local test fixture and verify all outputs redact the secret.",
+     "looked": "2026-12-27"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 39,
+     "since": "2018-10-30",
+     "title": "Enhance results screen / HOST_DISPLAY_FORMAT",
+     "updated": "2018-10-31T15:52:47Z",
+     "url": "https://github.com/randyoyarzabal/reach/issues/39",
+     "job": "Make the text shown before each host fully configurable, keeping Processing host as the default",
+     "job_zh": "让每台主机前显示的提示文字可以完全自定义，默认仍是 Processing host",
+     "needs": [
+      "python"
+     ],
+     "found": "BaseREOSSHWorker.py hardcodes the prefix in __get_process_str and again in its log message. SSHWorkerConfig.py defaults HOST_DISPLAY_FORMAT to empty. Test the custom and fallback forms in normal and simulated output.",
+     "looked": "2026-12-27"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 41,
+     "since": "2018-10-30",
+     "title": "Re-implement --cipher_text= (useful for batch)",
+     "updated": "2018-10-31T15:52:22Z",
+     "url": "https://github.com/randyoyarzabal/reach/issues/41",
+     "job": "Let the cipher text option also take the password on the command line, so it can be used in batch jobs",
+     "job_zh": "让生成密文的选项也能直接在命令行里带上密码，方便批处理使用",
+     "needs": [
+      "python"
+     ],
+     "found": "reach.py declares cipher_text as a no-argument option and prompts interactively. Preserve that behavior for the bare flag and test the requested batch form separately. Note in the docs that command arguments may be visible in shell history and process listings.",
+     "looked": "2026-12-27"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 35,
+     "why": "big"
+    },
+    {
+     "number": 40,
+     "why": "unclear"
+    },
+    {
+     "number": 38,
+     "why": "unclear"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 4,
+   "room": 7,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 2983 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2026-12-30"
+  },
+  {
    "repo": "WEEE-Open/tarallo",
    "grade": "A",
    "ways": [
@@ -64145,27 +63964,7 @@
    "what_zh": "汇集海水缸爱好者的水质测量数据，找出养缸规律",
    "language": "Java",
    "asked_since": "2019-07-21",
-   "doors": [
-    {
-     "comments": 1,
-     "labels": [
-      "help wanted"
-     ],
-     "number": 42,
-     "since": "2019-07-21",
-     "title": "Secure Actuator endpoints",
-     "updated": "2026-05-31T20:01:29Z",
-     "url": "https://github.com/StefanSchubert/sabi/issues/42",
-     "job": "Restrict access to the Spring Actuator endpoints so that they are no longer open to the public",
-     "job_zh": "限制对 Spring Actuator 端点的访问，不再对外公开",
-     "needs": [
-      "java",
-      "docker"
-     ],
-     "found": "WebSecurityConfig.java in sabi-server and sabi-webclient still lets anyone GET /actuator/**, health shows full details, and captcha exposes every endpoint without Spring Security. nginx-shangri-la.conf forwards all paths. Prometheus scrapes from another host and its live config is private, so make the allowed addresses a setting, not localhost only. Tests need Java 25 and Docker.",
-     "looked": "2026-12-27"
-    }
-   ],
+   "doors": [],
    "not_offered": [],
    "guide": "https://github.com/StefanSchubert/sabi/blob/main/CONTRIBUTING.md",
    "agents_guide": true,
@@ -72223,6 +72022,67 @@
    "checked": "2026-12-29"
   },
   {
+   "repo": "nfrechette/acl-js",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Compresses and plays back 3D character animations in web browsers using WebAssembly",
+   "what_zh": "用 WebAssembly 在浏览器中压缩和播放三维动画",
+   "language": "JavaScript",
+   "asked_since": "2022-03-24",
+   "doors": [],
+   "not_offered": [],
+   "guide": "https://github.com/nfrechette/acl-js/blob/develop/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 4,
+   "room": 8,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 1742 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2026-12-30"
+  },
+  {
    "repo": "CoderAllan/vscode-dgmlviewer",
    "grade": "A",
    "ways": [
@@ -76324,7 +76184,7 @@
    "guide": "https://github.com/ecosyste-ms/.github/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 4,
-   "room": 8,
+   "room": 7,
    "worth_points": [
     [
      "public good not established",
@@ -76345,8 +76205,8 @@
    ],
    "room_points": [
     [
-     "1 waiting for review",
-     4
+     "2 waiting for review",
+     3
     ],
     [
      "too few outside changes to tell",
@@ -88855,7 +88715,7 @@
      0
     ],
     [
-     "23 of 72 outside changes merged within 30 days",
+     "22 of 69 outside changes merged within 30 days",
      2
     ],
     [
@@ -90739,11 +90599,11 @@
    "doors": [],
    "not_offered": [
     {
-     "number": 17,
-     "why": "decision"
+     "number": 44,
+     "why": "unread"
     },
     {
-     "number": 44,
+     "number": 17,
      "why": "decision"
     }
    ],
@@ -94167,10 +94027,6 @@
    "doors": [],
    "not_offered": [
     {
-     "number": 14,
-     "why": "unread"
-    },
-    {
      "number": 12,
      "why": "big"
     }
@@ -94178,14 +94034,14 @@
    "guide": "https://github.com/majewsky/schwift/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 3,
-   "room": 7,
+   "room": 6,
    "worth_points": [
     [
      "public good not established",
      0
     ],
     [
-     "3 from outside came lately",
+     "4 from outside came lately",
      0
     ],
     [
@@ -94199,8 +94055,8 @@
    ],
    "room_points": [
     [
-     "1 waiting for review",
-     4
+     "2 waiting for review",
+     3
     ],
     [
      "too few outside changes to tell",
@@ -106227,84 +106083,6 @@
    "checked": "2026-12-27"
   },
   {
-   "repo": "OleninsHelvijs/SpeedTyping",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Moves a stick figure along a racetrack as you type the highlighted characters",
-   "what_zh": "输入高亮显示的字符，让火柴人沿跑道向前跑",
-   "language": "Java",
-   "asked_since": "2026-12-23",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 35,
-     "why": "access"
-    },
-    {
-     "number": 34,
-     "why": "decision"
-    },
-    {
-     "number": 33,
-     "why": "big"
-    },
-    {
-     "number": 32,
-     "why": "big"
-    }
-   ],
-   "guide": "https://github.com/OleninsHelvijs/SpeedTyping/blob/master/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 3,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 7 days ago",
-     1
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "nattokin/go-backlog",
    "grade": "B",
    "ways": [
@@ -107439,6 +107217,88 @@
    "checked": "2026-12-29"
   },
   {
+   "repo": "LucaFontanot/dbd-map-overlay",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Detects the current Dead by Daylight map and displays it over the game so teammates can share locations",
+   "what_zh": "自动识别《黎明杀机》当前地图并叠加显示，方便队友报位置",
+   "language": "JavaScript",
+   "asked_since": "2026-04-04",
+   "doors": [
+    {
+     "comments": 2,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 37,
+     "since": "2026-04-04",
+     "title": "Feature Request: Installation via AUR",
+     "updated": "2026-05-08T16:16:41Z",
+     "url": "https://github.com/LucaFontanot/dbd-map-overlay/issues/37",
+     "job": "Write and test an Arch Linux PKGBUILD for installation through the AUR",
+     "job_zh": "编写并测试 Arch Linux 的 PKGBUILD 脚本，支持通过 AUR 安装",
+     "needs": [
+      "node",
+      "shell",
+      "linux"
+     ],
+     "found": "package.json builds deb, rpm and AppImage. I found no AUR entry. The maintainer asks for the build script, so publishing is separate. A package using the v1.8.0 x86_64 AppImage needs the -bin suffix. A source build must account for OCR models and native modules fetched by scripts/prebuild.sh.",
+     "looked": "2026-12-29"
+    }
+   ],
+   "not_offered": [],
+   "guide": null,
+   "agents_guide": true,
+   "worth": 2,
+   "room": 10,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "6 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 270 days ago",
+     1
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "0 waiting for review",
+     4
+    ],
+    [
+     "8 of 11 outside changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.69,
+   "checked": "2026-12-30"
+  },
+  {
    "repo": "fgm/izidic",
    "grade": "B",
    "ways": [
@@ -108139,7 +107999,7 @@
    "guide": "https://github.com/yusufaf/quizaroni/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 2,
-   "room": 8,
+   "room": 7,
    "worth_points": [
     [
      "public good not established",
@@ -108160,8 +108020,8 @@
    ],
    "room_points": [
     [
-     "1 waiting for review",
-     4
+     "3 waiting for review",
+     3
     ],
     [
      "too few outside changes to tell",
@@ -109525,26 +109385,6 @@
       "help wanted",
       "engine"
      ],
-     "number": 144,
-     "since": "2026-12-21",
-     "title": "engine: secondaryMotion(), parts that lag behind",
-     "updated": "2026-12-21T08:17:15Z",
-     "url": "https://github.com/IngloriousCoderz/inglorious-forge/issues/144",
-     "job": "Add spring-driven secondary motion for sprite parts based on entity acceleration and document it with an example",
-     "job_zh": "根据实体加速度为精灵部件添加弹簧式跟随摆动，并在文档中给出示例",
-     "needs": [
-      "node"
-     ],
-     "found": "movement/dynamic/modern.js returns acceleration, but no engine behavior turns it into a damped angle or offset. Keep the spring state on entity.secondary and show a renderer applying it to one sprite part in docs/engine.",
-     "looked": "2026-12-29"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted",
-      "engine"
-     ],
      "number": 143,
      "since": "2026-12-21",
      "title": "engine: skid(), momentum when braking",
@@ -109627,7 +109467,7 @@
      0
     ],
     [
-     "3 from outside came lately",
+     "4 from outside came lately",
      0
     ],
     [
@@ -109641,7 +109481,7 @@
    ],
    "room_points": [
     [
-     "0 waiting for review",
+     "1 waiting for review",
      4
     ],
     [
@@ -109663,6 +109503,84 @@
    "terms": null,
    "answers_soon": true,
    "takes": 0.75,
+   "checked": "2026-12-30"
+  },
+  {
+   "repo": "OleninsHelvijs/SpeedTyping",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Moves a stick figure along a racetrack as you type the highlighted characters",
+   "what_zh": "输入高亮显示的字符，让火柴人沿跑道向前跑",
+   "language": "Java",
+   "asked_since": "2026-12-23",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 35,
+     "why": "access"
+    },
+    {
+     "number": 34,
+     "why": "decision"
+    },
+    {
+     "number": 33,
+     "why": "big"
+    },
+    {
+     "number": 32,
+     "why": "big"
+    }
+   ],
+   "guide": "https://github.com/OleninsHelvijs/SpeedTyping/blob/master/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 2,
+   "room": 8,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "3 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 7 days ago",
+     1
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": false,
+   "takes": 0.5,
    "checked": "2026-12-30"
   },
   {
@@ -109900,7 +109818,7 @@
    "guide": "https://github.com/dsccommunity/DscResource.Base/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 2,
-   "room": 7,
+   "room": 8,
    "worth_points": [
     [
      "public good not established",
@@ -109921,8 +109839,8 @@
    ],
    "room_points": [
     [
-     "3 waiting for review",
-     3
+     "1 waiting for review",
+     4
     ],
     [
      "too few outside changes to tell",
