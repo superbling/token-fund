@@ -7359,7 +7359,7 @@
    "not_offered": [
     {
      "number": 117,
-     "why": "unchecked"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/Unidata/tds/blob/main/.github/CONTRIBUTING.md",
@@ -16176,7 +16176,7 @@
    "not_offered": [
     {
      "number": 97,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -16651,101 +16651,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "openchargemap/ocm-system",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "civic",
-   "what": "Maintains a public worldwide directory of electric vehicle charging locations",
-   "what_zh": "汇集并公开全球电动汽车充电站的位置数据",
-   "language": "C#",
-   "asked_since": "2015-04-25",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 216,
-     "why": "decision"
-    },
-    {
-     "number": 97,
-     "why": "decision"
-    },
-    {
-     "number": 90,
-     "why": "decision"
-    },
-    {
-     "number": 89,
-     "why": "stale"
-    },
-    {
-     "number": 88,
-     "why": "unchecked"
-    },
-    {
-     "number": 43,
-     "why": "unchecked"
-    },
-    {
-     "number": 42,
-     "why": "unchecked"
-    },
-    {
-     "number": 40,
-     "why": "unchecked"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 6,
-   "room": 7,
-   "worth_points": [
-    [
-     "does public good: civic",
-     3
-    ],
-    [
-     "8 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 4267 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "5 waiting for review",
-     2
-    ],
-    [
-     "12 of 16 outside changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.72,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "logisim-evolution/logisim-evolution",
    "grade": "AA",
    "ways": [
@@ -16879,6 +16784,136 @@
    "answers_soon": false,
    "takes": 0.8,
    "checked": "2026-12-29"
+  },
+  {
+   "repo": "openchargemap/ocm-system",
+   "grade": "AA",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "civic",
+   "what": "Maintains a public worldwide directory of electric vehicle charging locations",
+   "what_zh": "汇集并公开全球电动汽车充电站的位置数据",
+   "language": "C#",
+   "asked_since": "2015-09-23",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "OCM Website",
+      "help wanted"
+     ],
+     "number": 43,
+     "since": "2015-10-02",
+     "title": "Web: Allow user to edit text of photos and check-ins.",
+     "updated": "2018-01-17T02:13:16Z",
+     "url": "https://github.com/openchargemap/ocm-system/issues/43",
+     "job": "Let users edit the text of their own photos and check-ins on the website",
+     "job_zh": "允许用户在网站上修改自己上传的照片说明和签到文字",
+     "needs": [
+      "dotnet",
+      "docker"
+     ],
+     "found": "Comments.cshtml and Media.cshtml display Comment and offer deletion only. ProfileController.cs checks ownership for deletes. Add owner-scoped text updates in UserCommentManager.cs and MediaItemManager.cs and refresh the cached POI. PR 266 only added comment deletion.",
+     "looked": "2026-12-30"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "OCM Data Imports",
+      "help wanted"
+     ],
+     "number": 40,
+     "since": "2015-09-23",
+     "title": "Import: remove edited items missing from data providers data",
+     "updated": "2018-01-17T02:13:16Z",
+     "url": "https://github.com/openchargemap/ocm-system/issues/40",
+     "job": "Delist edited places when the provider drops the original and the edited entry has no comments or media",
+     "job_zh": "当数据源移除原地点且编辑后的条目没有评论或媒体时，将该条目下架",
+     "needs": [
+      "dotnet",
+      "docker"
+     ],
+     "found": "ImportManager.cs only delists live or under-review provider rows. POIManager.SupersedePOI in POIManager.cs keeps the edited ID and points ParentChargePointID at a new archived row. Query stored links and check comments and media directly because the import list omits them. Preserve the small-feed safeguard.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 216,
+     "why": "decision"
+    },
+    {
+     "number": 97,
+     "why": "decision"
+    },
+    {
+     "number": 90,
+     "why": "decision"
+    },
+    {
+     "number": 89,
+     "why": "stale"
+    },
+    {
+     "number": 88,
+     "why": "decision"
+    },
+    {
+     "number": 42,
+     "why": "decision"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 6,
+   "room": 7,
+   "worth_points": [
+    [
+     "does public good: civic",
+     3
+    ],
+    [
+     "8 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 4267 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "5 waiting for review",
+     2
+    ],
+    [
+     "12 of 16 outside changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.72,
+   "checked": "2026-12-30"
   },
   {
    "repo": "slowkow/ggrepel",
@@ -17336,12 +17371,28 @@
    "what_zh": "为描述和测量生物性状制定统一术语",
    "language": "Makefile",
    "asked_since": "2017-04-11",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 2,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
      "number": 109,
-     "why": "unchecked"
-    },
+     "since": "2017-04-11",
+     "title": "Revision: Frozen",
+     "updated": "2026-07-08T20:27:11Z",
+     "url": "https://github.com/pato-ontology/pato/issues/109",
+     "job": "Revise the definition of frozen to describe a solid below its melting point without implying deliberate cooling",
+     "job_zh": "将冻结的定义改为物质处于固态且温度低于熔点，去掉人为降温的暗示",
+     "needs": [
+      "docker"
+     ],
+     "found": "PATO:0001985 in src/ontology/pato-edit.obo still says “being kept below its freezing point.” The proposed solid-phase wording has support in the issue. Keep the term ID and leave the generated pato.obo and pato.owl alone.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
     {
      "number": 238,
      "why": "stale"
@@ -17866,7 +17917,7 @@
    "not_offered": [
     {
      "number": 151,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/notofonts/.github/blob/main/CONTRIBUTING.md",
@@ -17915,89 +17966,6 @@
    "terms": null,
    "answers_soon": true,
    "takes": 0.67,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "tethysplatform/tethys",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "science",
-   "what": "Helps people build and host web apps for earth science",
-   "what_zh": "帮助人们开发和托管地球科学网络应用",
-   "language": "Python",
-   "asked_since": "2018-04-20",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 1115,
-     "why": "unread"
-    },
-    {
-     "number": 1092,
-     "why": "unread"
-    },
-    {
-     "number": 1112,
-     "why": "unread"
-    },
-    {
-     "number": 1113,
-     "why": "unread"
-    },
-    {
-     "number": 340,
-     "why": "unread"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 6,
-   "room": 8,
-   "worth_points": [
-    [
-     "does public good: science",
-     3
-    ],
-    [
-     "7 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 3176 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "2 waiting for review",
-     3
-    ],
-    [
-     "11 of 18 outside changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.6,
    "checked": "2026-12-30"
   },
   {
@@ -18805,7 +18773,7 @@
    "not_offered": [
     {
      "number": 281,
-     "why": "unread"
+     "why": "unclear"
     }
    ],
    "guide": "https://github.com/cp2k/dbcsr/blob/develop/CONTRIBUTING.md",
@@ -18987,77 +18955,6 @@
    "terms": null,
    "answers_soon": true,
    "takes": 0.75,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "ResearchObject/ro-crate",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "science",
-   "what": "Defines a standard for packaging research data with descriptions so others can repeat the work",
-   "what_zh": "规定如何将研究数据和说明一起打包，方便他人复现研究",
-   "language": "Python",
-   "asked_since": "2020-01-27",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 379,
-     "why": "unread"
-    },
-    {
-     "number": 152,
-     "why": "unread"
-    }
-   ],
-   "guide": "https://github.com/ResearchObject/ro-crate/blob/main/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 6,
-   "room": 8,
-   "worth_points": [
-    [
-     "does public good: science",
-     3
-    ],
-    [
-     "13 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 2529 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "5 waiting for review",
-     2
-    ],
-    [
-     "10 of 15 outside changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.65,
    "checked": "2026-12-30"
   },
   {
@@ -19661,27 +19558,100 @@
    "what_zh": "免费发布介绍机器翻译及其支持语种的文章",
    "language": "HTML",
    "asked_since": "2021-11-30",
-   "doors": [],
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "good first issue",
+      "help wanted",
+      "customisation",
+      "article"
+     ],
+     "number": 162,
+     "since": "2022-01-18",
+     "title": "Article: Data augmentation",
+     "updated": "2023-05-23T13:14:13Z",
+     "url": "https://github.com/machinetranslate/machinetranslate.org/issues/162",
+     "job": "Write a Customisation article explaining how data augmentation expands training datasets",
+     "job_zh": "在定制栏目撰文说明如何通过数据增强扩充训练集",
+     "needs": [
+      "ruby",
+      "python"
+     ],
+     "found": "contributing/roadmap.md lists #162. The articles in features/customisation cover fine-tuning and prompting but have no data augmentation page. PR #463 covers back-translation, just one technique.",
+     "looked": "2026-12-30"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "good first issue",
+      "help wanted",
+      "input modes",
+      "article"
+     ],
+     "number": 92,
+     "since": "2021-11-30",
+     "title": "Article: Image translation",
+     "updated": "2023-03-13T15:43:26Z",
+     "url": "https://github.com/machinetranslate/machinetranslate.org/issues/92",
+     "job": "Explain image translation, covering text extraction, challenges, use cases and commercial tools",
+     "job_zh": "介绍图片翻译中的文字提取、难点、应用场景和商业工具",
+     "needs": [
+      "ruby",
+      "python"
+     ],
+     "found": "The section is now input-modes, with file, speech and text pages. input-modes/file/file.md mentions unsupported images and apis/translatemyimage.md lists a vendor. Neither covers extracting and translating text in images.",
+     "looked": "2026-12-30"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "good first issue",
+      "help wanted",
+      "languages",
+      "article"
+     ],
+     "number": 166,
+     "since": "2022-01-18",
+     "title": "Article: German",
+     "updated": "2023-03-07T15:20:33Z",
+     "url": "https://github.com/machinetranslate/machinetranslate.org/issues/166",
+     "job": "Write the German language page covering linguistic features, translation history, direct models and open datasets",
+     "job_zh": "撰写德语页面，介绍语言特点、商业机翻历史、直译模型和开放数据集",
+     "needs": [
+      "ruby",
+      "python"
+     ],
+     "found": "languages/german.md ends after generated metadata. Its API list says nothing about bridging. Add prose below the closing YAML delimiter as in languages/turkish.md. The language writer in generate.py preserves that text.",
+     "looked": "2026-12-30"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "good first issue",
+      "help wanted",
+      "languages",
+      "article"
+     ],
+     "number": 165,
+     "since": "2022-01-18",
+     "title": "Article: Czech",
+     "updated": "2023-03-07T15:20:28Z",
+     "url": "https://github.com/machinetranslate/machinetranslate.org/issues/165",
+     "job": "Write the Czech language page covering linguistic features, translation history, direct models and open datasets",
+     "job_zh": "撰写捷克语页面，介绍语言特点、商业机翻历史、直译模型和开放数据集",
+     "needs": [
+      "ruby",
+      "python"
+     ],
+     "found": "languages/czech.md has generated typology and API lists but no article body. generate.py preserves Markdown below the front matter. Use languages/turkish.md as a model and verify direct pairs separately from API support.",
+     "looked": "2026-12-30"
+    }
+   ],
    "not_offered": [
     {
      "number": 528,
      "why": "access"
-    },
-    {
-     "number": 162,
-     "why": "unchecked"
-    },
-    {
-     "number": 92,
-     "why": "unchecked"
-    },
-    {
-     "number": 166,
-     "why": "unchecked"
-    },
-    {
-     "number": 165,
-     "why": "unchecked"
     },
     {
      "number": 98,
@@ -20445,15 +20415,15 @@
    "not_offered": [
     {
      "number": 1948,
-     "why": "unchecked"
+     "why": "decision"
     },
     {
      "number": 1944,
-     "why": "unchecked"
+     "why": "decision"
     },
     {
      "number": 1390,
-     "why": "unchecked"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/hexlet-volunteers/hexlet-sicp/blob/main/CONTRIBUTING.md",
@@ -21206,19 +21176,36 @@
    "what_zh": "让人们用意大利数字身份登录采用不同认证方式的在线服务",
    "language": "Python",
    "asked_since": "2023-04-06",
-   "doors": [],
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 67,
+     "since": "2023-04-06",
+     "title": "Accesso con spid e persone giuridiche",
+     "updated": "2023-04-06T10:53:25Z",
+     "url": "https://github.com/italia/iam-proxy-italia/issues/67",
+     "job": "Add configurable SPID Purpose values and request organization attributes for legal entity logins",
+     "job_zh": "为法人登录配置 SPID Purpose 取值并请求机构属性",
+     "needs": [
+      "python",
+      "docker",
+      "node"
+     ],
+     "found": "backends/spidsaml2.py already handles ErrorCode nr30 via SPID_ANOMALIES, but authn_request sets only the attribute service index for attribute selection and sends no Purpose. internal_attributes.yaml maps the fields. spidsaml2_backend.yaml still comments out companyName, registeredOffice and ivaCode.",
+     "looked": "2026-12-30"
+    }
+   ],
    "not_offered": [
     {
      "number": 287,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 267,
-     "why": "unread"
-    },
-    {
-     "number": 67,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": "https://github.com/italia/iam-proxy-italia/blob/main/CONTRIBUTING.md",
@@ -22545,6 +22532,110 @@
    "checked": "2026-12-30"
   },
   {
+   "repo": "tethysplatform/tethys",
+   "grade": "AA",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "science",
+   "what": "Helps people build and host web apps for earth science",
+   "what_zh": "帮助人们开发和托管地球科学网络应用",
+   "language": "Python",
+   "asked_since": "2024-09-16",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted",
+      "docker",
+      "production",
+      "continuous integration",
+      "feature request"
+     ],
+     "number": 1092,
+     "since": "2024-09-16",
+     "title": "Linux/arm64 Building Image Support ",
+     "updated": "2024-11-25T21:03:39Z",
+     "url": "https://github.com/tethysplatform/tethys/issues/1092",
+     "job": "Configure Docker builds to produce Linux images for both amd64 and arm64",
+     "job_zh": "配置 Docker 构建，同时生成适用于 amd64 和 arm64 的 Linux 镜像",
+     "needs": [
+      "python",
+      "docker",
+      "linux"
+     ],
+     "found": "Both tethys.yml and tethys-release.yml use plain docker build on ubuntu-latest, so arm64 is missing despite the issue body naming amd64. Keep a locally tagged image for the dev workflow's scan and startup tests when publishing both architectures. The guide asks for a comment or self-assignment before starting.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 1115,
+     "why": "decision"
+    },
+    {
+     "number": 1112,
+     "why": "big"
+    },
+    {
+     "number": 1113,
+     "why": "decision"
+    },
+    {
+     "number": 340,
+     "why": "access"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 6,
+   "room": 8,
+   "worth_points": [
+    [
+     "does public good: science",
+     3
+    ],
+    [
+     "7 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 3176 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "2 waiting for review",
+     3
+    ],
+    [
+     "11 of 18 outside changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.6,
+   "checked": "2026-12-30"
+  },
+  {
    "repo": "UMEssen/DICOM-RST",
    "grade": "AA",
    "ways": [
@@ -22899,6 +22990,93 @@
    "checked": "2026-12-30"
   },
   {
+   "repo": "ResearchObject/ro-crate",
+   "grade": "AA",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "science",
+   "what": "Defines a standard for packaging research data with descriptions so others can repeat the work",
+   "what_zh": "规定如何将研究数据和说明一起打包，方便他人复现研究",
+   "language": "Python",
+   "asked_since": "2024-12-12",
+   "doors": [
+    {
+     "comments": 2,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 379,
+     "since": "2024-12-12",
+     "title": "Specification: Add example RO-Crates/snippets with new features described in version 1.2",
+     "updated": "2025-06-10T17:16:41Z",
+     "url": "https://github.com/ResearchObject/ro-crate/issues/379",
+     "job": "Add a detached crate example and snippets showing how to reference crates in the 1.2 specification",
+     "job_zh": "为 1.2 版规范补充分离式数据包示例和展示不同引用方式的代码片段",
+     "needs": [
+      "ruby"
+     ],
+     "found": "The 1.2-DRAFT link now points to the released docs/_specification/1.2. Its rainfall example uses a relative root. appendix/relative-uris.md shows a partial conversion, and data-entities.md still lacks snippets for the identifier decision list. PR 538 clarified the descriptor ID in 1.3, not those cases.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 152,
+     "why": "big"
+    }
+   ],
+   "guide": "https://github.com/ResearchObject/ro-crate/blob/main/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 6,
+   "room": 8,
+   "worth_points": [
+    [
+     "does public good: science",
+     3
+    ],
+    [
+     "13 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 2529 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "5 waiting for review",
+     2
+    ],
+    [
+     "10 of 15 outside changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.65,
+   "checked": "2026-12-30"
+  },
+  {
    "repo": "hotosm/fAIr",
    "grade": "AA",
    "ways": [
@@ -22984,7 +23162,7 @@
    "not_offered": [
     {
      "number": 131,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": "https://github.com/martinjrobins/diffsol/blob/main/CONTRIBUTING.md",
@@ -23189,7 +23367,7 @@
    "not_offered": [
     {
      "number": 45,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": "https://github.com/eser/aya.is/blob/main/.github/CONTRIBUTING.md",
@@ -23322,7 +23500,7 @@
    "not_offered": [
     {
      "number": 102,
-     "why": "unchecked"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -24087,7 +24265,7 @@
    "not_offered": [
     {
      "number": 47,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/urlvet/urlvet/blob/main/.github/CONTRIBUTING.md",
@@ -24748,7 +24926,7 @@
    "not_offered": [
     {
      "number": 83,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": "https://github.com/ladisk/FLife/blob/main/CONTRIBUTING.rst",
@@ -62278,7 +62456,7 @@
    "not_offered": [
     {
      "number": 13,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -62776,7 +62954,7 @@
    "not_offered": [
     {
      "number": 109,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/sous-chefs/logrotate/blob/main/CONTRIBUTING.md",
@@ -63179,108 +63357,6 @@
    "terms": null,
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "ctidigital/magento2-configurator",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Stores Magento store settings in files so teams can share them and track changes",
-   "what_zh": "把 Magento 网店设置存入文件，方便团队共享和追踪改动",
-   "language": "PHP",
-   "asked_since": "2017-04-21",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 122,
-     "why": "unread"
-    },
-    {
-     "number": 63,
-     "why": "unread"
-    },
-    {
-     "number": 99,
-     "why": "unread"
-    },
-    {
-     "number": 98,
-     "why": "unread"
-    },
-    {
-     "number": 133,
-     "why": "unread"
-    },
-    {
-     "number": 108,
-     "why": "unread"
-    },
-    {
-     "number": 104,
-     "why": "unread"
-    },
-    {
-     "number": 90,
-     "why": "unread"
-    },
-    {
-     "number": 118,
-     "why": "unread"
-    },
-    {
-     "number": 111,
-     "why": "unread"
-    }
-   ],
-   "guide": "https://github.com/ctidigital/magento2-configurator/blob/develop/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 4,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 3540 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.67,
    "checked": "2026-12-30"
   },
   {
@@ -63982,11 +64058,11 @@
    "not_offered": [
     {
      "number": 492,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 486,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/sous-chefs/consul/blob/main/CONTRIBUTING.md",
@@ -64108,92 +64184,6 @@
    "checked": "2026-12-29"
   },
   {
-   "repo": "bachp/git-mirror",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Keeps copies of code on GitHub or GitLab in sync with the originals elsewhere",
-   "what_zh": "让 GitHub 或 GitLab 上的代码副本与其他地方的原版保持同步",
-   "language": "Rust",
-   "asked_since": "2018-02-05",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 14,
-     "why": "unchecked"
-    },
-    {
-     "number": 30,
-     "why": "unchecked"
-    },
-    {
-     "number": 25,
-     "why": "decision"
-    },
-    {
-     "number": 31,
-     "why": "unchecked"
-    },
-    {
-     "number": 12,
-     "why": "unchecked"
-    },
-    {
-     "number": 5,
-     "why": "unchecked"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 3250 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "2 waiting for review",
-     3
-    ],
-    [
-     "3 of 3 outside changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.8,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "crobox/clickhouse-scala-client",
    "grade": "A",
    "ways": [
@@ -64208,7 +64198,7 @@
    "not_offered": [
     {
      "number": 14,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -66415,6 +66405,125 @@
    "checked": "2026-12-29"
   },
   {
+   "repo": "bachp/git-mirror",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Keeps copies of code on GitHub or GitLab in sync with the originals elsewhere",
+   "what_zh": "让 GitHub 或 GitLab 上的代码副本与其他地方的原版保持同步",
+   "language": "Rust",
+   "asked_since": "2019-04-24",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 30,
+     "since": "2019-04-24",
+     "title": "Implement destination to alow push mirroring",
+     "updated": "2020-09-17T21:13:14Z",
+     "url": "https://github.com/bachp/git-mirror/issues/30",
+     "job": "Add a destination field for push mirroring while preserving existing pull mirrors",
+     "job_zh": "新增目标地址字段以支持推送式镜像，并保留现有的拉取式镜像功能",
+     "needs": [
+      "rust",
+      "shell"
+     ],
+     "found": "README.md reserves destination. In src/provider/mod.rs Mirror already has both endpoints, but the YAML Desc requires origin and ignores destination. Both github.rs and gitlab.rs always use the discovered repository as the target. The push code in src/lib.rs already accepts either endpoint.",
+     "looked": "2026-12-30"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 31,
+     "since": "2019-04-24",
+     "title": "Automatically remove protected branches on gitlab",
+     "updated": "2020-09-17T21:10:25Z",
+     "url": "https://github.com/bachp/git-mirror/issues/31",
+     "job": "Add an opt-in setting to remove branch protection through the GitLab API only for mirror repositories",
+     "job_zh": "添加可选设置，仅对镜像仓库通过 GitLab 接口解除分支保护",
+     "needs": [
+      "rust",
+      "shell"
+     ],
+     "found": "src/provider/gitlab.rs filters by shard and parses the YAML description before skipping disabled mirrors. It has the project ID but no protection handling. Discovery also runs during dry runs, so the later dry-run check in src/lib.rs would not guard an API change made during discovery.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 14,
+     "why": "stale"
+    },
+    {
+     "number": 25,
+     "why": "decision"
+    },
+    {
+     "number": 12,
+     "why": "stale"
+    },
+    {
+     "number": 5,
+     "why": "big"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 4,
+   "room": 8,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "2 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 3250 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "2 waiting for review",
+     3
+    ],
+    [
+     "3 of 3 outside changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.8,
+   "checked": "2026-12-30"
+  },
+  {
    "repo": "3ll3d00d/beqdesigner",
    "grade": "A",
    "ways": [
@@ -66499,7 +66608,7 @@
    "not_offered": [
     {
      "number": 341,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -67585,76 +67694,6 @@
    "checked": "2026-12-28"
   },
   {
-   "repo": "prometheus-community/promql-langserver",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Flags errors and suggests completions as people write queries for monitoring data",
-   "what_zh": "在编写监控数据查询时提示错误并提供补全建议",
-   "language": "Go",
-   "asked_since": "2019-10-25",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 255,
-     "why": "unchecked"
-    },
-    {
-     "number": 48,
-     "why": "decision"
-    }
-   ],
-   "guide": "https://github.com/prometheus-community/promql-langserver/blob/master/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 4,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 2623 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few outside changes to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.75,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "alt3/Docusaurus.Powershell",
    "grade": "A",
    "ways": [
@@ -68253,19 +68292,53 @@
    "what_zh": "通过 AWS Lambda 向访客提供网页、图片等文件",
    "language": "JavaScript",
    "asked_since": "2020-02-04",
-   "doors": [],
+   "doors": [
+    {
+     "comments": 2,
+     "labels": [
+      "bug",
+      "help wanted",
+      "good first issue"
+     ],
+     "number": 206,
+     "since": "2022-12-21",
+     "title": "Unicode support",
+     "updated": "2023-08-06T02:04:44Z",
+     "url": "https://github.com/activescott/serverless-aws-static-file-handler/issues/206",
+     "job": "Declare UTF-8 for static HTML and JavaScript responses and add regression tests for Unicode text",
+     "job_zh": "为静态 HTML 和 JavaScript 响应声明 UTF-8 编码并添加回归测试",
+     "needs": [
+      "node"
+     ],
+     "found": "src/StaticFileHandler.js already decodes text buffers with toString(\"utf8\"), but sends a bare MIME type. Declare UTF-8 for HTML and JavaScript and test the header and Unicode body in src/test/StaticFileHandler.js. Changing readFile globally would break binary responses.",
+     "looked": "2026-12-30"
+    },
+    {
+     "comments": 2,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue",
+      "pri-high"
+     ],
+     "number": 37,
+     "since": "2020-02-04",
+     "title": "No Cors headers present.",
+     "updated": "2021-10-16T02:15:56Z",
+     "url": "https://github.com/activescott/serverless-aws-static-file-handler/issues/37",
+     "job": "Enable CORS by default only for GET and OPTIONS static file requests and let callers opt out",
+     "job_zh": "仅为 GET 和 OPTIONS 静态文件请求默认启用 CORS，并允许调用方关闭",
+     "needs": [
+      "node"
+     ],
+     "found": "src/StaticFileHandler.js normalizes the v2 request method but only sets Content-Type. The maintainer wants default CORS only for GET and OPTIONS, with Allow-Methods restricted to GET, OPTIONS and a caller opt-out. Test both API Gateway event formats.",
+     "looked": "2026-12-30"
+    }
+   ],
    "not_offered": [
     {
-     "number": 206,
-     "why": "unchecked"
-    },
-    {
      "number": 135,
-     "why": "unchecked"
-    },
-    {
-     "number": 37,
-     "why": "unchecked"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/activescott/serverless-aws-static-file-handler/blob/main/.github/CONTRIBUTING.md",
@@ -68549,7 +68622,7 @@
    "not_offered": [
     {
      "number": 5,
-     "why": "unchecked"
+     "why": "refused"
     },
     {
      "number": 68,
@@ -68619,7 +68692,7 @@
    "not_offered": [
     {
      "number": 167,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -68953,13 +69026,27 @@
    "what_zh": "用 Pascal 开发在不同操作系统上界面一致的应用",
    "language": "Pascal",
    "asked_since": "2020-04-18",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
      "number": 8,
-     "why": "unchecked"
+     "since": "2020-04-18",
+     "title": "CTRL-Click does not find generic types",
+     "updated": "2020-05-01T00:01:48Z",
+     "url": "https://github.com/mse-org/mseide-msegui/issues/8",
+     "job": "Fix Ctrl-click navigation to find Pascal generic classes and their specializations",
+     "job_zh": "修复按住 Ctrl 点击时无法跳转到 Pascal 泛型类及其特化类定义的问题",
+     "needs": [
+      "other"
+     ],
+     "found": "Ctrl-click in apps/ide/sourcepage.pas calls findlinkdest in sourceupdate.pas. In pascaldesignparser.pas both parsetype and parseclasstype expect an equals sign immediately after the name. The latter also reads ancestors as plain names, so handle specialize and commas inside type arguments there.",
+     "looked": "2026-12-30"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 4,
@@ -69524,7 +69611,7 @@
    "not_offered": [
     {
      "number": 55,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -69664,7 +69751,7 @@
    "not_offered": [
     {
      "number": 155,
-     "why": "unchecked"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -71237,13 +71324,28 @@
    "what_zh": "让 Home Assistant 用户向小米设备发送指令并查看设备设置",
    "language": "Python",
    "asked_since": "2020-12-30",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 4,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
      "number": 9,
-     "why": "unchecked"
+     "since": "2020-12-30",
+     "title": "Support for numeric parameters ",
+     "updated": "2021-09-14T08:36:41Z",
+     "url": "https://github.com/syssi/xiaomi_raw/issues/9",
+     "job": "Preserve numeric values in configured command parameter lists when sending device commands",
+     "job_zh": "发送设备命令时保留配置参数列表中的数值类型",
+     "needs": [
+      "python"
+     ],
+     "found": "In custom_components/xiaomi_miio_raw/switch.py both parameter schemas apply cv.string to every list item. The switch passes those lists straight to device.send. Preserve numeric YAML items during validation and keep quoted strings intact. A mock can check both commands.",
+     "looked": "2026-12-30"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 4,
@@ -71354,6 +71456,124 @@
    "checked": "2026-12-30"
   },
   {
+   "repo": "ctidigital/magento2-configurator",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Stores Magento store settings in files so teams can share them and track changes",
+   "what_zh": "把 Magento 网店设置存入文件，方便团队共享和追踪改动",
+   "language": "PHP",
+   "asked_since": "2021-01-15",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "Help Wanted",
+      "Good First Issue"
+     ],
+     "number": 122,
+     "since": "2021-01-15",
+     "title": "Run Configurator Without a master.yaml",
+     "updated": "2026-12-17T10:37:01Z",
+     "url": "https://github.com/ctidigital/magento2-configurator/issues/122",
+     "job": "Add an option to load component files by directory name without requiring master.yaml",
+     "job_zh": "添加选项，按目录名加载对应组件的配置文件，无需 master.yaml",
+     "needs": [
+      "php"
+     ],
+     "found": "Console/Command/RunCommand.php has no directory option. Both execution paths in Model/Processor.php read app/etc/master.yaml. Directory names can use the aliases in etc/di.xml, including pages. PR #151 moves that check to Service/MasterYamlReader.php and still requires the file.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 63,
+     "why": "unchecked"
+    },
+    {
+     "number": 99,
+     "why": "unchecked"
+    },
+    {
+     "number": 98,
+     "why": "unchecked"
+    },
+    {
+     "number": 133,
+     "why": "unchecked"
+    },
+    {
+     "number": 108,
+     "why": "stale"
+    },
+    {
+     "number": 104,
+     "why": "decision"
+    },
+    {
+     "number": 90,
+     "why": "unchecked"
+    },
+    {
+     "number": 118,
+     "why": "big"
+    },
+    {
+     "number": 111,
+     "why": "unclear"
+    }
+   ],
+   "guide": "https://github.com/ctidigital/magento2-configurator/blob/develop/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 4,
+   "room": 8,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 3540 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.67,
+   "checked": "2026-12-30"
+  },
+  {
    "repo": "boku-ilen/geodot-plugin",
    "grade": "A",
    "ways": [
@@ -71368,15 +71588,15 @@
    "not_offered": [
     {
      "number": 57,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 51,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 52,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -72551,11 +72771,11 @@
    "not_offered": [
     {
      "number": 41,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 51,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/jupyter-xeus/xeus-sql/blob/main/CONTRIBUTING.md",
@@ -75234,7 +75454,7 @@
    "not_offered": [
     {
      "number": 182,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/dotnet/nuget-trends/blob/main/CONTRIBUTING.md",
@@ -75316,7 +75536,7 @@
     },
     {
      "number": 6,
-     "why": "unchecked"
+     "why": "stale"
     },
     {
      "number": 5,
@@ -77064,15 +77284,15 @@
    "not_offered": [
     {
      "number": 185,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 165,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 116,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/eclipse-ee4j/starter/blob/master/CONTRIBUTING.md",
@@ -77603,7 +77823,7 @@
    "not_offered": [
     {
      "number": 7,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -79471,6 +79691,93 @@
    "checked": "2026-12-29"
   },
   {
+   "repo": "prometheus-community/promql-langserver",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Flags errors and suggests completions as people write queries for monitoring data",
+   "what_zh": "在编写监控数据查询时提示错误并提供补全建议",
+   "language": "Go",
+   "asked_since": "2022-12-22",
+   "doors": [
+    {
+     "comments": 1,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue"
+     ],
+     "number": 255,
+     "since": "2022-12-22",
+     "title": "Emacs Support",
+     "updated": "2023-01-26T14:12:40Z",
+     "url": "https://github.com/prometheus-community/promql-langserver/issues/255",
+     "job": "Add a README example showing how to configure the language server with Emacs LSP mode",
+     "job_zh": "在自述文件中添加使用 Emacs LSP 模式配置语言服务器的示例",
+     "needs": [
+      "none"
+     ],
+     "found": "README.md shows Vim with YouCompleteMe but lacks Emacs setup. cmd/promql-langserver/promql-langserver.go supports stdio and --config-file. Register an lsp-mode stdio client and send the language ID yaml for rules or promql for standalone queries, as checked in langserver/cache/compile.go.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 48,
+     "why": "decision"
+    }
+   ],
+   "guide": "https://github.com/prometheus-community/promql-langserver/blob/master/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 4,
+   "room": 8,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "2 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 2623 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few outside changes to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.75,
+   "checked": "2026-12-30"
+  },
+  {
    "repo": "f9webltd/laravel-deletable",
    "grade": "A",
    "ways": [
@@ -79485,11 +79792,11 @@
    "not_offered": [
     {
      "number": 9,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 12,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -79891,7 +80198,7 @@
    "not_offered": [
     {
      "number": 21,
-     "why": "unread"
+     "why": "unclear"
     }
    ],
    "guide": null,
@@ -80105,7 +80412,7 @@
    "not_offered": [
     {
      "number": 142,
-     "why": "unchecked"
+     "why": "access"
     },
     {
      "number": 147,
@@ -82228,7 +82535,7 @@
    "not_offered": [
     {
      "number": 40,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -82548,7 +82855,7 @@
    "not_offered": [
     {
      "number": 98,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -82783,7 +83090,7 @@
    "not_offered": [
     {
      "number": 162,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -83248,7 +83555,7 @@
    "not_offered": [
     {
      "number": 200,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -84871,11 +85178,11 @@
    "not_offered": [
     {
      "number": 768,
-     "why": "unchecked"
+     "why": "decision"
     },
     {
      "number": 457,
-     "why": "unchecked"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/nanofuzz/nanofuzz/blob/main/CONTRIBUTING.md",
@@ -85443,7 +85750,7 @@
    "not_offered": [
     {
      "number": 46,
-     "why": "unchecked"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -86325,76 +86632,6 @@
    "terms": null,
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "c3er/mdview",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Displays formatted Markdown files on a computer without a web browser",
-   "what_zh": "无需浏览器就能在电脑上查看排版后的 Markdown 文件",
-   "language": "JavaScript",
-   "asked_since": "2024-02-09",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 68,
-     "why": "unchecked"
-    },
-    {
-     "number": 54,
-     "why": "stale"
-    }
-   ],
-   "guide": "https://github.com/c3er/mdview/blob/master/CONTRIBUTING.md",
-   "agents_guide": true,
-   "worth": 4,
-   "room": 10,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 1055 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "3 of 3 outside changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.8,
    "checked": "2026-12-30"
   },
   {
@@ -87503,7 +87740,7 @@
    "not_offered": [
     {
      "number": 29,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -87904,96 +88141,6 @@
    "terms": null,
    "answers_soon": false,
    "takes": 0.4,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "NeilMacMullen/kusto-loco",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Searches and summarizes data from files or running programs and plots the results",
-   "what_zh": "查询和汇总文件或运行中程序的数据，并将结果绘成图表",
-   "language": "C#",
-   "asked_since": "2024-06-01",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 29,
-     "why": "access"
-    },
-    {
-     "number": 78,
-     "why": "decision"
-    },
-    {
-     "number": 266,
-     "why": "unchecked"
-    },
-    {
-     "number": 279,
-     "why": "big"
-    },
-    {
-     "number": 309,
-     "why": "unchecked"
-    },
-    {
-     "number": 367,
-     "why": "unclear"
-    },
-    {
-     "number": 399,
-     "why": "big"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 9,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 942 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "9 of 9 outside changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.91,
    "checked": "2026-12-30"
   },
   {
@@ -91099,7 +91246,7 @@
    "not_offered": [
     {
      "number": 43,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -91325,7 +91472,7 @@
    "not_offered": [
     {
      "number": 9,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -91391,7 +91538,7 @@
    "not_offered": [
     {
      "number": 385,
-     "why": "unchecked"
+     "why": "refused"
     }
    ],
    "guide": "https://github.com/nextcloud/workflow_script/blob/master/.github/contributing.md",
@@ -92191,6 +92338,111 @@
    "checked": "2026-12-30"
   },
   {
+   "repo": "NeilMacMullen/kusto-loco",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Searches and summarizes data from files or running programs and plots the results",
+   "what_zh": "查询和汇总文件或运行中程序的数据，并将结果绘成图表",
+   "language": "C#",
+   "asked_since": "2025-06-06",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 309,
+     "since": "2025-06-06",
+     "title": "Enhancement - allow tside-by-side columncharts",
+     "updated": "2026-06-24T21:56:31Z",
+     "url": "https://github.com/NeilMacMullen/kusto-loco/issues/309",
+     "job": "Allow bar and column charts to display series side by side as well as stacked",
+     "job_zh": "让条形图和柱状图既能堆叠显示，也能并排显示多个系列",
+     "needs": [
+      "dotnet"
+     ],
+     "found": "In ScottPlotKustoResultRenderer.cs both orientations share CreateBars, which sums values at each x. ResultChartAccessor.cs already supplies series and a suggested width. Grouped bars need narrower, offset positions and independent baselines. The kind checks in KustoResultRenderer.cs affect Vega only.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 29,
+     "why": "access"
+    },
+    {
+     "number": 78,
+     "why": "decision"
+    },
+    {
+     "number": 266,
+     "why": "big"
+    },
+    {
+     "number": 279,
+     "why": "big"
+    },
+    {
+     "number": 367,
+     "why": "unclear"
+    },
+    {
+     "number": 399,
+     "why": "big"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 4,
+   "room": 9,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "2 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 942 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "9 of 9 outside changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.91,
+   "checked": "2026-12-30"
+  },
+  {
    "repo": "m-a-x-s-e-e-l-i-g/MediaNav-to-Evolution-Upgrade",
    "grade": "A",
    "ways": [
@@ -92205,7 +92457,7 @@
    "not_offered": [
     {
      "number": 10,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/m-a-x-s-e-e-l-i-g/MediaNav-to-Evolution-Upgrade/blob/main/CONTRIBUTING.md",
@@ -93389,7 +93641,7 @@
    "not_offered": [
     {
      "number": 182,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/verdaccio/charts/blob/master/CONTRIBUTING.md",
@@ -93883,6 +94135,94 @@
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2026-12-29"
+  },
+  {
+   "repo": "c3er/mdview",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Displays formatted Markdown files on a computer without a web browser",
+   "what_zh": "无需浏览器就能在电脑上查看排版后的 Markdown 文件",
+   "language": "JavaScript",
+   "asked_since": "2026-01-25",
+   "doors": [
+    {
+     "comments": 3,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue"
+     ],
+     "number": 68,
+     "since": "2026-01-25",
+     "title": "Linux: Embed AppImage update information",
+     "updated": "2026-03-01T16:43:13Z",
+     "url": "https://github.com/c3er/mdview/issues/68",
+     "job": "Embed update metadata in Linux AppImages so AppImageUpdate can find new releases",
+     "job_zh": "在 Linux 的 AppImage 中嵌入更新信息，让 AppImageUpdate 能找到新版本",
+     "needs": [
+      "node",
+      "linux"
+     ],
+     "found": "build/deployConfig.js targets AppImage but sets no update information. build/afterPack.js runs before the image exists. If adding the update section in build/afterAllArtifactBuild.js, do it before checksums and generate the matching zsync file from the final image.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 54,
+     "why": "stale"
+    }
+   ],
+   "guide": "https://github.com/c3er/mdview/blob/master/CONTRIBUTING.md",
+   "agents_guide": true,
+   "worth": 4,
+   "room": 10,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 1055 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "0 waiting for review",
+     4
+    ],
+    [
+     "3 of 3 outside changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.8,
+   "checked": "2026-12-30"
   },
   {
    "repo": "ericcornelissen/ades",
@@ -97537,19 +97877,19 @@
    "not_offered": [
     {
      "number": 177,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 148,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 78,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 59,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -98176,11 +98516,11 @@
    "not_offered": [
     {
      "number": 109,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 231,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -98316,7 +98656,7 @@
    "not_offered": [
     {
      "number": 573,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -98526,19 +98866,19 @@
    "not_offered": [
     {
      "number": 2,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 63,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 69,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 121,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/10up/ads-txt/blob/develop/CONTRIBUTING.md",
@@ -98604,7 +98944,7 @@
    "not_offered": [
     {
      "number": 52,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/kubernetes-client/gen/blob/master/CONTRIBUTING.md",
@@ -99171,11 +99511,11 @@
    "not_offered": [
     {
      "number": 185,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 174,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/jsdelivr/www.jsdelivr.com/blob/master/CONTRIBUTING.md",
@@ -99322,19 +99662,19 @@
     },
     {
      "number": 182,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 187,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 19,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 110,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -99470,15 +99810,15 @@
    "not_offered": [
     {
      "number": 150,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 125,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 141,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/jupyterhub/mybinder.org-user-guide/blob/main/CONTRIBUTING.rst",
@@ -99740,23 +100080,23 @@
    "not_offered": [
     {
      "number": 479,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 465,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 412,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 427,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 424,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -101514,23 +101854,23 @@
     },
     {
      "number": 416,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 532,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 494,
-     "why": "unread"
+     "why": "access"
     },
     {
      "number": 427,
-     "why": "unread"
+     "why": "access"
     },
     {
      "number": 434,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -101596,7 +101936,7 @@
    "not_offered": [
     {
      "number": 19,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -101818,7 +102158,7 @@
    "not_offered": [
     {
      "number": 141,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/jenkinsci/dark-theme-plugin/blob/master/CONTRIBUTING.md",
@@ -102358,15 +102698,15 @@
    "not_offered": [
     {
      "number": 1795,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 1747,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 670,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/edgexfoundry/device-sdk-go/blob/main/.github/Contributing.md",
@@ -102506,11 +102846,11 @@
    "not_offered": [
     {
      "number": 57,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 19,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -103068,11 +103408,11 @@
    "not_offered": [
     {
      "number": 505,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 285,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": "https://github.com/OpenRIAServices/OpenRiaServices/blob/main/CONTRIBUTING.md",
@@ -103224,31 +103564,31 @@
     },
     {
      "number": 281,
-     "why": "unread"
+     "why": "access"
     },
     {
      "number": 282,
-     "why": "unread"
+     "why": "access"
     },
     {
      "number": 283,
-     "why": "unread"
+     "why": "access"
     },
     {
      "number": 334,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 279,
-     "why": "unread"
+     "why": "access"
     },
     {
      "number": 276,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 277,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -103314,7 +103654,7 @@
    "not_offered": [
     {
      "number": 253,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -103473,15 +103813,15 @@
    "not_offered": [
     {
      "number": 151,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 396,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 384,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -103736,7 +104076,7 @@
    "not_offered": [
     {
      "number": 204,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": "https://github.com/bp/resqpy/blob/master/docs/CONTRIBUTING.rst",
@@ -103802,7 +104142,7 @@
    "not_offered": [
     {
      "number": 158,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/digitalfox/pydici/blob/master/CONTRIBUTING.md",
@@ -104657,23 +104997,23 @@
    "not_offered": [
     {
      "number": 325,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 326,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 203,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 206,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 207,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 156,
@@ -104945,7 +105285,7 @@
    "not_offered": [
     {
      "number": 61,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -105459,11 +105799,11 @@
    "not_offered": [
     {
      "number": 3,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 4,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -106272,7 +106612,7 @@
    "not_offered": [
     {
      "number": 146,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -106404,7 +106744,7 @@
    "not_offered": [
     {
      "number": 115,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -106733,7 +107073,7 @@
    "not_offered": [
     {
      "number": 81,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/erigontech/mdbx-go/blob/master/CONTRIBUTING.md",
@@ -106931,11 +107271,11 @@
    "not_offered": [
     {
      "number": 945,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 54,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/cds-snc/gcds-components/blob/main/CONTRIBUTING.md",
@@ -107087,19 +107427,19 @@
    "not_offered": [
     {
      "number": 32,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 46,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 48,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 86,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -107165,11 +107505,11 @@
    "not_offered": [
     {
      "number": 209,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 184,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -107577,19 +107917,19 @@
    "not_offered": [
     {
      "number": 59,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 60,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 61,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 58,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/lrstanley/.github/blob/master/.github/CONTRIBUTING.md",
@@ -108111,7 +108451,7 @@
    "not_offered": [
     {
      "number": 19,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/skraus-dev/cherryrgb-rs/blob/master/docs/CONTRIBUTING.md",
@@ -111538,7 +111878,7 @@
    "not_offered": [
     {
      "number": 73,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -111990,7 +112330,7 @@
    "not_offered": [
     {
      "number": 187,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": "https://github.com/moov-io/metro2/blob/master/CONTRIBUTING.md",
@@ -112473,7 +112813,7 @@
    "not_offered": [
     {
      "number": 39,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -112539,7 +112879,7 @@
    "not_offered": [
     {
      "number": 110,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -112671,7 +113011,7 @@
    "not_offered": [
     {
      "number": 14,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": null,
@@ -112737,7 +113077,7 @@
    "not_offered": [
     {
      "number": 138,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": null,
@@ -113709,7 +114049,7 @@
    "not_offered": [
     {
      "number": 91,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -113925,7 +114265,7 @@
    "not_offered": [
     {
      "number": 51,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/juraj-hrivnak/Pakku/blob/main/CONTRIBUTING.md",
@@ -113991,7 +114331,7 @@
    "not_offered": [
     {
      "number": 610,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/EclipseNebula/nebula/blob/master/CONTRIBUTING.MD",
@@ -114057,11 +114397,11 @@
    "not_offered": [
     {
      "number": 137,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 104,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/untitaker/html5gum/blob/main/CONTRIBUTING.md",
@@ -114127,11 +114467,11 @@
    "not_offered": [
     {
      "number": 606,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 500,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/cloudfoundry/prometheus-boshrelease/blob/master/CONTRIBUTING.md",
@@ -114867,7 +115207,7 @@
    "not_offered": [
     {
      "number": 55,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": null,
@@ -117212,7 +117552,7 @@
    "not_offered": [
     {
      "number": 21,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -117706,23 +118046,23 @@
    "not_offered": [
     {
      "number": 64,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 45,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 61,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 48,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 49,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -122005,7 +122345,7 @@
    "not_offered": [
     {
      "number": 40,
-     "why": "unread"
+     "why": "unclear"
     }
    ],
    "guide": "https://github.com/nodejs/.github/blob/main/CONTRIBUTING.md",
@@ -123327,23 +123667,23 @@
    "not_offered": [
     {
      "number": 631,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 629,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 630,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 628,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 627,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 635,
