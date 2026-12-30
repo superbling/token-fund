@@ -385,7 +385,8 @@ def go(makers, wait, say, tell, hold=None, at_once=1):
     me, holds = rest("user"), holder(hold, say)
     if not all(who.fence_holds() for who in makers):
         raise SystemExit("The fence does not hold on this computer: from inside, an agent could read your home folder. Nothing was run.")
-    under_way, ended = set(), queue.SimpleQueue()
+    # Not a SimpleQueue: before Python 3.11 its get(timeout=0) may wait until something is put in, and the second job would begin only after the first.
+    under_way, ended = set(), queue.Queue()
 
     def bring(key):
         trouble = None
