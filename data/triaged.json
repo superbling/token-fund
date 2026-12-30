@@ -8285,11 +8285,14 @@
  "https://github.com/Hexagon/pup/issues/7": {
   "verdict": "ready",
   "needs": [
-   "node"
+   "node",
+   "other"
   ],
   "en": "Allow users to exclude selected system environment variables from child processes",
   "zh": "允许用户指定子进程不继承哪些系统环境变量",
   "seen": "2026-12-26T01:00:50Z",
+  "looked": "2026-12-30",
+  "found": "CI uses Deno and checks the npm package with Node. lib/core/runner.ts merges getAllEnv() with process overrides and passes the result to Dax via .env(), not Deno.run. configuration.ts accepts only string values. Test that an excluded parent variable really disappears in the spawned process.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -18971,13 +18974,13 @@
   "on": "2026-12-30"
  },
  "https://github.com/bikeshaving/shovel/issues/61": {
-  "verdict": "ready",
-  "needs": [
-   "node"
-  ],
-  "en": "Implement FileSystemObserver for file and directory handles with recursive directory watching",
-  "zh": "实现 FileSystemObserver，支持监听文件和目录变化以及递归监听子目录",
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-02-11T19:13:55Z",
+  "looked": "2026-12-30",
+  "found": "packages/filesystem/src/index.ts defines handles and a backend interface without observation hooks. node-fs.ts has no watcher. The fs-node.json and fs-memory.json test expectations record failures for observer lifecycle and change delivery. Recursive tracking, handle resolution, event mapping, cleanup and tests go well beyond a single fs.watch call.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -21851,14 +21854,13 @@
   "on": "2026-12-27"
  },
  "https://github.com/digitalfox/pydici/issues/158": {
-  "verdict": "ready",
-  "needs": [
-   "python",
-   "node"
-  ],
-  "en": "Prevent flicker and overlapping elements when returning home before a tab transition finishes",
-  "zh": "修复标签页切换尚未结束就返回首页时的闪烁和元素重叠问题",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2023-02-13T07:30:54Z",
+  "looked": "2026-12-30",
+  "found": "templates/core/pydici.html now loads Bootstrap 5.3.1. In 5.0.2, used when reported, tab.js deferred switching the active pane until a fade callback, so rapid clicks could leave two panes active. The current tab.js switches active classes immediately. The remaining fade callbacks only change pane opacity.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -24049,11 +24051,14 @@
  "https://github.com/facioquo/stock-charts/issues/733": {
   "verdict": "ready",
   "needs": [
-   "node"
+   "node",
+   "dotnet"
   ],
-  "en": "Narrow the chart settings pane on wide screens, increase side padding and show full indicator names on hover",
-  "zh": "在宽屏上缩窄图表设置面板并增加左右内边距，悬停时显示指标全名",
+  "en": "Narrow the chart settings pane on wide screens and show each selected indicator’s full name on hover",
+  "zh": "在宽屏上缩窄图表设置面板，悬停时显示所选指标的全名",
   "seen": "2026-12-11T10:22:24Z",
+  "looked": "2026-12-30",
+  "found": "web/src/components/picker/picker.scss already doubles body side padding from 16 to 32 pixels at 768px. SettingsDialog.tsx leaves width to Primer and repeats selection.label in the title. Use the matching listing.name for the tooltip and keep phone sizing intact.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -25479,25 +25484,24 @@
   "on": "2026-12-27"
  },
  "https://github.com/gopasspw/gopass-jsonapi/issues/1": {
-  "verdict": "ready",
-  "needs": [
-   "go"
-  ],
-  "en": "Add an edit request to the JSON API that updates a stored password and returns the username and new password",
-  "zh": "为 JSON 接口添加编辑请求，更新已保存的密码并返回用户名和新密码",
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2022-04-06T23:26:21Z",
+  "looked": "2026-12-30",
+  "found": "internal/jsonapi/responses.go has no edit handler and create rejects existing names. The example omits the store entry name needed to identify the target. README.md adopts the gopass CONTRIBUTING.md instruction to claim the issue by comment before starting. The last volunteer inquiry was in 2022.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
  "https://github.com/gopasspw/gopass-jsonapi/issues/6": {
-  "verdict": "ready",
-  "needs": [
-   "go",
-   "windows"
-  ],
-  "en": "Run the Go unit tests on Windows in GitHub Actions",
-  "zh": "在 GitHub Actions 中添加 Windows 环境下的 Go 单元测试",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2021-02-13T22:48:27Z",
+  "looked": "2026-12-30",
+  "found": "The windows job in .github/workflows/build.yml already runs make gha-windows on windows-latest under MSYS2. In Makefile that target depends on test-win, which runs Go tests and examples package by package in short mode without the race detector.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -25940,6 +25944,8 @@
   "en": "Allow users to pin moments to the top of the list just like posts",
   "zh": "支持像置顶文章一样将瞬间置顶",
   "seen": "2024-11-05T09:43:44Z",
+  "looked": "2026-12-30",
+  "found": "MomentCommentThreadItem.vue pins comments only. Moment.java has no pin flag. Register its index in MomentsPlugin.java and sort pinned moments first before pagination in MomentQuery.java, MomentPublicQuery.java and MomentFinderImpl.java. Keep release time as the secondary order and expose the toggle in the console's MomentItem.vue.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -26097,11 +26103,13 @@
  "https://github.com/hdl/awesome/issues/82": {
   "verdict": "ready",
   "needs": [
-   "shell"
+   "other"
   ],
   "en": "Add a discussion icon to the site theme",
   "zh": "给网站主题添加讨论图标",
   "seen": "2021-01-23T21:54:02Z",
+  "looked": "2026-12-30",
+  "found": "template.md and item pages already supply talk issue numbers. layouts/partials/item-icons.html never reads them. Target the theme branch as .github/CONTRIBUTING.md directs, hide the icon for empty values and treat comment counts as optional. CI builds with Hugo Extended.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -26445,13 +26453,13 @@
   "on": "2026-12-30"
  },
  "https://github.com/hpi-swa/smalltalkCI/issues/424": {
-  "verdict": "ready",
-  "needs": [
-   "other"
-  ],
-  "en": "Extend SCICodeCoverage to include extension methods in coverage reports",
-  "zh": "让 SCICodeCoverage 在覆盖率报告中计入扩展方法",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2019-05-29T14:09:24Z",
+  "looked": "2026-12-30",
+  "found": "Merged PR #577 fixed extension collection. SCICodeCoverage.class/instance/allMethodReferencesToCover.st appends extensionMethodsForPackages to the methods selected for coverage. PR #586 refined which methods of extended classes are included.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -26482,6 +26490,8 @@
   "en": "Add a --setup-only option that prepares an image with the project loaded and skips testing",
   "zh": "添加 --setup-only 选项，准备好已加载项目的镜像后跳过测试",
   "seen": "2021-06-28T12:27:16Z",
+  "looked": "2026-12-30",
+  "found": "run.sh parses options and always calls finalize after run_build. The Pharo, Squeak, GToolkit and GemStone run.sh files separate load_project from test_project. Preserve load failure checks and avoid expecting test results in setup mode. The existing --headful option still runs tests.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -27463,11 +27473,14 @@
  "https://github.com/jeremyckahn/farmhand/issues/396": {
   "verdict": "ready",
   "needs": [
-   "node"
+   "node",
+   "docker"
   ],
   "en": "Add a high contrast toggle in Settings that hides decorative backgrounds and improves UI visibility",
   "zh": "在设置中添加高对比度开关，隐藏装饰性背景并提高界面可读性",
   "seen": "2023-03-06T16:11:50Z",
+  "looked": "2026-12-30",
+  "found": "SettingsView.tsx has no contrast switch. Farmhand.tsx and mui-theme.ts still paint decorative stripes. Target those selectively because Plot.tsx and Toolbelt.tsx use background images for crop state and tools. The 2023 theme work did not add this option. End-to-end tests use Redis in Docker.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -32688,13 +32701,13 @@
   "on": "2026-12-27"
  },
  "https://github.com/opensearch-project/flow-framework/issues/789": {
-  "verdict": "ready",
-  "needs": [
-   "java"
-  ],
-  "en": "Add a workflow step to create search templates and delete them when the workflow is deprovisioned",
-  "zh": "添加创建搜索模板的工作流步骤，并在释放工作流资源时删除模板",
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2024-07-22T21:48:13Z",
+  "looked": "2026-12-30",
+  "found": "DefaultUseCases.java names workflow templates, not stored search scripts. DEVELOPER_GUIDE.md calls for paired create and delete steps, WorkflowStepFactory registration and WorkflowResources cleanup mapping. The analogous search pipeline steps and their unit tests alone span 438 lines.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -33264,20 +33277,22 @@
    "rust",
    "node"
   ],
-  "en": "Keep keyboard focus inside AboutDialog while it is open",
-  "zh": "让键盘焦点在 AboutDialog 打开期间保持在对话框内",
+  "en": "Keep keyboard focus inside AboutModal while it is open",
+  "zh": "让键盘焦点在 AboutModal 打开期间保持在对话框内",
   "seen": "2023-06-05T07:21:27Z",
+  "looked": "2026-12-30",
+  "found": "src/components/about.rs now renders AboutModal through Modal. In src/components/modal.rs the dialog is a div with a keydown handler for Escape only. Neither it nor the backdrop confines Tab or Shift+Tab. CI runs Wasm tests with Node.js.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
  "https://github.com/patternfly-yew/patternfly-yew/issues/53": {
-  "verdict": "ready",
-  "needs": [
-   "rust"
-  ],
-  "en": "Allow the Icon component to apply the Font Awesome fixed-width class fa-fw",
-  "zh": "为 Icon 组件添加应用 Font Awesome 等宽类 fa-fw 的选项",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2023-06-22T13:20:29Z",
+  "looked": "2026-12-30",
+  "found": "src/icon/mod.rs already exposes Icon::with_classes. Passing classes!(\"fa-fw\") keeps that class when extend_classes adds the icon classes and renders them together on the i element. No dedicated flag is needed.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -35346,6 +35361,8 @@
   "en": "Document how to use --only-identical to check file integrity and detect bit rot",
   "zh": "说明如何使用 --only-identical 检查文件完整性并发现数据静默损坏",
   "seen": "2024-10-01T20:29:56Z",
+  "looked": "2026-12-30",
+  "found": "src/commands/backup/comparing_snapshots.md shows only ordinary diff. The CLI in src/commands/diff.rs applies --only-identical to a snapshot versus a local path. It checks regular files with matching metadata and prints M for differing content. Missing files and changed metadata are skipped.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -40499,13 +40516,13 @@
   "on": "2026-12-27"
  },
  "https://github.com/zapSNH/zapsCoolPhotonTheme/issues/62": {
-  "verdict": "ready",
-  "needs": [
-   "other"
-  ],
-  "en": "Make permission popup buttons fill the bottom row and align the dropdown with them",
-  "zh": "让权限弹窗的按钮铺满底栏，并对齐下拉按钮",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-11-22T14:02:51Z",
+  "looked": "2026-12-30",
+  "found": "In resources/panels.css, 3cab913 made popup footer buttons flex to fill the row. After the follow-up report, 26a23d4 added split chevron sizing and 9894ace updated footer widths. README.md says development on this version is paused for rewrite1.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },

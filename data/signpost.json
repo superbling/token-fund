@@ -108754,88 +108754,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "hpi-swa/smalltalkCI",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Automatically tests Smalltalk programs on Linux, macOS and Windows",
-   "what_zh": "在 Linux、macOS 和 Windows 上自动测试 Smalltalk 程序",
-   "language": "Smalltalk",
-   "asked_since": "2019-02-06",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 479,
-     "why": "unchecked"
-    },
-    {
-     "number": 465,
-     "why": "stale"
-    },
-    {
-     "number": 412,
-     "why": "stale"
-    },
-    {
-     "number": 427,
-     "why": "decision"
-    },
-    {
-     "number": 424,
-     "why": "unchecked"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 3,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "6 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 2884 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "4 waiting for review",
-     2
-    ],
-    [
-     "3 of 4 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.67,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "dragotin/kraft",
    "grade": "B",
    "ways": [
@@ -111871,6 +111789,105 @@
    "checked": "2026-12-30"
   },
   {
+   "repo": "hpi-swa/smalltalkCI",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Automatically tests Smalltalk programs on Linux, macOS and Windows",
+   "what_zh": "在 Linux、macOS 和 Windows 上自动测试 Smalltalk 程序",
+   "language": "Smalltalk",
+   "asked_since": "2020-10-09",
+   "doors": [
+    {
+     "comments": 1,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 479,
+     "since": "2020-10-09",
+     "title": "Add command line option to setup image only",
+     "updated": "2021-06-28T12:27:16Z",
+     "url": "https://github.com/hpi-swa/smalltalkCI/issues/479",
+     "job": "Add a --setup-only option that prepares an image with the project loaded and skips testing",
+     "job_zh": "添加 --setup-only 选项，准备好已加载项目的镜像后跳过测试",
+     "needs": [
+      "other",
+      "shell"
+     ],
+     "found": "run.sh parses options and always calls finalize after run_build. The Pharo, Squeak, GToolkit and GemStone run.sh files separate load_project from test_project. Preserve load failure checks and avoid expecting test results in setup mode. The existing --headful option still runs tests.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 465,
+     "why": "stale"
+    },
+    {
+     "number": 412,
+     "why": "stale"
+    },
+    {
+     "number": 427,
+     "why": "decision"
+    },
+    {
+     "number": 424,
+     "why": "stale"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 3,
+   "room": 7,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "6 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 2884 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "4 waiting for review",
+     2
+    ],
+    [
+     "3 of 4 people from outside had their changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.67,
+   "checked": "2026-12-30"
+  },
+  {
    "repo": "EGI-Federation/documentation",
    "grade": "B",
    "ways": [
@@ -111959,11 +111976,11 @@
    "not_offered": [
     {
      "number": 1,
-     "why": "unchecked"
+     "why": "decision"
     },
     {
      "number": 6,
-     "why": "unchecked"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -112297,7 +112314,29 @@
    "what_zh": "汇总设计和测试数字电路的资料与工具",
    "language": "Shell",
    "asked_since": "2021-01-23",
-   "doors": [],
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "good first issue",
+      "help wanted",
+      "theme"
+     ],
+     "number": 82,
+     "since": "2021-01-23",
+     "title": "Add 'talk' icon to the theme",
+     "updated": "2021-01-23T21:54:02Z",
+     "url": "https://github.com/hdl/awesome/issues/82",
+     "job": "Add a discussion icon to the site theme",
+     "job_zh": "给网站主题添加讨论图标",
+     "needs": [
+      "other"
+     ],
+     "found": "template.md and item pages already supply talk issue numbers. layouts/partials/item-icons.html never reads them. Target the theme branch as .github/CONTRIBUTING.md directs, hide the icon for empty values and treat comment counts as optional. CI builds with Hugo Extended.",
+     "looked": "2026-12-30"
+    }
+   ],
    "not_offered": [
     {
      "number": 185,
@@ -112306,10 +112345,6 @@
     {
      "number": 81,
      "why": "unclear"
-    },
-    {
-     "number": 82,
-     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/hdl/awesome/blob/develop/.github/CONTRIBUTING.md",
@@ -113719,80 +113754,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "jeremyckahn/farmhand",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Run a farm and manage its resources in a game on your phone or computer",
-   "what_zh": "在手机或电脑上玩经营农场、调配资源的游戏",
-   "language": "TypeScript",
-   "asked_since": "2021-07-03",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 151,
-     "why": "decision"
-    },
-    {
-     "number": 396,
-     "why": "unchecked"
-    },
-    {
-     "number": 384,
-     "why": "decision"
-    }
-   ],
-   "guide": null,
-   "agents_guide": true,
-   "worth": 3,
-   "room": 10,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "9 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 2006 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "6 of 8 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.7,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "The-New-Platinum-Team/PlatinumQuest-Dev",
    "grade": "B",
    "ways": [
@@ -114337,7 +114298,7 @@
    "not_offered": [
     {
      "number": 158,
-     "why": "unchecked"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/digitalfox/pydici/blob/master/CONTRIBUTING.md",
@@ -119100,6 +119061,98 @@
    "checked": "2026-12-30"
   },
   {
+   "repo": "jeremyckahn/farmhand",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Run a farm and manage its resources in a game on your phone or computer",
+   "what_zh": "在手机或电脑上玩经营农场、调配资源的游戏",
+   "language": "TypeScript",
+   "asked_since": "2023-02-08",
+   "doors": [
+    {
+     "comments": 1,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "accessibility"
+     ],
+     "number": 396,
+     "since": "2023-02-08",
+     "title": "High contrast mode",
+     "updated": "2023-03-06T16:11:50Z",
+     "url": "https://github.com/jeremyckahn/farmhand/issues/396",
+     "job": "Add a high contrast toggle in Settings that hides decorative backgrounds and improves UI visibility",
+     "job_zh": "在设置中添加高对比度开关，隐藏装饰性背景并提高界面可读性",
+     "needs": [
+      "node",
+      "docker"
+     ],
+     "found": "SettingsView.tsx has no contrast switch. Farmhand.tsx and mui-theme.ts still paint decorative stripes. Target those selectively because Plot.tsx and Toolbelt.tsx use background images for crop state and tools. The 2023 theme work did not add this option. End-to-end tests use Redis in Docker.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 151,
+     "why": "decision"
+    },
+    {
+     "number": 384,
+     "why": "decision"
+    }
+   ],
+   "guide": null,
+   "agents_guide": true,
+   "worth": 3,
+   "room": 10,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "9 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 2006 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "0 waiting for review",
+     4
+    ],
+    [
+     "6 of 8 people from outside had their changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.7,
+   "checked": "2026-12-30"
+  },
+  {
    "repo": "lrstanley/girc",
    "grade": "B",
    "ways": [
@@ -119468,12 +119521,31 @@
    "what_zh": "让程序持续运行，也能定时或在文件变动时启动程序",
    "language": "TypeScript",
    "asked_since": "2023-03-12",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue",
+      "P3"
+     ],
      "number": 7,
-     "why": "unchecked"
-    },
+     "since": "2023-03-12",
+     "title": "Feature: Environment variable filter",
+     "updated": "2026-12-26T01:00:50Z",
+     "url": "https://github.com/Hexagon/pup/issues/7",
+     "job": "Allow users to exclude selected system environment variables from child processes",
+     "job_zh": "允许用户指定子进程不继承哪些系统环境变量",
+     "needs": [
+      "node",
+      "other"
+     ],
+     "found": "CI uses Deno and checks the npm package with Node. lib/core/runner.ts merges getAllEnv() with process overrides and passes the result to Dax via .env(), not Deno.run. configuration.ts accepts only string values. Test that an excluded parent variable really disappears in the spawned process.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
     {
      "number": 60,
      "why": "stale"
@@ -120457,7 +120529,27 @@
    "what_zh": "为用 Rust 开发的网页应用提供风格统一、可复用的界面元素",
    "language": "Rust",
    "asked_since": "2023-06-03",
-   "doors": [],
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 48,
+     "since": "2023-06-03",
+     "title": "AboutDialog does not trap focus",
+     "updated": "2023-06-05T07:21:27Z",
+     "url": "https://github.com/patternfly-yew/patternfly-yew/issues/48",
+     "job": "Keep keyboard focus inside AboutModal while it is open",
+     "job_zh": "让键盘焦点在 AboutModal 打开期间保持在对话框内",
+     "needs": [
+      "rust",
+      "node"
+     ],
+     "found": "src/components/about.rs now renders AboutModal through Modal. In src/components/modal.rs the dialog is a div with a keydown handler for Escape only. Neither it nor the backdrop confines Tab or Shift+Tab. CI runs Wasm tests with Node.js.",
+     "looked": "2026-12-30"
+    }
+   ],
    "not_offered": [
     {
      "number": 87,
@@ -120469,15 +120561,11 @@
     },
     {
      "number": 53,
-     "why": "unchecked"
+     "why": "stale"
     },
     {
      "number": 57,
      "why": "decision"
-    },
-    {
-     "number": 48,
-     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -124781,13 +124869,30 @@
    "what_zh": "让用户在 Halo 博客发布带图片、视频、音频、心情和天气的动态",
    "language": "Java",
    "asked_since": "2024-06-13",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 2,
+     "labels": [
+      "kind/feature",
+      "good first issue",
+      "help wanted"
+     ],
      "number": 110,
-     "why": "unchecked"
+     "since": "2024-06-13",
+     "title": "可以出一个瞬间置顶功能？",
+     "updated": "2024-11-05T09:43:44Z",
+     "url": "https://github.com/halo-sigs/plugin-moments/issues/110",
+     "job": "Allow users to pin moments to the top of the list just like posts",
+     "job_zh": "支持像置顶文章一样将瞬间置顶",
+     "needs": [
+      "java",
+      "node"
+     ],
+     "found": "MomentCommentThreadItem.vue pins comments only. Moment.java has no pin flag. Register its index in MomentsPlugin.java and sort pinned moments first before pagination in MomentQuery.java, MomentPublicQuery.java and MomentFinderImpl.java. Keep release time as the secondary order and expose the toggle in the console's MomentItem.vue.",
+     "looked": "2026-12-30"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 3,
@@ -125275,7 +125380,7 @@
    "not_offered": [
     {
      "number": 789,
-     "why": "unchecked"
+     "why": "big"
     }
    ],
    "guide": "https://github.com/opensearch-project/flow-framework/blob/main/CONTRIBUTING.md",
@@ -125956,13 +126061,29 @@
    "what_zh": "介绍如何使用能加密文件并去除重复数据的备份软件",
    "language": "Handlebars",
    "asked_since": "2024-10-01",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "documentation",
+      "enhancement",
+      "help wanted"
+     ],
      "number": 91,
-     "why": "unchecked"
+     "since": "2024-10-01",
+     "title": "File integrity checking/bitrot protection",
+     "updated": "2024-10-01T20:29:56Z",
+     "url": "https://github.com/rustic-rs/docs/issues/91",
+     "job": "Document how to use --only-identical to check file integrity and detect bit rot",
+     "job_zh": "说明如何使用 --only-identical 检查文件完整性并发现数据静默损坏",
+     "needs": [
+      "none"
+     ],
+     "found": "src/commands/backup/comparing_snapshots.md shows only ordinary diff. The CLI in src/commands/diff.rs applies --only-identical to a snapshot versus a local path. It checks regular files with matching metadata and prints M for differing content. Missing files and changed metadata are skipped.",
+     "looked": "2026-12-30"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 3,
@@ -130899,7 +131020,7 @@
     },
     {
      "number": 61,
-     "why": "unchecked"
+     "why": "big"
     },
     {
      "number": 48,
@@ -132456,7 +132577,7 @@
    "not_offered": [
     {
      "number": 62,
-     "why": "unchecked"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -133110,76 +133231,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "facioquo/stock-charts",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Demonstrates how to display stock market indicators on interactive charts",
-   "what_zh": "演示如何用交互式图表展示股票技术指标",
-   "language": "TypeScript",
-   "asked_since": "2026-10-22",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 674,
-     "why": "big"
-    },
-    {
-     "number": 733,
-     "why": "unchecked"
-    }
-   ],
-   "guide": "https://github.com/facioquo/stock-charts/blob/main/docs/CONTRIBUTING.md",
-   "agents_guide": true,
-   "worth": 3,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 69 days ago",
-     1
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "rules",
-   "ai_rule": "Follow AGENTS.md, ask first for changes listed there as requiring approval, and pass all formatting, lint, build, type and test checks before committing",
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.67,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "conda-forge/traefik-feedstock",
    "grade": "B",
    "ways": [
@@ -133773,6 +133824,92 @@
    "terms": null,
    "answers_soon": false,
    "takes": 0.5,
+   "checked": "2026-12-30"
+  },
+  {
+   "repo": "facioquo/stock-charts",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Demonstrates how to display stock market indicators on interactive charts",
+   "what_zh": "演示如何用交互式图表展示股票技术指标",
+   "language": "TypeScript",
+   "asked_since": "2026-12-05",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 733,
+     "since": "2026-12-05",
+     "title": "Chart settings pane improvements",
+     "updated": "2026-12-11T10:22:24Z",
+     "url": "https://github.com/facioquo/stock-charts/issues/733",
+     "job": "Narrow the chart settings pane on wide screens and show each selected indicator’s full name on hover",
+     "job_zh": "在宽屏上缩窄图表设置面板，悬停时显示所选指标的全名",
+     "needs": [
+      "node",
+      "dotnet"
+     ],
+     "found": "web/src/components/picker/picker.scss already doubles body side padding from 16 to 32 pixels at 768px. SettingsDialog.tsx leaves width to Primer and repeats selection.label in the title. Use the matching listing.name for the tooltip and keep phone sizing intact.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 674,
+     "why": "big"
+    }
+   ],
+   "guide": "https://github.com/facioquo/stock-charts/blob/main/docs/CONTRIBUTING.md",
+   "agents_guide": true,
+   "worth": 3,
+   "room": 8,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 69 days ago",
+     1
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "0 waiting for review",
+     4
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "rules",
+   "ai_rule": "Follow AGENTS.md, ask first for changes listed there as requiring approval, and pass all formatting, lint, build, type and test checks before committing",
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.67,
    "checked": "2026-12-30"
   },
   {
