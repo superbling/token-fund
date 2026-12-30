@@ -444,6 +444,20 @@ class Sending(Gift):
         self.assertEqual(self.round(), [f"{key}: sent"])
         self.assertEqual(self.job(key)["state"], "sent")
 
+    def test_two_do_not_go_out_within_a_moment(self):
+        key = self.ready()
+        with give.books() as book:
+            book["went"] = time.time() - 90
+        self.assertEqual(self.send(key), [])
+        self.assertEqual(self.job(key)["state"], "yes")
+        self.assertIn(f"{key} goes out in 9 minutes", self.said[-1])
+        self.assertEqual(self.round(), [])
+        with give.books() as book:
+            book["went"] = time.time() - give.APART
+        self.assertEqual(self.round(), [f"{key}: sent"])
+        with give.books() as book:
+            self.assertAlmostEqual(book["went"], time.time(), delta=60)
+
     def test_a_standing_yes_does_not_say_that_the_owner_saw_this_one(self):
         key = self.ready()
         with give.books() as book:
