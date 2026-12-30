@@ -366,6 +366,18 @@ class Brakes(unittest.TestCase):
         self.assertIn("today", why)
         self.assertTrue(0 < until - time.time() <= 25 * 3600)  # it goes on after midnight by itself
 
+    def test_a_day_s_amount_may_be_spread_over_the_day(self):
+        day = {"daily": True, "evenly": True, "give": 1000}
+        with mock.patch.object(give, "midnight", lambda: 1000 + 18 * 3600):  # it is six in the morning: a quarter may be gone
+            self.assertEqual(self.brake(**day, days={give.today(): 250}), (None, None))
+            why, until = self.brake(**day, days={give.today(): 500})
+            self.assertIn("spread over the day", why)
+            self.assertEqual(until, 1000 + 6 * 3600)  # noon
+            jobs = [{"state": "sent", "tokens": 100}, {"state": "drawn"}]
+            self.assertEqual([bool(self.brake(jobs, **day, days={give.today(): 200}, under_way=keys)[0]) for keys in ("", "1")], [False, True])
+            self.assertIn("used up", self.brake(**day, days={give.today(): 1000})[0])
+            self.assertEqual(self.brake(**{**day, "evenly": False}, days={give.today(): 500}), (None, None))
+
     def test_what_has_its_yes_does_not_wait_for_the_owner(self):
         self.assertIsNone(self.brake([{"state": "waiting"}, {"state": "yes"}, {"state": "yes"}])[0])
 
@@ -819,6 +831,18 @@ class Sharing(Gift):
         self.assertEqual(self.asked, ["gpt-6.3-astra", "gemini-4-neon", "gpt-6.3-astra", "gemini-4-neon"])
         self.assertEqual((len(codex.told), self.job("ann-one-7")["maker"]), (0, "Antigravity (gemini-4-neon)"))
         self.assertIn("nothing on the list is free and fits this computer", self.said[-1])
+
+    def test_what_was_begun_is_finished_though_the_day_has_had_its_share_so_far(self):
+        key = give.prepare({**ENTRY, "repo": "ann/one"}, {**DOOR, "url": "one"}, {"login": "dona", "id": 5})
+        makes()(give.GIFT / key)
+        give.note(key, state="made")
+        with give.books() as book:
+            book.update({"daily": True, "evenly": True, "days": {give.today(): book["give"] // 2}})
+        codex, checker = Player(makes(), name="Codex", model="gpt-6.3-astra"), Player(says("PASS"), name="Codex", model="gpt-6.2-astra")
+        with mock.patch.object(give, "midnight", lambda: time.time() + 86000):  # the day has only begun
+            self.go(codex, checker)
+        self.assertEqual((self.job(key)["state"], self.asked, codex.told), ("waiting", [], []))
+        self.assertTrue(any("spread over the day" in line for line in self.said))
 
     def test_when_one_plan_is_spent_the_other_goes_on_and_cut_work_waits(self):
         future = time.time() + 3600

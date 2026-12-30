@@ -218,8 +218,11 @@ def unavailable(book, under_way, who, builders, aside=None, now=None):
 def brake(book, under_way=(), now=None, makers=None, aside=None):
     """Why no new job should begin, and until when, if that is known. What is under way is finished, so it counts as used."""
     if book.get("daily"):
-        if book.get("days", {}).get(today(), 0) + coming(book, under_way) >= book["give"]:
+        used = book.get("days", {}).get(today(), 0) + coming(book, under_way)
+        if used >= book["give"]:
             return f"today's {short(book['give'])} tokens are used up", midnight()
+        if book.get("evenly") and (begin := midnight() - 86400 * (1 - used / book["give"])) > (now or time.time()):
+            return f"today's {short(book['give'])} tokens are spread over the day", begin
     elif book["used"] + coming(book, under_way) >= book["give"]:
         return f"the gift of {short(book['give'])} tokens is used up", None
     waiting = in_state(book, WITH_OWNER)
@@ -757,6 +760,7 @@ def main(argv=None):
     start = steps.add_parser("go")
     start.add_argument("amount", nargs="?", help="how many tokens, everything counted, as in 100M; only to begin")
     start.add_argument("--daily", action="store_true", help="the amount is for every day, not for the whole gift")
+    start.add_argument("--evenly", action="store_true", help="with --daily: spread the amount over the day, or a few hours of the night take it all")
     start.add_argument("--agent", action="append", help="who does the work, as in codex:gpt-6.3-astra:high; give more than once to share the work")
     start.add_argument("--checker", default="codex:gpt-6.2-astra:medium", help="who looks for faults; another model sees other things")
     start.add_argument("--way", choices=("raised-hand", "public-good", "load-bearing"))
@@ -786,6 +790,8 @@ def main(argv=None):
         can = sorted({tool.strip() for tool in wishes.can.split(",") if tool.strip()})
         if set(can) - set(NEEDS):
             raise SystemExit(f"--can knows {', '.join(NEEDS)}")
+        if wishes.evenly and not wishes.daily:
+            raise SystemExit("--evenly goes with --daily")
         end_together()
         try:
             makers = (*(agent(words, cores=wishes.cores) for words in (wishes.agent or ["codex"])), agent(wishes.checker, cores=wishes.cores))
@@ -799,7 +805,7 @@ def main(argv=None):
             elif wishes.amount:
                 book["give"] = amount(wishes.amount)
             book["plan"] = {}  # it may be another account now; the first job tells
-            book.update({"daily": wishes.daily, "way": wishes.way, "field": wishes.field, "answering": wishes.answering, "can": can, "waiting": wishes.waiting, "per_day": wishes.per_day, "language": wishes.language})
+            book.update({"daily": wishes.daily, "evenly": wishes.evenly, "way": wishes.way, "field": wishes.field, "answering": wishes.answering, "can": can, "waiting": wishes.waiting, "per_day": wishes.per_day, "language": wishes.language})
         tell = lambda words: wishes.tell and subprocess.run([*shlex.split(wishes.tell), words])
         patiently(lambda: go(makers, wishes.wait, say, tell, wishes.hold, wishes.at_once), wishes.wait, say, tell)
         return
