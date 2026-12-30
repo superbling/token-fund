@@ -19,7 +19,8 @@ NOTE = "A small tool that counts things. It could not count backwards; now it ca
 
 
 def git(folder, *words):
-    return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org", *words], cwd=folder, capture_output=True, text=True, check=True).stdout
+    # maintenance.auto: a commit otherwise leaves `git maintenance` running behind it, and its lock file may vanish while a test copies the folder.
+    return subprocess.run(["git", "-c", "maintenance.auto=false", "-c", "user.name=t", "-c", "user.email=t@example.org", *words], cwd=folder, capture_output=True, text=True, check=True).stdout
 
 
 class Player:
