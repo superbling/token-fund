@@ -28,7 +28,7 @@ CORES = ("CARGO_BUILD_JOBS", "RUST_TEST_THREADS", "CMAKE_BUILD_PARALLEL_LEVEL", 
 # Looking in on a slow test run once a minute was two fifths of what checking a change used.
 WAIT = """
 
-Every call you make is paid for again with all you have read so far. So put what belongs together into one call, and wait for a build or a test run to its end in one go, not by looking in on it: an empty `write_stdin` waits up to 300000 ms at a time, and a script in `exec` can repeat that until the command has ended, while `wait` with a `yield_time_ms` of 1800000 waits for the script.
+Every call you make is paid for again with all you have read so far. So put what belongs together into one call, and wait for a build or a test run to its end in one go, not by looking in on it: an empty `write_stdin` waits up to 300000 ms at a time, and a script in `exec` can repeat that until the command has ended, while `wait` with a `yield_time_ms` of 1800000 waits for the script. Look in after five minutes only on one that fetches or unpacks something, which may hang for good: `playwright install` older than 1.60 does so on Node 26 once it has fetched the browser, and `unzip` then does the rest.
 """
 
 
