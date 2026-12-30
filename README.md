@@ -96,11 +96,11 @@ Every point and where it comes from is in [docs/ratings.md](docs/ratings.md). Pr
 A certificate, from the first change you send. It is drawn again as projects answer. The marks are the ones painted on Swiss trails: yellow once a project has taken your work, red from 10, blue from 50. Tokens are shown as you state them and count for nothing, since nobody can check them.
 
 <!-- donors -->
-Donors so far: 1. Changes taken: 4 of 21.
+Donors so far: 1. Changes taken: 4 of 24.
 
 | Donor | Mark | Taken | Sent |
 |---|---|---|---|
-| [superbling](donors/superbling.md) | Yellow mark | 4 | 21 |
+| [superbling](donors/superbling.md) | Yellow mark | 4 | 24 |
 <!-- /donors -->
 
 ## For the people behind the projects

@@ -11,14 +11,14 @@
 <path d="M172.727 412.4L199.927 430L172.727 447.6L145.527 430Z" fill="#FFCC00" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
 <path d="M245.455 412.4L272.655 430L245.455 447.6L218.255 430Z" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
 <path d="M318.182 412.4L345.382 430L318.182 447.6L290.982 430Z" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
-<path d="M390.909 412.4L418.109 430L390.909 447.6L363.709 430Z" fill="#FFCC00" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<path d="M390.909 412.4L418.109 430L390.909 447.6L363.709 430Z" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
 <path d="M463.636 412.4L490.836 430L463.636 447.6L436.436 430Z" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
-<path d="M536.364 412.4L563.564 430L536.364 447.6L509.164 430Z" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<path d="M536.364 412.4L563.564 430L536.364 447.6L509.164 430Z" fill="#FFCC00" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
 <path d="M609.091 412.4L636.291 430L609.091 447.6L581.891 430Z" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
-<path d="M681.818 412.4L709.018 430L681.818 447.6L654.618 430Z" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
-<path d="M754.545 412.4L781.745 430L754.545 447.6L727.345 430Z" fill="#FFCC00" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<path d="M681.818 412.4L709.018 430L681.818 447.6L654.618 430Z" fill="#FFCC00" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<path d="M754.545 412.4L781.745 430L754.545 447.6L727.345 430Z" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
 <path d="M827.273 412.4L854.473 430L827.273 447.6L800.073 430Z" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
-<path d="M900 412.4L927.2 430L900 447.6L872.8 430Z" fill="#FFCC00" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<path d="M900 412.4L927.2 430L900 447.6L872.8 430Z" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
 <text x="60" y="500" font-size="24" font-weight="400" text-anchor="start" fill="#444444" >yogthos/markdown-clj, ra3xdh/qucs_s-help +2</text>
 <path d="M100 574.7L139.1 600L100 625.3L60.9 600Z" fill="#FFCC00" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
 <text x="160" y="596" font-size="30" font-weight="700" text-anchor="start" fill="#111111" >Yellow mark</text>
@@ -26,7 +26,7 @@
 <text x="668" y="616" font-size="60" font-weight="700" text-anchor="end" fill="#111111" >4</text>
 <text x="682" y="594" font-size="21" font-weight="400" text-anchor="start" fill="#111111" >taken</text>
 <text x="682" y="618" font-size="21" font-weight="400" text-anchor="start" fill="#111111" >被收下</text>
-<text x="862" y="616" font-size="60" font-weight="700" text-anchor="end" fill="#111111" >21</text>
+<text x="862" y="616" font-size="60" font-weight="700" text-anchor="end" fill="#111111" >24</text>
 <text x="876" y="594" font-size="21" font-weight="400" text-anchor="start" fill="#111111" >sent</text>
 <text x="876" y="618" font-size="21" font-weight="400" text-anchor="start" fill="#111111" >共交出</text>
 <text x="940" y="664" font-size="18" font-weight="400" text-anchor="end" fill="#444444" >since 2026-12-28</text>
