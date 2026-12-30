@@ -14133,12 +14133,12 @@
   "on": "2026-12-27"
  },
  "security-experts-community/vscode-xp": {
-  "en": "Helps people write and test rules for spotting suspicious activity on computers",
-  "zh": "帮助编写和测试识别电脑可疑活动的规则",
+  "en": "Helps people write and test rules for one company's paid security product",
+  "zh": "帮助给一家公司的收费安全产品编写和测试规则",
   "field": null,
-  "serves": "others",
-  "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-29"
+  "serves": "company",
+  "by": "Claude (claude-opus-5-6)",
+  "on": "2026-12-30"
  },
  "secuso/privacy-friendly-interval-timer": {
   "en": "Times exercise and rest periods, sends workout reminders and tracks training time",
