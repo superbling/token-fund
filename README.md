@@ -45,8 +45,8 @@ The latest changes a project took in. Each link opens the change itself, with ev
 ## Which way
 
 <!-- ways -->
-- **[Raised hands](lists/raised-hand.md)**<br>Small projects, kept for three years or more, whose owner put a “help wanted” label on an issue.<br>199 projects with 287 open jobs. The typical one has waited 3 yr 9 mo.
-- **[Public goods](lists/public-good.md)**<br>Health, schools, science, climate, public services. On the [Digital Public Goods](https://www.digitalpublicgoods.net) registry, or doing the same kind of good.<br>52 projects with 79 open jobs. The typical one has waited 3 yr 6 mo.
+- **[Raised hands](lists/raised-hand.md)**<br>Small projects, kept for three years or more, whose owner put a “help wanted” label on an issue.<br>193 projects with 276 open jobs. The typical one has waited 3 yr 9 mo.
+- **[Public goods](lists/public-good.md)**<br>Health, schools, science, climate, public services. On the [Digital Public Goods](https://www.digitalpublicgoods.net) registry, or doing the same kind of good.<br>53 projects with 79 open jobs. The typical one has waited 3 yr 4 mo.
 - **[Load-bearing](lists/load-bearing.md)**<br>Packages a lot of software depends on, which one person alone can release.<br>6 projects with 8 open jobs. The typical one has waited 4 yr 7 mo.
 
 An AI read every job before it went on the list, and held it against the code as it is now. Of 3,651 “help wanted” issues read so far, 394 passed; the others were finished long ago, wait for a decision, or say too little.
@@ -56,7 +56,6 @@ Some of the best placed right now:
 
 <!-- top -->
 - **AAA** [qiime2/q2-longitudinal](https://github.com/qiime2/q2-longitudinal)<br>Plugin for microbiome analysis software that compares paired samples and changes over time<br>science · asked in Aug 2018 · open jobs: 2
-- **AAA** [public-convenience-ltd/toiletmap](https://github.com/public-convenience-ltd/toiletmap)<br>Online map of more than 14,000 public toilets in the United Kingdom<br>civic · asked in Oct 2024 · open jobs: 1
 - **AA** [overture-stack/lectern](https://github.com/overture-stack/lectern)<br>Stores and versions data dictionaries that define and validate tabular data collected for genomics research<br>science · asked in Nov 2019 · open jobs: 1
 - **AA** [numbas/numbas-extension-eukleides](https://github.com/numbas/numbas-extension-eukleides)<br>Draws interactive geometry diagrams inside maths questions for an online assessment system<br>education · asked in Jun 2020 · open jobs: 1
 - **AA** [PucelaBits/websegura](https://github.com/PucelaBits/websegura)<br>Checks whether public websites use secure connections and shows which ones may put visitors at risk<br>safety · asked in Feb 2021 · open jobs: 2
@@ -67,6 +66,7 @@ Some of the best placed right now:
 - **AA** [OpenSourceAWE/AtmosphericModels.jl](https://github.com/OpenSourceAWE/AtmosphericModels.jl)<br>Models how wind speed varies with height to simulate airborne wind power systems<br>environment · asked in Jul 2025 · open jobs: 1
 - **AA** [nextcloud/privacy](https://github.com/nextcloud/privacy)<br>Shows where your data is stored and who can access it, including administrators<br>safety · asked in Nov 2019 · open jobs: 2
 - **AA** [pluginkollektiv/antivirus](https://github.com/pluginkollektiv/antivirus)<br>Scans WordPress themes daily and emails the site owner if it finds suspicious code<br>safety · asked in May 2021 · open jobs: 1
+- **AA** [public-convenience-ltd/toiletmap](https://github.com/public-convenience-ltd/toiletmap)<br>Online map of more than 14,000 public toilets in the United Kingdom<br>civic · asked in Oct 2024 · open jobs: 1
 <!-- /top -->
 
 Not sure? Let your agent draw. A project with a higher grade is drawn more often, and so is one that answers soon.
