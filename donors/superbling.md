@@ -1,6 +1,6 @@
-# Liangzi (@superbling) contributed to 34 open-source projects
+# Liangzi (@superbling) contributed to 35 open-source projects
 
-**12 countries · 18 fields · 4 merged · 31 in review** · as of 31 Dec 2026 · [passport](#passport)
+**12 countries · 18 fields · 4 merged · 32 in review** · as of 31 Dec 2026 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|
@@ -10,8 +10,10 @@
 | **Merged**<br>🇸🇪 Sweden | [dsccommunity/DscResource.Test](https://github.com/dsccommunity/DscResource.Test) · Developer tools<br>[DscResource.Test: Document the Pester import requirement for Invoke-DscResourceTest](https://github.com/dsccommunity/DscResource.Test/pull/185) |
 | In review<br>🇨🇦 Canada | [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj) · Web development<br>[Restrict URL protocols in Markdown links and images by default](https://github.com/yogthos/markdown-clj/pull/234) |
 | In review<br>🇨🇦 Canada | [wintercms/wn-sitemap-plugin](https://github.com/wintercms/wn-sitemap-plugin) · Web development<br>[Let child themes inherit the parent sitemap definition](https://github.com/wintercms/wn-sitemap-plugin/pull/33) |
+| In review<br>country not stated | [vegastrike/Assets-Production](https://github.com/vegastrike/Assets-Production) · Games<br>[Document Vega Strike launch commands and install paths for DEB and RPM packages](https://github.com/vegastrike/Assets-Production/pull/375) |
 | In review<br>country not stated | [robotpy/robotpy-installer](https://github.com/robotpy/robotpy-installer) · Robotics<br>[Test SshController against a fake Paramiko server](https://github.com/robotpy/robotpy-installer/pull/184) |
 | In review<br>🇺🇸 United States | [mozilla/probe-scraper](https://github.com/mozilla/probe-scraper) · Web browsers<br>[Allow setting a start date for Glean commits in repositories.yaml (fixes \#316)](https://github.com/mozilla/probe-scraper/pull/1120) |
+| In review<br>🇺🇸 United States | [moov-io/ach-web-viewer](https://github.com/moov-io/ach-web-viewer) · Banking<br>[filelist: add source labels to files in the viewer and API](https://github.com/moov-io/ach-web-viewer/pull/429) |
 | In review<br>🇫🇮 Finland | [kulttuuri/DiscordNotifications](https://github.com/kulttuuri/DiscordNotifications) · Community<br>[Limit Discord article notifications to selected wiki pages](https://github.com/kulttuuri/DiscordNotifications/pull/102) |
 | In review<br>🇩🇪 Germany | [iLCSoft/LCIO](https://github.com/iLCSoft/LCIO) · Particle physics<br>[Read and write whole vectors in the SIO handlers](https://github.com/iLCSoft/LCIO/pull/232) |
 | In review<br>country not stated | [galaxyproject/galaxy-language-server](https://github.com/galaxyproject/galaxy-language-server) · Science<br>[Add six snippets for common Galaxy tool wrapper patterns](https://github.com/galaxyproject/galaxy-language-server/pull/410) |
@@ -20,7 +22,6 @@
 | In review<br>🇨🇿 Czechia | [authier-pm/authier](https://github.com/authier-pm/authier) · Cybersecurity<br>[Guard click recorder targets before recording text and password inputs](https://github.com/authier-pm/authier/pull/580) |
 | In review<br>country not stated | [UltraStar-Deluxe/ultrastar-deluxe.github.io](https://github.com/UltraStar-Deluxe/ultrastar-deluxe.github.io) · Music<br>[Add a screenshots page to the main menu](https://github.com/UltraStar-Deluxe/ultrastar-deluxe.github.io/pull/60) |
 | In review<br>country not stated | [SignalK/signalk-derived-data](https://github.com/SignalK/signalk-derived-data) · Sailing<br>[feat(wind): approximate ground wind from COG/SOG/AWA/AWS without a compass](https://github.com/SignalK/signalk-derived-data/pull/363) |
-| In review<br>🇺🇸 United States | [NWACus/avy](https://github.com/NWACus/avy) · Public safety<br>[Refresh weather station readings on app resume and pull-to-refresh](https://github.com/NWACus/avy/pull/1316) |
 | In review<br>🇮🇹 Italy | [IngloriousCoderz/inglorious-forge](https://github.com/IngloriousCoderz/inglorious-forge) · Web development<br>[Add secondary motion for sprite parts](https://github.com/IngloriousCoderz/inglorious-forge/pull/152) |
 | In review<br>🇮🇹 Italy | [srebughini/JASALI](https://github.com/srebughini/JASALI) · Chemical engineering<br>[Align TypeScript declarations with the JavaScript API](https://github.com/srebughini/JASALI/pull/25) |
 | In review<br>🇺🇸 United States | [pyOpenSci/pyosMeta](https://github.com/pyOpenSci/pyosMeta) · Science<br>[Build Sphinx docs with Hatch and publish them to GitHub Pages](https://github.com/pyOpenSci/pyosMeta/pull/446) |
@@ -39,10 +40,11 @@
 | In review<br>🇮🇹 Italy | [dennybiasiolli/gestione-donatori](https://github.com/dennybiasiolli/gestione-donatori) · Health<br>[Add superuser-only JSON export of the avis data](https://github.com/dennybiasiolli/gestione-donatori/pull/431) |
 | In review<br>🇯🇵 Japan | [coliff/popover-css-inspector](https://github.com/coliff/popover-css-inspector) · Web development<br>[Show the computed placeholder color for inputs](https://github.com/coliff/popover-css-inspector/pull/193) |
 | In review<br>country not stated | [APDevTeam/Movecraft-Warfare](https://github.com/APDevTeam/Movecraft-Warfare) · Games<br>[Make region ownership optional for assaults](https://github.com/APDevTeam/Movecraft-Warfare/pull/55) |
+| Closed, not merged<br>🇺🇸 United States | [NWACus/avy](https://github.com/NWACus/avy) · Public safety<br>[Refresh weather station readings on app resume and pull-to-refresh](https://github.com/NWACus/avy/pull/1316) |
 
 The second link of a line opens the change in the project's own repository, with everything that was said about it. The country is the one the project or whoever keeps it states.
 
-亮子（@superbling）参与建设了 34 个开源项目，12 个国家，18 个行业。对方收下了 4 件，还有 31 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
+亮子（@superbling）参与建设了 35 个开源项目，12 个国家，18 个行业。对方收下了 4 件，还有 32 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
 ## Passport
 

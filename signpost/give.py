@@ -248,14 +248,14 @@ def find(book, me, model=None):
     free = [entry for entry in json.loads(todays_list())["projects"] if entry["ai"] == "none"]
     listed = choose(free, tools, way=book.get("way"), field=book.get("field"), model=model, mark=needed_mark(free, me))
     seen = {job["url"] for job in book["jobs"].values()}
-    under_way = {job["repo"].lower() for job in in_state(book, *BEGUN, WITH_OWNER, YES, OUT).values()}
+    not_now = {job["repo"].lower() for job in in_state(book, *BEGUN, WITH_OWNER, YES, OUT, "declined").values()}  # who said no is not asked again
     drawn = draw(listed, random.SystemRandom())
     friends = {job["repo"].lower() for job in in_state(book, "taken").values()}
     # In bands rather than by the odds themselves: givers who all drew the likeliest project first would do the same job.
     likely = lambda entry: (entry["repo"].lower() not in friends, not entry.get("answers_soon"), entry.get("takes", 0) < 0.75)
     for entry in sorted(drawn, key=likely) if book.get("answering") else drawn:
         doors = [door for door in entry["doors"] if door["url"] not in seen]
-        if not doors or entry["repo"].lower() in under_way:
+        if not doors or entry["repo"].lower() in not_now:
             continue
         found = still_open({**entry, "doors": doors}, me)
         if "doors" in found:

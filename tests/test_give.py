@@ -422,8 +422,8 @@ class Drawing(unittest.TestCase):
         self.assertEqual(self.find(lisp), (None, None))
         self.assertEqual(self.find(lisp, can=["clojure"])[1]["number"], 7)
 
-    def test_one_job_at_a_time_for_a_project_and_none_twice(self):
-        for state in ("looked", "unfit", "yes", "sent"):
+    def test_one_job_at_a_time_for_a_project_none_twice_and_none_after_a_no(self):
+        for state in ("looked", "unfit", "yes", "sent", "declined"):
             self.assertEqual(self.find(ENTRY, jobs={"a": {"url": "x", "repo": "Ann/Counter", "state": state}}), (None, None))
         self.assertEqual(self.find(ENTRY, jobs={"a": {"url": DOOR["url"], "repo": "ann/counter", "state": "dropped"}}), (None, None))
         self.assertEqual(self.find(ENTRY, jobs={"a": {"url": "x", "repo": "ann/counter", "state": "taken"}})[1]["number"], 7)
