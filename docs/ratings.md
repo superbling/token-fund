@@ -30,12 +30,14 @@ The fields are health, education, science, culture, environment, accessibility, 
 | Two or three | 3 |
 | Four to nine | 2 |
 | Ten to 24 | 1 |
-| **What became of changes from outside?** Of those sent in the last year, 60% were merged within 30 days | 4 |
+| **What becomes of people from outside?** Of those who sent changes in the last year, 60% had them merged within 30 days | 4 |
 | 40% | 3 |
-| 20%, or fewer than three were sent, so there is no telling | 2 |
+| 20%, or fewer than three came, so there is no telling | 2 |
 | Some | 1 |
 | **Has it automatic checks?** | 1 |
 | **Does it say how to contribute?** | 1 |
+
+Each person counts once, however many changes they sent, since a regular with a dozen says little about how somebody new will fare. They count as merged when at least half of their changes were, within the 30 days.
 
 ## From points to grades
 
@@ -47,7 +49,7 @@ The fields are health, education, science, culture, environment, accessibility, 
 | 2 or 3 | B | |
 | less | not listed, and not published as a grade | |
 
-A project that answers soon is drawn four times as often as others of its grade. That is one where somebody worked in the last two weeks, at most five changes are waiting for review, and at least half of those sent from outside in the last year were merged within 30 days.
+A project that answers soon is drawn four times as often as others of its grade. That is one where somebody worked in the last two weeks, at most five changes are waiting for review, and more than half of the people from outside who sent changes in the last year had them merged within 30 days.
 
 A project is not listed at all if it has no open source license, takes no changes from outside, has been archived, or no person has worked on it for 90 days.
 

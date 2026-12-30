@@ -107,10 +107,10 @@ class LeftOut(unittest.TestCase):
 
 class Answers(unittest.TestCase):
     def test_who_takes_changes_soon(self):
-        soon = project(settled=4, merged_30d=2, queue=5, last_human_commit="2026-12-13")
+        soon = project(settled=4, merged_30d=3, queue=5, last_human_commit="2026-12-13")
         today = datetime.date(2026, 12, 27)
         self.assertTrue(rate.answers_soon(soon, today))
-        for change in ({"settled": 0, "merged_30d": 0}, {"merged_30d": 1}, {"queue": 6}):
+        for change in ({"settled": 0, "merged_30d": 0}, {"merged_30d": 2}, {"queue": 6}):
             self.assertFalse(rate.answers_soon({**soon, **change}, today), change)
         self.assertFalse(rate.answers_soon(soon, today + datetime.timedelta(days=1)))
 

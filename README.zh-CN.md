@@ -47,8 +47,8 @@
 ## 往哪边走
 
 <!-- ways -->
-- **[挂求助牌的小项目](lists/raised-hand.zh-CN.md)**<br>做了三年以上的小项目，主人自己给问题挂了“求助”（help wanted）标签。<br>198 个项目，286 件活，一般等了 3 年 9 个月。
-- **[公益项目](lists/public-good.zh-CN.md)**<br>医疗、教育、科研、气候、公共服务。在[数字公益产品登记册](https://www.digitalpublicgoods.net)上，或者做的是同一类好事。<br>52 个项目，79 件活，一般等了 3 年 6 个月。
+- **[挂求助牌的小项目](lists/raised-hand.zh-CN.md)**<br>做了三年以上的小项目，主人自己给问题挂了“求助”（help wanted）标签。<br>195 个项目，279 件活，一般等了 3 年 9 个月。
+- **[公益项目](lists/public-good.zh-CN.md)**<br>医疗、教育、科研、气候、公共服务。在[数字公益产品登记册](https://www.digitalpublicgoods.net)上，或者做的是同一类好事。<br>53 个项目，79 件活，一般等了 3 年 4 个月。
 - **[一个人撑着的底层库](lists/load-bearing.zh-CN.md)**<br>很多软件都依赖它，却只有一个人能发新版。<br>6 个项目，8 件活，一般等了 4 年 7 个月。
 
 每件活上名单之前，都由 AI 读过求助，再对过现在的代码。目前读了 3,651 条，留下 394 条；其余的早就做完了，在等项目主人拿主意，或者说得太少。
@@ -58,7 +58,6 @@
 
 <!-- top -->
 - **AAA** [qiime2/q2-longitudinal](https://github.com/qiime2/q2-longitudinal)<br>微生物组分析软件的插件，用于比较配对样本和随时间的变化<br>科研 · 2018 年 8 月开始求助 · 2 件活等人做
-- **AAA** [public-convenience-ltd/toiletmap](https://github.com/public-convenience-ltd/toiletmap)<br>英国公共厕所地图，收录超过 1.4 万处<br>公共事务 · 2024 年 10 月开始求助 · 1 件活等人做
 - **AA** [overture-stack/lectern](https://github.com/overture-stack/lectern)<br>保存数据字典并管理版本，用于校验基因组研究的表格数据<br>科研 · 2019 年 11 月开始求助 · 1 件活等人做
 - **AA** [numbas/numbas-extension-eukleides](https://github.com/numbas/numbas-extension-eukleides)<br>在在线数学测评题目中绘制可交互的几何图<br>教育 · 2020 年 6 月开始求助 · 1 件活等人做
 - **AA** [PucelaBits/websegura](https://github.com/PucelaBits/websegura)<br>检查公共网站有没有用安全连接，列出可能让访客有风险的网站<br>安全 · 2021 年 2 月开始求助 · 2 件活等人做
@@ -69,6 +68,7 @@
 - **AA** [OpenSourceAWE/AtmosphericModels.jl](https://github.com/OpenSourceAWE/AtmosphericModels.jl)<br>模拟风速随高度的变化，用于研究高空风力发电系统<br>环境 · 2025 年 7 月开始求助 · 1 件活等人做
 - **AA** [nextcloud/privacy](https://github.com/nextcloud/privacy)<br>显示数据存放在哪里，以及哪些人有权访问，包括管理员<br>安全 · 2019 年 11 月开始求助 · 2 件活等人做
 - **AA** [pluginkollektiv/antivirus](https://github.com/pluginkollektiv/antivirus)<br>每天扫描 WordPress 主题文件，发现可疑代码就发邮件提醒站长<br>安全 · 2021 年 5 月开始求助 · 1 件活等人做
+- **AA** [public-convenience-ltd/toiletmap](https://github.com/public-convenience-ltd/toiletmap)<br>英国公共厕所地图，收录超过 1.4 万处<br>公共事务 · 2024 年 10 月开始求助 · 1 件活等人做
 <!-- /top -->
 
 拿不定主意就让 AI 抽。等级越高、答复越快的项目，被抽到的次数越多。
@@ -87,7 +87,7 @@
 | A | 2 倍 | 1 |
 | B | | 1 |
 
-答复快的，被抽到的机会是同级的四倍：主人这两周还在，外人交过去的多半一个月内就收下。
+答复快的，被抽到的机会是同级的四倍：主人这两周还在，来交代码的外人多半一个月内就被收下。
 
 每一分从哪来，写在 [docs/ratings.zh-CN.md](docs/ratings.zh-CN.md)。分数再低的不列，也不公开打分：人家没请我们评。
 
@@ -98,11 +98,11 @@
 一张捐赠证书，交出第一份就有，项目每次答复后重画。样子是一本护照：帮过一个国家盖一枚章，那里的项目都收下过了，章就变黄；扫一下码，就是你交过的每一份，都能在 GitHub 上点开。Merged（被收下）前面那个标记，用的是瑞士山路上刷的那种：有一份被收下是黄标，满 10 份红标，满 50 份蓝标。自己报的词元数不算数，因为谁也没法核对。
 
 <!-- donors -->
-1 个人捐过，交出 37 份，被收下 4 份。
+1 个人捐过，交出 38 份，被收下 4 份。
 
 | 捐的人 | 标记 | 被收下 | 共交出 |
 |---|---|---|---|
-| [superbling](donors/superbling.md) | 黄标 | 4 | 37 |
+| [superbling](donors/superbling.md) | 黄标 | 4 | 38 |
 <!-- /donors -->
 
 ## 给项目的主人
