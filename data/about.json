@@ -3,6 +3,7 @@
   "superbling": {"en": "Liangzi", "zh": "亮子"}
  },
  "places": {
+  "🇬🇧 United Kingdom": ["UNITED KINGDOM", "英国"],
   "🇮🇳 India": ["BHĀRAT", "印度"],
   "🇧🇷 Brazil": ["BRASIL", "巴西"],
   "🇨🇦 Canada": ["CANADA", "加拿大"],
@@ -20,6 +21,7 @@
   "": ["GITHUB", "五湖四海"]
  },
  "fields": {
+  "Data analysis": "数据分析",
   "Banking": "银行",
   "Chemical engineering": "化工",
   "Cloud": "云计算",
@@ -67,6 +69,7 @@
   "moov-io/ach-web-viewer": {"country": "🇺🇸 United States", "field": "Banking", "zh": "转账文件查看器"},
   "mozilla/probe-scraper": {"country": "🇺🇸 United States", "field": "Web browsers", "zh": "火狐统计项目录"},
   "mulkieran/justbases": {"field": "Science", "zh": "数制换算小库"},
+  "NeilMacMullen/kusto-loco": {"country": "🇬🇧 United Kingdom", "field": "Data analysis", "zh": "数据查询绘图"},
   "NWACus/avy": {"country": "🇺🇸 United States", "field": "Public safety", "zh": "雪崩预报应用"},
   "openforis/sepal-doc": {"organization": "🇺🇳 United Nations (FAO)", "field": "Environment", "zh": "粮农组织看森林"},
   "pluginkollektiv/antivirus": {"country": "🇩🇪 Germany", "field": "Cybersecurity", "zh": "网站杀毒插件"},
