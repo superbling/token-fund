@@ -33,7 +33,7 @@ import sys
 import threading
 import time
 
-from . import ROOT, config
+from . import ROOT, agents, config
 from .agents import AgentError, agent, end_together
 from .github import GitHubError, graphql, rest
 from .pick import choose, draw, needed_mark, show, still_open, todays_list
@@ -49,9 +49,6 @@ BEGUN = (*BUSY, "looked", "unfit")  # with the two a job passes through between 
 LISTEN = 3 * 3600  # seconds between two looks at what the projects said
 PATIENCE, PAUSE = 3600, 600  # seconds a trouble is waited out, and between two tries
 APART = 600  # seconds between two that go out: an account was suspended right after the same words on three pull requests within seconds (news.ycombinator.com/item?id=50259246)
-# Percent of the plan at which no new job is begun. Who shares the plan with others draws the line of the week lower with TOKEN_FUND_WEEK.
-ENOUGH = {"hours": 60, "week": int(os.environ.get("TOKEN_FUND_WEEK") or 80)}
-ONE_TAKES = 25  # percent of the hours one job can take: so much is kept back for each that is under way
 CHANGED_LINES = 400
 EAST_ASIAN = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]")
 MENDS = 1  # what is not right after that is dropped: a change that needs three looks is not a small one
@@ -140,13 +137,67 @@ def full(book):
     return f"in {math.ceil(left / 60)} minutes, since another went out a moment ago" if left > 0 else None
 
 
-def spent(plan, under_way=0, now=None):
+def week_lines():
+    """Percent of the week from TOKEN_FUND_WEEK: one number for all plans, or name=number pairs separated by commas."""
+    raw = os.environ.get("TOKEN_FUND_WEEK", "").strip()
+    if not raw:
+        return {}
+    def percent(words, label):
+        try:
+            value = int(words)
+        except ValueError:
+            raise SystemExit(f"TOKEN_FUND_WEEK{label} must be a number, not {words!r}.")
+        if not 0 <= value <= 100:
+            raise SystemExit(f"TOKEN_FUND_WEEK{label} must be between 0 and 100, not {words!r}.")
+        return value
+    if "=" not in raw and "," not in raw:
+        return {None: percent(raw, "")}
+    lines = {}
+    for item in raw.split(","):
+        if "=" not in item:
+            raise SystemExit(f"TOKEN_FUND_WEEK must be a number or name=number pairs (as in 70 or codex=70), not {raw!r}.")
+        kind, words = (part.strip() for part in item.split("=", 1))
+        if kind not in agents.AGENTS:
+            raise SystemExit(f"TOKEN_FUND_WEEK does not know {kind!r}; known agents: {', '.join(agents.AGENTS)}.")
+        lines[kind] = percent(words, f" for {kind}")
+    return lines
+
+
+def kind_of(who):
+    return next((kind for kind, cls in agents.AGENTS.items() if cls.name == who.name), None)
+
+
+def plan_of(book, who):
+    return (book.get("plan") or {}).get(who.name) or {}
+
+
+def maker_of(job, builders):
+    by = job.get("by")
+    return next((who for who in builders if by and getattr(who, "model", None) == by), builders[0])
+
+
+def on_plan(book, under_way, who, builders):
+    return sum(maker_of(book["jobs"][key], builders).name == who.name for key in under_way)
+
+
+def drawn_today(book, who, first):
+    day = today()
+    return sum(job.get("drawn") == day and (job.get("by") or first.model) == who.model for job in book["jobs"].values())
+
+
+def spent(plan, under_way=0, now=None, who=None):
     """Why nothing new should begin on this plan, and when it starts anew. What is left is for its owner's own work."""
-    for part, line in {**ENOUGH, "hours": ENOUGH["hours"] - ONE_TAKES * under_way}.items():
-        state = plan.get(part)
-        if state and state["used"] >= line and state["until"] > (now or time.time()):
-            return f"{state['used']:.0f}% of the {'five hours' if part == 'hours' else 'week'} of your plan is used up", state["until"]
-    return None, None
+    who = who or agents.Codex
+    lines, limits = week_lines(), dict(who.enough)
+    if None in lines:
+        limits["week"] = lines[None]
+    elif (kind := kind_of(who)) in lines:
+        limits["week"] = lines[kind]
+    if "hours" in limits:
+        limits["hours"] -= who.one_takes * under_way
+    hit = [(f"{state['used']:.0f}% of the {'five hours' if part == 'hours' else 'week'} of your plan is used up", state["until"])
+           for part, line in limits.items() if (state := plan.get(part)) and state["used"] >= line and state["until"] > (now or time.time())]
+    return max(hit, key=lambda pair: pair[1]) if hit else (None, None)
 
 
 def coming(book, under_way):
@@ -155,7 +206,16 @@ def coming(book, under_way):
     return sum(max(0, sum(took) / len(took) - book["jobs"][key].get("tokens", 0)) for key in under_way) if took else 0
 
 
-def brake(book, under_way=(), now=None):
+def unavailable(book, under_way, who, builders, aside=None, now=None):
+    now = now or time.time()
+    why, until = spent(plan_of(book, who), on_plan(book, under_way, who, builders), now, who)
+    rest = (aside or {}).get(who.name, 0)
+    if rest > now and (not until or rest > until):
+        return f"{who.name} is resting after an error", rest
+    return why, until
+
+
+def brake(book, under_way=(), now=None, makers=None, aside=None):
     """Why no new job should begin, and until when, if that is known. What is under way is finished, so it counts as used."""
     if book.get("daily"):
         if book.get("days", {}).get(today(), 0) + coming(book, under_way) >= book["give"]:
@@ -165,9 +225,13 @@ def brake(book, under_way=(), now=None):
     waiting = in_state(book, WITH_OWNER)
     if len(waiting) >= book["waiting"]:
         return f"{len(waiting)} jobs wait for your yes or no", None
-    why, until = spent(book.get("plan", {}), len(under_way), now)
+    *builders, checker = makers or (agents.Codex, agents.Codex)
+    why, until = spent(plan_of(book, checker), 0, now, checker)
     if why:
         return why, until
+    stopped = [unavailable(book, under_way, who, builders, aside, now) for who in builders]
+    if all(why for why, _ in stopped):
+        return min(stopped, key=lambda pair: pair[1])
     ended = sorted((job for job in book["jobs"].values() if job["state"] in ("taken", "declined")), key=lambda job: job["ended"])[-3:]
     if len(ended) == 3 and all(job["state"] == "declined" for job in ended) and not book.get("carry_on"):
         return "three projects in a row said no; look into why before you go on", None
@@ -208,7 +272,7 @@ def told(repo, number):
     return "\n".join(parts)
 
 
-def prepare(entry, door, me):
+def prepare(entry, door, me, by=None):
     key = f"{entry['repo'].replace('/', '-')}-{door['number']}"
     folder = GIFT / key
     shutil.rmtree(folder, ignore_errors=True)
@@ -227,7 +291,7 @@ def prepare(entry, door, me):
     write(folder, "JOB.md", f"{about}\n\n{told(entry['repo'], door['number'])}\n")
     with books() as book:
         book["jobs"][key] = {"state": "drawn", "repo": entry["repo"], "number": door["number"], "url": door["url"], "grade": entry["grade"], "job": door["job"],
-                             "job_zh": door["job_zh"], "soon": bool(entry.get("answers_soon")), "base": base, "tokens": 0, "drawn": today()}
+                             "job_zh": door["job_zh"], "soon": bool(entry.get("answers_soon")), "base": base, "tokens": 0, "drawn": today(), **({"by": by} if by else {})}
     return key
 
 
@@ -312,24 +376,27 @@ def late(key, job, me, say):
     return "skip" in found
 
 
-def carry(key, makers, say, holds=lambda: False, gone=lambda key, job: False):
+def carry(key, makers, say, holds=lambda: False, gone=lambda key, job: False, ok=lambda who: None, aside=None):
     """Bring one job from where it stands to the owner, or drop it. False when the plan ran out on the way."""
-    maker, checker = makers
+    *builders, checker = makers
     folder = GIFT / key
     with books() as book:
         job, language = dict(book["jobs"][key]), book["language"]
+    maker = maker_of(job, builders)
 
     def ask(who, prompt, state):
         words = (PROMPTS / prompt).read_text(encoding="utf-8").replace("{language}", language).replace("{base}", job["base"][:12]).replace("<number>", str(job["number"]))
 
         def plan(news):
             with books() as book:
-                book["plan"] = news
+                book.setdefault("plan", {})[who.name] = news
         try:
             done = who.run(folder, words, plan)
         except AgentError as error:
+            error.who = who
             note(key, error.tokens)
             raise
+        ok(who)
         job.update(note(key, done.tokens, **({} if done.cut else {"state": state})))
         return not done.cut
 
@@ -339,6 +406,9 @@ def carry(key, makers, say, holds=lambda: False, gone=lambda key, job: False):
         if job["state"] in BUSY and gone(key, job):  # asked before every step: a step takes a million tokens or more
             return True
         if job["state"] in ("drawn", "faulty"):
+            with books() as book:
+                if spent(plan_of(book, maker), who=maker)[0] or (aside or {}).get(maker.name, 0) > time.time():
+                    return False
             say(f"{'doing' if job['state'] == 'drawn' else 'mending'} {key}: {job['job']}")
             if not ask(maker, "make.md" if job["state"] == "drawn" else "mend.md", "made"):
                 return False
@@ -372,6 +442,17 @@ def carry(key, makers, say, holds=lambda: False, gone=lambda key, job: False):
             job.update(note(key, state="faulty", mended=job.get("mended", 0) + 1))
 
 
+def can_resume(book, under_way, job, makers, aside=None, now=None):
+    *builders, checker = makers
+    if spent(plan_of(book, checker), 0, now, checker)[0]:
+        return False
+    if job["state"] in ("drawn", "faulty", "unfit"):
+        who = maker_of(job, builders)
+        if unavailable(book, under_way, who, builders, aside, now)[0]:
+            return False
+    return True
+
+
 def holder(command, say):
     """Does the owner need the computer just now? Their own command says so, by succeeding. Said once, not every minute."""
     before, one_asks = [False], threading.Lock()
@@ -388,30 +469,65 @@ def holder(command, say):
 
 def go(makers, wait, say, tell, hold=None, at_once=1):
     """Listen, send and draw, and have every job that was drawn carried on in a thread of its own. This one alone draws, so none is drawn twice."""
+    week_lines()
     me, holds = rest("user"), holder(hold, say)
-    if not all(who.fence_holds() for who in makers):
+    *builders, checker = makers
+    kept, broken, errored = [], [], []
+    for who in builders:
+        try:
+            (kept if who.fence_holds() else broken).append(who)
+        except AgentError as error:
+            kept.append(who)
+            errored.append((who, error))
+    if not checker.fence_holds() or not kept:
         raise SystemExit("The fence does not hold on this computer: from inside, an agent could read your home folder. Nothing was run.")
+    if not any(who.name not in {bad.name for bad, _ in errored} for who in kept):
+        raise errored[0][1]
+    if broken:
+        words = f"not using {', '.join(f'{who.name} ({who.model})' for who in broken)}: the fence does not hold on this computer"
+        say(words)
+        tell(words)
+    aside, misses, asked = {}, {}, {}
+
+    def shelve(who, error):
+        until = time.time() + PAUSE
+        aside[who.name] = until
+        misses[who.name] = misses.get(who.name, 0) + 1
+        say(f"{who.name} ({who.model}) in trouble: {error}; resting it until {datetime.datetime.fromtimestamp(until):%H:%M}")
+        if misses[who.name] == 6:
+            tell(f"{who.name} ({who.model}) failed 6 times in a row: {error}")
+
+    for who, error in errored:
+        shelve(who, error)
+    builders = kept
+    makers = (*builders, checker)
     # Not a SimpleQueue: before Python 3.11 its get(timeout=0) may wait until something is put in, and the second job would begin only after the first.
     under_way, ended = set(), queue.Queue()
 
     def bring(key):
-        trouble = None
+        trouble, done = None, set()
         try:
-            carry(key, makers, say, holds, lambda key, job: late(key, job, me["login"], say))
+            carry(key, makers, say, holds, lambda key, job: late(key, job, me["login"], say), lambda who: done.add(who.name) if who is not checker else None, aside)
         except BaseException as error:
             trouble = error
-        ended.put((key, trouble))
+        ended.put((key, trouble, done))
 
     last, listened, look, bare = None, 0, 0, False
     try:
         while True:
             if under_way:
                 with contextlib.suppress(queue.Empty):
-                    key, trouble = ended.get(timeout=look)
+                    key, trouble, done = ended.get(timeout=look)
                     under_way.remove(key)
                     bare = False
+                    for name in done:
+                        misses.pop(name, None)
                     if trouble:
-                        raise trouble
+                        who = getattr(trouble, "who", None) if isinstance(trouble, AgentError) else None
+                        if who in builders and who is not checker and any(other.name != who.name and aside.get(other.name, 0) <= time.time() for other in builders):
+                            shelve(who, trouble)
+                        else:
+                            raise trouble
             look = 0
             with books() as book:
                 pass
@@ -426,9 +542,21 @@ def go(makers, wait, say, tell, hold=None, at_once=1):
                 send([held], say)
                 tell(f"{held}: {note(held)['state']}")
                 continue
-            why, until = brake(book, under_way)
-            going = next((key for key in in_state(book, *BEGUN) if key not in under_way), None)
-            stop = why and not (going and until is None)  # what was begun is finished first
+            now, fresh = time.time(), {}
+            for who in builders:
+                if who.name not in asked or now - asked[who.name] >= PAUSE:
+                    asked[who.name] = now
+                    with contextlib.suppress(AgentError):
+                        if news := who.now():
+                            fresh[who.name] = news
+            if fresh:
+                with books() as book:
+                    book.setdefault("plan", {}).update(fresh)
+            why, until = brake(book, under_way, makers=makers, aside=aside)
+            begun = [key for key in in_state(book, *BEGUN) if key not in under_way]
+            going = next((key for key in begun if can_resume(book, under_way, book["jobs"][key], makers, aside)), None)
+            daily_hit = book.get("daily") and book.get("days", {}).get(today(), 0) + coming(book, under_way) >= book["give"]
+            stop = bool(why) and not (going and not daily_hit)  # what was begun is finished first
             enough = not going and (bare or len(in_state(book, WITH_OWNER)) + len(under_way) >= book["waiting"])
             if under_way and (len(under_way) >= at_once or stop or enough or holds()):
                 look = 60
@@ -443,27 +571,45 @@ def go(makers, wait, say, tell, hold=None, at_once=1):
                     return
                 time.sleep(min(600, max(5, until - time.time() + 60)) if until else 60)
                 continue
-            last = None
             if holds():
+                last = None
                 if not wait:
                     return
                 time.sleep(60)
                 continue
             if not going:
-                entry, door = find(book, me["login"], makers[0].model)
+                now = time.time()
+                ready = [who for who in builders if not unavailable(book, under_way, who, builders, aside, now)[0]]
+                entry, door, chosen = None, None, None
+                for who in sorted(ready, key=lambda who: drawn_today(book, who, builders[0])):
+                    entry, door = find(book, me["login"], who.model)
+                    if entry:
+                        chosen = who
+                        break
                 if not entry and under_way:
                     bare = True  # until one of them has ended
                     continue
                 if not entry:
+                    waiting_on = [pair for who in builders if (pair := unavailable(book, (), who, builders, aside, now))[0]]
+                    if waiting_on and (begun or any(aside.get(who.name, 0) > now for who in builders)):
+                        why, until = min(waiting_on, key=lambda pair: pair[1])
+                        if why != last:
+                            say(f"resting: {why}, until {datetime.datetime.fromtimestamp(until):%a %H:%M}")
+                        last = why
+                        if not wait:
+                            return
+                        time.sleep(min(600, max(5, until - now + 60)))
+                        continue
                     say("nothing on the list is free and fits this computer")
                     return
-                going = prepare(entry, door, me)
+                going = prepare(entry, door, me, chosen.model)
                 say(f"drew {going} (grade {entry['grade']})")
+            last = None
             under_way.add(going)
             threading.Thread(target=bring, args=(going,), daemon=True).start()
     except (AgentError, GitHubError):
         while under_way:  # what the others have begun they finish first: the next try would take it up a second time
-            key, trouble = ended.get()
+            key, trouble, _ = ended.get()
             under_way.remove(key)
             if trouble:
                 say(f"in trouble too, {key}: {trouble!r}")
@@ -611,7 +757,7 @@ def main(argv=None):
     start = steps.add_parser("go")
     start.add_argument("amount", nargs="?", help="how many tokens, everything counted, as in 100M; only to begin")
     start.add_argument("--daily", action="store_true", help="the amount is for every day, not for the whole gift")
-    start.add_argument("--agent", default="codex", help="who does the work, as in codex:gpt-6.3-astra:high")
+    start.add_argument("--agent", action="append", help="who does the work, as in codex:gpt-6.3-astra:high; give more than once to share the work")
     start.add_argument("--checker", default="codex:gpt-6.2-astra:medium", help="who looks for faults; another model sees other things")
     start.add_argument("--way", choices=("raised-hand", "public-good", "load-bearing"))
     start.add_argument("--field")
@@ -636,12 +782,13 @@ def main(argv=None):
         raise SystemExit("A round needs macOS or Linux; on Windows run it in WSL. One job at a time works on any computer: see start.md.")
     say = lambda words: print(f"{datetime.datetime.now():%H:%M} {words}\n" if wishes.step == "go" else f"{words}\n", end="", flush=True)  # in one piece: several may speak at once
     if wishes.step == "go":
+        week_lines()
         can = sorted({tool.strip() for tool in wishes.can.split(",") if tool.strip()})
         if set(can) - set(NEEDS):
             raise SystemExit(f"--can knows {', '.join(NEEDS)}")
         end_together()
         try:
-            makers = agent(wishes.agent, cores=wishes.cores), agent(wishes.checker, cores=wishes.cores)
+            makers = (*(agent(words, cores=wishes.cores) for words in (wishes.agent or ["codex"])), agent(wishes.checker, cores=wishes.cores))
         except AgentError as error:
             raise SystemExit(str(error))
         with books() as book:

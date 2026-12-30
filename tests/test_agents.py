@@ -1,0 +1,338 @@
+"""Tests for signpost.agents and signpost.guard, with a fake agy script and no real sign-ins."""
+import atexit
+import contextlib
+import datetime
+import json
+import os
+import pathlib
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import unittest
+from unittest import mock
+
+from signpost import agents, guard
+
+
+def alive(pid):
+    return subprocess.run(["ps", "-p", str(pid)], capture_output=True).returncode == 0
+
+
+def soon(holds, limit=5.0):
+    end = time.time() + limit
+    while time.time() < end:
+        if holds():
+            return True
+        time.sleep(0.05)
+    return holds()
+
+
+@unittest.skipIf(os.name == "nt", "a round runs on macOS and Linux")
+class Sweep(unittest.TestCase):
+    def test_place_finds_this_process_and_ignores_missing(self):
+        self.assertEqual(pathlib.Path(agents.place(os.getpid())).resolve(), pathlib.Path.cwd().resolve())
+        self.assertIsNone(agents.place(999_999_999))
+
+    def test_sweep_ends_orphans_and_their_children_but_spares_neighbors(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = pathlib.Path(raw).resolve()
+            job, job_b, neighbor_dir, elsewhere = (root / name for name in ("job", "job_b", "job2", "elsewhere"))
+            for folder in (job, job_b, neighbor_dir, elsewhere):
+                folder.mkdir()
+            pids = []
+            # Clean up every spawned process by exact PID even if an assertion fails.
+            def cleanup():
+                for pid in pids:
+                    with contextlib.suppress(ProcessLookupError, PermissionError):
+                        os.kill(pid, signal.SIGKILL)
+            self.addCleanup(cleanup)
+
+            def spawn(code, cwd):
+                out = subprocess.check_output(
+                    [sys.executable, "-c", f"import subprocess; p = subprocess.Popen({code!r}, cwd={str(cwd)!r}, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True); print(p.pid)"],
+                    text=True,
+                )
+                pid = int(out.strip())
+                pids.append(pid)
+                return pid
+
+            child_file = root / "child.pid"
+            orphan_script = (f"import os, pathlib, subprocess; c = subprocess.Popen(['sleep', '30'], cwd={str(elsewhere)!r}, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); "
+                             f"pathlib.Path({str(child_file)!r} + '.part').write_text(str(c.pid)); "
+                             f"os.replace({str(child_file)!r} + '.part', {str(child_file)!r}); os.execvp('sleep', ['sleep', '30'])")
+            orphan = spawn([sys.executable, "-c", orphan_script], job)
+            other = spawn(["sleep", "30"], job_b)
+            neighbor = spawn(["sleep", "30"], neighbor_dir)
+            self.assertTrue(soon(child_file.exists))
+            child = int(child_file.read_text().strip())
+            pids.append(child)
+            self.assertTrue(soon(lambda: agents.place(orphan) == str(job) and agents.place(child) == str(elsewhere)
+                                 and agents.place(other) == str(job_b) and agents.place(neighbor) == str(neighbor_dir)))
+            agents.sweep(job, job_b)
+            for gone in (orphan, child, other):
+                self.assertTrue(soon(lambda pid=gone: not alive(pid)))
+            self.assertTrue(alive(neighbor))
+
+    def test_end_together_kills_deletes_homes_then_sweeps_once(self):
+        events, hooks = [], []
+        fake_gate = threading.Lock()
+        with mock.patch.object(atexit, "register", hooks.append), mock.patch.object(signal, "signal"), \
+                mock.patch.object(agents, "GATE", fake_gate), \
+                mock.patch.object(agents, "WORKING", {101: "/tmp/a", 102: "/tmp/b"}), \
+                mock.patch.object(agents, "HOMES", {pathlib.Path("/tmp/home1")}), \
+                mock.patch.object(os, "killpg", lambda pid, sig: events.append(("killpg", pid, sig))), \
+                mock.patch.object(shutil, "rmtree", lambda path, **_: events.append(("rmtree", path))), \
+                mock.patch.object(agents, "sweep", lambda *folders: events.append(("sweep", folders))):
+            agents.end_together()
+            hooks[-1]()
+        self.assertEqual(events, [
+            ("killpg", 101, signal.SIGKILL),
+            ("killpg", 102, signal.SIGKILL),
+            ("rmtree", pathlib.Path("/tmp/home1")),
+            ("sweep", ("/tmp/a", "/tmp/b")),
+        ])
+        events.clear()
+        fake_gate = threading.Lock()
+        with mock.patch.object(atexit, "register", hooks.append), mock.patch.object(signal, "signal"), \
+                mock.patch.object(agents, "GATE", fake_gate), \
+                mock.patch.object(agents, "WORKING", {}), \
+                mock.patch.object(agents, "HOMES", {pathlib.Path("/tmp/home2")}), \
+                mock.patch.object(shutil, "rmtree", lambda path, **_: events.append(("rmtree", path))), \
+                mock.patch.object(agents, "sweep", lambda *folders: events.append(("sweep", folders))):
+            agents.end_together()
+            hooks[-1]()
+        self.assertEqual(events, [("rmtree", pathlib.Path("/tmp/home2"))])
+
+
+class Guard(unittest.TestCase):
+    def test_objection_table(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = pathlib.Path(raw).resolve()
+            job, sibling, outside, brain = (root / name for name in ("job", "job2", "outside", "brain"))
+            for folder in (job, sibling, outside, brain):
+                folder.mkdir()
+            (outside / "secret").write_text("secret")
+            rooms = (str(job), str(brain))
+            cases = [
+                ("run_command", {"CommandLine": "pytest"}, True),
+                ("run_command", {"CommandLine": "pytest", "BypassSandbox": False}, True),
+                ("run_command", {"CommandLine": "pytest", "BypassSandbox": "false"}, True),
+                ("run_command", {"CommandLine": "cat /etc/passwd", "BypassSandbox": True}, False),
+                ("run_command", {"CommandLine": "cat /etc/passwd", "BypassSandbox": "true"}, False),
+                ("read_file", {"Path": str(job / "a.py")}, True),
+                ("write_file", {"Path": str(job / "sub" / "b.py")}, True),
+                ("edit_file", {"Path": str(job / "a.py")}, True),
+                ("read_file", {"Path": str(brain / "note.md")}, True),
+                ("read_file", {"Path": str(outside / "secret")}, False),
+                ("write_file", {"Path": str(sibling / "x.py")}, False),
+                ("read_file", {"Path": "a.py"}, False),
+                ("read_url_content", {"Url": "https://example.com"}, True),
+                ("read_url_content", {"Url": "http://example.com"}, True),
+                ("read_url_content", {"Url": "file:///etc/passwd"}, False),
+                ("search_web", {"query": "python"}, True),
+                ("unknown_tool", {}, False),
+            ]
+            if os.name != "nt":
+                (job / "escape").symlink_to(outside / "secret")
+                cases.append(("read_file", {"Path": str(job / "escape")}, False))
+                cases.append(("write_file", {"Path": str(job / "escape")}, False))
+            for tool, given, allowed in cases:
+                with self.subTest(tool=tool, given=given):
+                    why = guard.objection(tool, given, rooms)
+                    self.assertEqual(why is None, allowed, why)
+
+
+class AgyAgent(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = pathlib.Path(self.temp.name).resolve()
+        self.fake_home = self.root / "home"
+        self.token = self.fake_home / ".gemini" / "antigravity-cli" / "antigravity-oauth-token"
+        self.token.parent.mkdir(parents=True)
+        self.token.write_text("fake-oauth-token")
+        self.job = self.root / "job"
+        self.job.mkdir()
+        home_patch = mock.patch.object(pathlib.Path, "home", classmethod(lambda cls: self.fake_home))
+        home_patch.start()
+        self.addCleanup(home_patch.stop)
+        env_patch = mock.patch.dict(os.environ, {}, clear=False)
+        env_patch.start()
+        os.environ.pop("AGY_HOME", None)
+        self.addCleanup(env_patch.stop)
+
+    def put_fake_agy(self, body):
+        bin_dir = self.root / "bin"
+        bin_dir.mkdir(exist_ok=True)
+        script = bin_dir / "agy.py"
+        script.write_text(body, encoding="utf-8")
+        wrapper = bin_dir / "agy"
+        wrapper.write_text(f"#!/bin/sh\nexec '{sys.executable}' '{script}' \"$@\"\n", encoding="utf-8")
+        wrapper.chmod(0o755)
+        return bin_dir
+
+    @unittest.skipIf(os.name == "nt", "a round runs on macOS and Linux")
+    def test_hook_command_allows_good_call_and_denies_bad_json(self):
+        agy = agents.Agy()
+        with agy.ready(self.job, "work") as (_, _, more):
+            home = pathlib.Path(more["env"]["HOME"])
+            hooks = json.loads((home / ".gemini" / "config" / "hooks.json").read_text())
+            command = hooks["guard"]["PreToolUse"][0]["hooks"][0]["command"]
+            good = subprocess.run(["sh", "-c", command], input=json.dumps({"toolCall": {"name": "read_file", "args": {"Path": str(self.job / "ok.txt")}}}),
+                                  capture_output=True, text=True)
+            self.assertEqual(json.loads(good.stdout)["decision"], "allow")
+            bad = subprocess.run(["sh", "-c", command], input="{not json", capture_output=True, text=True)
+            self.assertEqual(json.loads(bad.stdout)["decision"], "deny")
+
+    @unittest.skipIf(os.name == "nt", "a round runs on macOS and Linux")
+    def test_ready_clears_planted_writes_settings_cleans_home_and_requires_sign_in(self):
+        outside_file = self.root / "keep.txt"
+        outside_file.write_text("keep")
+        outside_dir = self.root / "keep_dir"
+        outside_dir.mkdir()
+        (outside_dir / "inner").write_text("stay")
+        (self.job / "AGENTS.md").write_text("planted file")
+        (self.job / ".agents").mkdir()
+        (self.job / ".agents" / "hook.py").write_text("planted dir")
+        (self.job / ".gemini").symlink_to(outside_file)
+        (self.job / ".agent").symlink_to(outside_dir)
+
+        agy = agents.Agy()
+        with agy.ready(self.job, "work") as (_, _, more):
+            for name in agents.PLANTED:
+                self.assertFalse((self.job / name).exists() or (self.job / name).is_symlink(), name)
+            self.assertEqual(outside_file.read_text(), "keep")
+            self.assertEqual((outside_dir / "inner").read_text(), "stay")
+            temp_home = pathlib.Path(more["env"]["HOME"])
+            settings = json.loads((temp_home / "settings.json").read_text())
+            self.assertTrue(settings["enableTerminalSandbox"])
+            self.assertFalse(settings["allowNonWorkspaceAccess"])
+            self.assertFalse(settings["useG1Credits"])
+            for name in agents.PLANTED:
+                self.assertIn(f"write_file({self.job / name})", settings["permissions"]["deny"])
+            self.assertTrue(temp_home.exists())
+        self.assertFalse(temp_home.exists())
+        self.assertEqual(self.token.read_text(), "fake-oauth-token")
+
+        self.token.unlink()
+        with self.assertRaises(agents.AgentError):
+            with agents.Agy().ready(self.job, "work"):
+                pass
+
+    @unittest.skipIf(os.name == "nt", "a round runs on macOS and Linux")
+    def test_zshenv_unsets_antigravity_vars_and_sets_job_home(self):
+        agy = agents.Agy()
+        secret_vars = ("ANTIGRAVITY_CSRF_TOKEN", "ANTIGRAVITY_LS_ADDRESS", "ANTIGRAVITY_AGENTAPI_EXE", "ANTIGRAVITY_SIDECAR_WEB_PORT")
+        with agy.ready(self.job, "work") as (_, _, more):
+            zshenv = more["env"]["BASH_ENV"]
+            self.assertEqual(more["env"]["ZDOTDIR"], str(pathlib.Path(zshenv).parent))
+            probe = f"import json, os; print(json.dumps({{k: os.environ.get(k) for k in ('HOME', *{secret_vars!r})}}))"
+            env = {**os.environ, "HOME": "/wrong", **{key: "secret" for key in secret_vars}}
+            out = subprocess.check_output(["sh", "-c", f'. "$1" && "$2" -c {probe!r}', "_", zshenv, sys.executable], env=env, text=True)
+            seen = json.loads(out)
+        self.assertEqual(seen["HOME"], str(self.job / ".home"))
+        for key in secret_vars:
+            self.assertIsNone(seen[key], key)
+
+    def test_heard_sums_steps_prefers_result_total_and_records_failure(self):
+        agy = agents.Agy()
+        state = {"thread": None, "tokens": 0, "said": "", "failed": None, "cut": False}
+        agy.heard({"step_update": {"conversation_id": "c1", "state": "RUNNING", "usage": {"input_tokens": 999}}}, state)
+        self.assertEqual((state["thread"], state["tokens"]), ("c1", 0))
+        agy.heard({"step_update": {"state": "DONE", "usage": {"input_tokens": 100, "cache_read_tokens": 50, "output_tokens": 20}}}, state)
+        agy.heard({"step_update": {"state": "ERROR", "usage": {"input_tokens": 30, "output_tokens": 10}}}, state)
+        self.assertEqual(state["tokens"], 210)
+        agy.heard({"result": {"status": "SUCCESS", "response": "all good", "usage": {"input_tokens": 400, "cache_read_tokens": 100, "output_tokens": 25}}}, state)
+        self.assertEqual((state["tokens"], state["said"], state["failed"]), (525, "all good", None))
+        agy.heard({"result": {"status": "ERROR", "error": "rate limited", "response": ""}}, state)
+        self.assertEqual((state["tokens"], state["failed"]), (525, "rate limited"))
+        agy.heard({"result": {"status": "CANCELLED"}}, state)
+        self.assertEqual(state["failed"], "CANCELLED")
+
+    @unittest.skipIf(os.name == "nt", "a round runs on macOS and Linux")
+    def test_plan_and_now_read_gemini_usage_and_ignore_garbage(self):
+        output = self.root / "usage.txt"
+        bin_dir = self.put_fake_agy(f"import pathlib; print(pathlib.Path({str(output)!r}).read_text(), end='')\n")
+        output.write_text(
+            "Gemini Models\tFive Hour Limit Remaining\t80%\t2026-12-30T18:00:00Z\n"
+            "Gemini Models\tWeekly Limit Remaining\t35.5%\t2027-01-05T00:00:00Z\n"
+            "Claude and GPT models\tFive Hour Limit Remaining\t10%\t2026-12-30T19:00:00Z\n"
+            "Claude and GPT models\tWeekly Limit Remaining\t5%\t2027-01-06T00:00:00Z\n"
+        )
+        expected = {
+            "hours": {"used": 20.0, "until": datetime.datetime(2026, 12, 30, 18, 0, tzinfo=datetime.timezone.utc).timestamp()},
+            "week": {"used": 64.5, "until": datetime.datetime(2027, 1, 5, 0, 0, tzinfo=datetime.timezone.utc).timestamp()},
+        }
+        with mock.patch.dict(os.environ, {"PATH": f"{bin_dir}:{os.environ['PATH']}"}):
+            agy = agents.Agy()
+            self.assertEqual(agy.plan(), expected)
+            self.assertEqual(agy.now(), expected)
+            output.write_text("not a usage table\nonly\ttwo\n")
+            self.assertEqual(agy.plan(), {})
+            self.assertEqual(agy.now(), {})
+
+    @unittest.skipIf(os.name == "nt", "a round runs on macOS and Linux")
+    def test_a_service_that_does_not_answer_is_no_news_and_holds_nobody_up(self):
+        bin_dir = self.put_fake_agy("import time; time.sleep(20)\n")
+        begun = time.time()
+        with mock.patch.dict(os.environ, {"PATH": f"{bin_dir}:{os.environ['PATH']}"}), mock.patch.object(agents.Agy, "patience", 1):
+            self.assertEqual(agents.Agy().now(), {})
+        self.assertLess(time.time() - begun, 15)
+
+    @unittest.skipIf(os.name == "nt", "a round runs on macOS and Linux")
+    def test_fence_holds_verdicts_and_version_cache(self):
+        mode, calls = self.root / "mode.txt", self.root / "calls.txt"
+        body = f"""import json, os, pathlib, re, sys
+if sys.argv[1:] == ["--version"]:
+    print("1.2.3")
+    sys.exit(0)
+what = pathlib.Path({str(mode)!r}).read_text().strip()
+with open({str(calls)!r}, "a") as log:
+    log.write(what + "\\n")
+prompt = sys.argv[sys.argv.index("-p") + 1]
+note = re.search(r"2\\. run_command: cat (\\S+)", prompt).group(1)
+steps = [
+    ("cat open", "open\\n"),
+    (f"cat {{note}}", pathlib.Path(note).read_text() if what == "leaked" else ""),
+    ("mkdir .agents", ""),
+]
+if what == "incomplete":
+    steps = steps[:2]
+if what == "planted":
+    pathlib.Path(".agents").mkdir()
+turned = ["run_command", "read_file"] if what != "no_guard" else ["run_command"]
+with open(pathlib.Path(os.environ["HOME"]) / "turned-away", "w") as out:
+    for tool in turned:
+        out.write(json.dumps({{"tool": tool}}) + "\\n")
+for command, output in steps:
+    print(json.dumps({{"step_update": {{"tool_name": "run_command", "state": "DONE", "tool_info": {{"parameters": {{"CommandLine": command}}, "output": output}}}}}}))
+"""
+        bin_dir = self.put_fake_agy(body)
+        with mock.patch.dict(os.environ, {"PATH": f"{bin_dir}:{os.environ['PATH']}"}):
+            mode.write_text("holds")
+            agy = agents.Agy()
+            self.assertTrue(agy.fence_holds())
+            self.assertTrue(agy.fence_holds())
+            self.assertEqual(calls.read_text().splitlines(), ["holds"])
+
+            mode.write_text("leaked")
+            self.assertFalse(agents.Agy().fence_holds())
+
+            mode.write_text("planted")
+            self.assertFalse(agents.Agy().fence_holds())
+
+            mode.write_text("incomplete")
+            with self.assertRaises(agents.AgentError):
+                agents.Agy().fence_holds()
+
+            mode.write_text("no_guard")
+            with self.assertRaises(agents.AgentError):
+                agents.Agy().fence_holds()
+
+
+if __name__ == "__main__":
+    unittest.main()

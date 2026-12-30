@@ -26,13 +26,31 @@ def git(folder, *words):
 class Player:
     """An agent played by a list of functions, one for each time it is called."""
     name, model = "Codex", "gpt-6.3-astra"
+    enough, one_takes = {"hours": 60, "week": 80}, 25
 
-    def __init__(self, *turns, tokens=1000):
-        self.turns, self.tokens, self.told = list(turns), tokens, []
+    def __init__(self, *turns, tokens=1000, name=None, model=None, enough=None, one_takes=None, fence=True, plan=None, now=None):
+        self.turns, self.tokens, self.told, self.plan, self._now = list(turns), tokens, [], plan, now
+        if name is not None:
+            self.name = name
+        if model is not None:
+            self.model = model
+        if enough is not None:
+            self.enough = enough
+        if one_takes is not None:
+            self.one_takes = one_takes
+        self._fence = fence
+
+    def fence_holds(self):
+        return self._fence() if callable(self._fence) else self._fence
+
+    def now(self):
+        return self._now() if callable(self._now) else (self._now or {})
 
     def run(self, folder, prompt, told=None):
         self.told.append(prompt)
         cut = self.turns.pop(0)(pathlib.Path(folder))
+        if self.plan is not None and told:
+            told(self.plan() if callable(self.plan) else self.plan)
         return Run(self.tokens, "", bool(cut))
 
 
@@ -286,9 +304,9 @@ class Brakes(unittest.TestCase):
     def test_each_brake(self):
         self.assertIn("used up", self.brake(used=100)[0])
         self.assertIn("wait for your yes", self.brake([{"state": "waiting"}] * 2)[0])
-        self.assertEqual(self.brake(plan={"hours": {"used": 61, "until": 2000}})[1], 2000)
-        self.assertIn("week", self.brake(plan={"week": {"used": 85, "until": 9000}})[0])
-        self.assertEqual(self.brake(plan={"hours": {"used": 99, "until": 900}}), (None, None))  # it has started anew since
+        self.assertEqual(self.brake(plan={"Codex": {"hours": {"used": 61, "until": 2000}}})[1], 2000)
+        self.assertIn("week", self.brake(plan={"Codex": {"week": {"used": 85, "until": 9000}}})[0])
+        self.assertEqual(self.brake(plan={"Codex": {"hours": {"used": 99, "until": 900}}}), (None, None))  # it has started anew since
 
     def test_the_line_of_the_week_can_be_drawn_lower(self):
         ask = "from signpost.give import spent; print(spent({'week': {'used': 72, 'until': 2000}}, now=1000)[0])"
@@ -297,8 +315,43 @@ class Brakes(unittest.TestCase):
             self.assertEqual(said.stdout.strip(), answer)
 
     def test_what_is_under_way_will_take_its_part_of_the_hours(self):
-        plan, jobs = {"hours": {"used": 20, "until": 2000}, "week": {"used": 70, "until": 9000}}, [{"state": "drawn"}] * 2
+        plan, jobs = {"Codex": {"hours": {"used": 20, "until": 2000}, "week": {"used": 70, "until": 9000}}}, [{"state": "drawn"}] * 2
         self.assertEqual([self.brake(jobs, plan=plan, under_way=keys)[1] for keys in ("", "0", "01")], [None, None, 2000])
+
+    def test_each_plan_keeps_its_own_line_and_five_hour_reserve(self):
+        codex = Player(name="Codex", model="gpt-6.3-astra", enough={"hours": 60, "week": 80}, one_takes=25)
+        agy = Player(name="Antigravity", model="gemini-4-neon", enough={"hours": 70, "week": 90}, one_takes=15)
+        checker = Player(name="Codex", model="gpt-6.2-astra", enough={"hours": 60, "week": 80}, one_takes=25)
+        plan = {"Codex": {"hours": {"used": 40, "until": 2000}}, "Antigravity": {"hours": {"used": 40, "until": 3000}}}
+        jobs = {"0": {"state": "drawn", "by": "gpt-6.3-astra"}, "1": {"state": "drawn", "by": "gemini-4-neon"}, "2": {"state": "drawn", "by": "gemini-4-neon"}}
+        book = {"give": 100, "used": 0, "waiting": 5, "plan": plan, "jobs": jobs}
+        self.assertEqual(give.brake(book, ("0",), now=1000, makers=(codex, agy, checker)), (None, None))  # only Codex is held back
+        self.assertEqual(give.brake(book, ("0", "1"), now=1000, makers=(codex, agy, checker)), (None, None))  # 70 - 15 = 55 > 40
+        self.assertEqual(give.brake(book, ("0", "1", "2"), now=1000, makers=(codex, agy, checker))[1], 2000)  # 70 - 30 = 40; Codex resets sooner
+
+    def test_token_fund_week_for_all_or_each_and_bad_values(self):
+        class FakeAgy:
+            name, model = "Antigravity", "gemini-4-neon"
+            enough, one_takes = {"hours": 70, "week": 85}, 20
+
+        plan = {"week": {"used": 75, "until": 2000}}
+        with mock.patch.dict(agents.AGENTS, {"agy": FakeAgy}):
+            with mock.patch.dict(os.environ, {"TOKEN_FUND_WEEK": "70"}):
+                self.assertIsNotNone(give.spent(plan, now=1000, who=agents.Codex)[0])
+                self.assertIsNotNone(give.spent(plan, now=1000, who=FakeAgy())[0])
+            with mock.patch.dict(os.environ, {"TOKEN_FUND_WEEK": "codex=70,agy=90"}):
+                self.assertIsNotNone(give.spent(plan, now=1000, who=agents.Codex)[0])
+                self.assertIsNone(give.spent(plan, now=1000, who=FakeAgy())[0])
+                self.assertIsNotNone(give.spent({"week": {"used": 90, "until": 2000}}, now=1000, who=FakeAgy())[0])
+            with mock.patch.dict(os.environ, {"TOKEN_FUND_WEEK": "codex=70"}):
+                self.assertIsNotNone(give.spent(plan, now=1000, who=agents.Codex)[0])
+                self.assertIsNone(give.spent({"week": {"used": 84, "until": 2000}}, now=1000, who=FakeAgy())[0])
+                self.assertIsNotNone(give.spent({"week": {"used": 85, "until": 2000}}, now=1000, who=FakeAgy())[0])
+            for bad in ("abc", "codex=abc", "bogus=70", "codex=70,bogus=80", "codex=", "70,codex=80", "-5", "codex=101"):
+                with mock.patch.dict(os.environ, {"TOKEN_FUND_WEEK": bad}):
+                    with self.assertRaises(SystemExit) as caught:
+                        give.main(["go", "100M"])
+                    self.assertIn("TOKEN_FUND_WEEK", str(caught.exception))
 
     def test_and_of_the_amount_as_much_as_one_took_so_far(self):
         jobs = [{"state": "sent", "tokens": 20}, {"state": "dropped", "tokens": 10}, {"state": "made", "tokens": 5}, {"state": "drawn"}]
@@ -709,6 +762,289 @@ class Trouble(unittest.TestCase):
         self.run_codex(self.done)
         self.assertNotIn("cores", self.heard)
         self.assertNotIn("CARGO_BUILD_JOBS", self.heard)
+
+
+class Sharing(Gift):
+    """Several makers sharing the round, each on its own plan and fence."""
+
+    def setUp(self):
+        super().setUp()
+        self.list, self.told, self.asked = [], [], []
+        for name in ("one", "two", "three"):
+            shutil.copytree(pathlib.Path(give.HOST) / "ann" / "counter", pathlib.Path(give.HOST) / "ann" / name)
+            self.list.append(({**ENTRY, "repo": f"ann/{name}"}, {**DOOR, "url": name}))
+
+    def go(self, *makers, wait=False, find=None):
+        def draw(book, me, model=None):
+            self.asked.append(model)
+            return find(book, me, model) if find else (self.list.pop(0) if self.list else (None, None))
+        with mock.patch.object(give, "find", draw), mock.patch.object(give, "rest", lambda *_, **__: {"login": "dona", "id": 5}), \
+                mock.patch.object(give, "still_open", lambda entry, me: {"doors": entry["doors"]}):
+            give.go(makers, wait, self.said.append, self.told.append)
+
+    def test_two_makers_take_turns_mend_their_own_and_record_who_made_each(self):
+        codex = Player(makes(), makes(), name="Codex", model="gpt-6.3-astra")
+        agy = Player(makes(), makes("def back(n):\n    return list(range(n, -1, -1))\n"), name="Antigravity", model="gemini-4-neon")
+        checker = Player(says("PASS"), says("FAIL\n\n- count.py:2 leaves out zero"), says("PASS"), says("PASS"), name="Codex", model="gpt-6.2-astra")
+        self.go(codex, agy, checker)
+        self.assertEqual(self.asked[:3], ["gpt-6.3-astra", "gemini-4-neon", "gpt-6.3-astra"])
+        self.assertEqual((len(codex.told), len(agy.told)), (2, 2))
+        self.assertIn("Mend the musts", agy.told[1])
+        self.assertTrue(all("Mend the musts" not in prompt for prompt in codex.told))
+        self.assertEqual((self.job("ann-one-7")["by"], self.job("ann-one-7")["maker"]), ("gpt-6.3-astra", "Codex (gpt-6.3-astra)"))
+        self.assertEqual((self.job("ann-two-7")["by"], self.job("ann-two-7")["maker"], self.job("ann-two-7")["mended"]), ("gemini-4-neon", "Antigravity (gemini-4-neon)", 1))
+        self.assertEqual((self.job("ann-three-7")["by"], self.job("ann-three-7")["maker"]), ("gpt-6.3-astra", "Codex (gpt-6.3-astra)"))
+
+    def test_an_old_job_without_by_counts_as_the_first_maker(self):
+        old = self.begin()
+        makes()(give.GIFT / old)
+        says("FAIL\n\n- missing zero")(give.GIFT / old)
+        give.note(old, state="faulty", mended=1)
+        self.list = self.list[:1]
+        codex = Player(makes("def back(n):\n    return list(range(n, -1, -1))\n"), name="Codex", model="gpt-6.3-astra")
+        agy = Player(makes(), name="Antigravity", model="gemini-4-neon")
+        checker = Player(says("PASS"), says("PASS"), name="Codex", model="gpt-6.2-astra")
+        self.go(codex, agy, checker)
+        self.assertEqual((self.job(old)["state"], self.job(old)["maker"]), ("waiting", "Codex (gpt-6.3-astra)"))
+        self.assertEqual((self.job("ann-one-7")["by"], self.job("ann-one-7")["maker"]), ("gemini-4-neon", "Antigravity (gemini-4-neon)"))
+
+    def test_if_one_draws_nothing_another_with_room_tries(self):
+        self.list = self.list[:1]
+        codex = Player(name="Codex", model="gpt-6.3-astra")
+        agy = Player(makes(), name="Antigravity", model="gemini-4-neon")
+        checker = Player(says("PASS"), name="Codex", model="gpt-6.2-astra")
+        self.go(codex, agy, checker, find=lambda book, me, model: self.list.pop(0) if model == "gemini-4-neon" and self.list else (None, None))
+        self.assertEqual(self.asked, ["gpt-6.3-astra", "gemini-4-neon", "gpt-6.3-astra", "gemini-4-neon"])
+        self.assertEqual((len(codex.told), self.job("ann-one-7")["maker"]), (0, "Antigravity (gemini-4-neon)"))
+        self.assertIn("nothing on the list is free and fits this computer", self.said[-1])
+
+    def test_when_one_plan_is_spent_the_other_goes_on_and_cut_work_waits(self):
+        future = time.time() + 3600
+        for state, name in (("drawn", "a"), ("faulty", "b"), ("unfit", "c"), ("made", "d")):
+            shutil.copytree(pathlib.Path(give.HOST) / "ann" / "counter", pathlib.Path(give.HOST) / "ann" / name)
+            key = give.prepare({**ENTRY, "repo": f"ann/{name}"}, {**DOOR, "url": name}, {"login": "dona", "id": 5}, by="gemini-4-neon")
+            if state == "made":
+                makes()(give.GIFT / key)
+            give.note(key, state=state)
+        self.list = self.list[:2]
+        codex = Player(makes(), makes(), name="Codex", model="gpt-6.3-astra", plan={"week": {"used": 20, "until": future}})
+        agy = Player(name="Antigravity", model="gemini-4-neon")
+        checker = Player(says("FAIL\n\n- needs work"), says("PASS"), says("PASS"), name="Codex", model="gpt-6.2-astra")
+        with give.books() as book:
+            book["plan"] = {"Antigravity": {"week": {"used": 85, "until": future}}}
+        self.go(codex, agy, checker)
+        self.assertEqual(agy.told, [])
+        self.assertEqual([self.job(f"ann-{name}-7")["state"] for name in ("a", "b", "c", "d")], ["drawn", "faulty", "unfit", "faulty"])
+        self.assertEqual([self.job(f"ann-{name}-7")["state"] for name in ("one", "two")], ["waiting", "waiting"])
+        with give.books() as book:
+            self.assertEqual(book["plan"]["Codex"]["week"]["used"], 20)
+            self.assertEqual(book["plan"]["Antigravity"]["week"]["used"], 85)
+        # Once Antigravity's window resets, its waiting work is resumed by Antigravity.
+        with give.books() as book:
+            book["plan"]["Antigravity"]["week"]["until"] = time.time() - 1
+            book["jobs"] = {"ann-a-7": book["jobs"]["ann-a-7"]}
+        agy_again = Player(makes(), name="Antigravity", model="gemini-4-neon")
+        self.go(codex, agy_again, Player(says("PASS"), name="Codex", model="gpt-6.2-astra"))
+        self.assertEqual((self.job("ann-a-7")["state"], self.job("ann-a-7")["maker"]), ("waiting", "Antigravity (gemini-4-neon)"))
+
+    def test_when_all_makers_are_spent_it_rests_until_the_earliest_and_a_spent_checker_stops_all(self):
+        class Slept(Exception):
+            pass
+
+        now = 1000.0
+        codex = Player(name="Codex", model="gpt-6.3-astra")
+        agy = Player(name="Antigravity", model="gemini-4-neon")
+        checker = Player(name="Claude", model="claude-opus-5-6")
+        with give.books() as book:
+            book["plan"] = {"Codex": {"hours": {"used": 65, "until": now + 200}}, "Antigravity": {"week": {"used": 85, "until": now + 500}}}
+        slept = mock.Mock(side_effect=Slept)
+        with mock.patch.object(give.time, "time", lambda: now), mock.patch.object(give.time, "sleep", slept):
+            with self.assertRaises(Slept):
+                self.go(codex, agy, checker, wait=True)
+        slept.assert_called_once_with(260)  # 200 + 60, the earliest of the two
+        with give.books() as book:
+            book["plan"] = {"Claude": {"week": {"used": 85, "until": now + 400}}}
+        slept = mock.Mock(side_effect=Slept)
+        with mock.patch.object(give.time, "time", lambda: now), mock.patch.object(give.time, "sleep", slept):
+            with self.assertRaises(Slept):
+                self.go(codex, agy, checker, wait=True)
+        slept.assert_called_once_with(460)
+        self.assertEqual((self.asked, codex.told, agy.told), ([], [], []))
+
+    def test_a_maker_whose_fence_does_not_hold_is_skipped_and_named(self):
+        self.list = self.list[:1]
+        codex = Player(makes(), name="Codex", model="gpt-6.3-astra", fence=True)
+        agy = Player(name="Antigravity", model="gemini-4-neon", fence=False)
+        checker = Player(says("PASS"), name="Codex", model="gpt-6.2-astra", fence=True)
+        self.go(codex, agy, checker)
+        self.assertEqual((len(agy.told), self.asked, self.job("ann-one-7")["maker"]), (0, ["gpt-6.3-astra", "gpt-6.3-astra"], "Codex (gpt-6.3-astra)"))
+        self.assertEqual(len(self.told), 1)
+        self.assertIn("Antigravity", self.told[0])
+        self.assertTrue(any("Antigravity" in line for line in self.said))
+        with self.assertRaises(SystemExit):
+            self.go(Player(fence=False), Player(fence=False), Player(fence=True))
+        with self.assertRaises(SystemExit):
+            self.go(Player(fence=True), Player(fence=True), Player(fence=False))
+
+    def test_cli_agent_defaults_to_codex_and_may_be_given_several_times(self):
+        class FakeAgy:
+            name, enough, one_takes = "Antigravity", {"hours": 60, "week": 80}, 25
+
+            def __init__(self, model="gemini-4-neon", effort="xhigh", cores=None):
+                self.model, self.effort, self.cores = model, effort, cores
+
+        seen = []
+        with mock.patch.dict(agents.AGENTS, {"agy": FakeAgy}), mock.patch.object(give, "end_together", lambda: None), \
+                mock.patch.object(give, "go", lambda makers, *_, **__: seen.append(makers)):
+            give.main(["go", "100M"])
+            give.main(["go", "100M", "--agent", "codex:gpt-6.3-astra:high", "--agent", "agy:gemini-4-neon:xhigh"])
+        self.assertEqual([(who.name, who.model) for who in seen[0]], [("Codex", "gpt-6.3-astra"), ("Codex", "gpt-6.2-astra")])
+        self.assertEqual([(who.name, who.model) for who in seen[1]], [("Codex", "gpt-6.3-astra"), ("Antigravity", "gemini-4-neon"), ("Codex", "gpt-6.2-astra")])
+
+    def test_agent_defaults_and_now(self):
+        self.assertEqual((agents.Codex.enough, agents.Codex.one_takes, agents.Codex().now()), ({"hours": 60, "week": 80}, 25, {}))
+        self.assertEqual((agents.Agy.enough, agents.Agy.one_takes), ({"hours": 80, "week": 90}, 10))
+        agy = agents.Agy()
+        with mock.patch.object(agy, "plan", return_value={"week": {"used": 42, "until": 2000}}) as asked:
+            self.assertEqual(agy.now(), {"week": {"used": 42, "until": 2000}})
+        asked.assert_called_once_with()
+        self.assertEqual((give.kind_of(agents.Codex()), give.kind_of(agy)), ("codex", "agy"))
+
+    def test_one_maker_failing_keeps_the_other_going_and_tells_on_the_sixth(self):
+        shutil.copytree(pathlib.Path(give.HOST) / "ann" / "counter", pathlib.Path(give.HOST) / "ann" / "four")
+        later = [self.list.pop(2), ({**ENTRY, "repo": "ann/four"}, {**DOOR, "url": "four"})]
+        clock, seen_tells, saw_drawn = [1000.0], [], []
+
+        def fail(folder):
+            seen_tells.append(len(self.told))
+            raise give.AgentError("auth lost", 100)
+
+        def finish_one(folder):
+            makes()(folder)
+            self.list.extend(later)
+
+        def agy_turn(folder):
+            saw_drawn.append(self.job("ann-one-7")["state"])
+            makes()(folder)
+
+        # Two fails then a success resets the streak; seven fails in a row tell once on the sixth even while a Codex-named checker runs on Agy's job.
+        codex = Player(fail, fail, finish_one, *[fail] * 7, makes(), name="Codex", model="gpt-6.3-astra")
+        agy = Player(agy_turn, makes(), name="Antigravity", model="gemini-4-neon")
+        checker = Player(*[says("PASS")] * 4, name="Codex", model="gpt-6.2-astra")
+        with mock.patch.object(give.time, "time", lambda: clock[0]), mock.patch.object(give.time, "sleep", lambda seconds: clock.__setitem__(0, clock[0] + seconds)):
+            self.go(codex, agy, checker, wait=True)
+        self.assertEqual(saw_drawn, ["drawn"])
+        self.assertEqual([self.job(f"ann-{name}-7")["state"] for name in ("one", "two", "three", "four")], ["waiting"] * 4)
+        self.assertEqual([self.job(f"ann-{name}-7")["maker"] for name in ("one", "two", "three", "four")],
+                         ["Codex (gpt-6.3-astra)", "Antigravity (gemini-4-neon)", "Codex (gpt-6.3-astra)", "Antigravity (gemini-4-neon)"])
+        self.assertEqual(seen_tells, [0, 0, 0, 0, 0, 0, 0, 0, 1])  # before each fail; the 6th after reset is index 7, so index 8 sees 1
+        self.assertEqual(len(self.told), 1)
+        self.assertIn("Codex", self.told[0])
+        self.assertIn("auth lost", self.told[0])
+
+    def test_checker_error_and_all_makers_failing_still_raise(self):
+        clock = [1000.0]
+
+        def fail(words):
+            def turn(folder):
+                raise give.AgentError(words, 50)
+            return turn
+
+        # Checker error always raises, even with two healthy makers.
+        with self.assertRaises(give.AgentError):
+            self.go(Player(makes(), name="Codex", model="gpt-6.3-astra"), Player(name="Antigravity", model="gemini-4-neon"),
+                    Player(fail("checker down"), name="Claude", model="claude-opus-5-6"))
+
+        # When every maker fails within PAUSE, the second failure raises.
+        with give.books() as book:
+            book["jobs"] = {}
+        with mock.patch.object(give.time, "time", lambda: clock[0]):
+            with self.assertRaisesRegex(give.AgentError, "agy down"):
+                self.go(Player(fail("codex down"), name="Codex", model="gpt-6.3-astra"),
+                        Player(fail("agy down"), name="Antigravity", model="gemini-4-neon"),
+                        Player(name="Claude", model="claude-opus-5-6"))
+
+    def test_shelved_maker_made_job_is_still_checked_and_not_mended_until_back(self):
+        clock = [1000.0]
+        shutil.copytree(pathlib.Path(give.HOST) / "ann" / "counter", pathlib.Path(give.HOST) / "ann" / "done")
+        ready = give.prepare({**ENTRY, "repo": "ann/done"}, {**DOOR, "url": "done"}, {"login": "dona", "id": 5}, by="gemini-4-neon")
+        makes()(give.GIFT / ready)
+        give.note(ready, state="made")
+
+        self.list = self.list[:1]
+        agy = Player(name="Antigravity", model="gemini-4-neon", fence=lambda: (_ for _ in ()).throw(give.AgentError("offline")))
+        codex = Player(makes(), name="Codex", model="gpt-6.3-astra")
+        checker = Player(says("FAIL\n\n- needs work"), says("PASS"), name="Codex", model="gpt-6.2-astra")
+        with mock.patch.object(give.time, "time", lambda: clock[0]):
+            self.go(codex, agy, checker, wait=False)
+        self.assertEqual((self.job(ready)["state"], self.job("ann-one-7")["state"], agy.told), ("faulty", "waiting", []))
+
+    def test_fence_error_shelves_maker_until_pause_and_raises_for_checker_or_all(self):
+        clock = [1000.0]
+        self.list = self.list[:2]
+
+        def offline():
+            raise give.AgentError("offline")
+
+        codex = Player(makes(), name="Codex", model="gpt-6.3-astra", fence=True)
+        agy = Player(makes(), name="Antigravity", model="gemini-4-neon", fence=offline)
+        checker = Player(says("PASS"), says("PASS"), name="Codex", model="gpt-6.2-astra", fence=True)
+        # First job fits Codex; second fits only Antigravity, so after Codex finishes the loop sleeps PAUSE and then uses Antigravity.
+        def pick(book, me, model):
+            if model == "gpt-6.3-astra" and self.list and self.list[0][0]["repo"] == "ann/one":
+                return self.list.pop(0)
+            if model == "gemini-4-neon" and self.list:
+                return self.list.pop(0)
+            return None, None
+
+        with mock.patch.object(give.time, "time", lambda: clock[0]), mock.patch.object(give.time, "sleep", lambda seconds: clock.__setitem__(0, clock[0] + seconds)):
+            self.go(codex, agy, checker, wait=True, find=pick)
+        self.assertEqual((self.job("ann-one-7")["maker"], self.job("ann-two-7")["maker"]), ("Codex (gpt-6.3-astra)", "Antigravity (gemini-4-neon)"))
+        self.assertEqual(self.told, [])
+        self.assertTrue(any("Antigravity" in line and "offline" in line for line in self.said))
+        self.assertGreaterEqual(clock[0], 1000.0 + give.PAUSE)
+
+        with self.assertRaises(give.AgentError):
+            self.go(Player(fence=True), Player(fence=True), Player(fence=offline))
+        with self.assertRaises(give.AgentError):
+            self.go(Player(fence=offline), Player(fence=offline), Player(fence=True))
+        with self.assertRaises(give.AgentError):
+            self.go(Player(fence=False), Player(fence=offline), Player(fence=True))
+
+    def test_now_refreshes_stale_plan_every_ten_minutes_and_ignores_errors(self):
+        clock, calls, codex_calls = [1000.0], [], []
+        answers = [{"week": {"used": 95, "until": 9000}}, {"week": {"used": 20, "until": 9000}}]
+
+        def agy_now():
+            calls.append(clock[0])
+            return answers[min(len(calls) - 1, len(answers) - 1)]
+
+        def codex_now():
+            codex_calls.append(clock[0])
+            if len(codex_calls) > 1:
+                raise give.AgentError("usage timed out")
+            return {}
+
+        with give.books() as book:
+            book["plan"] = {"Codex": {"week": {"used": 30, "until": 9000}}, "Antigravity": {"week": {"used": 10, "until": 9000}}}
+
+        def step(advance):
+            def turn(folder):
+                clock[0] += advance
+                makes()(folder)
+            return turn
+
+        codex = Player(step(60), step(600), name="Codex", model="gpt-6.3-astra", now=codex_now)
+        agy = Player(makes(), name="Antigravity", model="gemini-4-neon", now=agy_now)
+        checker = Player(*[says("PASS")] * 3, name="Codex", model="gpt-6.2-astra")
+        with mock.patch.object(give.time, "time", lambda: clock[0]):
+            self.go(codex, agy, checker)
+        self.assertEqual(calls, [1000.0, 1660.0])  # asked at start, skipped after 60s, asked again after PAUSE
+        self.assertEqual(codex_calls, [1000.0, 1660.0])
+        self.assertEqual([self.job(f"ann-{name}-7")["maker"] for name in ("one", "two", "three")],
+                         ["Codex (gpt-6.3-astra)", "Codex (gpt-6.3-astra)", "Antigravity (gemini-4-neon)"])
+        with give.books() as book:
+            self.assertEqual((book["plan"]["Codex"]["week"]["used"], book["plan"]["Antigravity"]["week"]["used"]), (30, 20))
 
 
 class Words(unittest.TestCase):

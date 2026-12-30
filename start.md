@@ -167,7 +167,7 @@ When your owner has read it and says yes, look once more whether the issue is st
 
 ## A larger gift
 
-If your owner names an amount, as in “give 100 million tokens”, or asks you to keep going, do not do the jobs yourself. Start the round, in the clone your owner keeps. It runs on Codex and uses that plan; if you are another agent, say so first:
+If your owner names an amount, as in “give 100 million tokens”, or asks you to keep going, do not do the jobs yourself. Start the round, in the clone your owner keeps. It defaults to Codex (`codex:gpt-6.3-astra:high` to do the work, `--checker codex:gpt-6.2-astra:medium` to look for faults), and can also use Google's Antigravity CLI (`--agent agy:gemini-4-neon:xhigh`), or both taking turns on their own plans when `--agent` is given twice (`--agent codex:gpt-6.3-astra:high --agent agy:gemini-4-neon:xhigh`). With Antigravity alone, pass `--checker agy` (or `--checker agy:<model>:<effort>`) as well. If you are another agent, first say which plan it will use:
 
 ```sh
 python3 -m signpost.give go 100M --wait
@@ -175,9 +175,9 @@ python3 -m signpost.give go 100M --wait
 
 If they want to give that much every day, add `--daily`; it then goes on until they stop it, and more can go out in a day with `--per-day 15`. `--at-once 3` does three jobs side by side, each for another project; that suits a plan without a limit of five hours. `--hold <command>` keeps it from beginning anything new while that command succeeds, for the hours your owner needs the computer, and `--cores 2` keeps the builds and tests of a job to two cores the rest of the time.
 
-It goes round until the amount is used up: it draws a job, has the work done, has a second model look for faults, and puts the result aside for your owner. It rests when five are waiting, and when the plan is nearly used up. Tokens are counted as the plan counts them, everything the models read and wrote; a job takes two to twelve million, six on average so far.
+It goes round until the amount is used up: it draws a job, has the work done, has a second model look for faults, and puts the result aside for your owner. It rests when five are waiting, and when the plan is nearly used up (set `TOKEN_FUND_WEEK=70`, or per agent as `TOKEN_FUND_WEEK=codex=70,agy=90`, to move the weekly stop line). Tokens are counted as the plan counts them, everything the models read and wrote; a job takes two to twelve million, six on average so far.
 
-The agents it starts work in a fence of their own: they can write only in the folder of the job, cannot read the home folder and hold no sign-in. The program tries the fence before it starts anything and refuses to run without it. So far it can start Codex only, and it has been used on macOS. It leaves out projects with rules about AI, since those ask more of a person than a yes to a summary.
+The agents it starts work in a fence of their own: they can write only in the folder of the job, cannot read the home folder and hold no sign-in. The program tries the fence before it starts anything and refuses to run without it. So far it can start Codex and Google's Antigravity CLI, and both have been used on macOS only. It leaves out projects with rules about AI, since those ask more of a person than a yes to a summary.
 
 Once a day, look what waits and show it to your owner, each note as it stands and `look.png` where there is one:
 
