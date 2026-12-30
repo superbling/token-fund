@@ -17,9 +17,12 @@ HELP = json.dumps(["help wanted", "help-wanted", "help welcome", "status: help w
 # Work that names an issue without closing it: a commit, or a pull request that is open or was merged.
 TRACES = """timelineItems(itemTypes:[REFERENCED_EVENT,CROSS_REFERENCED_EVENT],last:15){nodes{
    ...on ReferencedEvent{isCrossRepository commit{oid}} ...on CrossReferencedEvent{isCrossRepository source{...on PullRequest{state}}}}}"""
+# What an owner says for all its projects at once. Most have no such project; GitHub then calls that an error beside the rest.
+SHARED = """shared:repository(name:".github"){policy1:object(expression:"HEAD:AI_POLICY.md"){...on Blob{text}}
+  policy2:object(expression:"HEAD:.github/AI_POLICY.md"){...on Blob{text}}}"""
 QUERY = """query($owner:String!,$name:String!,$since:GitTimestamp!){ repository(owner:$owner,name:$name){
  nameWithOwner description isArchived isFork stargazerCount createdAt pushedAt hasPullRequestsEnabled pullRequestCreationPolicy
- owner{__typename} licenseInfo{spdxId} primaryLanguage{name} repositoryTopics(first:30){nodes{topic{name}}}
+ owner{__typename ...on User{SHARED} ...on Organization{SHARED}} pullRequestTemplates{body} licenseInfo{spdxId} primaryLanguage{name} repositoryTopics(first:30){nodes{topic{name}}}
  issues(states:OPEN){totalCount}
  asked:issues(states:OPEN,labels:HELP,first:1,orderBy:{field:CREATED_AT,direction:ASC}){totalCount nodes{createdAt}}
  doors:issues(states:OPEN,labels:HELP,first:12,orderBy:{field:UPDATED_AT,direction:DESC}){nodes{
@@ -42,14 +45,14 @@ QUERY = """query($owner:String!,$name:String!,$since:GitTimestamp!){ repository(
  travis:object(expression:"HEAD:.travis.yml"){__typename} circle:object(expression:"HEAD:.circleci/config.yml"){__typename}
  gitlab:object(expression:"HEAD:.gitlab-ci.yml"){__typename} azure:object(expression:"HEAD:azure-pipelines.yml"){__typename}
  defaultBranchRef{target{...on Commit{statusCheckRollup{state} history(first:100,since:$since){nodes{committedDate author{name email user{login}}}}}}}
-}}""".replace("HELP", HELP).replace("TRACES", TRACES)
+}}""".replace("HELP", HELP).replace("TRACES", TRACES).replace("SHARED", SHARED)
 
 # Labels that say an issue is not ready to be worked on, whatever else it carries.
 PARKED = re.compile(r"(?i)discuss|question|won.?t.?fix|on.?hold|blocked|upstream|duplicate|invalid|\bepic\b|tracking|\brfc\b|stale"
                     r"|needs?[ :/-]*(?:decision|design|info|more info|feedback|triage|investigation|approval)")
 BOT_NAMES = {"dependabot", "renovate", "renovate-bot", "pre-commit-ci", "github-actions", "snyk-bot", "greenkeeper",
              "allcontributors", "imgbot", "weblate", "copilot", "copilot-swe-agent", "google-labs-jules", "actions-user"}
-MENTIONS_AI = re.compile(r"\b(?:AI|GenAI|LLMs?|Copilot|ChatGPT|Claude|Codex|generative|[Ll]arge [Ll]anguage [Mm]odels?)\b")
+MENTIONS_AI = re.compile(r"\b(?:AI|GenAI|LLMs?|Copilot|ChatGPT|Claude|Codex|generative|[Ll]arge [Ll]anguage [Mm]odels?|[Aa]utomated (?:contributions?|pull requests?|PRs?))\b")
 SENTENCE = re.compile(r"[.!?][*_)\"'\]]*\s+|\n\s*\n|\n\s*[-*#>]+\s+|:\s*\n")
 # Only what is beyond doubt. Everything else a project says about AI goes to a reader (signpost.describe) before anyone is
 # sent there: "until further notice we will not" and "leave the implementation to us" are refusals no pattern sees.
@@ -64,7 +67,7 @@ CONDITION = re.compile(r"(?i)\b(?:unless|without|autonomous|not ban|even with|un
 WORDS_ONLY = re.compile(r"(?i)\b(?:images?|comments?|summar\w+|translations?)\b")
 ABOUT_CODE = re.compile(r"(?i)\b(?:code|contributions?)\b")
 
-FORMAT = 3  # raise it when a reading gains or changes a field: old readings are then taken again first
+FORMAT = 4  # raise it when a reading gains or changes a field: old readings are then taken again first
 
 
 def when(stamp):
@@ -127,6 +130,8 @@ def guidance(raw):
     texts = [(raw[k] or {}).get("text") for k in ("policy1", "policy2", "welcome", "guide1", "guide2")]
     if not any(texts[3:]):
         texts.append(guide_text(raw["guide"]))
+    texts += [template["body"] for template in raw["pullRequestTemplates"] or []]
+    texts += [(policy or {}).get("text") for policy in (raw["owner"].get("shared") or {}).values()]
     return ai_stance(texts, readme=(raw["readme1"] or raw["readme2"] or {}).get("text"))
 
 

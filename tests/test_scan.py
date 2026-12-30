@@ -17,7 +17,7 @@ def pull(author, association="NONE", created="2026-06-01", merged=None, merged_b
 RAW = {
     "nameWithOwner": "Owner/proj", "description": "Two\nlines", "isArchived": False, "isFork": False, "stargazerCount": 3,
     "createdAt": "2019-01-01T00:00:00Z", "pushedAt": "2026-12-01T00:00:00Z", "hasPullRequestsEnabled": True, "pullRequestCreationPolicy": "ALL",
-    "owner": {"__typename": "User"}, "licenseInfo": {"spdxId": "MIT"}, "primaryLanguage": {"name": "Python"},
+    "owner": {"__typename": "User"}, "pullRequestTemplates": [], "licenseInfo": {"spdxId": "MIT"}, "primaryLanguage": {"name": "Python"},
     "repositoryTopics": {"nodes": []}, "issues": {"totalCount": 4},
     "asked": {"totalCount": 1, "nodes": [{"createdAt": "2023-01-01T00:00:00Z"}]}, "doors": {"nodes": []},
     "waiting": {"totalCount": 0, "nodes": []}, "pulls": {"nodes": []}, "policy1": None, "policy2": None, "guide1": None, "guide2": None,
@@ -58,6 +58,16 @@ class Outsiders(unittest.TestCase):
         busy = [pull("owner", created="2026-12-20")] * 100
         self.assertLess(read(pulls={"nodes": busy})["window_days"], 30)
         self.assertEqual(read(pulls={"nodes": busy[:99]})["window_days"], 365)
+
+
+class Rules(unittest.TestCase):
+    def test_a_template_and_the_policy_of_the_owner_are_read_too(self):
+        asks = "- [ ] If an AI assistant helped, I said so in the description."
+        self.assertEqual(read(pullRequestTemplates=[{"body": "What does it change?"}])["ai"], "none")
+        self.assertEqual(read(pullRequestTemplates=[{"body": None}, {"body": asks}])["ai"], "rules")
+        self.assertEqual(read(pullRequestTemplates=[{"body": "Automated contributions are not permitted."}])["ai"], "no")
+        shared = {"policy1": None, "policy2": {"text": "Say which AI tool you used."}}
+        self.assertEqual(read(owner={"__typename": "Organization", "shared": shared})["ai"], "rules")
 
 
 class Doors(unittest.TestCase):
