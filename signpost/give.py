@@ -143,17 +143,23 @@ def spent(plan, under_way=0, now=None):
     return None, None
 
 
-def brake(book, under_way=0, now=None):
-    """Why no new job should begin, and until when, if that is known."""
+def coming(book, under_way):
+    """What the jobs under way will still take, if each takes what one took so far on average."""
+    took = [job["tokens"] for job in book["jobs"].values() if job["state"] not in BEGUN and job.get("tokens")]
+    return sum(max(0, sum(took) / len(took) - book["jobs"][key].get("tokens", 0)) for key in under_way) if took else 0
+
+
+def brake(book, under_way=(), now=None):
+    """Why no new job should begin, and until when, if that is known. What is under way is finished, so it counts as used."""
     if book.get("daily"):
-        if book.get("days", {}).get(today(), 0) >= book["give"]:
+        if book.get("days", {}).get(today(), 0) + coming(book, under_way) >= book["give"]:
             return f"today's {short(book['give'])} tokens are used up", midnight()
-    elif book["used"] >= book["give"]:
+    elif book["used"] + coming(book, under_way) >= book["give"]:
         return f"the gift of {short(book['give'])} tokens is used up", None
     waiting = in_state(book, WITH_OWNER)
     if len(waiting) >= book["waiting"]:
         return f"{len(waiting)} jobs wait for your yes or no", None
-    why, until = spent(book.get("plan", {}), under_way, now)
+    why, until = spent(book.get("plan", {}), len(under_way), now)
     if why:
         return why, until
     ended = sorted((job for job in book["jobs"].values() if job["state"] in ("taken", "declined")), key=lambda job: job["ended"])[-3:]
@@ -413,7 +419,7 @@ def go(makers, wait, say, tell, hold=None, at_once=1):
                 send([held], say)
                 tell(f"{held}: {note(held)['state']}")
                 continue
-            why, until = brake(book, len(under_way))
+            why, until = brake(book, under_way)
             going = next((key for key in in_state(book, *BEGUN) if key not in under_way), None)
             stop = why and not (going and until is None)  # what was begun is finished first
             enough = not going and (bare or len(in_state(book, WITH_OWNER)) + len(under_way) >= book["waiting"])

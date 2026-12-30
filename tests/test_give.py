@@ -193,6 +193,12 @@ class Together(Gift):
         self.assertEqual(self.states(), {"ann/one": "waiting", "ann/two": "waiting"})
         self.assertEqual(self.told, ["2 jobs wait for your yes or no"])
 
+    def test_what_is_under_way_counts_before_another_is_begun(self):
+        with give.books() as book:
+            book.update({"give": 4000, "jobs": {"old": {"repo": "ann/old", "url": "old", "state": "dropped", "tokens": 2000}}})
+        self.go(Player(*[makes()] * 3), Player(*[says("PASS")] * 3), at_once=3)
+        self.assertEqual(self.states(), {"ann/old": "dropped", "ann/one": "waiting", "ann/two": "waiting"})  # with a third it would be 6000
+
     def test_when_one_is_in_trouble_the_others_finish_and_nothing_new_is_begun(self):
         down = threading.Event()
 
@@ -269,7 +275,7 @@ class Faults(Gift):
 
 
 class Brakes(unittest.TestCase):
-    def brake(self, jobs=(), under_way=0, **changes):
+    def brake(self, jobs=(), under_way=(), **changes):
         book = {"give": 100, "used": 0, "waiting": 2, "plan": {}, "jobs": {str(n): job for n, job in enumerate(jobs)}, **changes}
         return give.brake(book, under_way, now=1000)
 
@@ -284,8 +290,12 @@ class Brakes(unittest.TestCase):
         self.assertEqual(self.brake(plan={"hours": {"used": 99, "until": 900}}), (None, None))  # it has started anew since
 
     def test_what_is_under_way_will_take_its_part_of_the_hours(self):
-        plan = {"hours": {"used": 20, "until": 2000}, "week": {"used": 70, "until": 9000}}
-        self.assertEqual([self.brake(plan=plan, under_way=jobs)[1] for jobs in (0, 1, 2)], [None, None, 2000])
+        plan, jobs = {"hours": {"used": 20, "until": 2000}, "week": {"used": 70, "until": 9000}}, [{"state": "drawn"}] * 2
+        self.assertEqual([self.brake(jobs, plan=plan, under_way=keys)[1] for keys in ("", "0", "01")], [None, None, 2000])
+
+    def test_and_of_the_amount_as_much_as_one_took_so_far(self):
+        jobs = [{"state": "sent", "tokens": 20}, {"state": "dropped", "tokens": 10}, {"state": "made", "tokens": 5}, {"state": "drawn"}]
+        self.assertEqual([bool(self.brake(jobs, used=75, under_way=keys)[0]) for keys in ("", "2", "23")], [False, False, True])
 
     def test_an_amount_for_every_day(self):
         daily = {"daily": True, "used": 900}
