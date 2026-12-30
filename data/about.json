@@ -28,7 +28,8 @@
   "Environment": "环境",
   "Games": "游戏",
   "Health": "医疗",
-  "Particle physics": "粒子物理",
+  "Music": "音乐",
+    "Particle physics": "粒子物理",
   "Public safety": "公共安全",
   "Science": "科研",
   "Web browsers": "浏览器",
@@ -60,6 +61,7 @@
   "ra3xdh/qucs_s-help": {"field": "Electronics", "zh": "电路仿真说明书"},
   "SCOREC/meshFields": {"country": "🇺🇸 United States", "field": "Science", "zh": "工程仿真工具"},
   "srebughini/JASALI": {"country": "🇮🇹 Italy", "field": "Chemical engineering", "zh": "气体计算库"},
+  "UltraStar-Deluxe/ultrastar-deluxe.github.io": {"field": "Music", "zh": "电脑唱歌游戏"},
   "wintercms/wn-sitemap-plugin": {"country": "🇨🇦 Canada", "field": "Web development", "zh": "网站地图插件"},
   "yogthos/markdown-clj": {"country": "🇨🇦 Canada", "field": "Web development", "zh": "网页排版小库"}
  }
