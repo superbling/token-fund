@@ -12,6 +12,7 @@ import json
 import os
 import pathlib
 import platform
+import re
 import secrets
 import shlex
 import shutil
@@ -39,11 +40,11 @@ CODEX_WAITS = WAIT + """: an empty `write_stdin` waits up to 300000 ms at a time
 
 
 class AgentError(RuntimeError):
-    """What went wrong, and what had been used by then."""
+    """What went wrong, what had been used by then, and the conversation it was in."""
 
-    def __init__(self, words, tokens=0):
+    def __init__(self, words, tokens=0, thread=None):
         super().__init__(words)
-        self.tokens = tokens
+        self.tokens, self.thread = tokens, thread
 
 
 @dataclasses.dataclass
@@ -151,11 +152,12 @@ class Agent:
         with self.ready(folder, prompt) as (command, words, more):
             return self.watched(folder, command, words, more, told)
 
-    def watched(self, folder, command, words, more, told):
+    def watched(self, folder, command, words, more, told, before=0):
+        """before is what the conversation had used, where one is gone on with."""
         with GATE:
             process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", start_new_session=True, **more)
             WORKING[process.pid] = folder
-        state, over = {"thread": None, "tokens": 0, "said": "", "failed": None, "cut": False}, threading.Event()
+        state, over = {"thread": None, "before": before, "tokens": 0, "said": "", "failed": None, "cut": False}, threading.Event()
 
         def watch():
             while not over.wait(self.look):
@@ -193,7 +195,7 @@ class Agent:
                 told(plan)
         tokens = state["tokens"] or (self.counted(state["thread"]) if state["thread"] else 0)
         if not state["cut"] and (state["failed"] or code):
-            raise AgentError(state["failed"] or "".join(errors)[-600:] or f"{command[0]} ended with {code}", tokens)
+            raise AgentError(state["failed"] or "".join(errors)[-600:] or f"{command[0]} ended with {code}", tokens, state["thread"])
         return Run(tokens, state["said"], state["cut"])
 
     def counted(self, thread):
@@ -293,6 +295,7 @@ class Agy(Agent):
     home of its own, where guard.py is asked before every call, and what it would take for settings cannot be left in the folder.
     """
     name, look, patience = "Antigravity", 300, 60  # seconds: between two looks at the plan, and what one of them may take
+    again, renewal, least = 20, 1800, 600  # seconds: between two looks for a new sign-in, how long one is waited for, and what it must be good for
     enough = {"hours": 80, "week": 90}
     one_takes = 10
     waits = WAIT + ". You are in a sandbox where the network is open; nothing outside this folder can be written, and little of it read.\n"
@@ -371,6 +374,39 @@ class Agy(Agent):
             raise AgentError("The sandbox of this version of the Antigravity CLI does not hold")
         return super().run(folder, prompt, told)
 
+    def watched(self, folder, command, words, more, told):
+        """A sign-in that was lent, with nothing to renew it by, lasts an hour. The CLI reads it only as it begins, and gives up five minutes before its end.
+        Whoever lent it puts a new one in its place meanwhile. So what was cut off is gone on with, in the same conversation, by a run that reads the new one."""
+        first, spent = command, 0
+        while True:
+            try:
+                done = super().watched(folder, command, words, more, told, spent)
+                return dataclasses.replace(done, tokens=spent + done.tokens)
+            except AgentError as error:
+                got_on = error.tokens and error.thread
+                error.tokens = spent = spent + error.tokens
+                if not got_on or "token expired" not in str(error) or not self.renewed():
+                    raise
+                command = [*first, "--conversation", error.thread]
+                command[command.index("-p") + 1] = "You were cut off, and what you had running was ended. Go on from where you stopped."
+
+    def renewed(self):
+        """Wait for a sign-in that is good for some time."""
+        until = time.time() + self.renewal
+        while self.good_for() < self.least:
+            if time.time() > until:
+                return False
+            time.sleep(self.again)
+        return True
+
+    def good_for(self):
+        """Seconds until the sign-in ends. One that does not say is taken to have ended."""
+        with contextlib.suppress(OSError, ValueError, KeyError, TypeError):
+            until = json.loads(self.signed_in.read_text(encoding="utf-8"))["token"]["expiry"]
+            # It is written with as many digits after the second as there are, and before 3.11 Python reads three or six.
+            return datetime.datetime.fromisoformat(re.sub(r"\.\d+", "", until).replace("Z", "+00:00")).timestamp() - time.time()
+        return 0
+
     def plan(self, thread=None):
         """What is used up of the plan. It is asked of the service each time, which takes some seconds. No answer is no news: the whole round waits for this one."""
         found, said, mine = {}, "", "Gemini Models" if self.model.startswith("gemini") else "Claude and GPT models"
@@ -378,7 +414,7 @@ class Agy(Agent):
             said = subprocess.run(["agy", "usage"], cwd=home, env=base, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=self.patience).stdout
         for whose, what, left, until in (row for row in (line.split("\t") for line in said.splitlines()) if len(row) == 4):
             part = {"Weekly Limit Remaining": "week", "Five Hour Limit Remaining": "hours"}.get(what)
-            if whose == mine and part:
+            if whose == mine and part and until:  # what has not begun has no end yet
                 found[part] = {"used": 100 - float(left.rstrip("%")), "until": datetime.datetime.fromisoformat(until.replace("Z", "+00:00")).timestamp()}
         return found
 
@@ -392,7 +428,7 @@ class Agy(Agent):
         if step.get("usage") and step.get("state") in ("DONE", "ERROR"):
             state["tokens"] += spent(step["usage"])
         if result:
-            state["tokens"] = spent(result.get("usage") or {}) or state["tokens"]
+            state["tokens"] = max(state["tokens"], spent(result.get("usage") or {}) - state["before"])  # it tells of the whole conversation
             state["said"], state["failed"] = result.get("response") or "", None if result.get("status") == "SUCCESS" else result.get("error") or result.get("status")
 
 

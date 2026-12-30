@@ -17,6 +17,8 @@ from unittest import mock
 
 from signpost import agents, guard
 
+EXPIRED = 'agent executor error: request failed: Post "https://example.com": oauth2: token expired and refresh token is not set (response may be truncated)'
+
 
 def alive(pid):
     return subprocess.run(["ps", "-p", str(pid)], capture_output=True).returncode == 0
@@ -175,6 +177,35 @@ class AgyAgent(unittest.TestCase):
         wrapper.chmod(0o755)
         return bin_dir
 
+    def lend(self, minutes):
+        """A sign-in of the kind that is lent: good for so long, with nothing beside it to renew it by."""
+        until = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=minutes)
+        self.token.write_text(json.dumps({"token": {"access_token": f"for {minutes} minutes", "expiry": until.isoformat()}}))
+
+    @contextlib.contextmanager
+    def playing(self, *plays, again=0.05, renewal=20):
+        """A fake that ends each run as the next of plays says, and what each was begun with."""
+        (self.root / "plays.json").write_text(json.dumps(plays))
+        begun = self.root / "begun.txt"
+        begun.write_text("")
+        bin_dir = self.put_fake_agy(f"""import json, os, pathlib, sys
+if sys.argv[1] == "usage":
+    sys.exit(0)
+begun, home = pathlib.Path({str(begun)!r}), pathlib.Path(os.environ["HOME"])
+plays, before = json.loads(pathlib.Path({str(self.root / "plays.json")!r}).read_text()), len(begun.read_text().splitlines())
+play = plays[before]
+with begun.open("a") as log:
+    log.write(json.dumps({{"args": sys.argv[1:], "home": str(home), "signed in": (home / ".gemini/antigravity-cli/antigravity-oauth-token").read_text()}}) + "\\n")
+if "spent" in play:
+    print(json.dumps({{"step_update": {{"conversation_id": "c1", "state": "DONE", "usage": {{"input_tokens": play["spent"]}}}}}}))
+failed, all_told = play.get("error"), sum(one.get("spent", 0) for one in plays[:before + 1])  # the last word is about the whole conversation
+print(json.dumps({{"result": {{"status": "ERROR" if failed else "SUCCESS", "error": failed, "response": play.get("said", ""), "usage": {{"input_tokens": all_told}}}}}}))
+sys.exit(1 if failed else 0)
+""")
+        with mock.patch.dict(os.environ, {"PATH": f"{bin_dir}:{os.environ['PATH']}"}), mock.patch.object(agents.Agy, "fence_holds", return_value=True), \
+                mock.patch.multiple(agents.Agy, again=again, renewal=renewal):
+            yield lambda: [json.loads(line) for line in begun.read_text().splitlines()]
+
     @unittest.skipIf(os.name == "nt", "a round runs on macOS and Linux")
     def test_hook_command_allows_good_call_and_denies_bad_json(self):
         agy = agents.Agy()
@@ -240,7 +271,7 @@ class AgyAgent(unittest.TestCase):
 
     def test_heard_sums_steps_prefers_result_total_and_records_failure(self):
         agy = agents.Agy()
-        state = {"thread": None, "tokens": 0, "said": "", "failed": None, "cut": False}
+        state = {"thread": None, "before": 0, "tokens": 0, "said": "", "failed": None, "cut": False}
         agy.heard({"step_update": {"conversation_id": "c1", "state": "RUNNING", "usage": {"input_tokens": 999}}}, state)
         self.assertEqual((state["thread"], state["tokens"]), ("c1", 0))
         agy.heard({"step_update": {"state": "DONE", "usage": {"input_tokens": 100, "cache_read_tokens": 50, "output_tokens": 20}}}, state)
@@ -271,6 +302,8 @@ class AgyAgent(unittest.TestCase):
             agy = agents.Agy()
             self.assertEqual(agy.plan(), expected)
             self.assertEqual(agy.now(), expected)
+            output.write_text("Gemini Models\tFive Hour Limit Remaining\t100%\t\nGemini Models\tWeekly Limit Remaining\t35.5%\t2027-01-05T00:00:00Z\n")
+            self.assertEqual(agy.now(), {"week": expected["week"]})  # five hours that have not begun have no end
             output.write_text("not a usage table\nonly\ttwo\n")
             self.assertEqual(agy.plan(), {})
             self.assertEqual(agy.now(), {})
@@ -282,6 +315,45 @@ class AgyAgent(unittest.TestCase):
         with mock.patch.dict(os.environ, {"PATH": f"{bin_dir}:{os.environ['PATH']}"}), mock.patch.object(agents.Agy, "patience", 1):
             self.assertEqual(agents.Agy().now(), {})
         self.assertLess(time.time() - begun, 15)
+
+    @unittest.skipIf(os.name == "nt", "a round runs on macOS and Linux")
+    def test_what_is_cut_off_as_its_sign_in_ends_is_gone_on_with_under_the_new_one(self):
+        self.lend(55)
+        with self.playing({"spent": 100, "error": EXPIRED}, {"spent": 30, "error": EXPIRED}, {"spent": 40, "said": "done"}) as begun:
+            done = agents.Agy().run(self.job, "the work")
+        self.assertEqual((done.tokens, done.said, done.cut), (170, "done", False))
+        first, *later = begun()
+        self.assertEqual(len(later), 2)
+        self.assertIn("the work", first["args"][1])
+        self.assertNotIn("--conversation", first["args"])
+        for run in later:
+            self.assertEqual(run["home"], first["home"])  # where the conversation is kept
+            self.assertEqual(run["args"][0], "-p")
+            self.assertNotIn("the work", run["args"][1])
+            self.assertEqual(run["args"][2:], [*first["args"][2:], "--conversation", "c1"])
+
+    @unittest.skipIf(os.name == "nt", "a round runs on macOS and Linux")
+    def test_a_new_sign_in_is_waited_for_but_not_for_ever(self):
+        self.lend(4)  # the CLI gives up some five minutes before the end
+        with self.playing({"spent": 100, "error": EXPIRED}, {"spent": 40, "said": "done"}) as begun:
+            threading.Timer(0.5, self.lend, (60,)).start()
+            self.assertEqual(agents.Agy().run(self.job, "the work").tokens, 140)
+        self.assertIn("for 60 minutes", begun()[1]["signed in"])
+        self.lend(6)
+        with self.playing({"spent": 100, "error": EXPIRED}, renewal=0.2) as begun, self.assertRaisesRegex(agents.AgentError, "token expired") as raised:
+            agents.Agy().run(self.job, "the work")
+        self.assertEqual((raised.exception.tokens, len(begun())), (100, 1))
+
+    @unittest.skipIf(os.name == "nt", "a round runs on macOS and Linux")
+    def test_no_other_trouble_is_gone_on_with_nor_a_run_that_got_nowhere(self):
+        self.lend(55)
+        for plays, words, tokens in (([{"spent": 100, "error": "rate limited"}], "rate limited", 100),
+                                     ([{"error": EXPIRED}], "token expired", 0),
+                                     ([{"spent": 100, "error": EXPIRED}, {"spent": 0, "error": EXPIRED}], "token expired", 100),
+                                     ([{"spent": 100, "error": EXPIRED}, {"spent": 30, "error": "rate limited"}], "rate limited", 130)):
+            with self.subTest(plays=plays), self.playing(*plays) as begun, self.assertRaisesRegex(agents.AgentError, words) as raised:
+                agents.Agy().run(self.job, "the work")
+            self.assertEqual((raised.exception.tokens, len(begun())), (tokens, len(plays)))
 
     @unittest.skipIf(os.name == "nt", "a round runs on macOS and Linux")
     def test_fence_holds_verdicts_and_version_cache(self):
