@@ -67,6 +67,7 @@
   "mulkieran/justbases": {"field": "Science", "zh": "数制换算小库"},
   "NWACus/avy": {"country": "🇺🇸 United States", "field": "Public safety", "zh": "雪崩预报应用"},
   "openforis/sepal-doc": {"organization": "🇺🇳 United Nations (FAO)", "field": "Environment", "zh": "粮农组织看森林"},
+  "pluginkollektiv/antivirus": {"country": "🇩🇪 Germany", "field": "Cybersecurity", "zh": "网站杀毒插件"},
   "pyOpenSci/pyosMeta": {"country": "🇺🇸 United States", "field": "Science", "zh": "开放科学工具"},
   "ra3xdh/qucs_s-help": {"field": "Electronics", "zh": "电路仿真说明书"},
   "robotpy/robotpy-installer": {"field": "Robotics", "zh": "竞赛机器人工具"},
