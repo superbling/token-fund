@@ -437,6 +437,18 @@ class Sending(Gift):
         self.assertEqual(self.round(), [f"{key}: sent"])
         self.assertEqual(self.job(key)["state"], "sent")
 
+    def test_a_standing_yes_does_not_say_that_the_owner_saw_this_one(self):
+        key = self.ready()
+        with give.books() as book:
+            book["per_day"] = 0
+        self.assertEqual(self.outside(lambda: give.main(["send", "--standing", key])), [])
+        with give.books() as book:
+            book["per_day"] = 1
+        self.assertEqual(self.round(), [f"{key}: sent"])
+        text = (give.GIFT / key / "SENT.md").read_text()
+        self.assertIn("checked with gpt-6.3-astra, sent on a standing approval by @dona.", text)
+        self.assertNotIn("before sending", text)
+
     def test_who_answers_soon_gets_it_first(self):
         key = self.ready()
         with give.books() as book:

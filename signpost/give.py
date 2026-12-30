@@ -482,12 +482,13 @@ def patiently(work, wait, say, tell):
 
 
 def closing(book, job, login):
+    yes = f"sent on a standing approval by @{login}" if job.get("standing") else f"approved by @{login} before sending"
     return (f"This is a gift: @{login} gives what is left of an AI plan to open source projects that ask for help.\n"
-            f"Written with {job['maker']}, checked with {job['checker']}, approved by @{login} before sending.\n"
+            f"Written with {job['maker']}, checked with {job['checker']}, {yes}.\n"
             f"Donated via {config()['marker']} · about {short(job['tokens'])} tokens · what this is: https://github.com/{config()['repo']}")
 
 
-def send(keys, say):
+def send(keys, say, standing=False):
     """The owner's yes. What is too much for one day is kept, and the round sends it when there is room."""
     me = rest("user")
     for key in keys:
@@ -495,6 +496,9 @@ def send(keys, say):
             job = dict(book["jobs"].get(key) or {})
         if job.get("state") not in (WITH_OWNER, YES):
             raise SystemExit(f"{key} is not waiting for your yes")
+        if standing:
+            job["standing"] = True
+            note(key, standing=True)
         if full(book):
             note(key, state=YES)
             say(f"{key} goes out on another day, {book['per_day']} a day is the most. The round sends it then; without a round, say this again")
@@ -612,8 +616,10 @@ def main(argv=None):
     start.add_argument("--hold", help="a command that succeeds while you need the computer for yourself; nothing new is begun then")
     start.add_argument("--cores", type=int, help="how many cores the builds and tests of a job may use, if you work on the computer meanwhile; all of them, if you do not say")
     start.add_argument("--tell", help="a command that gets a line of text when the round needs you")
-    for name in ("send", "drop"):
-        steps.add_parser(name).add_argument("jobs", nargs="+")
+    chosen = {name: steps.add_parser(name) for name in ("send", "drop")}
+    for step in chosen.values():
+        step.add_argument("jobs", nargs="+")
+    chosen["send"].add_argument("--standing", action="store_true", help="your yes was for work of this kind, not for this very job; what goes out then says so")
     steps.add_parser("status")
     steps.add_parser("answers")
     wishes = parser.parse_args(argv)
@@ -642,7 +648,7 @@ def main(argv=None):
         patiently(lambda: go(makers, wishes.wait, say, tell, wishes.hold, wishes.at_once), wishes.wait, say, tell)
         return
     try:
-        {"send": lambda: send(wishes.jobs, say), "drop": lambda: drop(wishes.jobs, say), "status": lambda: status(say), "answers": lambda: answers(say)}[wishes.step]()
+        {"send": lambda: send(wishes.jobs, say, wishes.standing), "drop": lambda: drop(wishes.jobs, say), "status": lambda: status(say), "answers": lambda: answers(say)}[wishes.step]()
     except GitHubError as error:
         raise SystemExit(str(error))
 
