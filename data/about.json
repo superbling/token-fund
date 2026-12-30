@@ -4,6 +4,7 @@
  },
  "projects": {
   "APDevTeam/Movecraft-Warfare": {"field": "Games"},
+  "b0n541/jskat": {"country": "🇩🇪 Germany", "field": "Games"},
   "bigraph-toolkit-suite/bigraphs.bigraph-framework": {"country": "🇩🇪 Germany", "field": "Science"},
   "CERT-Polska/karton-dashboard": {"country": "🇵🇱 Poland", "field": "Cybersecurity"},
   "coliff/popover-css-inspector": {"country": "🇯🇵 Japan", "field": "Web development"},
@@ -17,6 +18,7 @@
   "marcofranssen/setup-kubectl": {"country": "🇳🇱 The Netherlands", "field": "Cloud"},
   "marvelefe/machinelearning101": {"field": "Education"},
   "mmastrac/linktime": {"field": "Developer tools"},
+  "mozilla/probe-scraper": {"country": "🇺🇸 United States", "field": "Web browsers"},
   "mulkieran/justbases": {"field": "Science"},
   "openforis/sepal-doc": {"organization": "🇺🇳 United Nations (FAO)", "field": "Environment"},
   "pyOpenSci/pyosMeta": {"country": "🇺🇸 United States", "field": "Science"},
