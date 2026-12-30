@@ -92,6 +92,8 @@
   "en": "Explain in the README FAQ how to use card metadata and disable image attachments to link previews to posts",
   "zh": "在自述文件的常见问题中说明如何设置卡片元数据并关闭图片附件，让预览图链接到原文",
   "seen": "2025-10-17T03:03:01Z",
+  "looked": "2026-12-30",
+  "found": "README.md and readme.txt both lack this FAQ. In includes/admin/settings.php the checkbox still says “Always add the featured image to tweets”. In includes/utils.php a saved per-post choice overrides it. Explain that X builds the linked preview from page metadata when no image is uploaded.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -107,11 +109,15 @@
  "https://github.com/10up/autoshare-for-twitter/issues/342": {
   "verdict": "ready",
   "needs": [
-   "php"
+   "php",
+   "node",
+   "docker"
   ],
   "en": "Prevent Yoast Duplicate Post from copying the original post’s tweet metadata to cloned posts",
   "zh": "防止 Yoast Duplicate Post 将原文的推文元数据复制到克隆文章中",
   "seen": "2026-09-01T01:03:32Z",
+  "looked": "2026-12-30",
+  "found": "includes/admin/post-meta.php defines the status key and includes/utils.php prefixes it to form autoshare_status. No clone exclusion is registered. Yoast’s admin-functions.php applies duplicate_post_excludelist_filter to the meta keys. The wp-env tests include a mock X API.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -2933,24 +2939,27 @@
   "on": "2026-12-27"
  },
  "https://github.com/Byron/pulldown-cmark-to-cmark/issues/105": {
-  "verdict": "ready",
-  "needs": [
-   "rust"
-  ],
-  "en": "Add an option to pad Markdown table cells and align each column to its widest cell",
-  "zh": "添加格式化选项，为 Markdown 表格单元格补空格并按各列最宽的内容对齐",
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2025-04-08T14:11:02Z",
+  "looked": "2026-12-30",
+  "found": "src/render.rs writes the separator at TableHead using header widths. Options in src/lib.rs has no padding setting. The requester wants widths recomputed from all rows, while Byron favors retaining author spacing from source ranges. Those differ for uneven tables and event streams without source text. Settle the intended behavior first.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
  "https://github.com/Byron/pulldown-cmark-to-cmark/issues/13": {
   "verdict": "ready",
   "needs": [
-   "rust"
+   "rust",
+   "shell"
   ],
   "en": "Convert the stupicat round-trip fixtures into Rust tests that run under cargo test and show readable diffs",
   "zh": "将 stupicat 往返转换用例改成可用 cargo test 运行并清晰显示差异的测试",
   "seen": "2021-11-29T23:15:16Z",
+  "looked": "2026-12-30",
+  "found": "tests/cat.sh still checks 18 snapshots outside cargo test. Mirror both paths in examples/stupicat.rs, including State.process and finish for common-mark.md. Cargo.toml already includes pretty_assertions. Reuse the snapshots and avoid duplicating generated spec cases. AGENTS.md requires agents to identify themselves when posting.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -12987,14 +12996,13 @@
   "on": "2026-12-27"
  },
  "https://github.com/NethermindEth/dotnet-libp2p/issues/199": {
-  "verdict": "ready",
-  "needs": [
-   "dotnet",
-   "docker"
-  ],
-  "en": "Add the .NET implementation to the GossipSub interoperability test suite",
-  "zh": "将 .NET 实现加入 GossipSub 互操作性测试套件",
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-12-15T09:49:42Z",
+  "looked": "2026-12-30",
+  "found": "Open libp2p/test-plans PR #875 explicitly addresses issue #199. It adds a dotnet-libp2p node under gossipsub-interop and wires it into subnet-blob tests. The local samples/transport-interop/Program.cs covers a different suite. The upstream PR awaits review.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -20034,17 +20042,19 @@
   "en": "Add an Angular CLI schematic to install dependencies and configure the app module and global styles",
   "zh": "添加 Angular CLI 安装脚本，自动安装依赖并配置应用模块和全局样式",
   "seen": "2026-12-23T17:54:18Z",
+  "looked": "2026-12-30",
+  "found": "packages/angular/README.md still requires installing both packages, importing GcdsComponentsModule in app.module.ts and adding gcds.css to styles.scss. Neither package.json nor ng-package.json registers or ships an ng-add schematic. The test app uses standalone bootstrapping, so use an NgModule fixture to verify the documented path.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
  "https://github.com/cds-snc/gcds-components/issues/945": {
-  "verdict": "ready",
-  "needs": [
-   "node"
-  ],
-  "en": "Add an option to keep the desktop navigation layout on tablets until the mobile breakpoint",
-  "zh": "为顶部导航添加选项，让平板沿用桌面布局，直到屏幕缩至手机断点",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-12-23T17:57:04Z",
+  "looked": "2026-12-30",
+  "found": "Merged PR #1255 moved the switch from 64em to 48em. Both gcds-top-nav.css and the focus and resize logic in gcds-top-nav.tsx now keep the desktop layout from 768px through the tablet range by default. The proposed opt-out is redundant.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -20422,6 +20432,8 @@
   "en": "Add template tests that verify BOSH alert properties appear in the correct places in the rendered manifest",
   "zh": "添加模板测试，检查 BOSH 告警属性在生成的清单中位置是否正确",
   "seen": "2025-12-10T06:44:38Z",
+  "looked": "2026-12-30",
+  "found": "jobs/bosh_alerts/spec defines 35 properties across ten templates. Follow spec/blackbox_exporter_spec.rb with bosh-template and RSpec. PR #501 covers Alertmanager only. Exercise the optional version in bosh_deployments.alerts.yml, where if_p binds value but the expression interpolates version.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -22225,24 +22237,24 @@
   "on": "2026-12-27"
  },
  "https://github.com/dragotin/kraft/issues/125": {
-  "verdict": "ready",
-  "needs": [
-   "c"
-  ],
-  "en": "Generate a document-wide material list with quantities and units from item counts and per-unit template requirements",
-  "zh": "根据各项数量和模板中的单位用料，汇总整份文档的材料清单并列出用量和单位",
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2022-01-18T18:38:13Z",
+  "looked": "2026-12-30",
+  "found": "src/templatesaverdb.cpp persists MaterialCalcPart for templates. src/docposition.h, documentsaverdb.cpp and documentsaverxml.cpp lack corresponding per-item material data. The requested totals need snapshots on insertion, persistence through editing and archiving, aggregation by material and unit, and report output.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
  "https://github.com/dragotin/kraft/issues/147": {
-  "verdict": "ready",
-  "needs": [
-   "c"
-  ],
-  "en": "Create a well-commented Grantlee debug template that prints all document fields and available page settings",
-  "zh": "编写注释详尽的 Grantlee 调试模板，打印全部文档字段和可用的页面设置",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2022-07-05T18:00:40Z",
+  "looked": "2026-12-30",
+  "found": "reports/contrib/debug/debug.gtmpl already prints document variables and values in tables. Its companion README.md describes this exact debugging use. The template defines page margins in CSS and includes debug.css.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -22283,13 +22295,13 @@
   "on": "2026-12-30"
  },
  "https://github.com/dragotin/kraft/issues/294": {
-  "verdict": "ready",
-  "needs": [
-   "c"
-  ],
-  "en": "Use PDF/A-3 as the default output format for ZUGFeRD invoices",
-  "zh": "将默认输出格式设为 PDF/A-3，以支持 ZUGFeRD 发票",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-03-26T14:58:44Z",
+  "looked": "2026-12-30",
+  "found": "src/pdfconverter.cpp already passes --pdf-variant pdf/a-3b to WeasyPrint unconditionally. Only the PDF identifier depends on whether a UUID is available. This covers the requested default for invoices.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -22314,11 +22326,14 @@
  "https://github.com/dragotin/kraft/issues/61": {
   "verdict": "ready",
   "needs": [
-   "c"
+   "c",
+   "linux"
   ],
   "en": "Show only document types that match the desktop language",
   "zh": "只显示与桌面语言匹配的文档类型",
   "seen": "2020-01-22T12:04:52Z",
+  "looked": "2026-12-30",
+  "found": "src/newdocassistant.cpp fills the picker from DocTypes::allNames() in src/doctype.cpp, which returns every XML name. PR #288 moved types out of SQL. dbtoxmlconverter.cpp creates them with the current locale regardless of name, so check the stock language tags in database/meta/21_meta.xml too.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -22740,24 +22755,24 @@
   "on": "2026-12-27"
  },
  "https://github.com/ea4k/klog/issues/276": {
-  "verdict": "ready",
-  "needs": [
-   "none"
-  ],
-  "en": "Write a wiki page explaining how to use the main QSO entry widget",
-  "zh": "编写维基页面，介绍如何使用主通联记录输入控件",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2021-06-12T21:04:18Z",
+  "looked": "2026-12-30",
+  "found": "The GitHub wiki page Entering-a-QSO.md covers the controls in src/mainqsoentrywidget.cpp, including callsign, band, mode, radio frequency updates, Manual Mode, Add and Clear. F1 now points there instead of the old DokuWiki site.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
  "https://github.com/ea4k/klog/issues/277": {
-  "verdict": "ready",
-  "needs": [
-   "none"
-  ],
-  "en": "Write a wiki page explaining how to use the tabs in the input widget",
-  "zh": "编写维基页面，介绍输入控件中各选项卡的用法",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2021-06-12T21:03:59Z",
+  "looked": "2026-12-30",
+  "found": "The current GitHub wiki combines the tab guide with Entering-a-QSO.md. Its Input Block tabs section explains the six tabs mounted in src/mainwindow.cpp. A screenshot placeholder remains, but the requested overview is already written.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -22771,13 +22786,13 @@
   "on": "2026-12-30"
  },
  "https://github.com/ea4k/klog/issues/280": {
-  "verdict": "ready",
-  "needs": [
-   "none"
-  ],
-  "en": "Document the Other input tab on its wiki page",
-  "zh": "在维基页面上说明“其他”输入选项卡的用法",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2021-08-22T12:47:44Z",
+  "looked": "2026-12-30",
+  "found": "F1 in src/mainwindow.cpp now opens the GitHub wiki. Entering-a-QSO.md covers Others under Input Block tabs, listing entity, IOTA, subdivisions, propagation and extra ADIF fields. The old standalone DokuWiki address no longer resolves.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -22809,14 +22824,13 @@
   "on": "2026-12-30"
  },
  "https://github.com/ea4k/klog/issues/334": {
-  "verdict": "ready",
-  "needs": [
-   "c",
-   "mac"
-  ],
-  "en": "Enable test coverage in qmake and fix the missing gcov library error on macOS",
-  "zh": "在 qmake 中启用测试覆盖率统计并修复 macOS 上找不到 gcov 库的问题",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2021-08-07T15:54:00Z",
+  "looked": "2026-12-30",
+  "found": "KLog has replaced qmake with CMake. The root CMakeLists.txt enables KLOG_COVERAGE by default and selects LLVM profiling and coverage mapping for Clang, including AppleClang. Only GNU uses gcov-style flags. CI explicitly opts out.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -22830,13 +22844,13 @@
   "on": "2026-12-30"
  },
  "https://github.com/ea4k/klog/issues/687": {
-  "verdict": "ready",
-  "needs": [
-   "c"
-  ],
-  "en": "Overlay a Maidenhead locator grid on the map and update its cells and labels as the zoom level changes",
-  "zh": "在地图上叠加梅登黑德定位网格，并随缩放调整网格和编号",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2024-02-29T22:04:49Z",
+  "looked": "2026-12-30",
+  "found": "src/widgets/map/mapwidget.cpp supplies the persistent two-letter field grid. In src/qml/mapqmlfile.qml, rebuildGridLabels recalculates visible cells on zoom and pan, switching locator IDs from two to four to six characters at zoom levels 7 and 11.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -22848,6 +22862,8 @@
   "en": "Populate the ARRL section table with all missing abbreviations and names",
   "zh": "补齐 ARRL 分区表中缺少的分区缩写和名称",
   "seen": "2025-03-15T20:21:32Z",
+  "looked": "2026-12-30",
+  "found": "Only AL and AK execute in src/database/database.cpp. The middle inserts are commented out and AK must stay last. Check section names against the ADIF enumeration. In src/adif.cpp a missing comma joins EWA and GA. tests/tst_database/tst_database.cpp only checks that the table has data.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -22861,6 +22877,8 @@
   "en": "Add a script to build an AppImage automatically on Linux",
   "zh": "添加在 Linux 上自动构建 AppImage 的脚本",
   "seen": "2025-06-30T09:02:59Z",
+  "looked": "2026-12-30",
+  "found": "CMakeLists.txt sets Linux CPack output to DEB and TGZ. The build.yml workflow calls CPack, and PR #1064 targets Snap. Stage the existing src/CMakeLists.txt install into an AppDir for the binary, desktop file, icons and translations. Include Hamlib and the Qt SQLite plugin.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -24310,15 +24328,13 @@
   "on": "2026-12-29"
  },
  "https://github.com/flora-pm/flora-server/issues/1363": {
-  "verdict": "ready",
-  "needs": [
-   "haskell",
-   "docker",
-   "mac"
-  ],
-  "en": "Fix the development container so the Haskell language server can find a matching GHC and start on ARM Macs",
-  "zh": "修复开发容器，让 Haskell 语言服务器在 ARM 架构的 Mac 上能找到匹配的 GHC 并启动",
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-10-22T18:47:35Z",
+  "looked": "2026-12-30",
+  "found": "The log finds both GHC 9.10.3 and HLS 2.15.0.0, then rejects mismatched GHC ABIs. Dockerfile still installs those versions. Testing scripts/hls-docker.sh on the reported setup needs an ARM Mac with Docker. PR #1401 changes GHC but lists HLS support as outstanding.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -24343,11 +24359,15 @@
  "https://github.com/flora-pm/flora-server/issues/64": {
   "verdict": "ready",
   "needs": [
-   "haskell"
+   "haskell",
+   "node",
+   "docker"
   ],
   "en": "List local users in the admin dashboard and require confirmation to lock or unlock an account",
   "zh": "在管理后台列出本地用户，锁定或解锁账号时要求二次确认",
   "seen": "2022-02-03T22:15:29Z",
+  "looked": "2026-12-30",
+  "found": "Pages/Routes/Admin.hs declares AdminUsersRoutes but never mounts it. Pages/Server/Admin.hs has no users handler. Model/User/Update.hs already provides lockAccount and unlockAccount, and Pages/Server/Sessions.hs checks canLogin. Add the list query, table and confirmed actions.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -28621,11 +28641,14 @@
  "https://github.com/libregraph/lico/issues/184": {
   "verdict": "ready",
   "needs": [
-   "go"
+   "go",
+   "other"
   ],
   "en": "Allow login by username or email using a comma-separated list of LDAP login attributes",
   "zh": "支持用逗号分隔的 LDAP 属性列表配置用户名或邮箱登录",
   "seen": "2025-04-04T10:07:55Z",
+  "looked": "2026-12-30",
+  "found": "bootstrap/backends/ldap/ldap.go reads only LDAP_LOGIN_ATTRIBUTE. In identifier/backends/ldap/ldap.go the search filter, Logon and ResolveUserByUsername all assume a single attribute. Keep Username stable when accepting aliases. The full build also needs Bun for the web app.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -30545,11 +30568,13 @@
  "https://github.com/mirrorz-org/mirrorz-help/issues/177": {
   "verdict": "ready",
   "needs": [
-   "none"
+   "node"
   ],
   "en": "Document how to set a Buildroot source mirror and allow fallback downloads",
   "zh": "说明如何设置 Buildroot 主下载镜像并允许从备用地址下载",
   "seen": "2024-11-18T08:01:02Z",
+  "looked": "2026-12-30",
+  "found": "Neither src/routes.json nor the mirrorz-docs repository mounted at zdoc/global has Buildroot. Put the shared Chinese instructions in mirrorz-docs using zh.yaml and a Markdown block. Use the selected mirror endpoint for BR2_PRIMARY_SITE and leave BR2_PRIMARY_SITE_ONLY unset.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -32676,11 +32701,15 @@
  "https://github.com/opensearch-project/security-dashboards-plugin/issues/1376": {
   "verdict": "ready",
   "needs": [
-   "node"
+   "node",
+   "java",
+   "linux"
   ],
   "en": "Strengthen successful SAML login tests by unsealing the test cookie and checking its contents",
   "zh": "在 SAML 登录成功测试中解封测试 Cookie 并验证其内容",
   "seen": "2023-03-13T19:30:45Z",
+  "looked": "2026-12-30",
+  "found": "The old Jest integration file is gone. test/cypress/e2e/saml/saml_auth_test.spec.js still checks only cookie presence in both login helpers. server/auth/types/saml/saml_auth.test.ts uses constructed cookies. PR #2627 was documentation only. Use the Cypress test configuration for username and authType assertions.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -32719,6 +32748,8 @@
   "en": "Restrict each new action group to a single permission category so cluster, index and tenant actions cannot be mixed",
   "zh": "限制新建操作组只能使用一种权限类别，避免混用集群、索引和租户操作",
   "seen": "2024-01-08T16:20:30Z",
+  "looked": "2026-12-30",
+  "found": "permission-list.tsx offers every permission and saves only allowed_actions. edit-modal.tsx also accepts typed entries. Check both paths, including nested groups. action-groups-utils.tsx tracks cluster and index flags only. PR #2614 changes suggestion sources, leaving mixed selections possible.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -33747,9 +33778,11 @@
   "needs": [
    "python"
   ],
-  "en": "Add pre-commit formatting and run style checks before the test suite in CI",
-  "zh": "添加提交前自动格式化功能，并让持续集成先检查代码风格再运行测试",
+  "en": "Add a local pre-commit formatter for Python and keep CI checks read-only",
+  "zh": "添加本地提交前 Python 格式化功能，持续集成只检查、不改写代码",
   "seen": "2025-09-13T18:20:28Z",
+  "looked": "2026-12-30",
+  "found": "In .github/workflows/pythonpackage.yml, pre-commit and flake8 already run before pytest. The only hook in .pre-commit-config.yaml is codespell. Add a local Python formatter compatible with pyproject.toml and keep CI read-only as requested.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -35067,11 +35100,14 @@
   "verdict": "ready",
   "needs": [
    "shell",
-   "python"
+   "python",
+   "docker"
   ],
   "en": "Configure backup tasks for dictionary entries in restic_backups just as for list entries",
   "zh": "修复 restic_backups 使用字典时跳过备份任务配置的问题",
   "seen": "2024-12-07T13:40:50Z",
+  "looked": "2026-12-30",
+  "found": "tasks/backup.yml writes the converted list back to restic_backups. Higher-priority role arguments can hide that fact. Use a separate normalized list for both input forms and carry it through the cron, systemd and run_backup.yml loops. Molecule uses Docker.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -37843,6 +37879,8 @@
   "en": "Save an empty field when all text is deleted in the visual editor",
   "zh": "在可视化编辑器中删除全部文字后，保存时清空对应字段",
   "seen": "2024-08-04T05:08:37Z",
+  "looked": "2026-12-30",
+  "found": "In assets/javascripts/RedmineWysiwygEditor.js, _setTextContent still skips the textarea write when TinyMCE returns an empty string. Cover intentional deletion while preserving the iOS blur workaround from PR #148. The README now requires Redmine 6 or later.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -37891,6 +37929,8 @@
   "en": "Show quoted comments immediately in the visual editor without requiring a mode switch",
   "zh": "让引用的评论立即显示在可视化编辑器中，无需切换模式",
   "seen": "2025-12-21T14:32:49Z",
+  "looked": "2026-12-30",
+  "found": "Redmine 6.1 uses @rails/request.js in quote_reply_controller.js to post the quote. The plugin’s _redmine_wysiwyg_editor_partial.html.erb listens for jQuery and Rails UJS success events, which miss that request. Refresh the visual editor after journals/new.js.erb updates issue_notes.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -39879,6 +39919,8 @@
   "en": "Import AnaMark TUN v1 files and display all 128 notes",
   "zh": "导入 AnaMark TUN v1 文件并显示全部 128 个音符",
   "seen": "2024-05-03T03:55:17Z",
+  "looked": "2026-12-30",
+  "found": "src/importers/anamark.ts throws Missing functional tuning for v1. The exporter already writes a 128-note example in src/exporters/__tests__/anamark.v1.tun with Tuning and Exact Tuning sections. Use it for a regression test. The issue snippet truncates the scale near one octave.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -39890,6 +39932,8 @@
   "en": "Show the chord being played on the Analysis tab using the simplest applicable notation",
   "zh": "在分析页用最简适用记法显示当前演奏的和弦",
   "seen": "2024-08-13T13:43:58Z",
+  "looked": "2026-12-30",
+  "found": "AnalysisView.vue already shows an equal-temperament fit with an error value. ChordWheel.vue rounds frequency ratios for separate otonal and utonal displays. Neither selects the simplest exact notation. Use the full held MIDI indices because heldScaleDegrees folds octaves together. PR #853 adds staff notation.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -39955,6 +39999,8 @@
   "en": "Add a Kontakt export option that only shifts sampled notes downward",
   "zh": "为 Kontakt 脚本导出添加只向下调音的选项",
   "seen": "2026-08-31T10:53:02Z",
+  "looked": "2026-12-30",
+  "found": "PR #933 added a remapping toggle in KontaktExport.vue. src/exporters/kontakt.ts still picks the nearest key or keeps the original, both allowing upward shifts. For positive cents choose the next higher sample and subtract 100 cents. Cover the top key in kontakt.spec.ts.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },

@@ -107843,116 +107843,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "dragotin/kraft",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Helps small businesses prepare quotes and turn them into invoices on a Linux desktop",
-   "what_zh": "帮助小企业在 Linux 桌面上制作报价单并据此生成发票",
-   "language": "C++",
-   "asked_since": "2018-02-10",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 315,
-     "why": "decision"
-    },
-    {
-     "number": 290,
-     "why": "decision"
-    },
-    {
-     "number": 294,
-     "why": "unchecked"
-    },
-    {
-     "number": 282,
-     "why": "decision"
-    },
-    {
-     "number": 247,
-     "why": "access"
-    },
-    {
-     "number": 228,
-     "why": "decision"
-    },
-    {
-     "number": 147,
-     "why": "unchecked"
-    },
-    {
-     "number": 55,
-     "why": "big"
-    },
-    {
-     "number": 125,
-     "why": "unchecked"
-    },
-    {
-     "number": 95,
-     "why": "decision"
-    },
-    {
-     "number": 82,
-     "why": "decision"
-    },
-    {
-     "number": 61,
-     "why": "unchecked"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 3,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "3 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 3245 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "2 waiting for review",
-     3
-    ],
-    [
-     "3 of 3 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.8,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "Almenon/AREPL-backend",
    "grade": "B",
    "ways": [
@@ -108545,104 +108435,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "taqueci/redmine_wysiwyg_editor",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Lets people see exactly how formatted text will look as they edit it in Redmine",
-   "what_zh": "让用户在 Redmine 中边编辑文字边查看排版效果",
-   "language": "JavaScript",
-   "asked_since": "2018-09-24",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 197,
-     "why": "unchecked"
-    },
-    {
-     "number": 183,
-     "why": "access"
-    },
-    {
-     "number": 137,
-     "why": "access"
-    },
-    {
-     "number": 161,
-     "why": "access"
-    },
-    {
-     "number": 193,
-     "why": "unclear"
-    },
-    {
-     "number": 182,
-     "why": "unchecked"
-    },
-    {
-     "number": 187,
-     "why": "decision"
-    },
-    {
-     "number": 19,
-     "why": "stale"
-    },
-    {
-     "number": 110,
-     "why": "stale"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 3,
-   "room": 9,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "3 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 3019 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "3 of 3 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.8,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "getgauge/html-report",
    "grade": "B",
    "ways": [
@@ -109041,6 +108833,133 @@
    "terms": null,
    "answers_soon": true,
    "takes": 0.67,
+   "checked": "2026-12-30"
+  },
+  {
+   "repo": "dragotin/kraft",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Helps small businesses prepare quotes and turn them into invoices on a Linux desktop",
+   "what_zh": "帮助小企业在 Linux 桌面上制作报价单并据此生成发票",
+   "language": "C++",
+   "asked_since": "2019-03-25",
+   "doors": [
+    {
+     "comments": 2,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 61,
+     "since": "2019-03-25",
+     "title": "Language dependant Document Types",
+     "updated": "2020-01-22T12:04:52Z",
+     "url": "https://github.com/dragotin/kraft/issues/61",
+     "job": "Show only document types that match the desktop language",
+     "job_zh": "只显示与桌面语言匹配的文档类型",
+     "needs": [
+      "c",
+      "linux"
+     ],
+     "found": "src/newdocassistant.cpp fills the picker from DocTypes::allNames() in src/doctype.cpp, which returns every XML name. PR #288 moved types out of SQL. dbtoxmlconverter.cpp creates them with the current locale regardless of name, so check the stock language tags in database/meta/21_meta.xml too.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 315,
+     "why": "decision"
+    },
+    {
+     "number": 290,
+     "why": "decision"
+    },
+    {
+     "number": 294,
+     "why": "stale"
+    },
+    {
+     "number": 282,
+     "why": "decision"
+    },
+    {
+     "number": 247,
+     "why": "access"
+    },
+    {
+     "number": 228,
+     "why": "decision"
+    },
+    {
+     "number": 147,
+     "why": "stale"
+    },
+    {
+     "number": 55,
+     "why": "big"
+    },
+    {
+     "number": 125,
+     "why": "big"
+    },
+    {
+     "number": 95,
+     "why": "decision"
+    },
+    {
+     "number": 82,
+     "why": "decision"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 3,
+   "room": 8,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "3 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 3245 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "2 waiting for review",
+     3
+    ],
+    [
+     "3 of 3 people from outside had their changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.8,
    "checked": "2026-12-30"
   },
   {
@@ -110211,88 +110130,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "10up/autoshare-for-twitter",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Automatically shares a link and message on X when a WordPress post goes live",
-   "what_zh": "在 WordPress 文章发布时自动将链接和消息分享到 X",
-   "language": "PHP",
-   "asked_since": "2020-01-22",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 66,
-     "why": "decision"
-    },
-    {
-     "number": 342,
-     "why": "unchecked"
-    },
-    {
-     "number": 372,
-     "why": "decision"
-    },
-    {
-     "number": 244,
-     "why": "unchecked"
-    },
-    {
-     "number": 285,
-     "why": "decision"
-    }
-   ],
-   "guide": "https://github.com/10up/autoshare-for-twitter/blob/develop/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 3,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "4 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 2534 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "2 waiting for review",
-     3
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.75,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "vincent-peugnet/wcms",
    "grade": "B",
    "ways": [
@@ -110792,19 +110629,35 @@
    "what_zh": "将解析出的文档内容和格式信息还原为 Markdown 文本",
    "language": "Rust",
    "asked_since": "2020-05-13",
-   "doors": [],
+   "doors": [
+    {
+     "comments": 4,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 13,
+     "since": "2020-05-13",
+     "title": "Turn `stupicat` tests into proper Rust tests ",
+     "updated": "2021-11-29T23:15:16Z",
+     "url": "https://github.com/Byron/pulldown-cmark-to-cmark/issues/13",
+     "job": "Convert the stupicat round-trip fixtures into Rust tests that run under cargo test and show readable diffs",
+     "job_zh": "将 stupicat 往返转换用例改成可用 cargo test 运行并清晰显示差异的测试",
+     "needs": [
+      "rust",
+      "shell"
+     ],
+     "found": "tests/cat.sh still checks 18 snapshots outside cargo test. Mirror both paths in examples/stupicat.rs, including State.process and finish for common-mark.md. Cargo.toml already includes pretty_assertions. Reuse the snapshots and avoid duplicating generated spec cases. AGENTS.md requires agents to identify themselves when posting.",
+     "looked": "2026-12-30"
+    }
+   ],
    "not_offered": [
     {
      "number": 105,
-     "why": "unchecked"
+     "why": "decision"
     },
     {
      "number": 60,
      "why": "decision"
-    },
-    {
-     "number": 13,
-     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/Byron/pulldown-cmark-to-cmark/blob/main/CONTRIBUTING.md",
@@ -113614,116 +113467,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "ea4k/klog",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Helps amateur radio operators keep a record of stations they contact",
-   "what_zh": "帮业余无线电爱好者记录联络过的电台",
-   "language": "C++",
-   "asked_since": "2021-06-12",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 639,
-     "why": "big"
-    },
-    {
-     "number": 817,
-     "why": "unchecked"
-    },
-    {
-     "number": 764,
-     "why": "unchecked"
-    },
-    {
-     "number": 687,
-     "why": "unchecked"
-    },
-    {
-     "number": 280,
-     "why": "unchecked"
-    },
-    {
-     "number": 281,
-     "why": "access"
-    },
-    {
-     "number": 282,
-     "why": "access"
-    },
-    {
-     "number": 283,
-     "why": "access"
-    },
-    {
-     "number": 334,
-     "why": "unchecked"
-    },
-    {
-     "number": 279,
-     "why": "access"
-    },
-    {
-     "number": 276,
-     "why": "unchecked"
-    },
-    {
-     "number": 277,
-     "why": "unchecked"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 3,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "6 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 2027 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "4 waiting for review",
-     2
-    ],
-    [
-     "5 of 6 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.75,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "mozilla/webrtc-sdp",
    "grade": "B",
    "ways": [
@@ -115081,76 +114824,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "priv-kweihmann/oelint-adv",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Checks BitBake software build instructions for common mistakes and style issues",
-   "what_zh": "检查 BitBake 软件构建说明中的常见错误和格式问题",
-   "language": "Python",
-   "asked_since": "2021-10-27",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 252,
-     "why": "big"
-    },
-    {
-     "number": 265,
-     "why": "unchecked"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 3,
-   "room": 9,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "11 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 1890 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "9 of 11 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.77,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "10up/retro-winamp-block",
    "grade": "B",
    "ways": [
@@ -115222,6 +114895,92 @@
    "terms": null,
    "answers_soon": true,
    "takes": 0.75,
+   "checked": "2026-12-30"
+  },
+  {
+   "repo": "priv-kweihmann/oelint-adv",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Checks BitBake software build instructions for common mistakes and style issues",
+   "what_zh": "检查 BitBake 软件构建说明中的常见错误和格式问题",
+   "language": "Python",
+   "asked_since": "2021-11-03",
+   "doors": [
+    {
+     "comments": 2,
+     "labels": [
+      "help wanted",
+      "community"
+     ],
+     "number": 265,
+     "since": "2021-11-03",
+     "title": "automatted reformatting / improve linting",
+     "updated": "2025-09-13T18:20:28Z",
+     "url": "https://github.com/priv-kweihmann/oelint-adv/issues/265",
+     "job": "Add a local pre-commit formatter for Python and keep CI checks read-only",
+     "job_zh": "添加本地提交前 Python 格式化功能，持续集成只检查、不改写代码",
+     "needs": [
+      "python"
+     ],
+     "found": "In .github/workflows/pythonpackage.yml, pre-commit and flake8 already run before pytest. The only hook in .pre-commit-config.yaml is codespell. Add a local Python formatter compatible with pyproject.toml and keep CI read-only as requested.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 252,
+     "why": "big"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 3,
+   "room": 9,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "11 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 1890 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "9 of 11 people from outside had their changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.77,
    "checked": "2026-12-30"
   },
   {
@@ -116202,11 +115961,33 @@
    "what_zh": "把多个来源的 Haskell 软件包分类汇总到同一目录",
    "language": "Haskell",
    "asked_since": "2022-02-03",
-   "doors": [],
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted",
+      "component:admin dashboard"
+     ],
+     "number": 64,
+     "since": "2022-02-03",
+     "title": "Locking / Unlocking accounts from the Admin dashboard",
+     "updated": "2022-02-03T22:15:29Z",
+     "url": "https://github.com/flora-pm/flora-server/issues/64",
+     "job": "List local users in the admin dashboard and require confirmation to lock or unlock an account",
+     "job_zh": "在管理后台列出本地用户，锁定或解锁账号时要求二次确认",
+     "needs": [
+      "haskell",
+      "node",
+      "docker"
+     ],
+     "found": "Pages/Routes/Admin.hs declares AdminUsersRoutes but never mounts it. Pages/Server/Admin.hs has no users handler. Model/User/Update.hs already provides lockAccount and unlockAccount, and Pages/Server/Sessions.hs checks canLogin. Add the list query, table and confirmed actions.",
+     "looked": "2026-12-30"
+    }
+   ],
    "not_offered": [
     {
      "number": 1363,
-     "why": "unchecked"
+     "why": "access"
     },
     {
      "number": 809,
@@ -116227,10 +116008,6 @@
     {
      "number": 82,
      "why": "decision"
-    },
-    {
-     "number": 64,
-     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/flora-pm/flora-server/blob/development/CONTRIBUTING.md",
@@ -116477,100 +116254,6 @@
    "terms": null,
    "answers_soon": false,
    "takes": 0.4,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "opensearch-project/security-dashboards-plugin",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Lets administrators manage logins, user permissions and activity logs from a search dashboard",
-   "what_zh": "让管理员在搜索控制面板中管理登录、用户权限和操作日志",
-   "language": "TypeScript",
-   "asked_since": "2022-03-03",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 1573,
-     "why": "stale"
-    },
-    {
-     "number": 2162,
-     "why": "big"
-    },
-    {
-     "number": 1825,
-     "why": "decision"
-    },
-    {
-     "number": 1713,
-     "why": "unchecked"
-    },
-    {
-     "number": 1692,
-     "why": "decision"
-    },
-    {
-     "number": 1469,
-     "why": "decision"
-    },
-    {
-     "number": 1376,
-     "why": "unchecked"
-    },
-    {
-     "number": 969,
-     "why": "decision"
-    }
-   ],
-   "guide": "https://github.com/opensearch-project/security-dashboards-plugin/blob/main/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 3,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "5 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 1763 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "4 waiting for review",
-     2
-    ],
-    [
-     "4 of 4 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.83,
    "checked": "2026-12-30"
   },
   {
@@ -117057,12 +116740,65 @@
    "what_zh": "让乐手在浏览器中设计和试听音阶，导出调音方案供虚拟乐器使用",
    "language": "Vue",
    "asked_since": "2022-05-01",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
      "number": 993,
-     "why": "unchecked"
+     "since": "2026-08-31",
+     "title": "Kontakt export: Detune only",
+     "updated": "2026-08-31T10:53:02Z",
+     "url": "https://github.com/xenharmonic-devs/scale-workshop/issues/993",
+     "job": "Add a Kontakt export option that only shifts sampled notes downward",
+     "job_zh": "为 Kontakt 脚本导出添加只向下调音的选项",
+     "needs": [
+      "node"
+     ],
+     "found": "PR #933 added a remapping toggle in KontaktExport.vue. src/exporters/kontakt.ts still picks the nearest key or keeps the original, both allowing upward shifts. For positive cents choose the next higher sample and subtract 100 cents. Cover the top key in kontakt.spec.ts.",
+     "looked": "2026-12-30"
     },
+    {
+     "comments": 1,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 4,
+     "since": "2022-05-01",
+     "title": "Show currently played chord",
+     "updated": "2024-08-13T13:43:58Z",
+     "url": "https://github.com/xenharmonic-devs/scale-workshop/issues/4",
+     "job": "Show the chord being played on the Analysis tab using the simplest applicable notation",
+     "job_zh": "在分析页用最简适用记法显示当前演奏的和弦",
+     "needs": [
+      "node"
+     ],
+     "found": "AnalysisView.vue already shows an equal-temperament fit with an error value. ChordWheel.vue rounds frequency ratios for separate otonal and utonal displays. Neither selects the simplest exact notation. Use the full held MIDI indices because heldScaleDegrees folds octaves together. PR #853 adds staff notation.",
+     "looked": "2026-12-30"
+    },
+    {
+     "comments": 2,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 368,
+     "since": "2022-12-02",
+     "title": "Import Anamark TUN v1 files",
+     "updated": "2024-05-03T03:55:17Z",
+     "url": "https://github.com/xenharmonic-devs/scale-workshop/issues/368",
+     "job": "Import AnaMark TUN v1 files and display all 128 notes",
+     "job_zh": "导入 AnaMark TUN v1 文件并显示全部 128 个音符",
+     "needs": [
+      "node"
+     ],
+     "found": "src/importers/anamark.ts throws Missing functional tuning for v1. The exporter already writes a 128-note example in src/exporters/__tests__/anamark.v1.tun with Tuning and Exact Tuning sections. Use it for a regression test. The issue snippet truncates the scale near one octave.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
     {
      "number": 992,
      "why": "access"
@@ -117082,14 +116818,6 @@
     {
      "number": 816,
      "why": "access"
-    },
-    {
-     "number": 4,
-     "why": "unchecked"
-    },
-    {
-     "number": 368,
-     "why": "unchecked"
     },
     {
      "number": 50,
@@ -118291,15 +118019,32 @@
    "what_zh": "为加拿大政府网站和应用提供可重复使用的页面组件",
    "language": "TypeScript",
    "asked_since": "2022-10-14",
-   "doors": [],
+   "doors": [
+    {
+     "comments": 4,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "For Grooming"
+     ],
+     "number": 54,
+     "since": "2022-10-14",
+     "title": "Create a schematic for the angular package.",
+     "updated": "2026-12-23T17:54:18Z",
+     "url": "https://github.com/cds-snc/gcds-components/issues/54",
+     "job": "Add an Angular CLI schematic to install dependencies and configure the app module and global styles",
+     "job_zh": "添加 Angular CLI 安装脚本，自动安装依赖并配置应用模块和全局样式",
+     "needs": [
+      "node"
+     ],
+     "found": "packages/angular/README.md still requires installing both packages, importing GcdsComponentsModule in app.module.ts and adding gcds.css to styles.scss. Neither package.json nor ng-package.json registers or ships an ng-add schematic. The test app uses standalone bootstrapping, so use an NgModule fixture to verify the documented path.",
+     "looked": "2026-12-30"
+    }
+   ],
    "not_offered": [
     {
      "number": 945,
-     "why": "unchecked"
-    },
-    {
-     "number": 54,
-     "why": "unchecked"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/cds-snc/gcds-components/blob/main/CONTRIBUTING.md",
@@ -119508,6 +119253,138 @@
    "terms": null,
    "answers_soon": false,
    "takes": 0.44,
+   "checked": "2026-12-30"
+  },
+  {
+   "repo": "opensearch-project/security-dashboards-plugin",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Lets administrators manage logins, user permissions and activity logs from a search dashboard",
+   "what_zh": "让管理员在搜索控制面板中管理登录、用户权限和操作日志",
+   "language": "TypeScript",
+   "asked_since": "2023-03-09",
+   "doors": [
+    {
+     "comments": 1,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue",
+      "triaged"
+     ],
+     "number": 1713,
+     "since": "2024-01-02",
+     "title": "[FEATURE] Improve Create Action Group UX to ensure valid action groups are created",
+     "updated": "2024-01-08T16:20:30Z",
+     "url": "https://github.com/opensearch-project/security-dashboards-plugin/issues/1713",
+     "job": "Restrict each new action group to a single permission category so cluster, index and tenant actions cannot be mixed",
+     "job_zh": "限制新建操作组只能使用一种权限类别，避免混用集群、索引和租户操作",
+     "needs": [
+      "node"
+     ],
+     "found": "permission-list.tsx offers every permission and saves only allowed_actions. edit-modal.tsx also accepts typed entries. Check both paths, including nested groups. action-groups-utils.tsx tracks cluster and index flags only. PR #2614 changes suggestion sources, leaving mixed selections possible.",
+     "looked": "2026-12-30"
+    },
+    {
+     "comments": 1,
+     "labels": [
+      "bug",
+      "help wanted",
+      "good first issue",
+      "triaged",
+      "CCI"
+     ],
+     "number": 1376,
+     "since": "2023-03-09",
+     "title": "SAML auth tests for successful login assertion should be stronger ",
+     "updated": "2023-03-13T19:30:45Z",
+     "url": "https://github.com/opensearch-project/security-dashboards-plugin/issues/1376",
+     "job": "Strengthen successful SAML login tests by unsealing the test cookie and checking its contents",
+     "job_zh": "在 SAML 登录成功测试中解封测试 Cookie 并验证其内容",
+     "needs": [
+      "node",
+      "java",
+      "linux"
+     ],
+     "found": "The old Jest integration file is gone. test/cypress/e2e/saml/saml_auth_test.spec.js still checks only cookie presence in both login helpers. server/auth/types/saml/saml_auth.test.ts uses constructed cookies. PR #2627 was documentation only. Use the Cypress test configuration for username and authType assertions.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 1573,
+     "why": "stale"
+    },
+    {
+     "number": 2162,
+     "why": "big"
+    },
+    {
+     "number": 1825,
+     "why": "decision"
+    },
+    {
+     "number": 1692,
+     "why": "decision"
+    },
+    {
+     "number": 1469,
+     "why": "decision"
+    },
+    {
+     "number": 969,
+     "why": "decision"
+    }
+   ],
+   "guide": "https://github.com/opensearch-project/security-dashboards-plugin/blob/main/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 3,
+   "room": 8,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "5 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 1763 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "4 waiting for review",
+     2
+    ],
+    [
+     "4 of 4 people from outside had their changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.83,
    "checked": "2026-12-30"
   },
   {
@@ -120792,6 +120669,120 @@
    "checked": "2026-12-30"
   },
   {
+   "repo": "10up/autoshare-for-twitter",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Automatically shares a link and message on X when a WordPress post goes live",
+   "what_zh": "在 WordPress 文章发布时自动将链接和消息分享到 X",
+   "language": "PHP",
+   "asked_since": "2023-06-19",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 342,
+     "since": "2024-09-13",
+     "title": "Yoast Duplicate Post (and possibly other post cloner plugins) clone origin posts tweets",
+     "updated": "2026-09-01T01:03:32Z",
+     "url": "https://github.com/10up/autoshare-for-twitter/issues/342",
+     "job": "Prevent Yoast Duplicate Post from copying the original post’s tweet metadata to cloned posts",
+     "job_zh": "防止 Yoast Duplicate Post 将原文的推文元数据复制到克隆文章中",
+     "needs": [
+      "php",
+      "node",
+      "docker"
+     ],
+     "found": "includes/admin/post-meta.php defines the status key and includes/utils.php prefixes it to form autoshare_status. No clone exclusion is registered. Yoast’s admin-functions.php applies duplicate_post_excludelist_filter to the meta keys. The wp-env tests include a mock X API.",
+     "looked": "2026-12-30"
+    },
+    {
+     "comments": 8,
+     "labels": [
+      "help wanted",
+      "needs:documentation"
+     ],
+     "number": 244,
+     "since": "2023-06-19",
+     "title": "featured image to tweets linked to wp post url",
+     "updated": "2025-10-17T03:03:01Z",
+     "url": "https://github.com/10up/autoshare-for-twitter/issues/244",
+     "job": "Explain in the README FAQ how to use card metadata and disable image attachments to link previews to posts",
+     "job_zh": "在自述文件的常见问题中说明如何设置卡片元数据并关闭图片附件，让预览图链接到原文",
+     "needs": [
+      "none"
+     ],
+     "found": "README.md and readme.txt both lack this FAQ. In includes/admin/settings.php the checkbox still says “Always add the featured image to tweets”. In includes/utils.php a saved per-post choice overrides it. Explain that X builds the linked preview from page metadata when no image is uploaded.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 66,
+     "why": "decision"
+    },
+    {
+     "number": 372,
+     "why": "decision"
+    },
+    {
+     "number": 285,
+     "why": "decision"
+    }
+   ],
+   "guide": "https://github.com/10up/autoshare-for-twitter/blob/develop/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 3,
+   "room": 7,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "4 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 2534 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "2 waiting for review",
+     3
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.75,
+   "checked": "2026-12-30"
+  },
+  {
    "repo": "metal3-io/ironic-ipa-downloader",
    "grade": "B",
    "ways": [
@@ -121948,13 +121939,29 @@
    "what_zh": "安装备份软件，设置备份位置和自动备份时间",
    "language": "Shell",
    "asked_since": "2023-09-04",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 3,
+     "labels": [
+      "help wanted"
+     ],
      "number": 105,
-     "why": "unchecked"
+     "since": "2023-09-04",
+     "title": "Configuring backup tasks skipped when \"restic_backups\" is a dict",
+     "updated": "2024-12-07T13:40:50Z",
+     "url": "https://github.com/roles-ansible/ansible_role_restic/issues/105",
+     "job": "Configure backup tasks for dictionary entries in restic_backups just as for list entries",
+     "job_zh": "修复 restic_backups 使用字典时跳过备份任务配置的问题",
+     "needs": [
+      "shell",
+      "python",
+      "docker"
+     ],
+     "found": "tasks/backup.yml writes the converted list back to restic_backups. Higher-priority role arguments can hide that fact. Use a separate normalized list for both input forms and carry it through the cron, systemd and run_backup.yml loops. Molecule uses Docker.",
+     "looked": "2026-12-30"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 3,
@@ -122887,6 +122894,136 @@
    "checked": "2026-12-30"
   },
   {
+   "repo": "taqueci/redmine_wysiwyg_editor",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Lets people see exactly how formatted text will look as they edit it in Redmine",
+   "what_zh": "让用户在 Redmine 中边编辑文字边查看排版效果",
+   "language": "JavaScript",
+   "asked_since": "2023-11-15",
+   "doors": [
+    {
+     "comments": 2,
+     "labels": [
+      "help wanted",
+      "plugin conflict?"
+     ],
+     "number": 197,
+     "since": "2025-11-21",
+     "title": "Quote will not appear in comment section",
+     "updated": "2025-12-21T14:32:49Z",
+     "url": "https://github.com/taqueci/redmine_wysiwyg_editor/issues/197",
+     "job": "Show quoted comments immediately in the visual editor without requiring a mode switch",
+     "job_zh": "让引用的评论立即显示在可视化编辑器中，无需切换模式",
+     "needs": [
+      "node",
+      "ruby"
+     ],
+     "found": "Redmine 6.1 uses @rails/request.js in quote_reply_controller.js to post the quote. The plugin’s _redmine_wysiwyg_editor_partial.html.erb listens for jQuery and Rails UJS success events, which miss that request. Refresh the visual editor after journals/new.js.erb updates issue_notes.",
+     "looked": "2026-12-30"
+    },
+    {
+     "comments": 2,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 182,
+     "since": "2023-11-15",
+     "title": "Can't delete all text with visual editor",
+     "updated": "2024-08-04T05:08:37Z",
+     "url": "https://github.com/taqueci/redmine_wysiwyg_editor/issues/182",
+     "job": "Save an empty field when all text is deleted in the visual editor",
+     "job_zh": "在可视化编辑器中删除全部文字后，保存时清空对应字段",
+     "needs": [
+      "node",
+      "ruby"
+     ],
+     "found": "In assets/javascripts/RedmineWysiwygEditor.js, _setTextContent still skips the textarea write when TinyMCE returns an empty string. Cover intentional deletion while preserving the iOS blur workaround from PR #148. The README now requires Redmine 6 or later.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 183,
+     "why": "access"
+    },
+    {
+     "number": 137,
+     "why": "access"
+    },
+    {
+     "number": 161,
+     "why": "access"
+    },
+    {
+     "number": 193,
+     "why": "unclear"
+    },
+    {
+     "number": 187,
+     "why": "decision"
+    },
+    {
+     "number": 19,
+     "why": "stale"
+    },
+    {
+     "number": 110,
+     "why": "stale"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 3,
+   "room": 9,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "3 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 3019 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "0 waiting for review",
+     4
+    ],
+    [
+     "3 of 3 people from outside had their changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.8,
+   "checked": "2026-12-30"
+  },
+  {
    "repo": "nonebot/plugin-alconna",
    "grade": "B",
    "ways": [
@@ -123432,76 +123569,6 @@
    "terms": null,
    "answers_soon": false,
    "takes": 0.67,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "mirrorz-org/mirrorz-help",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Provides help pages that download mirror sites can share",
-   "what_zh": "提供多个下载镜像站可共用的帮助页面",
-   "language": "TypeScript",
-   "asked_since": "2024-02-03",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 177,
-     "why": "unchecked"
-    },
-    {
-     "number": 138,
-     "why": "stale"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 3,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "7 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 1061 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "2 waiting for review",
-     3
-    ],
-    [
-     "6 of 7 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.78,
    "checked": "2026-12-30"
   },
   {
@@ -126307,15 +126374,32 @@
    "what_zh": "安装用于监控系统、展示性能图表和发送警报的软件",
    "language": "Shell",
    "asked_since": "2024-11-08",
-   "doors": [],
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted",
+      "good first issue"
+     ],
+     "number": 500,
+     "since": "2024-11-08",
+     "title": "Add template spec bosh alerts",
+     "updated": "2025-12-10T06:44:38Z",
+     "url": "https://github.com/cloudfoundry/prometheus-boshrelease/issues/500",
+     "job": "Add template tests that verify BOSH alert properties appear in the correct places in the rendered manifest",
+     "job_zh": "添加模板测试，检查 BOSH 告警属性在生成的清单中位置是否正确",
+     "needs": [
+      "shell",
+      "ruby"
+     ],
+     "found": "jobs/bosh_alerts/spec defines 35 properties across ten templates. Follow spec/blackbox_exporter_spec.rb with bosh-template and RSpec. PR #501 covers Alertmanager only. Exercise the optional version in bosh_deployments.alerts.yml, where if_p binds value but the expression interpolates version.",
+     "looked": "2026-12-30"
+    }
+   ],
    "not_offered": [
     {
      "number": 606,
      "why": "big"
-    },
-    {
-     "number": 500,
-     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/cloudfoundry/prometheus-boshrelease/blob/master/CONTRIBUTING.md",
@@ -126364,6 +126448,91 @@
    "terms": null,
    "answers_soon": true,
    "takes": 0.75,
+   "checked": "2026-12-30"
+  },
+  {
+   "repo": "mirrorz-org/mirrorz-help",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Provides help pages that download mirror sites can share",
+   "what_zh": "提供多个下载镜像站可共用的帮助页面",
+   "language": "TypeScript",
+   "asked_since": "2024-11-18",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 177,
+     "since": "2024-11-18",
+     "title": "contents: init: 为buildroot构建工具替换source地址增加说明",
+     "updated": "2024-11-18T08:01:02Z",
+     "url": "https://github.com/mirrorz-org/mirrorz-help/issues/177",
+     "job": "Document how to set a Buildroot source mirror and allow fallback downloads",
+     "job_zh": "说明如何设置 Buildroot 主下载镜像并允许从备用地址下载",
+     "needs": [
+      "node"
+     ],
+     "found": "Neither src/routes.json nor the mirrorz-docs repository mounted at zdoc/global has Buildroot. Put the shared Chinese instructions in mirrorz-docs using zh.yaml and a Markdown block. Use the selected mirror endpoint for BR2_PRIMARY_SITE and leave BR2_PRIMARY_SITE_ONLY unset.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 138,
+     "why": "stale"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 3,
+   "room": 8,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "7 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 1061 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "2 waiting for review",
+     3
+    ],
+    [
+     "6 of 7 people from outside had their changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.78,
    "checked": "2026-12-30"
   },
   {
@@ -127585,6 +127754,150 @@
    "checked": "2026-12-30"
   },
   {
+   "repo": "ea4k/klog",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Helps amateur radio operators keep a record of stations they contact",
+   "what_zh": "帮业余无线电爱好者记录联络过的电台",
+   "language": "C++",
+   "asked_since": "2025-03-15",
+   "doors": [
+    {
+     "comments": 2,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 817,
+     "since": "2025-06-28",
+     "title": "KLog AppImage",
+     "updated": "2025-06-30T09:02:59Z",
+     "url": "https://github.com/ea4k/klog/issues/817",
+     "job": "Add a script to build an AppImage automatically on Linux",
+     "job_zh": "添加在 Linux 上自动构建 AppImage 的脚本",
+     "needs": [
+      "c",
+      "shell",
+      "linux"
+     ],
+     "found": "CMakeLists.txt sets Linux CPack output to DEB and TGZ. The build.yml workflow calls CPack, and PR #1064 targets Snap. Stage the existing src/CMakeLists.txt install into an AppDir for the binary, desktop file, icons and translations. Include Hamlib and the Qt SQLite plugin.",
+     "looked": "2026-12-30"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue"
+     ],
+     "number": 764,
+     "since": "2025-03-15",
+     "title": "Complete bool DataBase::createAndPopulateARRLSectEnumeration() with ARRLSections",
+     "updated": "2025-03-15T20:21:32Z",
+     "url": "https://github.com/ea4k/klog/issues/764",
+     "job": "Populate the ARRL section table with all missing abbreviations and names",
+     "job_zh": "补齐 ARRL 分区表中缺少的分区缩写和名称",
+     "needs": [
+      "c"
+     ],
+     "found": "Only AL and AK execute in src/database/database.cpp. The middle inserts are commented out and AK must stay last. Check section names against the ADIF enumeration. In src/adif.cpp a missing comma joins EWA and GA. tests/tst_database/tst_database.cpp only checks that the table has data.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 639,
+     "why": "big"
+    },
+    {
+     "number": 687,
+     "why": "stale"
+    },
+    {
+     "number": 280,
+     "why": "stale"
+    },
+    {
+     "number": 281,
+     "why": "access"
+    },
+    {
+     "number": 282,
+     "why": "access"
+    },
+    {
+     "number": 283,
+     "why": "access"
+    },
+    {
+     "number": 334,
+     "why": "stale"
+    },
+    {
+     "number": 279,
+     "why": "access"
+    },
+    {
+     "number": 276,
+     "why": "stale"
+    },
+    {
+     "number": 277,
+     "why": "stale"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 3,
+   "room": 7,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "6 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 2027 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "4 waiting for review",
+     2
+    ],
+    [
+     "5 of 6 people from outside had their changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.75,
+   "checked": "2026-12-30"
+  },
+  {
    "repo": "openedx/repo-tools",
    "grade": "B",
    "ways": [
@@ -127821,13 +128134,29 @@
    "what_zh": "让用户登录网站并选择要分享哪些信息",
    "language": "Go",
    "asked_since": "2025-04-04",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
      "number": 184,
-     "why": "unchecked"
+     "since": "2025-04-04",
+     "title": "Allow mulitple login attributes",
+     "updated": "2025-04-04T10:07:55Z",
+     "url": "https://github.com/libregraph/lico/issues/184",
+     "job": "Allow login by username or email using a comma-separated list of LDAP login attributes",
+     "job_zh": "支持用逗号分隔的 LDAP 属性列表配置用户名或邮箱登录",
+     "needs": [
+      "go",
+      "other"
+     ],
+     "found": "bootstrap/backends/ldap/ldap.go reads only LDAP_LOGIN_ATTRIBUTE. In identifier/backends/ldap/ldap.go the search filter, Logon and ResolveUserByUsername all assume a single attribute. Keep Username stable when accepting aliases. The full build also needs Bun for the web app.",
+     "looked": "2026-12-30"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 3,
@@ -135849,7 +136178,7 @@
     },
     {
      "number": 199,
-     "why": "unchecked"
+     "why": "decision"
     },
     {
      "number": 201,
