@@ -114,7 +114,7 @@ class Sweep(unittest.TestCase):
 class Turns(unittest.TestCase):
     """What is heavy is handed out of the fence, and run behind the same one when there is room."""
 
-    def play(self, script, room="exec /bin/sh -c \"$1\"", meanwhile=None):
+    def play(self, script, room="exec /bin/sh -c \"$1\"", meanwhile=None, quick=None):
         """An agent that runs a script. room is how the computer deals with a line it is given; what the agent wrote down comes back."""
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -124,6 +124,7 @@ class Turns(unittest.TestCase):
         if meanwhile:
             meanwhile(self.job)
         (self.root / "room").write_text(f"#!/bin/sh\n{room}\n")
+        (self.root / "quick").write_text(f"#!/bin/sh\n{quick}\n")
 
         class Player(agents.Agent):
             fenced = lambda self, folder, command: command
@@ -132,7 +133,8 @@ class Turns(unittest.TestCase):
             def ready(self, folder, prompt):
                 yield ["/bin/sh", "-c", script], prompt, {"cwd": folder, "env": self.own(folder)}
 
-        with mock.patch.dict(os.environ, {"TOKEN_FUND_TURN": f"/bin/sh '{self.root / 'room'}'"}):
+        lines = {"TOKEN_FUND_TURN": f"/bin/sh '{self.root / 'room'}'", "TOKEN_FUND_QUICK": f"/bin/sh '{self.root / 'quick'}'" if quick else ""}
+        with mock.patch.dict(os.environ, lines):
             Player("m", "high", cores=2).run(self.job, "work")
         said = self.job / "said"
         return said.read_text().splitlines() if said.exists() else []
@@ -145,6 +147,11 @@ class Turns(unittest.TestCase):
     def test_no_room_is_said_and_not_waited_for_for_ever(self):
         self.assertEqual(self.play("turn 'touch ran' > said; echo $? >> said", room="echo all full >&2; exit 75"), ["all full", "75"])
         self.assertFalse((self.job / "ran").exists())
+
+    def test_a_quick_one_takes_the_other_line_on_one_core(self):
+        script = "turn --quick 'echo cores $GOMAXPROCS' > said; turn 'echo cores $GOMAXPROCS' >> said"
+        self.assertEqual(self.play(script, quick="echo quick >> seen; exec /bin/sh -c \"$1\""), ["cores 1", "cores 2"])
+        self.assertEqual(self.play(script), ["cores 1", "cores 2"])  # where there is no such line it takes the usual one
 
     def test_a_fence_or_a_command_that_is_not_there_is_said_at_once(self):
         with mock.patch.dict(os.environ, {"TOKEN_FUND_TURN": "/no/such/queue run"}), tempfile.TemporaryDirectory() as job:

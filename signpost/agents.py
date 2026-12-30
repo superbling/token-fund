@@ -40,26 +40,31 @@ CODEX_WAITS = WAIT + """: an empty `write_stdin` waits up to 300000 ms at a time
 
 # Where other work on the computer waits in a line, TOKEN_FUND_TURN is the command that runs what it is given when there is room. The agent
 # cannot reach it from inside its sandbox, so it puts `turn` before a build: that leaves the line in the folder, and whoever watches the agent
-# has it run, behind the same sandbox. Of what lies in the folder only the name of the request is taken.
+# has it run, behind the same sandbox. Of what lies in the folder only the name of the request is taken. TOKEN_FUND_QUICK is the command for
+# what is small, if that waits in a line of its own.
 TURN = r"""#!/bin/sh
 quote() { printf "'%s' " "$(printf %s "$1" | sed "s/'/'\\\\''/g")"; }
-at=$(dirname "$0")/$(date +%s)-$$
+at=$(dirname "$0")/$(date +%s)-$$ kind=ask
+if [ "$1" = --quick ]; then kind=quick; shift; fi
 {
   export -p
+  [ $kind = ask ] || echo "export ONE_CORE"
   printf 'cd %s || exit\n' "$(quote "$PWD")"
   if [ $# -eq 1 ]; then printf '%s\n' "$1"; else for word; do quote "$word"; done; echo; fi
 } > "$at.part"
-mv "$at.part" "$at.ask"
-until [ -e "$at.end" ]; do touch "$at.ask"; sleep 1; done
+mv "$at.part" "$at.$kind"
+until [ -e "$at.end" ]; do touch "$at.$kind"; sleep 1; done
 cat "$at.out"
 exit "$(cat "$at.end")"
 """
-TAKEN = """/bin/sh "$0.ask" > "$0.out" 2>&1 < /dev/null; echo $? > "$0.part"; mv "$0.part" "$0.end\""""
+TAKEN = """/bin/sh "$0.$1" > "$0.out" 2>&1 < /dev/null; echo $? > "$0.part"; mv "$0.part" "$0.end\""""
 REFUSED = """[ -e "$0.end" ] || { printf '%s\\n' "$2" >> "$0.out"; echo "$1" > "$0.part"; mv "$0.part" "$0.end"; }"""
 GONE = 120  # seconds without a sign of the one who asked
 TURNS = """
 
 Somebody works on this computer meanwhile, so what is heavy waits for its turn. Put `turn` before every command that installs, compiles, checks the whole project or runs tests, with the whole line in quotes: `turn 'npm ci && npm test' | tail -60`. It waits up to an hour until there is room, runs the line where you are, with your environment and behind the same fence, then prints what it said and ends with the same code; 75 means that there was no room, so do something else and ask again. Put what belongs together into one line, a server that a test needs too, and ask for one at a time, each on at most %s cores. Reading, searching, writing and git need no turn.
+"""
+QUICK = """A single test file that ends within two minutes on one core goes sooner with `turn --quick 'pytest tests/test_one.py'`; 124 means that it was stopped because it took longer, so ask without `--quick`. Whole builds and test suites never go that way.
 """
 
 
@@ -157,7 +162,7 @@ class Agent:
 
     def __init__(self, model, effort, line=95, cores=None):
         self.model, self.effort, self.line, self.cores = model, effort, line, cores
-        self.turn = shlex.split(os.environ.get("TOKEN_FUND_TURN", ""))
+        self.turn, self.quick = (shlex.split(os.environ.get(name, "")) for name in ("TOKEN_FUND_TURN", "TOKEN_FUND_QUICK"))
 
     def own(self, folder):
         """The environment of what it runs."""
@@ -175,9 +180,10 @@ class Agent:
         prompt += self.waits
         if self.turn:
             self.fenced(folder, [])  # an agent without such a fence says so before it starts
-            if not shutil.which(self.turn[0]):
-                raise AgentError(f"TOKEN_FUND_TURN names {self.turn[0]}, and there is no such command")
-            prompt += TURNS % (self.cores or "all")
+            for name, words in (("TOKEN_FUND_TURN", self.turn), ("TOKEN_FUND_QUICK", self.quick)):
+                if words and not shutil.which(words[0]):
+                    raise AgentError(f"{name} names {words[0]}, and there is no such command")
+            prompt += TURNS % (self.cores or "all") + (QUICK if self.quick else "")
             self.lay(folder / ".turn")
         elif self.cores:
             prompt += f"\n\nSomebody works on this computer meanwhile. Run one build or one test run at a time, never two side by side, each on at most {self.cores} cores, as with `-j{self.cores}`.\n"
@@ -192,7 +198,7 @@ class Agent:
             place.unlink()
         shutil.rmtree(place, ignore_errors=True)
         place.mkdir()
-        (place / "turn").write_text(TURN, encoding="utf-8")
+        (place / "turn").write_text(TURN.replace("ONE_CORE", " ".join(f"{name}=1" for name in CORES)), encoding="utf-8")
         (place / "turn").chmod(0o755)
 
     def fenced(self, folder, command):
@@ -211,15 +217,17 @@ class Agent:
         asked, place = {}, folder / ".turn"
         while not over.wait(1):
             for name in os.listdir(place) if place.is_dir() else ():
-                at = f".turn/{name[:-4]}"
-                if re.fullmatch(r"\d+-\d+\.ask", name) and at not in asked:
-                    line = f"cd {shlex.quote(str(folder))} && {shlex.join(self.fenced(folder, ['/bin/sh', '-c', TAKEN, at]))}"
-                    asked[at] = subprocess.Popen([*self.turn, line], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, start_new_session=True)
-                    WAITING.add(asked[at])
-            for at, one in asked.items():
+                if name in asked or not re.fullmatch(r"\d+-\d+\.(ask|quick)", name):
+                    continue
+                at, kind = name.split(".")
+                line = f"cd {shlex.quote(str(folder))} && {shlex.join(self.fenced(folder, ['/bin/sh', '-c', TAKEN, f'.turn/{at}', kind]))}"
+                room = self.quick if kind == "quick" and self.quick else self.turn
+                asked[name] = subprocess.Popen([*room, line], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, start_new_session=True)
+                WAITING.add(asked[name])
+            for name, one in asked.items():
                 if one not in WAITING:
                     continue
-                sign = folder / f"{at}.ask"
+                sign, at = place / name, f".turn/{name.split('.')[0]}"
                 if one.poll() is not None:
                     WAITING.discard(one)
                     if one.returncode:

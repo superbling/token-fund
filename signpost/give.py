@@ -365,7 +365,7 @@ def shrink(folder, key):
     if (folder / "project").exists():
         clean, branch = fetched(key, job)
         write(folder, "change.patch", run("git", "format-patch", "--stdout", f"{job['base']}..{branch}", folder=clean))
-    for place in (folder / "project", folder / ".home", folder / ".tmp", GIFT / "clean" / f"{key}.git"):
+    for place in (folder / "project", folder / ".home", folder / ".tmp", folder / ".turn", GIFT / "clean" / f"{key}.git"):
         shutil.rmtree(place, ignore_errors=True)
 
 
