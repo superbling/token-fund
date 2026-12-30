@@ -290,6 +290,12 @@ class Brakes(unittest.TestCase):
         self.assertIn("week", self.brake(plan={"week": {"used": 85, "until": 9000}})[0])
         self.assertEqual(self.brake(plan={"hours": {"used": 99, "until": 900}}), (None, None))  # it has started anew since
 
+    def test_the_line_of_the_week_can_be_drawn_lower(self):
+        ask = "from signpost.give import spent; print(spent({'week': {'used': 72, 'until': 2000}}, now=1000)[0])"
+        for line, answer in (("", "None"), ("70", "72% of the week of your plan is used up")):
+            said = subprocess.run([sys.executable, "-c", ask], cwd=give.ROOT, env={**os.environ, "TOKEN_FUND_WEEK": line}, capture_output=True, text=True, check=True)
+            self.assertEqual(said.stdout.strip(), answer)
+
     def test_what_is_under_way_will_take_its_part_of_the_hours(self):
         plan, jobs = {"hours": {"used": 20, "until": 2000}, "week": {"used": 70, "until": 9000}}, [{"state": "drawn"}] * 2
         self.assertEqual([self.brake(jobs, plan=plan, under_way=keys)[1] for keys in ("", "0", "01")], [None, None, 2000])

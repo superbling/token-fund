@@ -47,7 +47,8 @@ BUSY, WITH_OWNER, YES, OUT = ("drawn", "made", "faulty"), "waiting", "yes", "sen
 BEGUN = (*BUSY, "looked", "unfit")  # with the two a job passes through between two steps
 LISTEN = 3 * 3600  # seconds between two looks at what the projects said
 PATIENCE, PAUSE = 3600, 600  # seconds a trouble is waited out, and between two tries
-ENOUGH = {"hours": 60, "week": 80}  # percent of the plan at which no new job is begun
+# Percent of the plan at which no new job is begun. Who shares the plan with others draws the line of the week lower with TOKEN_FUND_WEEK.
+ENOUGH = {"hours": 60, "week": int(os.environ.get("TOKEN_FUND_WEEK") or 80)}
 ONE_TAKES = 25  # percent of the hours one job can take: so much is kept back for each that is under way
 CHANGED_LINES = 400
 EAST_ASIAN = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]")
