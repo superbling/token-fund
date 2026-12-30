@@ -1,6 +1,6 @@
-# Liangzi (@superbling) contributed to 35 open-source projects
+# Liangzi (@superbling) contributed to 36 open-source projects
 
-**12 countries · 18 fields · 4 merged · 32 in review** · as of 31 Dec 2026 · [passport](#passport)
+**12 countries · 18 fields · 4 merged · 33 in review** · as of 31 Dec 2026 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|
@@ -18,6 +18,7 @@
 | In review<br>🇩🇪 Germany | [iLCSoft/LCIO](https://github.com/iLCSoft/LCIO) · Particle physics<br>[Read and write whole vectors in the SIO handlers](https://github.com/iLCSoft/LCIO/pull/232) |
 | In review<br>country not stated | [galaxyproject/galaxy-language-server](https://github.com/galaxyproject/galaxy-language-server) · Science<br>[Add six snippets for common Galaxy tool wrapper patterns](https://github.com/galaxyproject/galaxy-language-server/pull/410) |
 | In review<br>🇨🇳 China | [eesast/web](https://github.com/eesast/web) · Education<br>[fix: 统一电脑和手机上的日间、夜间模式开关](https://github.com/eesast/web/pull/2830) |
+| In review<br>🇺🇸 United States | [cellarium-ai/cellarium-ml](https://github.com/cellarium-ai/cellarium-ml) · Science<br>[Infer missing shard sizes from the first and last AnnData files](https://github.com/cellarium-ai/cellarium-ml/pull/464) |
 | In review<br>🇩🇪 Germany | [b0n541/jskat](https://github.com/b0n541/jskat) · Games<br>[Take both skat cards into the hand before discarding](https://github.com/b0n541/jskat/pull/277) |
 | In review<br>🇨🇿 Czechia | [authier-pm/authier](https://github.com/authier-pm/authier) · Cybersecurity<br>[Guard click recorder targets before recording text and password inputs](https://github.com/authier-pm/authier/pull/580) |
 | In review<br>country not stated | [UltraStar-Deluxe/ultrastar-deluxe.github.io](https://github.com/UltraStar-Deluxe/ultrastar-deluxe.github.io) · Music<br>[Add a screenshots page to the main menu](https://github.com/UltraStar-Deluxe/ultrastar-deluxe.github.io/pull/60) |
@@ -44,7 +45,7 @@
 
 The second link of a line opens the change in the project's own repository, with everything that was said about it. The country is the one the project or whoever keeps it states.
 
-亮子（@superbling）参与建设了 35 个开源项目，12 个国家，18 个行业。对方收下了 4 件，还有 32 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
+亮子（@superbling）参与建设了 36 个开源项目，12 个国家，18 个行业。对方收下了 4 件，还有 33 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
 ## Passport
 
