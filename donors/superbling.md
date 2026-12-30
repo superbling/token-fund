@@ -1,6 +1,6 @@
-# Liangzi (@superbling) contributed to 33 open-source projects
+# Liangzi (@superbling) contributed to 34 open-source projects
 
-**12 countries · 18 fields · 4 merged · 30 in review** · as of 30 Dec 2026 · [passport](#passport)
+**12 countries · 18 fields · 4 merged · 31 in review** · as of 30 Dec 2026 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|
@@ -14,6 +14,7 @@
 | In review<br>🇺🇸 United States | [mozilla/probe-scraper](https://github.com/mozilla/probe-scraper) · Web browsers<br>[Allow setting a start date for Glean commits in repositories.yaml (fixes \#316)](https://github.com/mozilla/probe-scraper/pull/1120) |
 | In review<br>🇫🇮 Finland | [kulttuuri/DiscordNotifications](https://github.com/kulttuuri/DiscordNotifications) · Community<br>[Limit Discord article notifications to selected wiki pages](https://github.com/kulttuuri/DiscordNotifications/pull/102) |
 | In review<br>🇩🇪 Germany | [iLCSoft/LCIO](https://github.com/iLCSoft/LCIO) · Particle physics<br>[Read and write whole vectors in the SIO handlers](https://github.com/iLCSoft/LCIO/pull/232) |
+| In review<br>country not stated | [galaxyproject/galaxy-language-server](https://github.com/galaxyproject/galaxy-language-server) · Science<br>[Add six snippets for common Galaxy tool wrapper patterns](https://github.com/galaxyproject/galaxy-language-server/pull/410) |
 | In review<br>🇨🇳 China | [eesast/web](https://github.com/eesast/web) · Education<br>[fix: 统一电脑和手机上的日间、夜间模式开关](https://github.com/eesast/web/pull/2830) |
 | In review<br>🇩🇪 Germany | [b0n541/jskat](https://github.com/b0n541/jskat) · Games<br>[Take both skat cards into the hand before discarding](https://github.com/b0n541/jskat/pull/277) |
 | In review<br>🇨🇿 Czechia | [authier-pm/authier](https://github.com/authier-pm/authier) · Cybersecurity<br>[Guard click recorder targets before recording text and password inputs](https://github.com/authier-pm/authier/pull/580) |
@@ -41,7 +42,7 @@
 
 The second link of a line opens the change in the project's own repository, with everything that was said about it. The country is the one the project or whoever keeps it states.
 
-亮子（@superbling）参与建设了 33 个开源项目，12 个国家，18 个行业。对方收下了 4 件，还有 30 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
+亮子（@superbling）参与建设了 34 个开源项目，12 个国家，18 个行业。对方收下了 4 件，还有 31 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
 ## Passport
 
