@@ -85,7 +85,7 @@ Two questions, ten points each. The lower score decides, because help nobody has
 | A | 2 times | 1 |
 | B | | 1 |
 
-One that answers soon is drawn four times as often as others of its grade: somebody was at it in the last two weeks, and most changes from outside are taken within a month.
+One that answers soon is drawn four times as often as others of its grade: somebody was at it in the last two weeks, and most people from outside have their changes taken within a month.
 
 Every point and where it comes from is in [docs/ratings.md](docs/ratings.md). Projects that score lower are left off without a grade; nobody asked us to mark them down.
 

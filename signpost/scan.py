@@ -64,7 +64,7 @@ CONDITION = re.compile(r"(?i)\b(?:unless|without|autonomous|not ban|even with|un
 WORDS_ONLY = re.compile(r"(?i)\b(?:images?|comments?|summar\w+|translations?)\b")
 ABOUT_CODE = re.compile(r"(?i)\b(?:code|contributions?)\b")
 
-FORMAT = 2  # raise it when a reading gains or changes a field: old readings are then taken again first
+FORMAT = 3  # raise it when a reading gains or changes a field: old readings are then taken again first
 
 
 def when(stamp):
@@ -146,8 +146,11 @@ def facts(raw, extra, now):
     insiders |= {p["mergedBy"]["login"].lower() for p in raw["pulls"]["nodes"] if p.get("mergedBy")}
     year = now - datetime.timedelta(days=365)
     outside = [p for p in people if p["author"]["login"].lower() not in insiders and when(p["createdAt"]) >= year]
-    settled = [p for p in outside if (now - when(p["createdAt"])).days >= 30]
-    merged = [p for p in settled if p["mergedAt"] and (when(p["mergedAt"]) - when(p["createdAt"])).days <= 30]
+    # Each person counts once, going by most of what they sent: how a regular fares with many changes says little about somebody new.
+    fared = {}
+    for p in outside:
+        if (now - when(p["createdAt"])).days >= 30:
+            fared.setdefault(p["author"]["login"], []).append(bool(p["mergedAt"]) and (when(p["mergedAt"]) - when(p["createdAt"])).days <= 30)
     pulls = raw["pulls"]["nodes"]
     window = 365 if len(pulls) < 100 else min(365, (now - when(pulls[-1]["createdAt"])).days)
     tip = (raw["defaultBranchRef"] or {}).get("target") or {}
@@ -173,7 +176,7 @@ def facts(raw, extra, now):
         "open_issues": raw["issues"]["totalCount"], "asked": raw["asked"]["totalCount"], "asked_since": oldest, "doors": doors,
         "queue": sum(1 for p in raw["waiting"]["nodes"] if not is_bot(p["author"]) and not p["isDraft"]),
         "outside": len(outside), "outside_people": len({p["author"]["login"] for p in outside}),
-        "settled": len(settled), "merged_30d": len(merged), "window_days": window,
+        "settled": len(fared), "merged_30d": sum(2 * sum(each) >= len(each) for each in fared.values()), "window_days": window,
         "checks": bool((raw["workflows"] or {}).get("entries") or tip.get("statusCheckRollup") or raw["travis"] or raw["circle"] or raw["gitlab"] or raw["azure"]),
         "guide": (raw["guide"] or {}).get("url"), "guided": bool(raw["guide"] or raw["agents"] or raw["welcome"]),
         "off": any(t["topic"]["name"] == "no-token-fund" for t in raw["repositoryTopics"]["nodes"]),

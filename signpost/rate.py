@@ -112,25 +112,25 @@ def _queue(facts):
 def _record(facts):
     settled, merged = facts["settled"], facts["merged_30d"]
     if settled < 3:
-        return "too few outside changes to tell", 2
+        return "too few came from outside to tell", 2
     share = merged / settled
     for floor, points in ((0.6, 4), (0.4, 3), (0.2, 2)):
         if share >= floor:
             break
     else:
         points = 1 if merged else 0
-    return f"{merged} of {settled} outside changes merged within 30 days", points
+    return f"{merged} of {settled} people from outside had their changes merged within 30 days", points
 
 
 def answers_soon(facts, today):
-    """Its owner was at it in the last two weeks, and takes most changes from outside within a month."""
+    """Its owner was at it in the last two weeks, and takes the changes of most people from outside within a month."""
     settled, merged = facts["settled"], facts["merged_30d"]
-    return bool(merged and merged / settled >= 0.5 and facts["queue"] <= 5 and facts["last_human_commit"]
+    return bool(merged and merged / settled > 0.5 and facts["queue"] <= 5 and facts["last_human_commit"]
                 and (today - datetime.date.fromisoformat(facts["last_human_commit"])).days <= 14)
 
 
 def takes(facts):
-    """The odds that it takes a change from outside within a month, going by the last ones; even odds where there were none."""
+    """The odds that it takes the change of somebody from outside within a month, going by the last ones; even odds where there were none."""
     return round((facts["merged_30d"] + 1) / (facts["settled"] + 2), 2)
 
 

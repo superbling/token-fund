@@ -48,6 +48,12 @@ class Outsiders(unittest.TestCase):
     def test_old_changes_are_outside_the_year(self):
         self.assertEqual(self.count(pull("ann", created="2024-01-01")), 0)
 
+    def test_people_are_counted_not_changes(self):
+        regular = [pull("ann", "CONTRIBUTOR", merged="2026-06-02", merged_by="owner")] * 9
+        others = [pull("bob"), pull("cem"), pull("cem", merged="2026-06-09"), pull("dan", merged="2026-07-20"), pull("eve", created="2026-12-20", merged="2026-12-21")]
+        found = read(pulls={"nodes": regular + others})
+        self.assertEqual((found["merged_30d"], found["settled"]), (2, 4))
+
     def test_the_year_is_only_claimed_when_it_was_read(self):
         busy = [pull("owner", created="2026-12-20")] * 100
         self.assertLess(read(pulls={"nodes": busy})["window_days"], 30)
