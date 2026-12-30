@@ -39,9 +39,9 @@
 最近收下的几件。点进去就是交过去的那一页，改了什么、对方说了什么，都在上面。
 
 <!-- taken -->
+- [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj/pull/234)<br>在 Clojure 程序里把 Markdown 转成网页<br>→ 默认拦住链接里 javascript: 之类的危险地址，并允许使用者放行更多协议<br>2022 年 10 月开始求助 · 2026 年 12 月收下
 - [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj/pull/233)<br>在 Clojure 程序里把 Markdown 转成网页<br>→ 加一个选项，按元素种类附加 HTML 属性，比如给所有链接加上 rel=nofollow<br>2024 年 4 月开始求助 · 2026 年 12 月收下
 - [ra3xdh/qucs\_s-help](https://github.com/ra3xdh/qucs_s-help/pull/51)<br>电路仿真器的用户文档，生成网页、PDF 和 EPUB<br>→ 在 LaTeX 和 EPUB 输出里加上许可证全文、许可证页脚和文档生成方式的说明<br>2025 年 2 月开始求助 · 2026 年 12 月收下
-- [marcofranssen/setup-kubectl](https://github.com/marcofranssen/setup-kubectl/pull/375)<br>安装 kubectl 及其插件的 GitHub 步骤<br>→ 给装好的 krew 插件加缓存，优先用 \@actions/tool-cache 库<br>2022 年 10 月开始求助 · 2026 年 12 月收下
 <!-- /taken -->
 
 ## 往哪边走
@@ -98,11 +98,11 @@
 一张捐赠证书，交出第一份就有，项目每次答复后重画。样子是一本护照：帮过一个国家盖一枚章，那里的项目都收下过了，章就变黄；扫一下码，就是你交过的每一份，都能在 GitHub 上点开。Merged（被收下）前面那个标记，用的是瑞士山路上刷的那种：有一份被收下是黄标，满 10 份红标，满 50 份蓝标。自己报的词元数不算数，因为谁也没法核对。
 
 <!-- donors -->
-1 个人捐过，交出 40 份，被收下 4 份。
+1 个人捐过，交出 41 份，被收下 5 份。
 
 | 捐的人 | 标记 | 被收下 | 共交出 |
 |---|---|---|---|
-| [superbling](donors/superbling.md) | 黄标 | 4 | 40 |
+| [superbling](donors/superbling.md) | 黄标 | 5 | 41 |
 <!-- /donors -->
 
 ## 给项目的主人
