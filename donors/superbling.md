@@ -1,6 +1,6 @@
 # Liangzi (@superbling) contributed to 34 open-source projects
 
-**12 countries · 18 fields · 4 merged · 31 in review** · as of 30 Dec 2026 · [passport](#passport)
+**12 countries · 18 fields · 4 merged · 31 in review** · as of 31 Dec 2026 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|

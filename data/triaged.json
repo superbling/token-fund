@@ -755,11 +755,14 @@
  "https://github.com/AlmaLinux/almalinux.org/issues/632": {
   "verdict": "ready",
   "needs": [
-   "node"
+   "node",
+   "python"
   ],
   "en": "Generate compact breadcrumbs from page metadata at the top of event pages using the existing site style",
   "zh": "根据页面元数据在活动页顶部自动生成符合网站风格的紧凑面包屑导航",
   "seen": "2026-10-16T16:28:01Z",
+  "looked": "2026-12-30",
+  "found": "PR #1136 removed most certification subpages. The maintainer confirmed only events remain. layouts/event-day/single.html starts with the hero and has no breadcrumbs. README.md places event files at the content root, so use their front matter for the event label. AGENTS.md requires the Python translation check and disclosure of AI help.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -12926,13 +12929,13 @@
   "on": "2026-12-30"
  },
  "https://github.com/TestingConferences/testingconferences.github.io/issues/396": {
-  "verdict": "ready",
-  "needs": [
-   "none"
-  ],
-  "en": "Add resources on speaking at and attending tech conferences, including Karl’s speaking guide",
-  "zh": "整理技术会议演讲和参会资料，收录 Karl 的演讲指南",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2020-08-31T19:18:03Z",
+  "looked": "2026-12-30",
+  "found": "PRs #918 and #930 added both guides. resources.md links to guides/how-to-attend-a-conference.md and guides/speaking-at-technology-conferences.md. The speaking guide credits Karl Hughes and links to the archived original because CFP Land went offline.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -17041,11 +17044,15 @@
  "https://github.com/crobox/clickhouse-scala-client/issues/14": {
   "verdict": "ready",
   "needs": [
-   "scala"
+   "scala",
+   "java",
+   "docker"
   ],
   "en": "Split failed batch inserts and retry smaller batches up to a configurable limit to preserve valid entries",
   "zh": "将插入失败的批次拆小并重试，达到可配置的上限后停止，以保留有效记录",
   "seen": "2018-02-19T15:40:19Z",
+  "looked": "2026-12-30",
+  "found": "The batch actor is gone. ClickhouseSink.scala sends each table's JSON rows in one insertTable call and throws ClickhouseIndexingException for the whole payload. Existing idempotent retries replay the same request. Add an opt-in split limit in reference.conf and preserve toFlow's rule against acknowledging failed batches.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -20687,6 +20694,8 @@
   "en": "Fix the Less parser to accept map keys that start with digits and add a regression test",
   "zh": "修复 Less 解析器无法识别数字开头的映射键的问题，并添加回归测试",
   "seen": "2025-06-09T00:07:37Z",
+  "looked": "2026-12-30",
+  "found": "raffia/src/parser/stmt.rs has no statement branch for numeric keys and parses declaration names as InterpolableIdent. Preserve the leading zero in 01 and cover it alongside _01 in raffia/tests/ast/less. The PR template allows reviewed AI assistance but requires a manually written description.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -22129,13 +22138,13 @@
   "on": "2026-12-30"
  },
  "https://github.com/hmdsefi/gograph/issues/205": {
-  "verdict": "ready",
-  "needs": [
-   "go"
-  ],
-  "en": "Implement minimum-cost flow up to a requested amount using successive shortest paths and detect negative residual cycles",
-  "zh": "用逐次最短路法求不超过指定流量的最小费用流，并检测残量图中的负环",
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-10-02T11:46:41Z",
+  "looked": "2026-12-30",
+  "found": "PRs #322 and #324 put MaxFlow in flow/max_flow.go on release/v0.14.0, absent from master. Its residual arcs track capacity only. Adding costs, potentials, negative-cycle detection, shared undirected capacity and the required randomized conservation tests plus a public example is likely over 300 lines.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -22147,6 +22156,8 @@
   "en": "Implement StronglySees to test whether paths between two vertices cover more than two thirds of all authors",
   "zh": "实现 StronglySees，判断两顶点间的路径是否覆盖超过三分之二的作者",
   "seen": "2026-10-02T11:46:39Z",
+  "looked": "2026-12-30",
+  "found": "dag/reachability.go provides Descendants and Ancestors but no author count. Intersect descendants of from with ancestors of to, including each starting vertex explicitly before intersecting. Count distinct authors and use a strict threshold. CONTRIBUTING.md asks for a comment before starting and a runnable example.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -22158,6 +22169,8 @@
   "en": "Implement greedy k-cluster coloring of directed acyclic graphs in topological order",
   "zh": "按拓扑顺序为有向无环图实现贪心 k 簇着色",
   "seen": "2026-10-02T11:46:37Z",
+  "looked": "2026-12-30",
+  "found": "acyclic.go already provides stable TopologySort and both graph errors. dag/reachability.go can identify comparable vertices. No coloring exists. Follow the owner's greedy rule for each candidate in that order and retain the original vertex pointers. CONTRIBUTING.md asks for a comment before starting and a runnable example.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -22966,24 +22979,24 @@
   "on": "2026-12-27"
  },
  "https://github.com/itzg/mc-image-helper/issues/743": {
-  "verdict": "ready",
-  "needs": [
-   "java"
-  ],
-  "en": "Support S3 URLs in get and mcopy using the MinIO Java client and credentials from environment variables",
-  "zh": "让 get 和 mcopy 用 MinIO Java 客户端和环境变量中的凭据访问 S3 地址",
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-08-01T14:39:34Z",
+  "looked": "2026-12-30",
+  "found": "Uris.java recognizes only HTTP and HTTPS. GetCommand.java uses Apache HTTP for HEAD and GET, while MultiCopyCommand.java uses Fetch for files, remote lists and cached archives. Adding MinIO, environment credentials and endpoint handling across both clients while preserving skip and manifest behavior, with tests, likely exceeds 300 lines.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
  "https://github.com/itzg/mc-image-helper/issues/867": {
-  "verdict": "ready",
-  "needs": [
-   "java"
-  ],
-  "en": "Add a Cleanroom installer command that runs after Forge, tracks upgrades and writes the updated SERVER value",
-  "zh": "添加安装 Forge 后运行的 Cleanroom 安装命令，跟踪升级并写出更新后的 SERVER 值",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-10-24T15:39:59Z",
+  "looked": "2026-12-30",
+  "found": "InstallCleanroomCommand.java already exposes install-cleanroom. CleanroomInstaller.java resolves Maven versions, checks CleanroomManifest before reinstalling and writes SERVER to the results file. PRs #902, #910 and #920 are follow-up fixes to that command.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -23509,6 +23522,8 @@
   "en": "Add a video door unit password setting for accessing both live video and still images",
   "zh": "添加可视门铃密码设置，用于访问实时视频和静态图像",
   "seen": "2026-07-14T17:22:32Z",
+  "looked": "2026-12-30",
+  "found": "robinsip_videodoorstation_camera.py hardcodes one password for both MjpegCamera URLs. Add a separate option in config_flow.py with the current default, leaving the Hobby token alone. diagnostics.py copies entry.options outside its anonymizer, so explicitly omit the new password. The April patch never became a listed PR.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -23626,9 +23641,11 @@
    "c",
    "python"
   ],
-  "en": "Add SQLite notebook tests and C++ unit tests using the existing GoogleTest setup",
-  "zh": "添加 SQLite 笔记本测试，并用现有 GoogleTest 配置编写 C++ 单元测试",
+  "en": "Add SQLite notebook tests and expand C++ test coverage using doctest",
+  "zh": "添加 SQLite 笔记本测试，并用 doctest 扩充 C++ 单元测试",
   "seen": "2023-05-23T11:17:44Z",
+  "looked": "2026-12-30",
+  "found": "PR #69 replaced GoogleTest with doctest. test/test_db.cpp only checks tokenization. CI runs the C++ binary but no notebook. For SQLite, binder/environment.yml includes soci-sqlite while environment-dev.yml lists only soci-core. Use a self-contained notebook fixture.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -24201,22 +24218,25 @@
  "https://github.com/lambdaisland/classpath/issues/7": {
   "verdict": "ready",
   "needs": [
-   "clojure"
+   "clojure",
+   "java"
   ],
-  "en": "Limit watch-deps to monitoring and hashing deps.edn without scanning unrelated project files",
-  "zh": "让 watch-deps 只监听并计算 deps.edn 的哈希值，避免扫描无关文件",
+  "en": "Limit watch-deps scanning and hashing to deps.edn and other configured dependency files",
+  "zh": "让 watch-deps 只扫描并计算 deps.edn 和其他已配置依赖文件的哈希值",
   "seen": "2023-07-08T03:33:11Z",
+  "looked": "2026-12-30",
+  "found": "In src/lambdaisland/classpath/watch_deps.clj, start! watches whole directories before on-event filters paths. Preserve local roots, :extra and :watch-paths. PR #15 changes reloads only. On closed PR #8 the maintainer wanted Intel and Apple Silicon Mac reports before replacing Beholder. Try filtering the tree walk while retaining its Mac backend.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
  "https://github.com/lambdalisue/vim-gin/issues/98": {
-  "verdict": "ready",
-  "needs": [
-   "lua"
-  ],
-  "en": "Suppress the commit error only for an intentional :Cancel while preserving real editor and hook errors",
-  "zh": "仅在主动执行 :Cancel 时隐藏提交报错，保留编辑器和钩子的真实错误",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-07-12T07:22:15Z",
+  "looked": "2026-12-30",
+  "found": "PR #182 replaced denops with Lua. The migration section of doc/gin.txt explicitly removes :Cancel, :Accept and :Apply. Git now invokes the editor through lua/gin/bridge.lua.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -25956,24 +25976,24 @@
   "on": "2026-12-30"
  },
  "https://github.com/meshery-extensions/meshery-extensions-packages/issues/193": {
-  "verdict": "ready",
-  "needs": [
-   "node"
-  ],
-  "en": "Embed the existing discussion leaderboard as a package on the badges site and load forum data through the API",
-  "zh": "将现有讨论排行榜作为包集成到徽章网站，并通过接口加载论坛数据",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-12-27T16:51:31Z",
+  "looked": "2026-12-30",
+  "found": "The deployed badges site already serves the discussion-leaderboard page. Its Gatsby page-data.json points to src/pages/discussion-leaderboard.js, whose published bundle requests directory_items.json from the forum ordered by likes received. assets/badges/Readme.md covers badge artwork only.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
  "https://github.com/meshery-extensions/meshery-extensions-packages/issues/202": {
-  "verdict": "ready",
-  "needs": [
-   "node"
-  ],
-  "en": "Add keyboard shortcuts for all four stacking order commands and show them in their tooltips",
-  "zh": "为置顶、上移一层、下移一层和置底添加快捷键，并在工具提示中显示",
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-12-27T16:51:24Z",
+  "looked": "2026-12-30",
+  "found": "meshery-design-embed/lib/main.jsx loads an external viewer and has no stacking commands. build-and-release-kanvas.yml checks out the editor from layer5labs/meshery-extensions with a token. That repository returns 404 publicly. CONTRIBUTING.md also requires assignment before work starts.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -27866,13 +27886,13 @@
   "on": "2026-12-27"
  },
  "https://github.com/obsproject/loganalyzer/issues/55": {
-  "verdict": "ready",
-  "needs": [
-   "python"
-  ],
-  "en": "Add GitHub Actions tests that check the analyzer’s results on sample log files",
-  "zh": "在 GitHub Actions 中添加测试，核对示例日志的分析结果",
+  "verdict": "refused",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2024-03-21T00:06:43Z",
+  "looked": "2026-12-30",
+  "found": "The OBS organization’s default pull_request_template.md points to OBS Studio’s CONTRIBUTING.md, which says “All text and content submitted to our project, which includes code, descriptions, issues, and comments, must be human written.” The existing .github/workflows/main.yaml runs one URL without checking results.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -28013,14 +28033,13 @@
   "on": "2026-12-27"
  },
  "https://github.com/open-source-cooperative/secret-service-rs/issues/72": {
-  "verdict": "ready",
-  "needs": [
-   "rust",
-   "linux"
-  ],
-  "en": "Add a connect_system constructor that connects to the system D-Bus via zbus",
-  "zh": "添加 connect_system 构造函数，通过 zbus 连接系统总线",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2025-02-13T06:56:37Z",
+  "looked": "2026-12-30",
+  "found": "Merged PR #98 added connect_with_existing in src/lib.rs and src/blocking/mod.rs. Both accept a zbus connection supplied by the caller, so a system connection already works despite the session bus wording. There is no dedicated connect_system shortcut.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -30393,15 +30412,13 @@
   "on": "2026-12-28"
  },
  "https://github.com/railmapgen/railmapgen.github.io/issues/40": {
-  "verdict": "ready",
-  "needs": [
-   "node",
-   "rust",
-   "mac"
-  ],
-  "en": "Use the native save dialog for remaining file exports in both offline macOS apps",
-  "zh": "让两个 macOS 离线应用的其余文件导出功能使用原生保存对话框",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2025-04-22T11:07:22Z",
+  "looked": "2026-12-30",
+  "found": "PRs #433 and #435 added generic desktop Save As support in tauri/src/file_export.rs and routed downloads through rmg-runtime. RMP’s src/util/download.ts and RMG’s src/util/utils.ts both delegate to those runtime helpers, which now send arbitrary blobs to Tauri.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -30730,11 +30747,14 @@
  "https://github.com/rm-hull/infix/issues/13": {
   "verdict": "ready",
   "needs": [
-   "clojure"
+   "clojure",
+   "java"
   ],
   "en": "Allow Unicode letters in identifiers parsed by from-string",
   "zh": "让 from-string 支持包含 Unicode 字母的标识符",
   "seen": "2016-05-07T19:52:00Z",
+  "looked": "2026-12-30",
+  "found": "src/infix/grammar.clj still defines letter as ASCII only. Both the start of envref and subsequent alpha-num characters use it. PR #75 changes the dot operator only. Cover both positions in test/infix/macros_tests.clj.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -32942,13 +32962,13 @@
   "on": "2026-12-30"
  },
  "https://github.com/stride3d/stride-community-toolkit/issues/148": {
-  "verdict": "ready",
-  "needs": [
-   "dotnet"
-  ],
-  "en": "Add a code-only example showing how to use FlexibleProcessing in place of EntityComponentProcessor",
-  "zh": "添加纯代码示例，演示如何用 FlexibleProcessing 处理实体组件",
+  "verdict": "refused",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2024-06-19T08:29:29Z",
+  "looked": "2026-12-30",
+  "found": "Stride says “Samples and demos also have a no-AI rule”. FirstPersonControllerProcessor.cs still derives from EntityProcessor. The linked engine PR #2331 supplies the feature, not a toolkit sample, and open toolkit PR #108 concerns a parallel processor.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -32971,24 +32991,24 @@
   "on": "2026-12-30"
  },
  "https://github.com/stride3d/stride-community-toolkit/issues/264": {
-  "verdict": "ready",
-  "needs": [
-   "dotnet"
-  ],
-  "en": "Turn the supplied GalaxyCreator script into a runnable example of procedural galaxy generation",
-  "zh": "将给出的 GalaxyCreator 脚本整理成可运行的星系生成示例",
+  "verdict": "refused",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2025-03-19T10:39:47Z",
+  "looked": "2026-12-30",
+  "found": "Stride’s AI policy says “Using AI when contributing to samples or demos is not allowed”. E10_3D_Instancing/Program.cs demonstrates repeated geometry, but no galaxy sample exists. The supplied script exits without materials and uses integer division for both arm rotation and radius.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
  "https://github.com/stride3d/stride-community-toolkit/issues/281": {
-  "verdict": "ready",
-  "needs": [
-   "dotnet"
-  ],
-  "en": "Add a C# example showing how to create, load and modify game settings",
-  "zh": "添加演示如何创建、加载和修改游戏设置的 C# 示例",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2026-08-08T22:09:30Z",
+  "looked": "2026-12-30",
+  "found": "GameSettingsExtensions.cs now builds and registers settings before startup through UseGameSettings. E05_3D_MultipleSimulations/Program.cs shows how to configure them in C#, one of the two approaches the author requested.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -33020,13 +33040,13 @@
   "on": "2026-12-30"
  },
  "https://github.com/stride3d/stride-community-toolkit/issues/60": {
-  "verdict": "ready",
-  "needs": [
-   "dotnet"
-  ],
-  "en": "Add a code-only example that uses a render target to display a 3D model in the UI",
-  "zh": "添加纯代码示例，演示如何用渲染目标在界面上显示三维模型",
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
   "seen": "2024-02-18T21:41:46Z",
+  "looked": "2026-12-30",
+  "found": "E09_3D_ViewModel/Program.cs already renders a 3D tool through AddRenderTextureCamera onto a transparent texture and overlays it in screen space. E09_3D_SplitScreen/Program.cs also displays camera textures in screen-space panels.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
@@ -34874,6 +34894,8 @@
   "en": "Use Testcontainers to run integration tests against a real server during Maven verification",
   "zh": "在 Maven 验证阶段用 Testcontainers 启动真实服务并运行集成测试",
   "seen": "2023-08-24T19:40:48Z",
+  "looked": "2026-12-30",
+  "found": "RealServerTest.java supplies no cases without a local testhosts.json. PR #307 added FakeGerritServer.java for contract tests. pom.xml has no Testcontainers or Failsafe setup, and .github/workflows/build.yml runs Maven package on JDK 11, stopping before verify.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },

@@ -62452,13 +62452,29 @@
    "what_zh": "让人能在 Clojure 里把加减号写在两个数之间",
    "language": "Clojure",
    "asked_since": "2016-04-25",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 1,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
      "number": 13,
-     "why": "unchecked"
+     "since": "2016-04-25",
+     "title": "Allow unicode/UTF8 names in (from-string \"....\")",
+     "updated": "2016-05-07T19:52:00Z",
+     "url": "https://github.com/rm-hull/infix/issues/13",
+     "job": "Allow Unicode letters in identifiers parsed by from-string",
+     "job_zh": "让 from-string 支持包含 Unicode 字母的标识符",
+     "needs": [
+      "clojure",
+      "java"
+     ],
+     "found": "src/infix/grammar.clj still defines letter as ASCII only. Both the start of envref and subsequent alpha-num characters use it. PR #75 changes the dot operator only. Cover both positions in test/infix/macros_tests.clj.",
+     "looked": "2026-12-30"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 4,
@@ -64343,13 +64359,30 @@
    "what_zh": "让 Scala 程序连续读写 ClickHouse 数据库中的数据",
    "language": "Scala",
    "asked_since": "2018-02-07",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "bug",
+      "help wanted"
+     ],
      "number": 14,
-     "why": "unchecked"
+     "since": "2018-02-07",
+     "title": "Batch inserts failure due to an error in one entry should not fail the entire batch",
+     "updated": "2018-02-19T15:40:19Z",
+     "url": "https://github.com/crobox/clickhouse-scala-client/issues/14",
+     "job": "Split failed batch inserts and retry smaller batches up to a configurable limit to preserve valid entries",
+     "job_zh": "将插入失败的批次拆小并重试，达到可配置的上限后停止，以保留有效记录",
+     "needs": [
+      "scala",
+      "java",
+      "docker"
+     ],
+     "found": "The batch actor is gone. ClickhouseSink.scala sends each table's JSON rows in one insertTable call and throws ClickhouseIndexingException for the whole payload. Existing idempotent retries replay the same request. Add an opt-in split limit in reference.conf and preserve toFlow's rule against acknowledging failed batches.",
+     "looked": "2026-12-30"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 4,
@@ -69760,7 +69793,7 @@
    "not_offered": [
     {
      "number": 55,
-     "why": "unchecked"
+     "why": "refused"
     }
    ],
    "guide": null,
@@ -72798,12 +72831,31 @@
    "what_zh": "在 Jupyter 笔记本里查询数据库",
    "language": "C++",
    "asked_since": "2021-05-31",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "good first issue",
+      "help wanted",
+      "C++"
+     ],
      "number": 41,
-     "why": "unchecked"
-    },
+     "since": "2021-05-31",
+     "title": "Add tests to xeus-sql",
+     "updated": "2023-05-23T11:17:44Z",
+     "url": "https://github.com/jupyter-xeus/xeus-sql/issues/41",
+     "job": "Add SQLite notebook tests and expand C++ test coverage using doctest",
+     "job_zh": "添加 SQLite 笔记本测试，并用 doctest 扩充 C++ 单元测试",
+     "needs": [
+      "c",
+      "python"
+     ],
+     "found": "PR #69 replaced GoogleTest with doctest. test/test_db.cpp only checks tokenization. CI runs the C++ binary but no notebook. For SQLite, binder/environment.yml includes soci-sqlite while environment-dev.yml lists only soci-core. Use a self-contained notebook fixture.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
     {
      "number": 51,
      "why": "decision"
@@ -77866,13 +77918,29 @@
    "what_zh": "在 Clojure 程序运行时加载新增或更新的程序库",
    "language": "Clojure",
    "asked_since": "2022-07-07",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 1,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
      "number": 7,
-     "why": "unchecked"
+     "since": "2022-07-07",
+     "title": "watch-deps watches (and hashes) all files in project",
+     "updated": "2023-07-08T03:33:11Z",
+     "url": "https://github.com/lambdaisland/classpath/issues/7",
+     "job": "Limit watch-deps scanning and hashing to deps.edn and other configured dependency files",
+     "job_zh": "让 watch-deps 只扫描并计算 deps.edn 和其他已配置依赖文件的哈希值",
+     "needs": [
+      "clojure",
+      "java"
+     ],
+     "found": "In src/lambdaisland/classpath/watch_deps.clj, start! watches whole directories before on-event filters paths. Preserve local roots, :extra and :watch-paths. PR #15 changes reloads only. On closed PR #8 the maintainer wanted Intel and Apple Silicon Mac reports before replacing Beholder. Try filtering the tree walk while retaining its Mac backend.",
+     "looked": "2026-12-30"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 4,
@@ -82614,7 +82682,7 @@
    "not_offered": [
     {
      "number": 40,
-     "why": "unchecked"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -82934,7 +83002,7 @@
    "not_offered": [
     {
      "number": 98,
-     "why": "unchecked"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -83630,13 +83698,29 @@
    "what_zh": "让 Java 程序接入 Gerrit 的代码审查功能",
    "language": "Java",
    "asked_since": "2023-08-20",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 1,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
      "number": 200,
-     "why": "unchecked"
+     "since": "2023-08-20",
+     "title": "Consider using testcontainers and the gerrit docker images for \"real\" tests of code.",
+     "updated": "2023-08-24T19:40:48Z",
+     "url": "https://github.com/uwolfer/gerrit-rest-java-client/issues/200",
+     "job": "Use Testcontainers to run integration tests against a real server during Maven verification",
+     "job_zh": "在 Maven 验证阶段用 Testcontainers 启动真实服务并运行集成测试",
+     "needs": [
+      "java",
+      "docker"
+     ],
+     "found": "RealServerTest.java supplies no cases without a local testhosts.json. PR #307 added FakeGerritServer.java for contract tests. pom.xml has no Testcontainers or Failsafe setup, and .github/workflows/build.yml runs Maven package on JDK 11, stopping before verify.",
+     "looked": "2026-12-30"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": true,
    "worth": 4,
@@ -91547,13 +91631,27 @@
    "what_zh": "解析用四种样式语言编写的网页样式文件",
    "language": "Rust",
    "asked_since": "2025-04-08",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
      "number": 9,
-     "why": "unchecked"
+     "since": "2025-04-08",
+     "title": "Valid Less map syntax fails to parse",
+     "updated": "2025-06-09T00:07:37Z",
+     "url": "https://github.com/g-plane/raffia/issues/9",
+     "job": "Fix the Less parser to accept map keys that start with digits and add a regression test",
+     "job_zh": "修复 Less 解析器无法识别数字开头的映射键的问题，并添加回归测试",
+     "needs": [
+      "rust"
+     ],
+     "found": "raffia/src/parser/stmt.rs has no statement branch for numeric keys and parses declaration names as InterpolableIdent. Preserve the leading zero in 01 and cover it alongside _01 in raffia/tests/ast/less. The PR template allows reviewed AI assistance but requires a manually written description.",
+     "looked": "2026-12-30"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 4,
@@ -98875,7 +98973,7 @@
    "not_offered": [
     {
      "number": 396,
-     "why": "unchecked"
+     "why": "stale"
     },
     {
      "number": 126,
@@ -110033,11 +110131,11 @@
     },
     {
      "number": 193,
-     "why": "unchecked"
+     "why": "stale"
     },
     {
      "number": 202,
-     "why": "unchecked"
+     "why": "access"
     },
     {
      "number": 463,
@@ -110440,7 +110538,7 @@
    "not_offered": [
     {
      "number": 281,
-     "why": "unchecked"
+     "why": "stale"
     },
     {
      "number": 282,
@@ -110452,7 +110550,7 @@
     },
     {
      "number": 264,
-     "why": "unchecked"
+     "why": "refused"
     },
     {
      "number": 202,
@@ -110460,7 +110558,7 @@
     },
     {
      "number": 148,
-     "why": "unchecked"
+     "why": "refused"
     },
     {
      "number": 21,
@@ -110468,7 +110566,7 @@
     },
     {
      "number": 60,
-     "why": "unchecked"
+     "why": "stale"
     },
     {
      "number": 71,
@@ -112397,7 +112495,7 @@
     },
     {
      "number": 72,
-     "why": "unchecked"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -113708,13 +113806,30 @@
    "what_zh": "发布一个 Linux 发行版的新闻、通讯和活动信息",
    "language": "HTML",
    "asked_since": "2024-09-10",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 5,
+     "labels": [
+      "enhancement",
+      "good first issue",
+      "help wanted"
+     ],
      "number": 632,
-     "why": "unchecked"
+     "since": "2024-09-10",
+     "title": "add breadcrumbs to the certification pages",
+     "updated": "2026-10-16T16:28:01Z",
+     "url": "https://github.com/AlmaLinux/almalinux.org/issues/632",
+     "job": "Generate compact breadcrumbs from page metadata at the top of event pages using the existing site style",
+     "job_zh": "根据页面元数据在活动页顶部自动生成符合网站风格的紧凑面包屑导航",
+     "needs": [
+      "node",
+      "python"
+     ],
+     "found": "PR #1136 removed most certification subpages. The maintainer confirmed only events remain. layouts/event-day/single.html starts with the hero and has no breadcrumbs. README.md places event files at the content root, so use their front matter for the event label. AGENTS.md requires the Python translation check and disclosure of AI help.",
+     "looked": "2026-12-30"
     }
    ],
+   "not_offered": [],
    "guide": "https://github.com/AlmaLinux/.github/blob/main/CONTRIBUTING.md",
    "agents_guide": true,
    "worth": 3,
@@ -122460,80 +122575,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "joleys/niko-home-control-II",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Connects a Niko smart home controller directly to Home Assistant",
-   "what_zh": "让 Home Assistant 直接连接 Niko 智能家居控制器",
-   "language": "Python",
-   "asked_since": "2026-03-20",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 291,
-     "why": "access"
-    },
-    {
-     "number": 329,
-     "why": "access"
-    },
-    {
-     "number": 295,
-     "why": "unchecked"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 2,
-   "room": 9,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "4 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 285 days ago",
-     1
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "12 of 12 outside changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.93,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "open-cluster-management-io/argocd-pull-integration",
    "grade": "B",
    "ways": [
@@ -122770,11 +122811,11 @@
     },
     {
      "number": 867,
-     "why": "unchecked"
+     "why": "stale"
     },
     {
      "number": 743,
-     "why": "unchecked"
+     "why": "big"
     }
    ],
    "guide": "https://github.com/itzg/mc-image-helper/blob/main/CONTRIBUTING.md",
@@ -122823,6 +122864,95 @@
    "terms": null,
    "answers_soon": true,
    "takes": 0.9,
+   "checked": "2026-12-30"
+  },
+  {
+   "repo": "joleys/niko-home-control-II",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Connects a Niko smart home controller directly to Home Assistant",
+   "what_zh": "让 Home Assistant 直接连接 Niko 智能家居控制器",
+   "language": "Python",
+   "asked_since": "2026-04-21",
+   "doors": [
+    {
+     "comments": 1,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 295,
+     "since": "2026-04-21",
+     "title": "Support for configuration of video door unit password",
+     "updated": "2026-07-14T17:22:32Z",
+     "url": "https://github.com/joleys/niko-home-control-II/issues/295",
+     "job": "Add a video door unit password setting for accessing both live video and still images",
+     "job_zh": "添加可视门铃密码设置，用于访问实时视频和静态图像",
+     "needs": [
+      "python"
+     ],
+     "found": "robinsip_videodoorstation_camera.py hardcodes one password for both MjpegCamera URLs. Add a separate option in config_flow.py with the current default, leaving the Hobby token alone. diagnostics.py copies entry.options outside its anonymizer, so explicitly omit the new password. The April patch never became a listed PR.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 291,
+     "why": "access"
+    },
+    {
+     "number": 329,
+     "why": "access"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 2,
+   "room": 9,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "4 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 285 days ago",
+     1
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "0 waiting for review",
+     4
+    ],
+    [
+     "12 of 12 outside changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.93,
    "checked": "2026-12-30"
   },
   {
@@ -123412,100 +123542,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "hmdsefi/gograph",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Finds shortest routes through networks and works out which tasks must come first",
-   "what_zh": "查找网络中的最短路径，并根据任务之间的依赖关系排出先后顺序",
-   "language": "Go",
-   "asked_since": "2026-09-29",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 227,
-     "why": "decision"
-    },
-    {
-     "number": 226,
-     "why": "decision"
-    },
-    {
-     "number": 211,
-     "why": "decision"
-    },
-    {
-     "number": 210,
-     "why": "big"
-    },
-    {
-     "number": 205,
-     "why": "unchecked"
-    },
-    {
-     "number": 207,
-     "why": "unchecked"
-    },
-    {
-     "number": 208,
-     "why": "unchecked"
-    },
-    {
-     "number": 134,
-     "why": "big"
-    }
-   ],
-   "guide": "https://github.com/hmdsefi/gograph/blob/master/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 2,
-   "room": 10,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "13 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 92 days ago",
-     1
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "24 of 25 outside changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "answers_soon": true,
-   "takes": 0.93,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "cesium/ares",
    "grade": "B",
    "ways": [
@@ -123586,6 +123622,131 @@
    "terms": null,
    "answers_soon": false,
    "takes": 0.33,
+   "checked": "2026-12-30"
+  },
+  {
+   "repo": "hmdsefi/gograph",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Finds shortest routes through networks and works out which tasks must come first",
+   "what_zh": "查找网络中的最短路径，并根据任务之间的依赖关系排出先后顺序",
+   "language": "Go",
+   "asked_since": "2026-10-02",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 207,
+     "since": "2026-10-02",
+     "title": "[feat] Quorum reachability across authors",
+     "updated": "2026-10-02T11:46:39Z",
+     "url": "https://github.com/hmdsefi/gograph/issues/207",
+     "job": "Implement StronglySees to test whether paths between two vertices cover more than two thirds of all authors",
+     "job_zh": "实现 StronglySees，判断两顶点间的路径是否覆盖超过三分之二的作者",
+     "needs": [
+      "go"
+     ],
+     "found": "dag/reachability.go provides Descendants and Ancestors but no author count. Intersect descendants of from with ancestors of to, including each starting vertex explicitly before intersecting. Count distinct authors and use a strict threshold. CONTRIBUTING.md asks for a comment before starting and a runnable example.",
+     "looked": "2026-12-30"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 208,
+     "since": "2026-10-02",
+     "title": "[feat] Greedy k-cluster coloring of a DAG",
+     "updated": "2026-10-02T11:46:37Z",
+     "url": "https://github.com/hmdsefi/gograph/issues/208",
+     "job": "Implement greedy k-cluster coloring of directed acyclic graphs in topological order",
+     "job_zh": "按拓扑顺序为有向无环图实现贪心 k 簇着色",
+     "needs": [
+      "go"
+     ],
+     "found": "acyclic.go already provides stable TopologySort and both graph errors. dag/reachability.go can identify comparable vertices. No coloring exists. Follow the owner's greedy rule for each candidate in that order and retain the original vertex pointers. CONTRIBUTING.md asks for a comment before starting and a runnable example.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 227,
+     "why": "decision"
+    },
+    {
+     "number": 226,
+     "why": "decision"
+    },
+    {
+     "number": 211,
+     "why": "decision"
+    },
+    {
+     "number": 210,
+     "why": "big"
+    },
+    {
+     "number": 205,
+     "why": "big"
+    },
+    {
+     "number": 134,
+     "why": "big"
+    }
+   ],
+   "guide": "https://github.com/hmdsefi/gograph/blob/master/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 2,
+   "room": 10,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "13 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 92 days ago",
+     1
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "24 of 25 outside changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "answers_soon": true,
+   "takes": 0.93,
    "checked": "2026-12-30"
   },
   {
