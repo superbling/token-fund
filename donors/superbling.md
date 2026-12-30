@@ -1,6 +1,6 @@
-# Liangzi (@superbling) contributed to 36 open-source projects
+# Liangzi (@superbling) contributed to 37 open-source projects
 
-**12 countries · 18 fields · 4 merged · 33 in review** · as of 31 Dec 2026 · [passport](#passport)
+**12 countries · 18 fields · 4 merged · 34 in review** · as of 31 Dec 2026 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|
@@ -12,6 +12,7 @@
 | In review<br>🇨🇦 Canada | [wintercms/wn-sitemap-plugin](https://github.com/wintercms/wn-sitemap-plugin) · Web development<br>[Let child themes inherit the parent sitemap definition](https://github.com/wintercms/wn-sitemap-plugin/pull/33) |
 | In review<br>country not stated | [vegastrike/Assets-Production](https://github.com/vegastrike/Assets-Production) · Games<br>[Document Vega Strike launch commands and install paths for DEB and RPM packages](https://github.com/vegastrike/Assets-Production/pull/375) |
 | In review<br>country not stated | [robotpy/robotpy-installer](https://github.com/robotpy/robotpy-installer) · Robotics<br>[Test SshController against a fake Paramiko server](https://github.com/robotpy/robotpy-installer/pull/184) |
+| In review<br>🇩🇪 Germany | [pluginkollektiv/antivirus](https://github.com/pluginkollektiv/antivirus) · Cybersecurity<br>[Ignore PHP comments when scanning theme files](https://github.com/pluginkollektiv/antivirus/pull/177) |
 | In review<br>🇺🇸 United States | [mozilla/probe-scraper](https://github.com/mozilla/probe-scraper) · Web browsers<br>[Allow setting a start date for Glean commits in repositories.yaml (fixes \#316)](https://github.com/mozilla/probe-scraper/pull/1120) |
 | In review<br>🇺🇸 United States | [moov-io/ach-web-viewer](https://github.com/moov-io/ach-web-viewer) · Banking<br>[filelist: add source labels to files in the viewer and API](https://github.com/moov-io/ach-web-viewer/pull/429) |
 | In review<br>🇫🇮 Finland | [kulttuuri/DiscordNotifications](https://github.com/kulttuuri/DiscordNotifications) · Community<br>[Limit Discord article notifications to selected wiki pages](https://github.com/kulttuuri/DiscordNotifications/pull/102) |
@@ -45,7 +46,7 @@
 
 The second link of a line opens the change in the project's own repository, with everything that was said about it. The country is the one the project or whoever keeps it states.
 
-亮子（@superbling）参与建设了 36 个开源项目，12 个国家，18 个行业。对方收下了 4 件，还有 33 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
+亮子（@superbling）参与建设了 37 个开源项目，12 个国家，18 个行业。对方收下了 4 件，还有 34 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
 ## Passport
 
