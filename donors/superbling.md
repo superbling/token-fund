@@ -1,6 +1,6 @@
-# Liangzi (@superbling) contributed to 29 open-source projects
+# Liangzi (@superbling) contributed to 30 open-source projects
 
-**12 countries · 16 fields · 4 merged · 26 in review** · as of 30 Dec 2026 · [passport](#passport)
+**12 countries · 16 fields · 4 merged · 27 in review** · as of 30 Dec 2026 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|
@@ -14,6 +14,7 @@
 | In review<br>🇫🇮 Finland | [kulttuuri/DiscordNotifications](https://github.com/kulttuuri/DiscordNotifications) · Community<br>[Limit Discord article notifications to selected wiki pages](https://github.com/kulttuuri/DiscordNotifications/pull/102) |
 | In review<br>🇩🇪 Germany | [iLCSoft/LCIO](https://github.com/iLCSoft/LCIO) · Particle physics<br>[Read and write whole vectors in the SIO handlers](https://github.com/iLCSoft/LCIO/pull/232) |
 | In review<br>🇩🇪 Germany | [b0n541/jskat](https://github.com/b0n541/jskat) · Games<br>[Take both skat cards into the hand before discarding](https://github.com/b0n541/jskat/pull/277) |
+| In review<br>🇨🇿 Czechia | [authier-pm/authier](https://github.com/authier-pm/authier) · Cybersecurity<br>[Guard click recorder targets before recording text and password inputs](https://github.com/authier-pm/authier/pull/580) |
 | In review<br>country not stated | [UltraStar-Deluxe/ultrastar-deluxe.github.io](https://github.com/UltraStar-Deluxe/ultrastar-deluxe.github.io) · Music<br>[Add a screenshots page to the main menu](https://github.com/UltraStar-Deluxe/ultrastar-deluxe.github.io/pull/60) |
 | In review<br>🇺🇸 United States | [NWACus/avy](https://github.com/NWACus/avy) · Public safety<br>[Refresh weather station readings on app resume and pull-to-refresh](https://github.com/NWACus/avy/pull/1316) |
 | In review<br>🇮🇹 Italy | [IngloriousCoderz/inglorious-forge](https://github.com/IngloriousCoderz/inglorious-forge) · Web development<br>[Add secondary motion for sprite parts](https://github.com/IngloriousCoderz/inglorious-forge/pull/152) |
@@ -37,7 +38,7 @@
 
 The second link of a line opens the change in the project's own repository, with everything that was said about it. The country is the one the project or whoever keeps it states.
 
-亮子（@superbling）参与建设了 29 个开源项目，12 个国家，16 个行业。对方收下了 4 件，还有 26 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
+亮子（@superbling）参与建设了 30 个开源项目，12 个国家，16 个行业。对方收下了 4 件，还有 27 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
 ## Passport
 
