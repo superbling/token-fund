@@ -1,6 +1,6 @@
 # Liangzi (@superbling) contributed to 23 open-source projects
 
-**11 countries · 13 fields · 4 merged · 20 in review** · as of 30 Dec 2026
+**11 countries · 13 fields · 4 merged · 20 in review** · as of 30 Dec 2026 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|
@@ -33,4 +33,6 @@ The second link of a line opens the change in the project's own repository, with
 
 亮子（@superbling）参与建设了 23 个开源项目，11 个国家，13 个行业。对方收下了 4 件，还有 20 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
-![Certificate of donation, @superbling](../certificates/superbling.svg)
+## Passport
+
+<img src="../certificates/superbling.svg" width="620" alt="Contributor passport of @superbling, with a stamp for every country">

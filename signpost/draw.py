@@ -1,4 +1,4 @@
-"""Draw the sign, the badges and the certificates as plain SVG.
+"""Draw the sign and the badges as plain SVG, and the trail marks that stand for a donor's level.
 
 The look is the Swiss hiking sign: yellow boards that end in a point, black words, a destination and how long it takes;
 the yellow diamond is the mark painted along the way between two signs.
@@ -100,47 +100,3 @@ def mark(x, y, level, size=1.0):
     w, h = 62 * size, 42 * size
     return (f'<rect x="{x - w / 2:g}" y="{y - h / 2:g}" width="{w:g}" height="{h:g}" fill="{PAPER}" stroke="{INK}" stroke-width="2"/>'
             f'<rect x="{x - w / 2 + 1:g}" y="{y - h / 6:g}" width="{w - 2:g}" height="{h / 3:g}" fill="{MARKS[level]}"/>')
-
-
-def certificate(donor, entry, rows):
-    """A certificate anyone can check: it shows only what GitHub confirms."""
-    width, height = 1000, 700
-    accepted = [r for r in rows if r["accepted"]]
-    english, chinese = LEVEL_WORDS[entry["level"]]
-    size = 74 if len(donor) <= 14 else 74 * 14 / len(donor)
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" '
-             f'aria-label="Certificate of donation, {escape(donor)}" {FONT}>',
-             f'<rect x="1.5" y="1.5" width="{width - 3}" height="{height - 3}" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>',
-             f'<path d="M60 56H662L700 94L662 132H60Z" fill="{YELLOW}" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>',
-             text(84, 106, config()["name"], 36, weight=700), text(650, 104, "Certificate of donation  捐赠证书", 24, "end"),
-             text(60, 236, "@" + donor, size, weight=700),
-             text(60, 292, "gave leftover AI capacity to projects that asked for help", 27),
-             text(60, 330, "把用不完的 AI 额度，捐给了开口求助的项目", 27)]
-    # One mark per change sent: filled when the project took it, empty while it waits.
-    shown = sorted(rows, key=lambda r: r["opened"])[-12:]
-    parts.append(f'<path d="M60 430H940" stroke="{INK}" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>')
-    for index, row in enumerate(shown):
-        x = 100 + index * (800 / 11 if len(shown) > 6 else 150)
-        parts.append(mark(x, 430, "yellow" if row["accepted"] else "start", 0.8))
-    names = []
-    for row in accepted[::-1]:
-        if row["repo"] not in names:
-            names.append(row["repo"])
-    line = ", ".join(names[:2]) + (f" +{len(names) - 2}" if len(names) > 2 else "")
-    if len(line) > 58:
-        line = line[:57] + "…"
-    parts += [text(60, 500, line or "waiting for the first yes", 24, fill="#444444"),
-              mark(100, 600, entry["level"], 1.15),
-              text(160, 596, english, 30, weight=700), text(160, 630, chinese, 24),
-              text(668, 616, entry["accepted"], 60, "end", 700), text(682, 594, "taken", 21), text(682, 618, "被收下", 21),
-              text(862, 616, entry["sent"], 60, "end", 700), text(876, 594, "sent", 21), text(876, 618, "共交出", 21),
-              text(940, 664, f"since {entry['since']}", 18, "end", fill="#444444"),
-              text(60, 664, "github.com/" + config()["repo"], 18, fill="#444444"), "</svg>"]
-    return "\n".join(parts) + "\n"
-
-
-def example(day):
-    """The certificate shown on the front page, of nobody, for projects that do not exist."""
-    sent = [("village/clinic-records", True), ("meadow/bird-counts", True), ("harbour/tide-tables", False), ("school/large-print", True), ("valley/bus-times", False)]
-    rows = [{"repo": repo, "accepted": day if taken else None, "opened": day} for repo, taken in sent]
-    return certificate("your-name", {"level": "yellow", "accepted": 3, "sent": 5, "since": day}, rows)

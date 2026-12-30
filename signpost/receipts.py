@@ -10,7 +10,7 @@ from .github import graphql
 
 LEVELS = (("blue", 50), ("red", 10), ("yellow", 1), ("start", 0))
 QUERY = """query($q:String!,$after:String){search(type:ISSUE,query:$q,first:50,after:$after){pageInfo{hasNextPage endCursor}
- nodes{...on PullRequest{number url title body createdAt mergedAt state authorAssociation author{login}
+ nodes{...on PullRequest{number url title body createdAt mergedAt state authorAssociation author{login ... on User{databaseId}}
  repository{nameWithOwner isFork} closingIssuesReferences(first:1){nodes{url createdAt}}}}}}"""
 OURS = ("OWNER", "MEMBER", "COLLABORATOR")
 
@@ -37,7 +37,7 @@ def receipt(change, marker, known):
     return {"donor": change["author"], "repo": change["repo"], "number": change["number"], "url": change["url"], "title": change["title"],
             "opened": change["opened"], "accepted": change["merged"], "state": change["state"], "counts": listed and not own,
             "grade": known.get(change["repo"].lower()), "agent": written[1] if written else None, "model": written[2] if written else None,
-            "tokens": tokens(closing), "issue": change.get("issue"), "asked": change.get("asked")}
+            "account": change.get("account"), "tokens": tokens(closing), "issue": change.get("issue"), "asked": change.get("asked")}
 
 
 def donors(rows):
@@ -47,6 +47,8 @@ def donors(rows):
         entry = book.setdefault(row["donor"], {"since": row["opened"], "sent": 0, "accepted": 0})
         entry["sent"] += 1
         entry["accepted"] += bool(row["accepted"])
+        if row.get("account"):
+            entry["account"] = row["account"]
     for entry in book.values():
         entry["level"] = next(name for name, floor in LEVELS if entry["accepted"] >= floor)
     return book
@@ -60,7 +62,7 @@ def find(marker):
             if node and node.get("author"):
                 answers = next(iter(node["closingIssuesReferences"]["nodes"]), None) or {"url": None, "createdAt": ""}
                 yield {"repo": node["repository"]["nameWithOwner"], "number": node["number"], "url": node["url"], "title": node["title"],
-                       "author": node["author"]["login"], "association": node["authorAssociation"], "state": node["state"].lower(),
+                       "author": node["author"]["login"], "account": node["author"].get("databaseId"), "association": node["authorAssociation"], "state": node["state"].lower(),
                        "merged": (node["mergedAt"] or "")[:10] or None, "opened": node["createdAt"][:10], "body": node["body"],
                        "issue": answers["url"], "asked": answers["createdAt"][:10] or None}
         if not page["pageInfo"]["hasNextPage"]:

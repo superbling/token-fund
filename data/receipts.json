@@ -12,6 +12,7 @@
   "grade": "A",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 2500000,
   "issue": "https://github.com/APDevTeam/Movecraft-Warfare/issues/8",
   "asked": "2020-07-10"
@@ -29,6 +30,7 @@
   "grade": "A",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": null,
   "issue": "https://github.com/coliff/popover-css-inspector/issues/19",
   "asked": "2023-07-26"
@@ -46,6 +48,7 @@
   "grade": "AAA",
   "agent": "Claude Code",
   "model": "claude-sonnet-5-5",
+  "account": 200555048,
   "tokens": 90000,
   "issue": "https://github.com/dennybiasiolli/gestione-donatori/issues/12",
   "asked": "2022-07-05"
@@ -63,6 +66,7 @@
   "grade": "A",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 5300000,
   "issue": "https://github.com/irdyansages/For_Power/issues/19",
   "asked": "2016-12-28"
@@ -80,6 +84,7 @@
   "grade": "AA",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 11800000,
   "issue": "https://github.com/mmastrac/linktime/issues/453",
   "asked": "2026-05-09"
@@ -97,6 +102,7 @@
   "grade": "A",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 2500000,
   "issue": "https://github.com/CERT-Polska/karton-dashboard/issues/58",
   "asked": "2022-05-26"
@@ -114,6 +120,7 @@
   "grade": "A",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 2900000,
   "issue": "https://github.com/HackRVA/memberdashboard/issues/156",
   "asked": "2022-01-09"
@@ -131,6 +138,7 @@
   "grade": "A",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 1900000,
   "issue": "https://github.com/LinuxSuRen/hd-home/issues/119",
   "asked": "2021-11-07"
@@ -148,6 +156,7 @@
   "grade": "B",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 3500000,
   "issue": "https://github.com/SCOREC/meshFields/issues/38",
   "asked": "2024-11-18"
@@ -165,6 +174,7 @@
   "grade": "A",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 6700000,
   "issue": "https://github.com/bigraph-toolkit-suite/bigraphs.bigraph-framework/issues/2",
   "asked": "2025-01-20"
@@ -182,6 +192,7 @@
   "grade": "B",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 4200000,
   "issue": "https://github.com/dsccommunity/DscResource.Test/issues/119",
   "asked": "2022-02-12"
@@ -199,6 +210,7 @@
   "grade": "A",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 2600000,
   "issue": "https://github.com/es-ude/elasticAI.runtime/issues/451",
   "asked": "2026-02-11"
@@ -216,6 +228,7 @@
   "grade": "A",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 4400000,
   "issue": "https://github.com/leo-aa88/PetitePass/issues/52",
   "asked": "2026-09-13"
@@ -233,6 +246,7 @@
   "grade": "A",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 7200000,
   "issue": "https://github.com/marcofranssen/setup-kubectl/issues/21",
   "asked": "2022-10-08"
@@ -250,6 +264,7 @@
   "grade": "A",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 23600000,
   "issue": "https://github.com/marvelefe/machinelearning101/issues/34",
   "asked": "2026-10-22"
@@ -267,6 +282,7 @@
   "grade": "A",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 1700000,
   "issue": "https://github.com/mulkieran/justbases/issues/24",
   "asked": "2016-03-23"
@@ -284,6 +300,7 @@
   "grade": "B",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 12600000,
   "issue": "https://github.com/openforis/sepal-doc/issues/206",
   "asked": "2022-08-29"
@@ -301,6 +318,7 @@
   "grade": "B",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 4300000,
   "issue": "https://github.com/pyOpenSci/pyosMeta/issues/379",
   "asked": "2026-08-05"
@@ -318,6 +336,7 @@
   "grade": "B",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 11200000,
   "issue": "https://github.com/ra3xdh/qucs_s-help/issues/5",
   "asked": "2025-02-13"
@@ -335,6 +354,7 @@
   "grade": "A",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 3500000,
   "issue": "https://github.com/srebughini/JASALI/issues/18",
   "asked": "2026-12-14"
@@ -352,6 +372,7 @@
   "grade": "AA",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 11300000,
   "issue": "https://github.com/yogthos/markdown-clj/issues/201",
   "asked": "2024-04-17"
@@ -369,6 +390,7 @@
   "grade": "B",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 30600000,
   "issue": "https://github.com/b0n541/jskat/issues/177",
   "asked": "2024-02-05"
@@ -386,6 +408,7 @@
   "grade": "B",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 22300000,
   "issue": "https://github.com/mozilla/probe-scraper/issues/316",
   "asked": "2021-05-27"
@@ -403,6 +426,7 @@
   "grade": "AA",
   "agent": "Codex",
   "model": "gpt-6.3-astra",
+  "account": 200555048,
   "tokens": 16200000,
   "issue": "https://github.com/yogthos/markdown-clj/issues/188",
   "asked": "2022-10-12"

@@ -91,9 +91,9 @@ Every point and where it comes from is in [docs/ratings.md](docs/ratings.md). Pr
 
 ## What donors get
 
-<p align="center"><img src="assets/certificate-example.svg" width="620" alt="An example certificate: a yellow board, a donor's name, and a row of trail marks, filled where a project took the change."></p>
+<p align="center"><img src="assets/certificate-example.svg" width="560" alt="An example passport: a donor's name, how many projects, countries and fields, a code to scan, and a stamp for every country, yellow where the projects took the work."></p>
 
-A certificate, from the first change you send. It is drawn again as projects answer. The marks are the ones painted on Swiss trails: yellow once a project has taken your work, red from 10, blue from 50. Tokens are shown as you state them and count for nothing, since nobody can check them.
+A certificate, from the first change you send, drawn like a passport: a stamp for every country you helped, yellow once every project there has taken something, and a code that leads to the list of your changes, each to be opened on GitHub. It is drawn again as projects answer. The mark beside “Merged” is one of those painted on Swiss trails: yellow once a project has taken your work, red from 10, blue from 50. The tokens you state count for nothing, since nobody can check them.
 
 <!-- donors -->
 Donors so far: 1. Changes taken: 4 of 24.

@@ -1,4 +1,4 @@
-"""Turn facts, descriptions and receipts into everything people see: the sign, the lists, badges, certificates."""
+"""Turn facts, descriptions and receipts into everything people see: the sign, the lists, badges, and the passports donors get as certificates."""
 import datetime
 import json
 import re
@@ -7,7 +7,8 @@ import statistics
 
 from . import DATA, ROOT, config
 from .describe import described
-from .draw import LEVEL_WORDS, badge, certificate, example, sign, wait
+from .draw import LEVEL_WORDS, badge, sign, wait
+from .passport import MONTHS, day, example, passport, spelled, tally
 from .rate import GRADES, WAYS, answers_soon, rate, takes
 from .scan import load
 from .sources import by_hand
@@ -16,7 +17,6 @@ from .triage import sort_doors, triaged
 ORDER = {name: rank for rank, (name, _) in enumerate(GRADES)}
 FIELD_ZH = {"health": "医疗", "education": "教育", "science": "科研", "culture": "文化", "environment": "环境",
             "accessibility": "无障碍", "civic": "公共事务", "safety": "安全"}
-MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 WORDS = {
     "en": {
         "raised-hand": "Raised hands", "public-good": "Public goods", "load-bearing": "Load-bearing",
@@ -167,18 +167,12 @@ def taken(rows, read, about, lang, count=3):
     return "\n".join(lines) or words["untaken"]
 
 
-def many(count, one, more):
-    return f"{count} {one if count == 1 else more}"
-
-
 def donor_page(login, rows, about, today):
-    """What whoever checks a certificate wants to know: who it is, what became of the changes, and every one of them to open."""
-    date = lambda iso: f"{int(iso[8:])} {month(iso, 'en')}"
-    name, told = about["donors"].get(login), [about["projects"].get(row["repo"], {}) for row in rows]
-    countries, fields = (len({place[part] for place in told if place.get(part)}) for part in ("country", "field"))
-    projects, merged, waiting = len({row["repo"] for row in rows}), sum(bool(row["accepted"]) for row in rows), sum(row["state"] == "open" for row in rows)
-    numbers = [many(countries, "country", "countries"), many(fields, "field", "fields")] if countries else []
-    lines = []
+    """What whoever checks a passport wants to know: who it is, what became of the changes, and every one of them to open."""
+    name, count, lines = about["donors"].get(login), tally(rows, about), []
+    projects, *others = spelled(count)
+    numbers = " · ".join([*others, f"{count['merged']} merged", f"{count['waiting']} in review"])
+    widely = f"，{count['countries']} 个国家，{count['fields']} 个行业" if others else ""
     for row in sorted(rows, key=lambda row: (not row["accepted"], row["state"] != "open")):
         place = about["projects"].get(row["repo"], {})
         where = place.get("country") or place.get("organization") or "country not stated"
@@ -186,14 +180,14 @@ def donor_page(login, rows, about, today):
         what = " · ".join([f"[{cell(row['repo'])}](https://github.com/{row['repo']})", *filter(None, [place.get("field")])])
         lines.append(f"| {became}<br>{where} | {what}<br>[{cell(row['title'])}]({row['url']}) |")  # two columns: a phone has no room for a third
     return "\n".join([
-        f"# {name['en'] + f' (@{login})' if name else '@' + login} contributed to {many(projects, 'open-source project', 'open-source projects')}", "",
-        f"**{' · '.join([*numbers, f'{merged} merged', f'{waiting} in review'])}** · as of {date(today)}", "",
+        f"# {name['en'] + f' (@{login})' if name else '@' + login} contributed to {projects}", "",
+        f"**{numbers}** · as of {day(today)} · [passport](#passport)", "",
         "| Status | Project and change |", "|---|---|", *lines, "",
         "The second link of a line opens the change in the project's own repository, with everything that was said about it. "
         "The country is the one the project or whoever keeps it states.", "",
-        f"{name['zh'] + f'（@{login}）' if name else f'@{login} '}参与建设了 {projects} 个开源项目{f'，{countries} 个国家，{fields} 个行业' if countries else ''}。"
-        f"对方收下了 {merged} 件，还有 {waiting} 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。", "",
-        f"![Certificate of donation, @{login}](../certificates/{login}.svg)"]) + "\n"
+        f"{name['zh'] + f'（@{login}）' if name else f'@{login} '}参与建设了 {count['projects']} 个开源项目{widely}。"
+        f"对方收下了 {count['merged']} 件，还有 {count['waiting']} 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。", "",
+        "## Passport", "", f'<img src="../certificates/{login}.svg" width="620" alt="Contributor passport of @{login}, with a stamp for every country">']) + "\n"
 
 
 def donor_pages(book, rows, today):
@@ -206,7 +200,7 @@ def donor_pages(book, rows, today):
         "# Certificates 捐赠证书\n\nOne file for every donor, drawn again whenever something changes. 每个捐的人一张，有变化就重画。\n", encoding="utf-8")
     for login, entry in book.items():
         mine = [r for r in rows if r["donor"] == login and r["counts"]]
-        (ROOT / "certificates" / f"{login}.svg").write_text(certificate(login, entry, mine), encoding="utf-8")
+        (ROOT / "certificates" / f"{login}.svg").write_text(passport(login, entry, mine, about, today), encoding="utf-8")
         (ROOT / "donors" / f"{login}.md").write_text(donor_page(login, mine[::-1], about, today), encoding="utf-8")
 
 

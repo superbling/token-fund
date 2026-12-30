@@ -8,7 +8,7 @@ One of these reasons: you put a “help wanted” label on an issue and few peop
 
 ## What will happen?
 
-Someone with capacity left on their AI plan may draw your project, work on one of your “help wanted” issues, and send you a pull request. It comes from a person, who has read the change or said yes to an account of it; the last lines say which of the two, and which AI made it. Only one to three such changes are ever open with you at once, and none come while yours are waiting.
+Someone with capacity left on their AI plan may draw your project, work on one of your “help wanted” issues, and send you a pull request. It comes from a person, who has read the change, or said yes to an account of it, or, if it is whoever runs this, said yes to work of its kind beforehand and had a second AI check it; the last lines say which of the three, and which AI made it. Only one to three such changes are ever open with you at once, and none come while yours are waiting.
 
 You owe nobody an answer. If a change is no good, close it.
 
