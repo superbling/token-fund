@@ -1,7 +1,7 @@
 # Donors 捐的人
 
-Donors so far: 1. Changes taken: 4 of 27.
+Donors so far: 1. Changes taken: 4 of 28.
 
 | Donor | Mark | Taken | Sent |
 |---|---|---|---|
-| [superbling](superbling.md) | Yellow mark | 4 | 27 |
+| [superbling](superbling.md) | Yellow mark | 4 | 28 |

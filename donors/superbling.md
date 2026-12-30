@@ -1,6 +1,6 @@
-# Liangzi (@superbling) contributed to 26 open-source projects
+# Liangzi (@superbling) contributed to 27 open-source projects
 
-**11 countries · 15 fields · 4 merged · 23 in review** · as of 30 Dec 2026 · [passport](#passport)
+**11 countries · 15 fields · 4 merged · 24 in review** · as of 30 Dec 2026 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|
@@ -14,6 +14,7 @@
 | In review<br>🇩🇪 Germany | [iLCSoft/LCIO](https://github.com/iLCSoft/LCIO) · Particle physics<br>[Read and write whole vectors in the SIO handlers](https://github.com/iLCSoft/LCIO/pull/232) |
 | In review<br>🇩🇪 Germany | [b0n541/jskat](https://github.com/b0n541/jskat) · Games<br>[Take both skat cards into the hand before discarding](https://github.com/b0n541/jskat/pull/277) |
 | In review<br>🇺🇸 United States | [NWACus/avy](https://github.com/NWACus/avy) · Public safety<br>[Refresh weather station readings on app resume and pull-to-refresh](https://github.com/NWACus/avy/pull/1316) |
+| In review<br>🇮🇹 Italy | [IngloriousCoderz/inglorious-forge](https://github.com/IngloriousCoderz/inglorious-forge) · Web development<br>[Add secondary motion for sprite parts](https://github.com/IngloriousCoderz/inglorious-forge/pull/152) |
 | In review<br>🇮🇹 Italy | [srebughini/JASALI](https://github.com/srebughini/JASALI) · Chemical engineering<br>[Align TypeScript declarations with the JavaScript API](https://github.com/srebughini/JASALI/pull/25) |
 | In review<br>🇺🇸 United States | [pyOpenSci/pyosMeta](https://github.com/pyOpenSci/pyosMeta) · Science<br>[Build Sphinx docs with Hatch and publish them to GitHub Pages](https://github.com/pyOpenSci/pyosMeta/pull/446) |
 | In review<br>🇺🇳 United Nations (FAO) | [openforis/sepal-doc](https://github.com/openforis/sepal-doc) · Environment<br>[Use thumbnails for the remaining nine setup screenshots](https://github.com/openforis/sepal-doc/pull/625) |
@@ -34,7 +35,7 @@
 
 The second link of a line opens the change in the project's own repository, with everything that was said about it. The country is the one the project or whoever keeps it states.
 
-亮子（@superbling）参与建设了 26 个开源项目，11 个国家，15 个行业。对方收下了 4 件，还有 23 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
+亮子（@superbling）参与建设了 27 个开源项目，11 个国家，15 个行业。对方收下了 4 件，还有 24 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
 ## Passport
 
