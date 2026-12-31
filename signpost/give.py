@@ -250,9 +250,11 @@ def find(book, me, model=None):
     seen = {job["url"] for job in book["jobs"].values()}
     not_now = {job["repo"].lower() for job in in_state(book, *BEGUN, WITH_OWNER, YES, OUT, "declined").values()}  # who said no is not asked again
     drawn = draw(listed, random.SystemRandom())
-    friends = {job["repo"].lower() for job in in_state(book, "taken").values()}
+    owner = lambda one: one["repo"].split("/")[0].lower()
+    met = {owner(job) for job in book["jobs"].values() if job["state"] != "dropped"}
+    lately = (datetime.date.today() - datetime.timedelta(days=3)).isoformat()
     # In bands rather than by the odds themselves: givers who all drew the likeliest project first would do the same job.
-    likely = lambda entry: (entry["repo"].lower() not in friends, not entry.get("answers_soon"), entry.get("takes", 0) < 0.75)
+    likely = lambda entry: (owner(entry) in met, (entry.get("last_seen") or "") < lately, not entry.get("answers_soon"), entry.get("takes", 0) < 0.75)
     for entry in sorted(drawn, key=likely) if book.get("answering") else drawn:
         doors = [door for door in entry["doors"] if door["url"] not in seen]
         if not doors or entry["repo"].lower() in not_now:
@@ -766,7 +768,7 @@ def main(argv=None):
     start.add_argument("--checker", default="codex:gpt-6.2-astra:medium", help="who looks for faults; another model sees other things")
     start.add_argument("--way", choices=("raised-hand", "public-good", "load-bearing"))
     start.add_argument("--field")
-    start.add_argument("--answering", action="store_true", help="first the projects that took a change of yours, then those that soon take changes from outside, so that you hear of the first ones")
+    start.add_argument("--answering", action="store_true", help="first the projects where somebody was at work in the last three days, then those that soon take changes from outside; an owner who had one of yours comes last")
     start.add_argument("--can", default="", help="tools this computer lacks but the agent may fetch into the folder of the job, as in clojure,php")
     start.add_argument("--waiting", type=int, default=5, help="how many finished jobs may wait for your yes")
     start.add_argument("--per-day", type=int, default=5, help="how many may be sent in a day")

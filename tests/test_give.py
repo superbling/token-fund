@@ -1,4 +1,5 @@
 import contextlib
+import datetime
 import io
 import json
 import os
@@ -407,11 +408,17 @@ class Drawing(unittest.TestCase):
         seldom, often = {**ENTRY, "answers_soon": True, "takes": 0.5}, {**ENTRY, "repo": "bob/often", "answers_soon": True, "takes": 0.9, "doors": [{**DOOR, "url": "y"}]}
         self.assertEqual({self.find(seldom, often, answering=True)[0]["repo"] for _ in range(20)}, {"bob/often"})
 
-    def test_who_has_taken_one_from_this_giver_goes_before_all(self):
-        soon, friend = {**ENTRY, "answers_soon": True, "takes": 0.9}, {**ENTRY, "repo": "bob/friend", "grade": "B", "doors": [{**DOOR, "url": "y"}]}
-        for state, first in (("taken", "bob/friend"), ("declined", "ann/counter")):
-            jobs = {"b": {"url": "z", "repo": "Bob/Friend", "state": state}}
-            self.assertEqual({self.find(soon, friend, jobs=jobs, answering=True)[0]["repo"] for _ in range(20)}, {first})
+    def test_where_somebody_was_in_the_last_three_days_goes_before_those(self):
+        ago = lambda days: (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
+        away, there = {**ENTRY, "last_seen": ago(4), "answers_soon": True, "takes": 0.9}, {**ENTRY, "repo": "bob/there", "grade": "B", "last_seen": ago(3), "doors": [{**DOOR, "url": "y"}]}
+        self.assertEqual({self.find(away, there, answering=True)[0]["repo"] for _ in range(20)}, {"bob/there"})
+        self.assertEqual({self.find({**away, "last_seen": None}, there, answering=True)[0]["repo"] for _ in range(20)}, {"bob/there"})
+
+    def test_an_owner_who_has_had_one_from_this_giver_comes_last(self):
+        met, new = {**ENTRY, "last_seen": give.today(), "answers_soon": True, "takes": 0.9}, {**ENTRY, "repo": "bob/new", "grade": "B", "doors": [{**DOOR, "url": "y"}]}
+        for state, first in (("taken", "bob/new"), ("sent", "bob/new"), ("dropped", "ann/counter")):  # what was dropped nobody has seen
+            jobs = {"a": {"url": "z", "repo": "Ann/Other", "state": state}}
+            self.assertEqual({self.find(met, new, jobs=jobs, answering=True)[0]["repo"] for _ in range(20)}, {first})
 
     def test_what_cannot_be_built_in_the_fence_is_not_drawn(self):
         self.assertEqual(self.find({**ENTRY, "doors": [{**DOOR, "needs": ["python", "docker"]}]}), (None, None))
