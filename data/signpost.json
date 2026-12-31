@@ -381,7 +381,7 @@
    "last_seen": "2026-12-17",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "emibcn/covid",
@@ -1243,7 +1243,7 @@
    "last_seen": "2026-12-14",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "tira-io/teaching-ir-with-shared-tasks",
@@ -2071,7 +2071,7 @@
    "last_seen": "2026-12-30",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "exercism/erlang-tests-generator",
@@ -2275,7 +2275,7 @@
    "last_seen": "2026-12-09",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "apsislabs/phi_attrs",
@@ -2343,7 +2343,7 @@
    "last_seen": "2026-12-28",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "NaviniSandunika/TreesInAnuradhapura",
@@ -3053,7 +3053,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-30",
+   "last_seen": "2026-12-31",
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2026-12-31"
@@ -4995,7 +4995,7 @@
    "last_seen": "2026-12-07",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "SMD-Bioinformatics-Lund/PGxModule",
@@ -6624,7 +6624,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-30",
+   "last_seen": "2026-12-31",
    "answers_soon": false,
    "takes": 0.33,
    "checked": "2026-12-31"
@@ -8659,7 +8659,7 @@
    "last_seen": "2026-12-17",
    "answers_soon": false,
    "takes": 0.33,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "KeepDataPrivate/MyPeriodDataIsMine",
@@ -9433,7 +9433,7 @@
    "last_seen": "2026-12-29",
    "answers_soon": false,
    "takes": 0.33,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "the-nuclear-confectionery/CCAKE",
@@ -11192,7 +11192,7 @@
    "last_seen": "2026-12-28",
    "answers_soon": true,
    "takes": 0.67,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "USEPA/ccte-api-exposure",
@@ -12791,7 +12791,7 @@
    "last_seen": "2026-12-05",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "biosimulations/biosimulations",
@@ -14618,190 +14618,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "glesica/mtdata",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "civic",
-   "what": "Script that regularly collects public data from many sources and stores it in a repository",
-   "what_zh": "定期从多个来源收集公开数据并存入仓库的脚本",
-   "language": "Python",
-   "asked_since": "2021-09-18",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 11,
-     "since": "2021-09-20",
-     "title": "Support dynamic store and dataset imports",
-     "updated": "2021-09-21T13:52:15Z",
-     "url": "https://github.com/glesica/mtdata/issues/11",
-     "job": "Let the command line load store and dataset classes from a given Python file or installed package",
-     "job_zh": "让命令行能从指定的 Python 文件或已安装的包里加载存储类和数据集类",
-     "needs": [
-      "python"
-     ],
-     "found": "mtdata/parameters.py only accepts names and list flags. mtdata/__main__.py imports fixed manifest tuples and lookup helpers. Resolve file.py:Class and dotted package paths before listing or filtering, keeping both lookup and default selection consistent. Registry expects classes, not instances.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "documentation",
-      "help wanted"
-     ],
-     "number": 3,
-     "since": "2021-09-18",
-     "title": "Document data format",
-     "updated": "2021-09-21T04:53:18Z",
-     "url": "https://github.com/glesica/mtdata/issues/3",
-     "job": "Document the line-based JSON format the data is saved in and write an example script that converts it to CSV",
-     "job_zh": "写文档说明数据按行保存的 JSON 格式，并附一个转成 CSV 的示例脚本",
-     "needs": [
-      "python"
-     ],
-     "found": "JsonLines in mtdata/storage.py writes one sorted JSON object per line and reads each line separately. CSVBasic can write fresh results but there is no converter for existing files. data/README.md lists sources only. Use a small checked-in sample to demonstrate conversion and CSV quoting.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "documentation",
-      "help wanted"
-     ],
-     "number": 9,
-     "since": "2021-09-20",
-     "title": "Tutorial walk-through for adding a Dataset",
-     "updated": "2021-09-21T04:53:07Z",
-     "url": "https://github.com/glesica/mtdata/issues/9",
-     "job": "Write a tutorial with code snippets that walks through adding a new dataset",
-     "job_zh": "写一篇带代码片段的教程，一步步讲怎么新增一个数据集",
-     "needs": [
-      "python"
-     ],
-     "found": "docs/development.rst has a short Adding a Dataset section without code. The base class lives in mtdata/dataset.py, not mtdata.datasets. Show fetch, transformation and deduplication, registration in mtdata/manifest.py and a run limited to the example dataset.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 16,
-     "since": "2021-09-21",
-     "title": "Commands to browse data",
-     "updated": "2021-09-21T00:02:03Z",
-     "url": "https://github.com/glesica/mtdata/issues/16",
-     "job": "Add a command that loads the latest data of a dataset from storage and prints it in readable form",
-     "job_zh": "加一个命令，从存储里读出某个数据集的最新数据并整齐地打印出来",
-     "needs": [
-      "python"
-     ],
-     "found": "mtdata/__main__.py always calls Registry.update after selection. Add a read-only path before that call. JsonLines and CSVBasic in mtdata/storage.py already implement load_backward for newest-first rows. Pass the namespace and handle missing files, especially for CSV.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 7,
-     "since": "2021-09-20",
-     "title": "Sqlite Storage implementation",
-     "updated": "2021-09-20T20:06:06Z",
-     "url": "https://github.com/glesica/mtdata/issues/7",
-     "job": "Add a SQLite storage backend that uses the store name as the .db file path",
-     "job_zh": "添加 SQLite 存储后端，用存储名称作为 .db 文件路径",
-     "needs": [
-      "python"
-     ],
-     "found": "mtdata/manifest.py registers only JsonLines and CSVBasic. In mtdata/storage.py, Storage.get_path already adds the namespace and extension. Implement append, load and replace, preserving the newest-first input to dedup. tests/test_storage.py covers both existing stores.",
-     "looked": "2026-12-28"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 15,
-     "why": "decision"
-    },
-    {
-     "number": 14,
-     "why": "unclear"
-    },
-    {
-     "number": 13,
-     "why": "decision"
-    },
-    {
-     "number": 12,
-     "why": "decision"
-    },
-    {
-     "number": 6,
-     "why": "access"
-    },
-    {
-     "number": 8,
-     "why": "decision"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 7,
-   "room": 6,
-   "worth_points": [
-    [
-     "does public good: civic",
-     3
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 1930 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "2 waiting for review",
-     3
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-30",
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-31"
-  },
-  {
    "repo": "mountaindust/Planktos",
    "grade": "AA",
    "ways": [
@@ -15644,7 +15460,7 @@
    "last_seen": "2026-12-27",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "GemsTracker/gemstracker-library",
@@ -17452,7 +17268,7 @@
    "guide": null,
    "agents_guide": false,
    "worth": 6,
-   "room": 6,
+   "room": 7,
    "worth_points": [
     [
      "does public good: science",
@@ -17477,8 +17293,8 @@
      2
     ],
     [
-     "5 of 10 people from outside had their changes merged within 30 days",
-     3
+     "5 of 8 people from outside had their changes merged within 30 days",
+     4
     ],
     [
      "has automatic checks",
@@ -17495,8 +17311,8 @@
    "terms": null,
    "last_seen": "2026-12-16",
    "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
+   "takes": 0.6,
+   "checked": "2026-12-31"
   },
   {
    "repo": "alcohol/iso3166",
@@ -20260,6 +20076,171 @@
    "checked": "2026-12-30"
   },
   {
+   "repo": "glesica/mtdata",
+   "grade": "AA",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "civic",
+   "what": "Script that regularly collects public data from many sources and stores it in a repository",
+   "what_zh": "定期从多个来源收集公开数据并存入仓库的脚本",
+   "language": "Python",
+   "asked_since": "2021-09-18",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 11,
+     "since": "2021-09-20",
+     "title": "Support dynamic store and dataset imports",
+     "updated": "2021-09-21T13:52:15Z",
+     "url": "https://github.com/glesica/mtdata/issues/11",
+     "job": "Let the command line load store and dataset classes from a given Python file or installed package",
+     "job_zh": "让命令行能从指定的 Python 文件或已安装的包里加载存储类和数据集类",
+     "needs": [
+      "python"
+     ],
+     "found": "mtdata/parameters.py only accepts names and list flags. mtdata/__main__.py imports fixed manifest tuples and lookup helpers. Resolve file.py:Class and dotted package paths before listing or filtering, keeping both lookup and default selection consistent. Registry expects classes, not instances.",
+     "looked": "2026-12-27"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "documentation",
+      "help wanted"
+     ],
+     "number": 3,
+     "since": "2021-09-18",
+     "title": "Document data format",
+     "updated": "2021-09-21T04:53:18Z",
+     "url": "https://github.com/glesica/mtdata/issues/3",
+     "job": "Document the line-based JSON format the data is saved in and write an example script that converts it to CSV",
+     "job_zh": "写文档说明数据按行保存的 JSON 格式，并附一个转成 CSV 的示例脚本",
+     "needs": [
+      "python"
+     ],
+     "found": "JsonLines in mtdata/storage.py writes one sorted JSON object per line and reads each line separately. CSVBasic can write fresh results but there is no converter for existing files. data/README.md lists sources only. Use a small checked-in sample to demonstrate conversion and CSV quoting.",
+     "looked": "2026-12-27"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "documentation",
+      "help wanted"
+     ],
+     "number": 9,
+     "since": "2021-09-20",
+     "title": "Tutorial walk-through for adding a Dataset",
+     "updated": "2021-09-21T04:53:07Z",
+     "url": "https://github.com/glesica/mtdata/issues/9",
+     "job": "Write a tutorial with code snippets that walks through adding a new dataset",
+     "job_zh": "写一篇带代码片段的教程，一步步讲怎么新增一个数据集",
+     "needs": [
+      "python"
+     ],
+     "found": "docs/development.rst has a short Adding a Dataset section without code. The base class lives in mtdata/dataset.py, not mtdata.datasets. Show fetch, transformation and deduplication, registration in mtdata/manifest.py and a run limited to the example dataset.",
+     "looked": "2026-12-27"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 16,
+     "since": "2021-09-21",
+     "title": "Commands to browse data",
+     "updated": "2021-09-21T00:02:03Z",
+     "url": "https://github.com/glesica/mtdata/issues/16",
+     "job": "Add a command that loads the latest data of a dataset from storage and prints it in readable form",
+     "job_zh": "加一个命令，从存储里读出某个数据集的最新数据并整齐地打印出来",
+     "needs": [
+      "python"
+     ],
+     "found": "mtdata/__main__.py always calls Registry.update after selection. Add a read-only path before that call. JsonLines and CSVBasic in mtdata/storage.py already implement load_backward for newest-first rows. Pass the namespace and handle missing files, especially for CSV.",
+     "looked": "2026-12-27"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 15,
+     "why": "decision"
+    },
+    {
+     "number": 14,
+     "why": "unclear"
+    },
+    {
+     "number": 13,
+     "why": "decision"
+    },
+    {
+     "number": 12,
+     "why": "decision"
+    },
+    {
+     "number": 6,
+     "why": "access"
+    },
+    {
+     "number": 8,
+     "why": "decision"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 6,
+   "room": 6,
+   "worth_points": [
+    [
+     "does public good: civic",
+     3
+    ],
+    [
+     "3 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 1930 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "3 waiting for review",
+     3
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-30",
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2026-12-31"
+  },
+  {
    "repo": "seek4science/seek",
    "grade": "AA",
    "ways": [
@@ -20392,28 +20373,6 @@
       "languages",
       "article"
      ],
-     "number": 166,
-     "since": "2022-01-18",
-     "title": "Article: German",
-     "updated": "2023-03-07T15:20:33Z",
-     "url": "https://github.com/machinetranslate/machinetranslate.org/issues/166",
-     "job": "Write the German language page covering linguistic features, translation history, direct models and open datasets",
-     "job_zh": "撰写德语页面，介绍语言特点、商业机翻历史、直译模型和开放数据集",
-     "needs": [
-      "ruby",
-      "python"
-     ],
-     "found": "languages/german.md ends after generated metadata. Its API list says nothing about bridging. Add prose below the closing YAML delimiter as in languages/turkish.md. The language writer in generate.py preserves that text.",
-     "looked": "2026-12-30"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "good first issue",
-      "help wanted",
-      "languages",
-      "article"
-     ],
      "number": 165,
      "since": "2022-01-18",
      "title": "Article: Czech",
@@ -20461,7 +20420,7 @@
      3
     ],
     [
-     "10 from outside came lately",
+     "11 from outside came lately",
      0
     ],
     [
@@ -20475,7 +20434,7 @@
    ],
    "room_points": [
     [
-     "5 waiting for review",
+     "6 waiting for review",
      2
     ],
     [
@@ -20496,7 +20455,7 @@
    "invites_agents": false,
    "terms": null,
    "last_seen": "2026-12-29",
-   "answers_soon": true,
+   "answers_soon": false,
    "takes": 0.89,
    "checked": "2026-12-31"
   },
@@ -22489,7 +22448,7 @@
      2
     ],
     [
-     "22 of 27 people from outside had their changes merged within 30 days",
+     "10 of 11 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -22507,8 +22466,8 @@
    "terms": null,
    "last_seen": "2026-12-21",
    "answers_soon": false,
-   "takes": 0.79,
-   "checked": "2026-12-30"
+   "takes": 0.85,
+   "checked": "2026-12-31"
   },
   {
    "repo": "jlchan/StartUpDG.jl",
@@ -23022,7 +22981,7 @@
    "last_seen": "2026-12-22",
    "answers_soon": true,
    "takes": 0.67,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "in-tech-gration/WDX-180",
@@ -23460,7 +23419,7 @@
      2
     ],
     [
-     "too few came from outside to tell",
+     "1 of 3 people from outside had their changes merged within 30 days",
      2
     ],
     [
@@ -23478,7 +23437,7 @@
    "terms": null,
    "last_seen": "2026-12-29",
    "answers_soon": false,
-   "takes": 0.5,
+   "takes": 0.4,
    "checked": "2026-12-31"
   },
   {
@@ -24002,10 +23961,6 @@
     {
      "number": 327,
      "why": "unclear"
-    },
-    {
-     "number": 197,
-     "why": "decision"
     }
    ],
    "guide": null,
@@ -24032,11 +23987,11 @@
    ],
    "room_points": [
     [
-     "4 waiting for review",
+     "6 waiting for review",
      2
     ],
     [
-     "11 of 13 people from outside had their changes merged within 30 days",
+     "12 of 14 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -24053,8 +24008,8 @@
    "invites_agents": false,
    "terms": null,
    "last_seen": "2026-12-31",
-   "answers_soon": true,
-   "takes": 0.8,
+   "answers_soon": false,
+   "takes": 0.81,
    "checked": "2026-12-31"
   },
   {
@@ -28354,7 +28309,7 @@
    "last_seen": "2026-12-21",
    "answers_soon": false,
    "takes": 0.33,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "backdrop-contrib/gdpr_cookies",
@@ -28399,7 +28354,7 @@
    ],
    "room_points": [
     [
-     "3 waiting for review",
+     "2 waiting for review",
      3
     ],
     [
@@ -28419,10 +28374,10 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-29",
+   "last_seen": "2026-12-30",
    "answers_soon": false,
    "takes": 0.33,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "CIDARLAB/3DuF",
@@ -29295,7 +29250,7 @@
    "last_seen": "2026-12-14",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "biojava/biojava",
@@ -30431,7 +30386,7 @@
      2
     ],
     [
-     "4 of 11 people from outside had their changes merged within 30 days",
+     "2 of 6 people from outside had their changes merged within 30 days",
      2
     ],
     [
@@ -30450,7 +30405,7 @@
    "last_seen": "2026-11-22",
    "answers_soon": false,
    "takes": 0.38,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "SynBioDex/SBOL-utilities",
@@ -30548,7 +30503,7 @@
      3
     ],
     [
-     "10 from outside came lately",
+     "11 from outside came lately",
      0
     ],
     [
@@ -30562,7 +30517,7 @@
    ],
    "room_points": [
     [
-     "14 waiting for review",
+     "15 waiting for review",
      1
     ],
     [
@@ -30582,10 +30537,10 @@
    "ai_rule": "Add a line Assisted-by: AGENT_NAME:MODEL_VERSION to the commit message, and discuss details with the maintainers before opening a large pull request",
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-31",
    "answers_soon": false,
    "takes": 0.67,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "NNPDF/nnpdf",
@@ -34473,7 +34428,7 @@
    "last_seen": "2026-12-29",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "DotNetRu/App",
@@ -36924,7 +36879,7 @@
    "last_seen": "2026-12-28",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "Informatievlaanderen/redis-populator",
@@ -37056,73 +37011,6 @@
    "invites_agents": false,
    "terms": null,
    "last_seen": "2026-12-18",
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "BentoBoxWorld/AcidIsland",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Adds a survival game where players expand islands in a sea of acid and travel between them by boat",
-   "what_zh": "添加海岛生存玩法，玩家在酸液海洋中扩建岛屿，乘船往来",
-   "language": "Java",
-   "asked_since": "2019-01-12",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 25,
-     "why": "decision"
-    }
-   ],
-   "guide": "https://github.com/BentoBoxWorld/.github/blob/master/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 5,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 2910 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "rules",
-   "ai_rule": "Understand your code, answer questions and make requested fixes until it is accepted, and submit translations only if you are a native speaker who has checked the wording",
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-29",
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2026-12-30"
@@ -40044,11 +39932,11 @@
    "doors": [],
    "not_offered": [
     {
-     "number": 27,
-     "why": "decision"
+     "number": 26,
+     "why": "unread"
     },
     {
-     "number": 26,
+     "number": 27,
      "why": "decision"
     }
    ],
@@ -40099,7 +39987,7 @@
    "last_seen": "2026-12-29",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "hbx-luv/codetango",
@@ -40595,7 +40483,7 @@
    "last_seen": "2026-12-08",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "aff3ct/my_project_with_aff3ct",
@@ -42407,88 +42295,6 @@
    "checked": "2026-12-31"
   },
   {
-   "repo": "WWAWing/blog.wwawing.com",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Blog website of a community making a tool for creating adventure games in the browser, written in Japanese",
-   "what_zh": "网页冒险游戏制作工具社区的日语博客网站",
-   "language": "TypeScript",
-   "asked_since": "2021-05-04",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 20,
-     "since": "2021-05-04",
-     "title": "目次の追加",
-     "updated": "2021-05-04T11:02:10Z",
-     "url": "https://github.com/WWAWing/blog.wwawing.com/issues/20",
-     "job": "Add a table of contents to the blog's long articles",
-     "job_zh": "给博客的长文章加上目录",
-     "needs": [
-      "node"
-     ],
-     "found": "src/templates/blog-post.tsx renders post.html directly and only queries the article content. Gatsby’s generated MarkdownRemark types already expose tableOfContents. Request it in the template and verify heading anchors on long posts while skipping empty lists.",
-     "looked": "2026-12-27"
-    }
-   ],
-   "not_offered": [],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 5,
-   "room": 6,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 2067 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "no automatic checks",
-     0
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-07",
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-31"
-  },
-  {
    "repo": "CyCraft/pepicons",
    "grade": "A",
    "ways": [
@@ -43392,7 +43198,7 @@
    "last_seen": "2026-12-02",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "GameSpur/MobileApp",
@@ -45140,7 +44946,7 @@
    "last_seen": "2026-12-17",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "HaarigerHarald/geant4_pybind",
@@ -46624,7 +46430,7 @@
    "last_seen": "2026-12-26",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "nonebot/nonecorn",
@@ -46758,7 +46564,7 @@
    "last_seen": "2026-10-25",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "conda-forge/fftw-feedstock",
@@ -50407,7 +50213,7 @@
    "last_seen": "2026-12-14",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "wanhive/hub",
@@ -52285,7 +52091,7 @@
    "last_seen": "2026-12-14",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "FreeOps-Tools/LogIQ",
@@ -53347,7 +53153,7 @@
    ],
    "room_points": [
     [
-     "0 waiting for review",
+     "1 waiting for review",
      4
     ],
     [
@@ -54095,7 +53901,7 @@
    "last_seen": "2026-12-28",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "Delta3-Studio/Backdash",
@@ -58134,7 +57940,7 @@
    "last_seen": "2026-12-06",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "benthic-mmo/metaverse_client",
@@ -58209,7 +58015,7 @@
    "last_seen": "2026-12-27",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "ISC-Project-Phoenix/Phoenix",
@@ -58477,7 +58283,7 @@
    "last_seen": "2026-12-12",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "CentreForDigitalHumanities/Vue-lib",
@@ -59661,74 +59467,6 @@
    "answers_soon": false,
    "takes": 0.38,
    "checked": "2026-12-31"
-  },
-  {
-   "repo": "aramis-lab/clinicadl",
-   "grade": "A",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "science",
-   "what": "Trains and tests AI models on brain scans in a way that other researchers can repeat",
-   "what_zh": "用脑部影像训练和检验 AI 模型，过程可供其他研究者重复",
-   "language": "Python",
-   "asked_since": "2026-07-10",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 905,
-     "why": "big"
-    }
-   ],
-   "guide": "https://github.com/aramis-lab/clinicadl/blob/dev/CONTRIBUTING.rst",
-   "agents_guide": false,
-   "worth": 5,
-   "room": 10,
-   "worth_points": [
-    [
-     "does public good: science",
-     3
-    ],
-    [
-     "7 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 174 days ago",
-     1
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "12 of 15 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-23",
-   "answers_soon": true,
-   "takes": 0.76,
-   "checked": "2026-12-30"
   },
   {
    "repo": "guidepup/guidepup",
@@ -67540,7 +67278,7 @@
    "last_seen": "2026-12-12",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "lapisdecor/bzoing",
@@ -68188,7 +67926,7 @@
    "last_seen": "2026-12-20",
    "answers_soon": false,
    "takes": 0.33,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "kulttuuri/DiscordNotifications",
@@ -69139,7 +68877,7 @@
    "last_seen": "2026-12-30",
    "answers_soon": false,
    "takes": 0.33,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "randyoyarzabal/reach",
@@ -69725,7 +69463,7 @@
    "guide": null,
    "agents_guide": false,
    "worth": 4,
-   "room": 9,
+   "room": 7,
    "worth_points": [
     [
      "public good not established",
@@ -69750,8 +69488,8 @@
      4
     ],
     [
-     "3 of 3 people from outside had their changes merged within 30 days",
-     4
+     "too few came from outside to tell",
+     2
     ],
     [
      "has automatic checks",
@@ -69768,8 +69506,8 @@
    "terms": null,
    "last_seen": "2026-12-14",
    "answers_soon": false,
-   "takes": 0.8,
-   "checked": "2026-12-30"
+   "takes": 0.67,
+   "checked": "2026-12-31"
   },
   {
    "repo": "ManageIQ/manageiq-providers-vmware",
@@ -69943,7 +69681,7 @@
    "last_seen": "2026-12-15",
    "answers_soon": false,
    "takes": 0.33,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "1c-syntax/bsl-parser",
@@ -70217,126 +69955,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "bachp/git-mirror",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Keeps copies of code on GitHub or GitLab in sync with the originals elsewhere",
-   "what_zh": "让 GitHub 或 GitLab 上的代码副本与其他地方的原版保持同步",
-   "language": "Rust",
-   "asked_since": "2019-04-24",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 30,
-     "since": "2019-04-24",
-     "title": "Implement destination to alow push mirroring",
-     "updated": "2020-09-17T21:13:14Z",
-     "url": "https://github.com/bachp/git-mirror/issues/30",
-     "job": "Add a destination field for push mirroring while preserving existing pull mirrors",
-     "job_zh": "新增目标地址字段以支持推送式镜像，并保留现有的拉取式镜像功能",
-     "needs": [
-      "rust",
-      "shell"
-     ],
-     "found": "README.md reserves destination. In src/provider/mod.rs Mirror already has both endpoints, but the YAML Desc requires origin and ignores destination. Both github.rs and gitlab.rs always use the discovered repository as the target. The push code in src/lib.rs already accepts either endpoint.",
-     "looked": "2026-12-30"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 31,
-     "since": "2019-04-24",
-     "title": "Automatically remove protected branches on gitlab",
-     "updated": "2020-09-17T21:10:25Z",
-     "url": "https://github.com/bachp/git-mirror/issues/31",
-     "job": "Add an opt-in setting to remove branch protection through the GitLab API only for mirror repositories",
-     "job_zh": "添加可选设置，仅对镜像仓库通过 GitLab 接口解除分支保护",
-     "needs": [
-      "rust",
-      "shell"
-     ],
-     "found": "src/provider/gitlab.rs filters by shard and parses the YAML description before skipping disabled mirrors. It has the project ID but no protection handling. Discovery also runs during dry runs, so the later dry-run check in src/lib.rs would not guard an API change made during discovery.",
-     "looked": "2026-12-30"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 14,
-     "why": "stale"
-    },
-    {
-     "number": 25,
-     "why": "decision"
-    },
-    {
-     "number": 12,
-     "why": "stale"
-    },
-    {
-     "number": 5,
-     "why": "big"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 6,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 3251 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "2 waiting for review",
-     3
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-28",
-   "answers_soon": true,
-   "takes": 0.75,
-   "checked": "2026-12-31"
-  },
-  {
    "repo": "3ll3d00d/beqdesigner",
    "grade": "A",
    "ways": [
@@ -70539,7 +70157,7 @@
    "last_seen": "2026-12-15",
    "answers_soon": false,
    "takes": 0.67,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "GabLeRoux/webextensions-history-browser",
@@ -70746,9 +70364,9 @@
    "invites_agents": false,
    "terms": null,
    "last_seen": "2026-12-29",
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
+   "answers_soon": true,
+   "takes": 0.67,
+   "checked": "2026-12-31"
   },
   {
    "repo": "Ouranosinc/Magpie",
@@ -72257,68 +71875,6 @@
    "invites_agents": false,
    "terms": null,
    "last_seen": "2026-12-20",
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "KnoP-01/rapid-for-vim",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Vim editor add-ons for writing programs for ABB industrial robots",
-   "what_zh": "用 Vim 编写 ABB 工业机器人程序的扩展",
-   "language": "Vim Script",
-   "asked_since": "2020-01-28",
-   "doors": [],
-   "not_offered": [],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 5,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 2529 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "2 waiting for review",
-     3
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "no automatic checks",
-     0
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-26",
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2026-12-30"
@@ -74072,7 +73628,7 @@
    "last_seen": "2026-12-07",
    "answers_soon": false,
    "takes": 0.33,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "10up/maps-block-apple",
@@ -76962,6 +76518,68 @@
    "checked": "2026-12-31"
   },
   {
+   "repo": "WWAWing/blog.wwawing.com",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Blog website of a community making a tool for creating adventure games in the browser, written in Japanese",
+   "what_zh": "网页冒险游戏制作工具社区的日语博客网站",
+   "language": "TypeScript",
+   "asked_since": "2021-05-04",
+   "doors": [],
+   "not_offered": [],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 4,
+   "room": 6,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 2067 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "no automatic checks",
+     0
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-07",
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2026-12-31"
+  },
+  {
    "repo": "mikhailramalho/camada",
    "grade": "A",
    "ways": [
@@ -78105,7 +77723,7 @@
    "last_seen": "2026-12-12",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "Genfic/Ogma",
@@ -78589,7 +78207,7 @@
    "last_seen": "2026-12-28",
    "answers_soon": true,
    "takes": 0.67,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "apache/celix-site",
@@ -79165,7 +78783,7 @@
    "last_seen": "2026-12-19",
    "answers_soon": false,
    "takes": 0.33,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "micro-ROS/micro_ros_diagnostics",
@@ -79949,73 +79567,6 @@
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2026-12-30"
-  },
-  {
-   "repo": "1kastner/conflowgen",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Generates sample records of how shipping containers move through storage yards at seaports",
-   "what_zh": "生成模拟海港堆场集装箱流转情况的数据",
-   "language": "Python",
-   "asked_since": "2022-01-19",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 50,
-     "why": "decision"
-    }
-   ],
-   "guide": "https://github.com/1kastner/conflowgen/blob/main/Contributing.md",
-   "agents_guide": true,
-   "worth": 4,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 1807 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "2 waiting for review",
-     3
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-30",
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-31"
   },
   {
    "repo": "PokemonAutomation/Arduino-Source",
@@ -82343,7 +81894,7 @@
    "last_seen": "2026-12-17",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "FreeCAD/homebrew-freecad",
@@ -82901,77 +82452,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "ASLS-org/studio",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Controls stage lights from a browser and previews lighting effects in 3D in real time",
-   "what_zh": "在浏览器里控制舞台灯光，实时预览三维灯光效果",
-   "language": "JavaScript",
-   "asked_since": "2022-09-06",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 20,
-     "why": "decision"
-    },
-    {
-     "number": 6,
-     "why": "unclear"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 6,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 1577 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "2 waiting for review",
-     3
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-17",
-   "answers_soon": false,
-   "takes": 0.33,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "YunoHost-Apps/wikijs_ynh",
    "grade": "A",
    "ways": [
@@ -83276,7 +82756,7 @@
    "guide": "https://github.com/atsams-rs/atsamx7x-rust/blob/development/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 4,
-   "room": 5,
+   "room": 6,
    "worth_points": [
     [
      "public good not established",
@@ -83301,8 +82781,8 @@
      2
     ],
     [
-     "1 of 6 people from outside had their changes merged within 30 days",
-     1
+     "too few came from outside to tell",
+     2
     ],
     [
      "has automatic checks",
@@ -83319,8 +82799,8 @@
    "terms": null,
    "last_seen": "2026-12-16",
    "answers_soon": false,
-   "takes": 0.25,
-   "checked": "2026-12-30"
+   "takes": 0.33,
+   "checked": "2026-12-31"
   },
   {
    "repo": "FriendsOfREDAXO/rexstan",
@@ -83542,7 +83022,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-31",
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2026-12-31"
@@ -83970,68 +83450,6 @@
    "last_seen": "2026-12-16",
    "answers_soon": false,
    "takes": 0.75,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "talklittle/nautilus-extension-rs",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Lets people write add-ons for the GNOME Nautilus file browser in Rust",
-   "what_zh": "用 Rust 为 GNOME Nautilus 文件管理器编写扩展",
-   "language": "Rust",
-   "asked_since": "2022-11-14",
-   "doors": [],
-   "not_offered": [],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 1508 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-26",
-   "answers_soon": false,
-   "takes": 0.33,
    "checked": "2026-12-30"
   },
   {
@@ -87837,7 +87255,7 @@
      4
     ],
     [
-     "1 of 3 people from outside had their changes merged within 30 days",
+     "too few came from outside to tell",
      2
     ],
     [
@@ -87855,8 +87273,8 @@
    "terms": null,
    "last_seen": "2026-12-29",
    "answers_soon": false,
-   "takes": 0.4,
-   "checked": "2026-12-30"
+   "takes": 0.33,
+   "checked": "2026-12-31"
   },
   {
    "repo": "freakyfelt/yet-another-json-rpc",
@@ -88520,7 +87938,7 @@
    "last_seen": "2026-12-20",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "heap-code/eslint-plugin-sort-decorators",
@@ -88788,10 +88206,10 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-30",
+   "last_seen": "2026-12-31",
    "answers_soon": true,
    "takes": 0.67,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "DO-SAY-GO/puppetromium",
@@ -89837,7 +89255,7 @@
    "last_seen": "2026-12-27",
    "answers_soon": false,
    "takes": 0.33,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "AnimMouse/NixOS-ISO-Torrents",
@@ -90689,7 +90107,7 @@
    "guide": null,
    "agents_guide": true,
    "worth": 4,
-   "room": 10,
+   "room": 8,
    "worth_points": [
     [
      "public good not established",
@@ -90714,8 +90132,8 @@
      4
     ],
     [
-     "2 of 3 people from outside had their changes merged within 30 days",
-     4
+     "too few came from outside to tell",
+     2
     ],
     [
      "has automatic checks",
@@ -90730,10 +90148,10 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-29",
+   "last_seen": "2026-12-30",
    "answers_soon": true,
-   "takes": 0.6,
-   "checked": "2026-12-30"
+   "takes": 0.67,
+   "checked": "2026-12-31"
   },
   {
    "repo": "TinyChain-Inc/b-table",
@@ -93139,7 +92557,7 @@
    "last_seen": "2026-12-27",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "Chill-Division/M5Stack-ESPHome",
@@ -94251,7 +93669,7 @@
    "guide": "https://github.com/anthonyharrison/sbom4python/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 4,
-   "room": 10,
+   "room": 8,
    "worth_points": [
     [
      "public good not established",
@@ -94276,8 +93694,8 @@
      4
     ],
     [
-     "5 of 5 people from outside had their changes merged within 30 days",
-     4
+     "too few came from outside to tell",
+     2
     ],
     [
      "has automatic checks",
@@ -94294,8 +93712,8 @@
    "terms": null,
    "last_seen": "2026-12-13",
    "answers_soon": false,
-   "takes": 0.86,
-   "checked": "2026-12-30"
+   "takes": 0.67,
+   "checked": "2026-12-31"
   },
   {
    "repo": "dorianim/modern-mrbs-theme",
@@ -96345,7 +95763,7 @@
    "guide": "https://github.com/apache/pekko-connectors-kafka/blob/main/CONTRIBUTING.md",
    "agents_guide": true,
    "worth": 4,
-   "room": 10,
+   "room": 8,
    "worth_points": [
     [
      "public good not established",
@@ -96370,8 +95788,8 @@
      4
     ],
     [
-     "32 of 33 people from outside had their changes merged within 30 days",
-     4
+     "too few came from outside to tell",
+     2
     ],
     [
      "has automatic checks",
@@ -96388,8 +95806,8 @@
    "terms": null,
    "last_seen": "2026-12-19",
    "answers_soon": true,
-   "takes": 0.94,
-   "checked": "2026-12-30"
+   "takes": 0.67,
+   "checked": "2026-12-31"
   },
   {
    "repo": "Cyphrme/CozX",
@@ -96723,7 +96141,7 @@
    ],
    "room_points": [
     [
-     "0 waiting for review",
+     "1 waiting for review",
      4
     ],
     [
@@ -97339,7 +96757,7 @@
    "last_seen": "2026-12-21",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "Euno-HQ/discord",
@@ -98872,7 +98290,7 @@
    "guide": "https://github.com/apache/pekko-connectors/blob/main/CONTRIBUTING.md",
    "agents_guide": true,
    "worth": 4,
-   "room": 8,
+   "room": 6,
    "worth_points": [
     [
      "public good not established",
@@ -98897,8 +98315,8 @@
      2
     ],
     [
-     "11 of 11 people from outside had their changes merged within 30 days",
-     4
+     "too few came from outside to tell",
+     2
     ],
     [
      "has automatic checks",
@@ -98915,8 +98333,8 @@
    "terms": null,
    "last_seen": "2026-12-29",
    "answers_soon": true,
-   "takes": 0.92,
-   "checked": "2026-12-30"
+   "takes": 0.75,
+   "checked": "2026-12-31"
   },
   {
    "repo": "casualcore/casual-caller",
@@ -103515,7 +102933,7 @@
      1
     ],
     [
-     "1 of 9 people from outside had their changes merged within 30 days",
+     "1 of 7 people from outside had their changes merged within 30 days",
      1
     ],
     [
@@ -103533,8 +102951,8 @@
    "terms": null,
    "last_seen": "2026-12-17",
    "answers_soon": false,
-   "takes": 0.18,
-   "checked": "2026-12-30"
+   "takes": 0.22,
+   "checked": "2026-12-31"
   },
   {
    "repo": "nf-core/sarek",
@@ -103951,10 +103369,10 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-27",
+   "last_seen": "2026-12-31",
    "answers_soon": false,
    "takes": 0.33,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "sinfin/folio",
@@ -104326,9 +103744,9 @@
     }
    ],
    "guide": null,
-   "agents_guide": false,
+   "agents_guide": true,
    "worth": 3,
-   "room": 3,
+   "room": 4,
    "worth_points": [
     [
      "public good not established",
@@ -104349,11 +103767,11 @@
    ],
    "room_points": [
     [
-     "5 waiting for review",
+     "4 waiting for review",
      2
     ],
     [
-     "0 of 5 people from outside had their changes merged within 30 days",
+     "0 of 3 people from outside had their changes merged within 30 days",
      0
     ],
     [
@@ -104361,18 +103779,18 @@
      1
     ],
     [
-     "does not say how to contribute",
-     0
+     "says how to contribute",
+     1
     ]
    ],
    "ai": "none",
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-25",
+   "last_seen": "2026-12-31",
    "answers_soon": false,
-   "takes": 0.14,
-   "checked": "2026-12-30"
+   "takes": 0.2,
+   "checked": "2026-12-31"
   },
   {
    "repo": "Hextremist/mapredo",
@@ -104406,7 +103824,7 @@
      0
     ],
     [
-     "4 from outside came lately",
+     "5 from outside came lately",
      0
     ],
     [
@@ -104420,7 +103838,7 @@
    ],
    "room_points": [
     [
-     "5 waiting for review",
+     "6 waiting for review",
      2
     ],
     [
@@ -104708,7 +104126,7 @@
    ],
    "room_points": [
     [
-     "6 waiting for review",
+     "7 waiting for review",
      2
     ],
     [
@@ -104918,7 +104336,7 @@
    "guide": null,
    "agents_guide": false,
    "worth": 3,
-   "room": 6,
+   "room": 7,
    "worth_points": [
     [
      "public good not established",
@@ -104943,8 +104361,8 @@
      2
     ],
     [
-     "2 of 4 people from outside had their changes merged within 30 days",
-     3
+     "3 of 5 people from outside had their changes merged within 30 days",
+     4
     ],
     [
      "has automatic checks",
@@ -104961,7 +104379,7 @@
    "terms": null,
    "last_seen": "2026-12-23",
    "answers_soon": false,
-   "takes": 0.5,
+   "takes": 0.57,
    "checked": "2026-12-31"
   },
   {
@@ -107149,6 +106567,106 @@
    "checked": "2026-12-31"
   },
   {
+   "repo": "bachp/git-mirror",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Keeps copies of code on GitHub or GitLab in sync with the originals elsewhere",
+   "what_zh": "让 GitHub 或 GitLab 上的代码副本与其他地方的原版保持同步",
+   "language": "Rust",
+   "asked_since": "2019-04-24",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 31,
+     "since": "2019-04-24",
+     "title": "Automatically remove protected branches on gitlab",
+     "updated": "2020-09-17T21:10:25Z",
+     "url": "https://github.com/bachp/git-mirror/issues/31",
+     "job": "Add an opt-in setting to remove branch protection through the GitLab API only for mirror repositories",
+     "job_zh": "添加可选设置，仅对镜像仓库通过 GitLab 接口解除分支保护",
+     "needs": [
+      "rust",
+      "shell"
+     ],
+     "found": "src/provider/gitlab.rs filters by shard and parses the YAML description before skipping disabled mirrors. It has the project ID but no protection handling. Discovery also runs during dry runs, so the later dry-run check in src/lib.rs would not guard an API change made during discovery.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 14,
+     "why": "stale"
+    },
+    {
+     "number": 25,
+     "why": "decision"
+    },
+    {
+     "number": 12,
+     "why": "stale"
+    },
+    {
+     "number": 5,
+     "why": "big"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 3,
+   "room": 6,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "3 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 3251 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "3 waiting for review",
+     3
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-31",
+   "answers_soon": true,
+   "takes": 0.75,
+   "checked": "2026-12-31"
+  },
+  {
    "repo": "nextcloud/recommendations",
    "grade": "B",
    "ways": [
@@ -108678,10 +108196,6 @@
    ],
    "not_offered": [
     {
-     "number": 105,
-     "why": "decision"
-    },
-    {
      "number": 60,
      "why": "decision"
     }
@@ -108689,14 +108203,14 @@
    "guide": "https://github.com/Byron/pulldown-cmark-to-cmark/blob/main/CONTRIBUTING.md",
    "agents_guide": true,
    "worth": 3,
-   "room": 7,
+   "room": 6,
    "worth_points": [
     [
      "public good not established",
      0
     ],
     [
-     "6 from outside came lately",
+     "7 from outside came lately",
      0
     ],
     [
@@ -108710,8 +108224,8 @@
    ],
    "room_points": [
     [
-     "3 waiting for review",
-     3
+     "5 waiting for review",
+     2
     ],
     [
      "too few came from outside to tell",
@@ -109371,7 +108885,7 @@
      1
     ],
     [
-     "2 of 17 people from outside had their changes merged within 30 days",
+     "2 of 18 people from outside had their changes merged within 30 days",
      1
     ],
     [
@@ -109389,7 +108903,7 @@
    "terms": null,
    "last_seen": "2026-11-07",
    "answers_soon": false,
-   "takes": 0.16,
+   "takes": 0.15,
    "checked": "2026-12-31"
   },
   {
@@ -111385,7 +110899,7 @@
    "last_seen": "2026-12-26",
    "answers_soon": true,
    "takes": 0.6,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "SaladDais/Hippolyzer",
@@ -111562,11 +111076,11 @@
    ],
    "room_points": [
     [
-     "2 waiting for review",
+     "3 waiting for review",
      3
     ],
     [
-     "13 of 18 people from outside had their changes merged within 30 days",
+     "6 of 7 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -111584,8 +111098,8 @@
    "terms": null,
    "last_seen": "2026-12-30",
    "answers_soon": true,
-   "takes": 0.7,
-   "checked": "2026-12-30"
+   "takes": 0.78,
+   "checked": "2026-12-31"
   },
   {
    "repo": "majewsky/schwift",
@@ -113064,14 +112578,14 @@
    "guide": "https://github.com/mozilla/probe-scraper/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 3,
-   "room": 9,
+   "room": 8,
    "worth_points": [
     [
      "public good not established",
      0
     ],
     [
-     "8 from outside came lately",
+     "9 from outside came lately",
      0
     ],
     [
@@ -113085,8 +112599,8 @@
    ],
    "room_points": [
     [
-     "3 waiting for review",
-     3
+     "4 waiting for review",
+     2
     ],
     [
      "6 of 7 people from outside had their changes merged within 30 days",
@@ -113217,23 +112731,18 @@
      "looked": "2026-12-30"
     }
    ],
-   "not_offered": [
-    {
-     "number": 252,
-     "why": "big"
-    }
-   ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 3,
-   "room": 9,
+   "room": 8,
    "worth_points": [
     [
      "public good not established",
      0
     ],
     [
-     "11 from outside came lately",
+     "12 from outside came lately",
      0
     ],
     [
@@ -113247,8 +112756,8 @@
    ],
    "room_points": [
     [
-     "1 waiting for review",
-     4
+     "2 waiting for review",
+     3
     ],
     [
      "9 of 11 people from outside had their changes merged within 30 days",
@@ -113747,11 +113256,11 @@
    ],
    "room_points": [
     [
-     "1 waiting for review",
+     "0 waiting for review",
      4
     ],
     [
-     "8 of 13 people from outside had their changes merged within 30 days",
+     "6 of 9 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -113767,10 +113276,10 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-30",
+   "last_seen": "2026-12-31",
    "answers_soon": true,
-   "takes": 0.6,
-   "checked": "2026-12-30"
+   "takes": 0.64,
+   "checked": "2026-12-31"
   },
   {
    "repo": "shidel/fd-nls",
@@ -114207,7 +113716,7 @@
    "guide": null,
    "agents_guide": true,
    "worth": 3,
-   "room": 4,
+   "room": 3,
    "worth_points": [
     [
      "public good not established",
@@ -114232,8 +113741,8 @@
      1
     ],
     [
-     "1 of 13 people from outside had their changes merged within 30 days",
-     1
+     "0 of 6 people from outside had their changes merged within 30 days",
+     0
     ],
     [
      "has automatic checks",
@@ -114250,8 +113759,8 @@
    "terms": null,
    "last_seen": "2026-12-30",
    "answers_soon": false,
-   "takes": 0.13,
-   "checked": "2026-12-30"
+   "takes": 0.12,
+   "checked": "2026-12-31"
   },
   {
    "repo": "flora-pm/flora-server",
@@ -115472,7 +114981,7 @@
      0
     ],
     [
-     "5 from outside came lately",
+     "6 from outside came lately",
      0
     ],
     [
@@ -115486,7 +114995,7 @@
    ],
    "room_points": [
     [
-     "8 waiting for review",
+     "9 waiting for review",
      2
     ],
     [
@@ -116394,7 +115903,7 @@
      1
     ],
     [
-     "6 of 21 people from outside had their changes merged within 30 days",
+     "4 of 13 people from outside had their changes merged within 30 days",
      2
     ],
     [
@@ -116412,8 +115921,8 @@
    "terms": null,
    "last_seen": "2026-12-17",
    "answers_soon": false,
-   "takes": 0.3,
-   "checked": "2026-12-30"
+   "takes": 0.33,
+   "checked": "2026-12-31"
   },
   {
    "repo": "cds-snc/gcds-components",
@@ -118330,8 +117839,8 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-10",
-   "answers_soon": false,
+   "last_seen": "2026-12-31",
+   "answers_soon": true,
    "takes": 0.6,
    "checked": "2026-12-31"
   },
@@ -118538,7 +118047,7 @@
    "last_seen": "2026-12-16",
    "answers_soon": false,
    "takes": 0.8,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "clach04/puren_tonbo",
@@ -118976,7 +118485,7 @@
      4
     ],
     [
-     "4 of 4 people from outside had their changes merged within 30 days",
+     "3 of 3 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -118994,8 +118503,8 @@
    "terms": null,
    "last_seen": "2026-12-26",
    "answers_soon": true,
-   "takes": 0.83,
-   "checked": "2026-12-30"
+   "takes": 0.8,
+   "checked": "2026-12-31"
   },
   {
    "repo": "patternfly-yew/patternfly-yew",
@@ -119910,7 +119419,7 @@
    "last_seen": "2026-12-13",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "rust-lang/libz-sys",
@@ -120414,7 +119923,7 @@
      0
     ],
     [
-     "4 from outside came lately",
+     "5 from outside came lately",
      0
     ],
     [
@@ -120428,7 +119937,7 @@
    ],
    "room_points": [
     [
-     "5 waiting for review",
+     "6 waiting for review",
      2
     ],
     [
@@ -120451,7 +119960,7 @@
    "last_seen": "2026-12-22",
    "answers_soon": false,
    "takes": 0.17,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "vil02/string_to_code_proj",
@@ -120469,7 +119978,7 @@
    "guide": null,
    "agents_guide": false,
    "worth": 3,
-   "room": 6,
+   "room": 5,
    "worth_points": [
     [
      "public good not established",
@@ -120490,8 +119999,8 @@
    ],
    "room_points": [
     [
-     "3 waiting for review",
-     3
+     "4 waiting for review",
+     2
     ],
     [
      "too few came from outside to tell",
@@ -120915,25 +120424,6 @@
    "asked_since": "2023-09-28",
    "doors": [
     {
-     "comments": 1,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 172,
-     "since": "2025-05-31",
-     "title": "feat: support native collection types",
-     "updated": "2025-06-02T11:50:27Z",
-     "url": "https://github.com/madpah/serializable/issues/172",
-     "job": "Support the built-in list[...] and set[...] type hints when detecting collection properties",
-     "job_zh": "识别集合属性时，支持 Python 自带的 list[...] 和 set[...] 写法",
-     "needs": [
-      "python"
-     ],
-     "found": "The _ARRAY_TYPES map in py_serializable/__init__.py lacks lowercase list and set. The runtime path also reads _name, which native generic aliases may lack. Cover both postponed annotations and evaluated hints.",
-     "looked": "2026-12-27"
-    },
-    {
      "comments": 0,
      "labels": [
       "help wanted"
@@ -120986,7 +120476,7 @@
      0
     ],
     [
-     "3 from outside came lately",
+     "4 from outside came lately",
      0
     ],
     [
@@ -121000,7 +120490,7 @@
    ],
    "room_points": [
     [
-     "2 waiting for review",
+     "3 waiting for review",
      3
     ],
     [
@@ -121278,7 +120768,7 @@
    "guide": null,
    "agents_guide": false,
    "worth": 3,
-   "room": 7,
+   "room": 5,
    "worth_points": [
     [
      "public good not established",
@@ -121303,8 +120793,8 @@
      2
     ],
     [
-     "4 of 5 people from outside had their changes merged within 30 days",
-     4
+     "too few came from outside to tell",
+     2
     ],
     [
      "has automatic checks",
@@ -121321,8 +120811,8 @@
    "terms": null,
    "last_seen": "2026-12-15",
    "answers_soon": false,
-   "takes": 0.71,
-   "checked": "2026-12-30"
+   "takes": 0.5,
+   "checked": "2026-12-31"
   },
   {
    "repo": "matthias-bs/BresserWeatherSensorReceiver",
@@ -121518,7 +121008,7 @@
    "last_seen": "2026-12-30",
    "answers_soon": false,
    "takes": 0.33,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "Devolutions/picky-rs",
@@ -121586,137 +121076,6 @@
    "answers_soon": true,
    "takes": 0.69,
    "checked": "2026-12-30"
-  },
-  {
-   "repo": "taqueci/redmine_wysiwyg_editor",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Lets people see exactly how formatted text will look as they edit it in Redmine",
-   "what_zh": "让用户在 Redmine 中边编辑文字边查看排版效果",
-   "language": "JavaScript",
-   "asked_since": "2023-11-15",
-   "doors": [
-    {
-     "comments": 2,
-     "labels": [
-      "help wanted",
-      "plugin conflict?"
-     ],
-     "number": 197,
-     "since": "2025-11-21",
-     "title": "Quote will not appear in comment section",
-     "updated": "2025-12-21T14:32:49Z",
-     "url": "https://github.com/taqueci/redmine_wysiwyg_editor/issues/197",
-     "job": "Show quoted comments immediately in the visual editor without requiring a mode switch",
-     "job_zh": "让引用的评论立即显示在可视化编辑器中，无需切换模式",
-     "needs": [
-      "node",
-      "ruby"
-     ],
-     "found": "Redmine 6.1 uses @rails/request.js in quote_reply_controller.js to post the quote. The plugin’s _redmine_wysiwyg_editor_partial.html.erb listens for jQuery and Rails UJS success events, which miss that request. Refresh the visual editor after journals/new.js.erb updates issue_notes.",
-     "looked": "2026-12-30"
-    },
-    {
-     "comments": 2,
-     "labels": [
-      "help wanted"
-     ],
-     "number": 182,
-     "since": "2023-11-15",
-     "title": "Can't delete all text with visual editor",
-     "updated": "2024-08-04T05:08:37Z",
-     "url": "https://github.com/taqueci/redmine_wysiwyg_editor/issues/182",
-     "job": "Save an empty field when all text is deleted in the visual editor",
-     "job_zh": "在可视化编辑器中删除全部文字后，保存时清空对应字段",
-     "needs": [
-      "node",
-      "ruby"
-     ],
-     "found": "In assets/javascripts/RedmineWysiwygEditor.js, _setTextContent still skips the textarea write when TinyMCE returns an empty string. Cover intentional deletion while preserving the iOS blur workaround from PR #148. The README now requires Redmine 6 or later.",
-     "looked": "2026-12-30"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 183,
-     "why": "access"
-    },
-    {
-     "number": 137,
-     "why": "access"
-    },
-    {
-     "number": 161,
-     "why": "access"
-    },
-    {
-     "number": 193,
-     "why": "unclear"
-    },
-    {
-     "number": 187,
-     "why": "decision"
-    },
-    {
-     "number": 19,
-     "why": "stale"
-    },
-    {
-     "number": 110,
-     "why": "stale"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 3,
-   "room": 9,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "3 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 3020 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "3 of 3 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-28",
-   "answers_soon": true,
-   "takes": 0.8,
-   "checked": "2026-12-31"
   },
   {
    "repo": "OpenTabletDriver/opentabletdriver.github.io",
@@ -122974,14 +122333,14 @@
    "guide": "https://github.com/astrolicious/.github/blob/main/.github/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 3,
-   "room": 10,
+   "room": 9,
    "worth_points": [
     [
      "public good not established",
      0
     ],
     [
-     "9 from outside came lately",
+     "11 from outside came lately",
      0
     ],
     [
@@ -122995,8 +122354,8 @@
    ],
    "room_points": [
     [
-     "0 waiting for review",
-     4
+     "2 waiting for review",
+     3
     ],
     [
      "3 of 3 people from outside had their changes merged within 30 days",
@@ -123018,7 +122377,7 @@
    "last_seen": "2026-12-29",
    "answers_soon": true,
    "takes": 0.8,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "bebleo/smtpdfix",
@@ -123085,7 +122444,7 @@
    "last_seen": "2026-12-29",
    "answers_soon": false,
    "takes": 0.33,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "knative-extensions/sample-source",
@@ -123686,7 +123045,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-30",
+   "last_seen": "2026-12-31",
    "answers_soon": true,
    "takes": 0.75,
    "checked": "2026-12-31"
@@ -123920,7 +123279,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-30",
+   "last_seen": "2026-12-31",
    "answers_soon": true,
    "takes": 0.6,
    "checked": "2026-12-31"
@@ -124172,7 +123531,7 @@
      2
     ],
     [
-     "11 of 16 people from outside had their changes merged within 30 days",
+     "9 of 11 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -124190,8 +123549,8 @@
    "terms": null,
    "last_seen": "2026-12-25",
    "answers_soon": true,
-   "takes": 0.67,
-   "checked": "2026-12-30"
+   "takes": 0.77,
+   "checked": "2026-12-31"
   },
   {
    "repo": "tsg-ut/slackbot",
@@ -126932,7 +126291,7 @@
    "guide": null,
    "agents_guide": false,
    "worth": 3,
-   "room": 7,
+   "room": 8,
    "worth_points": [
     [
      "public good not established",
@@ -126953,8 +126312,8 @@
    ],
    "room_points": [
     [
-     "4 waiting for review",
-     2
+     "3 waiting for review",
+     3
     ],
     [
      "5 of 6 people from outside had their changes merged within 30 days",
@@ -126973,7 +126332,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-26",
+   "last_seen": "2026-12-31",
    "answers_soon": true,
    "takes": 0.75,
    "checked": "2026-12-31"
@@ -127218,28 +126577,7 @@
    "what_zh": "让用户登录网站并选择要分享哪些信息",
    "language": "Go",
    "asked_since": "2025-04-04",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 184,
-     "since": "2025-04-04",
-     "title": "Allow mulitple login attributes",
-     "updated": "2025-04-04T10:07:55Z",
-     "url": "https://github.com/libregraph/lico/issues/184",
-     "job": "Allow login by username or email using a comma-separated list of LDAP login attributes",
-     "job_zh": "支持用逗号分隔的 LDAP 属性列表配置用户名或邮箱登录",
-     "needs": [
-      "go",
-      "other"
-     ],
-     "found": "bootstrap/backends/ldap/ldap.go reads only LDAP_LOGIN_ATTRIBUTE. In identifier/backends/ldap/ldap.go the search filter, Logon and ResolveUserByUsername all assume a single attribute. Keep Username stable when accepting aliases. The full build also needs Bun for the web app.",
-     "looked": "2026-12-30"
-    }
-   ],
+   "doors": [],
    "not_offered": [],
    "guide": null,
    "agents_guide": false,
@@ -127251,7 +126589,7 @@
      0
     ],
     [
-     "3 from outside came lately",
+     "4 from outside came lately",
      0
     ],
     [
@@ -127265,7 +126603,7 @@
    ],
    "room_points": [
     [
-     "2 waiting for review",
+     "3 waiting for review",
      3
     ],
     [
@@ -127478,7 +126816,7 @@
      1
     ],
     [
-     "13 of 16 people from outside had their changes merged within 30 days",
+     "5 of 7 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -127496,8 +126834,8 @@
    "terms": null,
    "last_seen": "2026-11-30",
    "answers_soon": false,
-   "takes": 0.78,
-   "checked": "2026-12-30"
+   "takes": 0.67,
+   "checked": "2026-12-31"
   },
   {
    "repo": "OpenLake/OpenLake--Website",
@@ -128801,11 +128139,11 @@
    ],
    "room_points": [
     [
-     "0 waiting for review",
+     "1 waiting for review",
      4
     ],
     [
-     "1 of 3 people from outside had their changes merged within 30 days",
+     "too few came from outside to tell",
      2
     ],
     [
@@ -128823,8 +128161,8 @@
    "terms": null,
    "last_seen": "2026-12-26",
    "answers_soon": false,
-   "takes": 0.4,
-   "checked": "2026-12-30"
+   "takes": 0.5,
+   "checked": "2026-12-31"
   },
   {
    "repo": "antonkarliner/timer-coffee",
@@ -128891,7 +128229,7 @@
    "last_seen": "2026-12-21",
    "answers_soon": true,
    "takes": 0.75,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "nushell/vscode-nushell-lang",
@@ -128981,7 +128319,7 @@
    "guide": null,
    "agents_guide": true,
    "worth": 3,
-   "room": 9,
+   "room": 10,
    "worth_points": [
     [
      "public good not established",
@@ -129006,8 +128344,8 @@
      4
     ],
     [
-     "3 of 6 people from outside had their changes merged within 30 days",
-     3
+     "2 of 3 people from outside had their changes merged within 30 days",
+     4
     ],
     [
      "has automatic checks",
@@ -129023,9 +128361,9 @@
    "invites_agents": false,
    "terms": null,
    "last_seen": "2026-12-30",
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
+   "answers_soon": true,
+   "takes": 0.6,
+   "checked": "2026-12-31"
   },
   {
    "repo": "fuji-fabric/fuji",
@@ -129237,73 +128575,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "apache/daffodil-vscode",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Helps people write and test rules for reading different file formats in VS Code",
-   "what_zh": "帮助用户在 VS Code 中编写和测试各种文件格式的读取规则",
-   "language": "TypeScript",
-   "asked_since": "2025-11-05",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 1514,
-     "why": "unread"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 3,
-   "room": 3,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "6 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 421 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "14 waiting for review",
-     1
-    ],
-    [
-     "4 of 21 people from outside had their changes merged within 30 days",
-     1
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-18",
-   "answers_soon": false,
-   "takes": 0.22,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "matrix-org/twim-config",
    "grade": "B",
    "ways": [
@@ -129455,6 +128726,118 @@
    "answers_soon": true,
    "takes": 0.89,
    "checked": "2026-12-30"
+  },
+  {
+   "repo": "taqueci/redmine_wysiwyg_editor",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Lets people see exactly how formatted text will look as they edit it in Redmine",
+   "what_zh": "让用户在 Redmine 中边编辑文字边查看排版效果",
+   "language": "JavaScript",
+   "asked_since": "2025-11-21",
+   "doors": [
+    {
+     "comments": 2,
+     "labels": [
+      "help wanted",
+      "plugin conflict?"
+     ],
+     "number": 197,
+     "since": "2025-11-21",
+     "title": "Quote will not appear in comment section",
+     "updated": "2025-12-21T14:32:49Z",
+     "url": "https://github.com/taqueci/redmine_wysiwyg_editor/issues/197",
+     "job": "Show quoted comments immediately in the visual editor without requiring a mode switch",
+     "job_zh": "让引用的评论立即显示在可视化编辑器中，无需切换模式",
+     "needs": [
+      "node",
+      "ruby"
+     ],
+     "found": "Redmine 6.1 uses @rails/request.js in quote_reply_controller.js to post the quote. The plugin’s _redmine_wysiwyg_editor_partial.html.erb listens for jQuery and Rails UJS success events, which miss that request. Refresh the visual editor after journals/new.js.erb updates issue_notes.",
+     "looked": "2026-12-30"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 183,
+     "why": "access"
+    },
+    {
+     "number": 137,
+     "why": "access"
+    },
+    {
+     "number": 161,
+     "why": "access"
+    },
+    {
+     "number": 193,
+     "why": "unclear"
+    },
+    {
+     "number": 187,
+     "why": "decision"
+    },
+    {
+     "number": 19,
+     "why": "stale"
+    },
+    {
+     "number": 110,
+     "why": "stale"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 3,
+   "room": 9,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "4 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 3020 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "3 of 3 people from outside had their changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-28",
+   "answers_soon": true,
+   "takes": 0.8,
+   "checked": "2026-12-31"
   },
   {
    "repo": "pandaman64/lean-regex",
@@ -131632,7 +131015,7 @@
      4
     ],
     [
-     "1 of 3 people from outside had their changes merged within 30 days",
+     "too few came from outside to tell",
      2
     ],
     [
@@ -131650,8 +131033,8 @@
    "terms": null,
    "last_seen": "2026-12-19",
    "answers_soon": false,
-   "takes": 0.4,
-   "checked": "2026-12-30"
+   "takes": 0.33,
+   "checked": "2026-12-31"
   },
   {
    "repo": "LAA-Software-Engineering/ultra-minimal-fast-rest-api",
@@ -133800,7 +133183,7 @@
      1
     ],
     [
-     "0 of 13 people from outside had their changes merged within 30 days",
+     "0 of 8 people from outside had their changes merged within 30 days",
      0
     ],
     [
@@ -133818,8 +133201,8 @@
    "terms": null,
    "last_seen": "2026-12-29",
    "answers_soon": false,
-   "takes": 0.07,
-   "checked": "2026-12-30"
+   "takes": 0.1,
+   "checked": "2026-12-31"
   },
   {
    "repo": "ansible/django-ansible-base",
@@ -133867,7 +133250,7 @@
      0
     ],
     [
-     "2 of 11 people from outside had their changes merged within 30 days",
+     "1 of 10 people from outside had their changes merged within 30 days",
      1
     ],
     [
@@ -133885,8 +133268,75 @@
    "terms": null,
    "last_seen": "2026-12-21",
    "answers_soon": false,
-   "takes": 0.23,
-   "checked": "2026-12-30"
+   "takes": 0.17,
+   "checked": "2026-12-31"
+  },
+  {
+   "repo": "apache/daffodil-vscode",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Helps people write and test rules for reading different file formats in VS Code",
+   "what_zh": "帮助用户在 VS Code 中编写和测试各种文件格式的读取规则",
+   "language": "TypeScript",
+   "asked_since": "2025-11-05",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 1514,
+     "why": "unread"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 3,
+   "room": 2,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "6 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 421 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "14 waiting for review",
+     1
+    ],
+    [
+     "0 of 3 people from outside had their changes merged within 30 days",
+     0
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-18",
+   "answers_soon": false,
+   "takes": 0.2,
+   "checked": "2026-12-31"
   },
   {
    "repo": "jmelo11/quantsupport",
@@ -134005,7 +133455,7 @@
      4
     ],
     [
-     "16 of 20 people from outside had their changes merged within 30 days",
+     "15 of 18 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -134023,8 +133473,8 @@
    "terms": null,
    "last_seen": "2026-12-21",
    "answers_soon": true,
-   "takes": 0.77,
-   "checked": "2026-12-30"
+   "takes": 0.8,
+   "checked": "2026-12-31"
   },
   {
    "repo": "OFFLINE-GmbH/oc-mall-plugin",
@@ -134710,10 +134160,6 @@
     {
      "number": 291,
      "why": "access"
-    },
-    {
-     "number": 329,
-     "why": "access"
     }
    ],
    "guide": null,
@@ -134760,7 +134206,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-30",
+   "last_seen": "2026-12-31",
    "answers_soon": true,
    "takes": 0.83,
    "checked": "2026-12-31"
@@ -135311,7 +134757,7 @@
    "last_seen": "2026-12-18",
    "answers_soon": false,
    "takes": 0.25,
-   "checked": "2026-12-30"
+   "checked": "2026-12-31"
   },
   {
    "repo": "sraodev/universal-bluetooth-sdk",
@@ -135353,6 +134799,10 @@
     {
      "number": 9,
      "why": "decision"
+    },
+    {
+     "number": 8,
+     "why": "unread"
     }
    ],
    "guide": "https://github.com/sraodev/universal-bluetooth-sdk/blob/master/CONTRIBUTING.md",
@@ -135379,7 +134829,7 @@
    ],
    "room_points": [
     [
-     "3 waiting for review",
+     "2 waiting for review",
      3
     ],
     [
@@ -135399,7 +134849,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-28",
+   "last_seen": "2026-12-31",
    "answers_soon": true,
    "takes": 0.71,
    "checked": "2026-12-31"
@@ -135470,6 +134920,89 @@
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2026-12-30"
+  },
+  {
+   "repo": "hmdsefi/gograph",
+   "grade": "B",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Finds shortest routes through networks and works out which tasks must come first",
+   "what_zh": "查找网络中的最短路径，并根据任务之间的依赖关系排出先后顺序",
+   "language": "Go",
+   "asked_since": "2026-09-29",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 227,
+     "why": "decision"
+    },
+    {
+     "number": 226,
+     "why": "decision"
+    },
+    {
+     "number": 211,
+     "why": "decision"
+    },
+    {
+     "number": 210,
+     "why": "big"
+    },
+    {
+     "number": 205,
+     "why": "big"
+    }
+   ],
+   "guide": "https://github.com/hmdsefi/gograph/blob/master/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 2,
+   "room": 8,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "15 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 93 days ago",
+     1
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "5 waiting for review",
+     2
+    ],
+    [
+     "9 of 10 people from outside had their changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-29",
+   "answers_soon": true,
+   "takes": 0.83,
+   "checked": "2026-12-31"
   },
   {
    "repo": "cesium/ares",
@@ -135553,109 +135086,6 @@
    "last_seen": "2026-12-08",
    "answers_soon": false,
    "takes": 0.33,
-   "checked": "2026-12-31"
-  },
-  {
-   "repo": "hmdsefi/gograph",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Finds shortest routes through networks and works out which tasks must come first",
-   "what_zh": "查找网络中的最短路径，并根据任务之间的依赖关系排出先后顺序",
-   "language": "Go",
-   "asked_since": "2026-10-02",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 207,
-     "since": "2026-10-02",
-     "title": "[feat] Quorum reachability across authors",
-     "updated": "2026-10-02T11:46:39Z",
-     "url": "https://github.com/hmdsefi/gograph/issues/207",
-     "job": "Implement StronglySees to test whether paths between two vertices cover more than two thirds of all authors",
-     "job_zh": "实现 StronglySees，判断两顶点间的路径是否覆盖超过三分之二的作者",
-     "needs": [
-      "go"
-     ],
-     "found": "dag/reachability.go provides Descendants and Ancestors but no author count. Intersect descendants of from with ancestors of to, including each starting vertex explicitly before intersecting. Count distinct authors and use a strict threshold. CONTRIBUTING.md asks for a comment before starting and a runnable example.",
-     "looked": "2026-12-30"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 227,
-     "why": "decision"
-    },
-    {
-     "number": 226,
-     "why": "decision"
-    },
-    {
-     "number": 211,
-     "why": "decision"
-    },
-    {
-     "number": 210,
-     "why": "big"
-    },
-    {
-     "number": 205,
-     "why": "big"
-    }
-   ],
-   "guide": "https://github.com/hmdsefi/gograph/blob/master/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 2,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "14 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 93 days ago",
-     1
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "4 waiting for review",
-     2
-    ],
-    [
-     "9 of 10 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-29",
-   "answers_soon": true,
-   "takes": 0.83,
    "checked": "2026-12-31"
   },
   {
@@ -135944,7 +135374,7 @@
    ],
    "room_points": [
     [
-     "9 waiting for review",
+     "6 waiting for review",
      2
     ],
     [
@@ -136211,7 +135641,7 @@
      0
     ],
     [
-     "5 from outside came lately",
+     "6 from outside came lately",
      0
     ],
     [
@@ -136225,7 +135655,7 @@
    ],
    "room_points": [
     [
-     "0 waiting for review",
+     "1 waiting for review",
      4
     ],
     [
@@ -136683,6 +136113,10 @@
    "doors": [],
    "not_offered": [
     {
+     "number": 81,
+     "why": "unread"
+    },
+    {
      "number": 83,
      "why": "unchecked"
     },
@@ -136692,10 +136126,6 @@
     },
     {
      "number": 82,
-     "why": "unchecked"
-    },
-    {
-     "number": 81,
      "why": "unchecked"
     },
     {
@@ -137652,7 +137082,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-30",
+   "last_seen": "2026-12-31",
    "answers_soon": true,
    "takes": 0.75,
    "checked": "2026-12-31"

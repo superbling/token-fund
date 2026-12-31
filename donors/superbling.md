@@ -1,11 +1,12 @@
 # Liangzi (@superbling) contributed to 46 open-source projects
 
-**15 countries · 21 fields · 6 merged · 43 in review** · as of 31 Dec 2026 · [passport](#passport)
+**15 countries · 21 fields · 7 merged · 42 in review** · as of 31 Dec 2026 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|
 | **Merged**<br>🇨🇦 Canada | [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj) · Web development<br>[Restrict URL protocols in Markdown links and images by default](https://github.com/yogthos/markdown-clj/pull/234) |
 | **Merged**<br>🇮🇳 India | [sraodev/universal-bluetooth-sdk](https://github.com/sraodev/universal-bluetooth-sdk) · Developer tools<br>[refactor(cli): centralize product identity and compatibility names](https://github.com/sraodev/universal-bluetooth-sdk/pull/55) |
+| **Merged**<br>🇬🇧 United Kingdom | [NeilMacMullen/kusto-loco](https://github.com/NeilMacMullen/kusto-loco) · Data analysis<br>[Support side-by-side bars and columns in ScottPlot](https://github.com/NeilMacMullen/kusto-loco/pull/758) |
 | **Merged**<br>🇨🇦 Canada | [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj) · Web development<br>[Allow extra HTML attributes on generated links and images](https://github.com/yogthos/markdown-clj/pull/233) |
 | **Merged**<br>country not stated | [ra3xdh/qucs\_s-help](https://github.com/ra3xdh/qucs_s-help) · Electronics<br>[Add the license and a build note to the PDF and EPUB manuals](https://github.com/ra3xdh/qucs_s-help/pull/51) |
 | **Merged**<br>🇳🇱 The Netherlands | [marcofranssen/setup-kubectl](https://github.com/marcofranssen/setup-kubectl) · Cloud<br>[Cache installed Krew plugins across workflow runs](https://github.com/marcofranssen/setup-kubectl/pull/375) |
@@ -33,7 +34,6 @@
 | In review<br>🇨🇿 Czechia | [authier-pm/authier](https://github.com/authier-pm/authier) · Cybersecurity<br>[Guard click recorder targets before recording text and password inputs](https://github.com/authier-pm/authier/pull/580) |
 | In review<br>country not stated | [UltraStar-Deluxe/ultrastar-deluxe.github.io](https://github.com/UltraStar-Deluxe/ultrastar-deluxe.github.io) · Music<br>[Add a screenshots page to the main menu](https://github.com/UltraStar-Deluxe/ultrastar-deluxe.github.io/pull/60) |
 | In review<br>country not stated | [SignalK/signalk-derived-data](https://github.com/SignalK/signalk-derived-data) · Sailing<br>[feat(wind): approximate ground wind from COG/SOG/AWA/AWS without a compass](https://github.com/SignalK/signalk-derived-data/pull/363) |
-| In review<br>🇬🇧 United Kingdom | [NeilMacMullen/kusto-loco](https://github.com/NeilMacMullen/kusto-loco) · Data analysis<br>[Support side-by-side bars and columns in ScottPlot](https://github.com/NeilMacMullen/kusto-loco/pull/758) |
 | In review<br>🇮🇹 Italy | [IngloriousCoderz/inglorious-forge](https://github.com/IngloriousCoderz/inglorious-forge) · Web development<br>[Add secondary motion for sprite parts](https://github.com/IngloriousCoderz/inglorious-forge/pull/152) |
 | In review<br>country not stated | [ClimateImpactLab/dodola](https://github.com/ClimateImpactLab/dodola) · Environment<br>[Keep dataset validation active under python -O and raise ValidationFailed](https://github.com/ClimateImpactLab/dodola/pull/311) |
 | In review<br>🇮🇹 Italy | [srebughini/JASALI](https://github.com/srebughini/JASALI) · Chemical engineering<br>[Align TypeScript declarations with the JavaScript API](https://github.com/srebughini/JASALI/pull/25) |
@@ -57,7 +57,7 @@
 
 The second link of a line opens the change in the project's own repository, with everything that was said about it. The country is the one the project or whoever keeps it states.
 
-亮子（@superbling）参与建设了 46 个开源项目，15 个国家，21 个行业。对方收下了 6 件，还有 43 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
+亮子（@superbling）参与建设了 46 个开源项目，15 个国家，21 个行业。对方收下了 7 件，还有 42 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
 ## Passport
 

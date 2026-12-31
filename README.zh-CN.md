@@ -40,15 +40,15 @@
 
 <!-- taken -->
 - [sraodev/universal-bluetooth-sdk](https://github.com/sraodev/universal-bluetooth-sdk/pull/55)<br>在 Linux 上通过蓝牙发送数据，也能在没有蓝牙硬件时模拟连接<br>→ 集中配置并校验命令行工具和守护进程的名称、别名及支持期限，保留默认行为<br>2026 年 9 月开始求助 · 2026 年 12 月收下
+- [NeilMacMullen/kusto-loco](https://github.com/NeilMacMullen/kusto-loco/pull/758)<br>查询和汇总文件或运行中程序的数据，并将结果绘成图表<br>→ 让条形图和柱状图既能堆叠显示，也能并排显示多个系列<br>2025 年 6 月开始求助 · 2026 年 12 月收下
 - [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj/pull/234)<br>在 Clojure 程序里把 Markdown 转成网页<br>→ 默认拦住链接里 javascript: 之类的危险地址，并允许使用者放行更多协议<br>2022 年 10 月开始求助 · 2026 年 12 月收下
-- [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj/pull/233)<br>在 Clojure 程序里把 Markdown 转成网页<br>→ 加一个选项，按元素种类附加 HTML 属性，比如给所有链接加上 rel=nofollow<br>2024 年 4 月开始求助 · 2026 年 12 月收下
 <!-- /taken -->
 
 ## 往哪边走
 
 <!-- ways -->
-- **[挂求助牌的小项目](lists/raised-hand.zh-CN.md)**<br>做了三年以上的小项目，主人自己给问题挂了“求助”（help wanted）标签。<br>208 个项目，286 件活，一般等了 3 年 10 个月。
-- **[公益项目](lists/public-good.zh-CN.md)**<br>医疗、教育、科研、气候、公共服务。在[数字公益产品登记册](https://www.digitalpublicgoods.net)上，或者做的是同一类好事。<br>48 个项目，69 件活，一般等了 2 年 11 个月。
+- **[挂求助牌的小项目](lists/raised-hand.zh-CN.md)**<br>做了三年以上的小项目，主人自己给问题挂了“求助”（help wanted）标签。<br>205 个项目，278 件活，一般等了 3 年 10 个月。
+- **[公益项目](lists/public-good.zh-CN.md)**<br>医疗、教育、科研、气候、公共服务。在[数字公益产品登记册](https://www.digitalpublicgoods.net)上，或者做的是同一类好事。<br>48 个项目，67 件活，一般等了 2 年 11 个月。
 - **[一个人撑着的底层库](lists/load-bearing.zh-CN.md)**<br>很多软件都依赖它，却只有一个人能发新版。<br>4 个项目，6 件活，一般等了 4 年 7 个月。
 
 每件活上名单之前，都由 AI 读过求助，再对过现在的代码。目前读了 4,123 条，留下 444 条；其余的早就做完了，在等项目主人拿主意，或者说得太少。
@@ -98,11 +98,11 @@
 一张捐赠证书，交出第一份就有，项目每次答复后重画。样子是一本护照：帮过一个国家盖一枚章，那里的项目都收下过了，章就变黄；扫一下码，就是你交过的每一份，都能在 GitHub 上点开。Merged（被收下）前面那个标记，用的是瑞士山路上刷的那种：有一份被收下是黄标，满 10 份红标，满 50 份蓝标。自己报的词元数不算数，因为谁也没法核对。
 
 <!-- donors -->
-1 个人捐过，交出 50 份，被收下 6 份。
+1 个人捐过，交出 50 份，被收下 7 份。
 
 | 捐的人 | 标记 | 被收下 | 共交出 |
 |---|---|---|---|
-| [superbling](donors/superbling.md) | 黄标 | 6 | 50 |
+| [superbling](donors/superbling.md) | 黄标 | 7 | 50 |
 <!-- /donors -->
 
 ## 给项目的主人
