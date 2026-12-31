@@ -41,7 +41,7 @@
 <!-- taken -->
 - [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj/pull/236)<br>在 Clojure 程序里把 Markdown 转成网页<br>→ 支持在引用式链接和图片的定义后面写 class、rel 等属性<br>2017 年 4 月开始求助 · 2026 年 12 月收下
 - [sraodev/universal-bluetooth-sdk](https://github.com/sraodev/universal-bluetooth-sdk/pull/55)<br>在 Linux 上通过蓝牙发送数据，也能在没有蓝牙硬件时模拟连接<br>→ 集中配置并校验命令行工具和守护进程的名称、别名及支持期限，保留默认行为<br>2026 年 9 月开始求助 · 2026 年 12 月收下
-- [NeilMacMullen/kusto-loco](https://github.com/NeilMacMullen/kusto-loco/pull/758)<br>查询和汇总文件或运行中程序的数据，并将结果绘成图表<br>→ 让条形图和柱状图既能堆叠显示，也能并排显示多个系列<br>2025 年 6 月开始求助 · 2026 年 12 月收下
+- [mse-org/mseide-msegui](https://github.com/mse-org/mseide-msegui/pull/192)<br>用 Pascal 开发在不同操作系统上界面一致的应用<br>→ 修复按住 Ctrl 点击时无法跳转到 Pascal 泛型类及其特化类定义的问题<br>2020 年 4 月开始求助 · 2026 年 12 月收下
 <!-- /taken -->
 
 ## 往哪边走
@@ -98,11 +98,11 @@
 一张捐赠证书，交出第一份就有，项目每次答复后重画。样子是一本护照：帮过一个国家盖一枚章，那里的项目都收下过了，章就变黄；扫一下码，就是你交过的每一份，都能在 GitHub 上点开。Merged（被收下）前面那个标记，用的是瑞士山路上刷的那种：有一份被收下是黄标，满 10 份红标，满 50 份蓝标。自己报的词元数不算数，因为谁也没法核对。
 
 <!-- donors -->
-1 个人捐过，交出 54 份，被收下 8 份。
+1 个人捐过，交出 54 份，被收下 9 份。
 
 | 捐的人 | 标记 | 被收下 | 共交出 |
 |---|---|---|---|
-| [superbling](donors/superbling.md) | 黄标 | 8 | 54 |
+| [superbling](donors/superbling.md) | 黄标 | 9 | 54 |
 <!-- /donors -->
 
 ## 给项目的主人

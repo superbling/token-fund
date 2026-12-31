@@ -1,10 +1,11 @@
 # Liangzi (@superbling) contributed to 50 open-source projects
 
-**17 countries · 23 fields · 8 merged · 45 in review** · as of 1 Jan 2027 · [passport](#passport)
+**17 countries · 23 fields · 9 merged · 44 in review** · as of 1 Jan 2027 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|
 | **Merged**<br>🇨🇦 Canada | [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj) · Web development<br>[Support attributes on reference-style links and images](https://github.com/yogthos/markdown-clj/pull/236) |
+| **Merged**<br>country not stated | [mse-org/mseide-msegui](https://github.com/mse-org/mseide-msegui) · Developer tools<br>[Fix Ctrl-click for Free Pascal generic classes and subclasses of specializations](https://github.com/mse-org/mseide-msegui/pull/192) |
 | **Merged**<br>🇨🇦 Canada | [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj) · Web development<br>[Restrict URL protocols in Markdown links and images by default](https://github.com/yogthos/markdown-clj/pull/234) |
 | **Merged**<br>🇮🇳 India | [sraodev/universal-bluetooth-sdk](https://github.com/sraodev/universal-bluetooth-sdk) · Developer tools<br>[refactor(cli): centralize product identity and compatibility names](https://github.com/sraodev/universal-bluetooth-sdk/pull/55) |
 | **Merged**<br>🇬🇧 United Kingdom | [NeilMacMullen/kusto-loco](https://github.com/NeilMacMullen/kusto-loco) · Data analysis<br>[Support side-by-side bars and columns in ScottPlot](https://github.com/NeilMacMullen/kusto-loco/pull/758) |
@@ -13,7 +14,6 @@
 | **Merged**<br>🇳🇱 The Netherlands | [marcofranssen/setup-kubectl](https://github.com/marcofranssen/setup-kubectl) · Cloud<br>[Cache installed Krew plugins across workflow runs](https://github.com/marcofranssen/setup-kubectl/pull/375) |
 | **Merged**<br>🇸🇪 Sweden | [dsccommunity/DscResource.Test](https://github.com/dsccommunity/DscResource.Test) · Developer tools<br>[DscResource.Test: Document the Pester import requirement for Invoke-DscResourceTest](https://github.com/dsccommunity/DscResource.Test/pull/185) |
 | In review<br>🇯🇵 Japan | [taqueci/redmine\_wysiwyg\_editor](https://github.com/taqueci/redmine_wysiwyg_editor) · Developer tools<br>[Clear the submitted field when all text is deleted in the visual editor](https://github.com/taqueci/redmine_wysiwyg_editor/pull/225) |
-| In review<br>country not stated | [mse-org/mseide-msegui](https://github.com/mse-org/mseide-msegui) · Developer tools<br>[Fix Ctrl-click for Free Pascal generic classes and subclasses of specializations](https://github.com/mse-org/mseide-msegui/pull/192) |
 | In review<br>🇨🇭 Switzerland | [machinetranslate/machinetranslate.org](https://github.com/machinetranslate/machinetranslate.org) · Translation<br>[Add an article on machine translation for German](https://github.com/machinetranslate/machinetranslate.org/pull/714) |
 | In review<br>country not stated | [libregraph/lico](https://github.com/libregraph/lico) · Cybersecurity<br>[Allow LDAP sign-in by username or email](https://github.com/libregraph/lico/pull/321) |
 | In review<br>🇧🇪 Belgium | [joleys/niko-home-control-II](https://github.com/joleys/niko-home-control-II) · Smart home<br>[Make the video door station password configurable](https://github.com/joleys/niko-home-control-II/pull/359) |
@@ -61,7 +61,7 @@
 
 The second link of a line opens the change in the project's own repository, with everything that was said about it. The country is the one the project or whoever keeps it states.
 
-亮子（@superbling）参与建设了 50 个开源项目，17 个国家，23 个行业。对方收下了 8 件，还有 45 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
+亮子（@superbling）参与建设了 50 个开源项目，17 个国家，23 个行业。对方收下了 9 件，还有 44 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
 ## Passport
 
