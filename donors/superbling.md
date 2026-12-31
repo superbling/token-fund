@@ -1,6 +1,6 @@
-# Liangzi (@superbling) contributed to 41 open-source projects
+# Liangzi (@superbling) contributed to 42 open-source projects
 
-**14 countries · 20 fields · 5 merged · 39 in review** · as of 31 Dec 2026 · [passport](#passport)
+**14 countries · 20 fields · 5 merged · 40 in review** · as of 31 Dec 2026 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|
@@ -10,6 +10,7 @@
 | **Merged**<br>🇳🇱 The Netherlands | [marcofranssen/setup-kubectl](https://github.com/marcofranssen/setup-kubectl) · Cloud<br>[Cache installed Krew plugins across workflow runs](https://github.com/marcofranssen/setup-kubectl/pull/375) |
 | **Merged**<br>🇸🇪 Sweden | [dsccommunity/DscResource.Test](https://github.com/dsccommunity/DscResource.Test) · Developer tools<br>[DscResource.Test: Document the Pester import requirement for Invoke-DscResourceTest](https://github.com/dsccommunity/DscResource.Test/pull/185) |
 | In review<br>🇨🇦 Canada | [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj) · Web development<br>[Support attributes on reference-style links and images](https://github.com/yogthos/markdown-clj/pull/236) |
+| In review<br>country not stated | [elmcraft/elmcraft.org](https://github.com/elmcraft/elmcraft.org) · Education<br>[Prevent contributor tooltips from causing horizontal scrolling on mobile](https://github.com/elmcraft/elmcraft.org/pull/51) |
 | In review<br>country not stated | [OpenTabletDriver/opentabletdriver.github.io](https://github.com/OpenTabletDriver/opentabletdriver.github.io) · Digital art<br>[workflows: Sync the tablet list from the matching OpenTabletDriver release](https://github.com/OpenTabletDriver/opentabletdriver.github.io/pull/433) |
 | In review<br>🇨🇦 Canada | [wintercms/wn-sitemap-plugin](https://github.com/wintercms/wn-sitemap-plugin) · Web development<br>[Let child themes inherit the parent sitemap definition](https://github.com/wintercms/wn-sitemap-plugin/pull/33) |
 | In review<br>country not stated | [vegastrike/Assets-Production](https://github.com/vegastrike/Assets-Production) · Games<br>[Document Vega Strike launch commands and install paths for DEB and RPM packages](https://github.com/vegastrike/Assets-Production/pull/375) |
@@ -52,7 +53,7 @@
 
 The second link of a line opens the change in the project's own repository, with everything that was said about it. The country is the one the project or whoever keeps it states.
 
-亮子（@superbling）参与建设了 41 个开源项目，14 个国家，20 个行业。对方收下了 5 件，还有 39 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
+亮子（@superbling）参与建设了 42 个开源项目，14 个国家，20 个行业。对方收下了 5 件，还有 40 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
 ## Passport
 
