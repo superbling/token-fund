@@ -3,6 +3,7 @@
   "superbling": {"en": "Liangzi", "zh": "亮子"}
  },
  "places": {
+  "🇪🇸 Spain": ["ESPAÑA", "西班牙"],
   "🇧🇪 Belgium": ["BELGICA", "比利时"],
   "🇨🇭 Switzerland": ["HELVETIA", "瑞士"],
   "🇬🇧 United Kingdom": ["UNITED KINGDOM", "英国"],
@@ -23,6 +24,7 @@
   "": ["GITHUB", "五湖四海"]
  },
  "fields": {
+  "Amateur radio": "业余无线电",
   "Smart home": "智能家居",
   "Translation": "翻译",
   "Digital art": "数字绘画",
@@ -60,6 +62,7 @@
   "coliff/popover-css-inspector": {"country": "🇯🇵 Japan", "field": "Web development", "zh": "网页样式工具"},
   "dennybiasiolli/gestione-donatori": {"country": "🇮🇹 Italy", "field": "Health", "zh": "献血者网页"},
   "dsccommunity/DscResource.Test": {"country": "🇸🇪 Sweden", "field": "Developer tools", "zh": "质检工具说明书"},
+  "ea4k/klog": {"country": "🇪🇸 Spain", "field": "Amateur radio", "zh": "业余电台日志"},
   "eesast/web": {"country": "🇨🇳 China", "field": "Education", "zh": "清华电子科协网站"},
   "elmcraft/elmcraft.org": {"field": "Education", "zh": "编程资料网站"},
   "es-ude/elasticAI.runtime": {"country": "🇩🇪 Germany", "field": "Electronics", "zh": "人工智能开发板"},
