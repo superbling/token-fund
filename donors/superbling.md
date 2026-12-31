@@ -1,6 +1,6 @@
-# Liangzi (@superbling) contributed to 42 open-source projects
+# Liangzi (@superbling) contributed to 45 open-source projects
 
-**14 countries · 20 fields · 5 merged · 40 in review** · as of 31 Dec 2026 · [passport](#passport)
+**15 countries · 21 fields · 5 merged · 43 in review** · as of 31 Dec 2026 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|
@@ -10,6 +10,9 @@
 | **Merged**<br>🇳🇱 The Netherlands | [marcofranssen/setup-kubectl](https://github.com/marcofranssen/setup-kubectl) · Cloud<br>[Cache installed Krew plugins across workflow runs](https://github.com/marcofranssen/setup-kubectl/pull/375) |
 | **Merged**<br>🇸🇪 Sweden | [dsccommunity/DscResource.Test](https://github.com/dsccommunity/DscResource.Test) · Developer tools<br>[DscResource.Test: Document the Pester import requirement for Invoke-DscResourceTest](https://github.com/dsccommunity/DscResource.Test/pull/185) |
 | In review<br>🇨🇦 Canada | [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj) · Web development<br>[Support attributes on reference-style links and images](https://github.com/yogthos/markdown-clj/pull/236) |
+| In review<br>🇯🇵 Japan | [taqueci/redmine\_wysiwyg\_editor](https://github.com/taqueci/redmine_wysiwyg_editor) · Developer tools<br>[Clear the submitted field when all text is deleted in the visual editor](https://github.com/taqueci/redmine_wysiwyg_editor/pull/225) |
+| In review<br>🇨🇭 Switzerland | [machinetranslate/machinetranslate.org](https://github.com/machinetranslate/machinetranslate.org) · Translation<br>[Add an article on machine translation for German](https://github.com/machinetranslate/machinetranslate.org/pull/714) |
+| In review<br>country not stated | [libregraph/lico](https://github.com/libregraph/lico) · Cybersecurity<br>[Allow LDAP sign-in by username or email](https://github.com/libregraph/lico/pull/321) |
 | In review<br>country not stated | [elmcraft/elmcraft.org](https://github.com/elmcraft/elmcraft.org) · Education<br>[Prevent contributor tooltips from causing horizontal scrolling on mobile](https://github.com/elmcraft/elmcraft.org/pull/51) |
 | In review<br>country not stated | [OpenTabletDriver/opentabletdriver.github.io](https://github.com/OpenTabletDriver/opentabletdriver.github.io) · Digital art<br>[workflows: Sync the tablet list from the matching OpenTabletDriver release](https://github.com/OpenTabletDriver/opentabletdriver.github.io/pull/433) |
 | In review<br>🇨🇦 Canada | [wintercms/wn-sitemap-plugin](https://github.com/wintercms/wn-sitemap-plugin) · Web development<br>[Let child themes inherit the parent sitemap definition](https://github.com/wintercms/wn-sitemap-plugin/pull/33) |
@@ -53,7 +56,7 @@
 
 The second link of a line opens the change in the project's own repository, with everything that was said about it. The country is the one the project or whoever keeps it states.
 
-亮子（@superbling）参与建设了 42 个开源项目，14 个国家，20 个行业。对方收下了 5 件，还有 40 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
+亮子（@superbling）参与建设了 45 个开源项目，15 个国家，21 个行业。对方收下了 5 件，还有 43 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
 ## Passport
 
