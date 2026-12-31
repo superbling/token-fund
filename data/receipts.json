@@ -772,5 +772,23 @@
   "tokens": 16200000,
   "issue": "https://github.com/yogthos/markdown-clj/issues/188",
   "asked": "2022-10-12"
+ },
+ {
+  "donor": "superbling",
+  "repo": "OpenTabletDriver/opentabletdriver.github.io",
+  "number": 433,
+  "url": "https://github.com/OpenTabletDriver/opentabletdriver.github.io/pull/433",
+  "title": "workflows: Sync the tablet list from the matching OpenTabletDriver release",
+  "opened": "2026-12-31",
+  "accepted": null,
+  "state": "open",
+  "counts": true,
+  "grade": "A",
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "account": 200555048,
+  "tokens": 2900000,
+  "issue": "https://github.com/OpenTabletDriver/opentabletdriver.github.io/issues/3",
+  "asked": "2023-10-28"
  }
 ]
