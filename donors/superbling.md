@@ -1,11 +1,12 @@
 # Liangzi (@superbling) contributed to 50 open-source projects
 
-**17 countries · 23 fields · 9 merged · 44 in review** · as of 1 Jan 2027 · [passport](#passport)
+**17 countries · 23 fields · 10 merged · 43 in review** · as of 1 Jan 2027 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|
 | **Merged**<br>🇨🇦 Canada | [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj) · Web development<br>[Support attributes on reference-style links and images](https://github.com/yogthos/markdown-clj/pull/236) |
 | **Merged**<br>country not stated | [mse-org/mseide-msegui](https://github.com/mse-org/mseide-msegui) · Developer tools<br>[Fix Ctrl-click for Free Pascal generic classes and subclasses of specializations](https://github.com/mse-org/mseide-msegui/pull/192) |
+| **Merged**<br>🇺🇸 United States | [blaylockbk/Herbie](https://github.com/blaylockbk/Herbie) · Science<br>[Fix lists, examples and duplicate entries in the Sphinx API reference](https://github.com/blaylockbk/Herbie/pull/600) |
 | **Merged**<br>🇨🇦 Canada | [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj) · Web development<br>[Restrict URL protocols in Markdown links and images by default](https://github.com/yogthos/markdown-clj/pull/234) |
 | **Merged**<br>🇮🇳 India | [sraodev/universal-bluetooth-sdk](https://github.com/sraodev/universal-bluetooth-sdk) · Developer tools<br>[refactor(cli): centralize product identity and compatibility names](https://github.com/sraodev/universal-bluetooth-sdk/pull/55) |
 | **Merged**<br>🇬🇧 United Kingdom | [NeilMacMullen/kusto-loco](https://github.com/NeilMacMullen/kusto-loco) · Data analysis<br>[Support side-by-side bars and columns in ScottPlot](https://github.com/NeilMacMullen/kusto-loco/pull/758) |
@@ -19,7 +20,6 @@
 | In review<br>🇧🇪 Belgium | [joleys/niko-home-control-II](https://github.com/joleys/niko-home-control-II) · Smart home<br>[Make the video door station password configurable](https://github.com/joleys/niko-home-control-II/pull/359) |
 | In review<br>country not stated | [elmcraft/elmcraft.org](https://github.com/elmcraft/elmcraft.org) · Education<br>[Prevent contributor tooltips from causing horizontal scrolling on mobile](https://github.com/elmcraft/elmcraft.org/pull/51) |
 | In review<br>🇪🇸 Spain | [ea4k/klog](https://github.com/ea4k/klog) · Amateur radio<br>[Populate all 90 ARRL sections in new and existing logbooks](https://github.com/ea4k/klog/pull/1181) |
-| In review<br>🇺🇸 United States | [blaylockbk/Herbie](https://github.com/blaylockbk/Herbie) · Science<br>[Fix lists, examples and duplicate entries in the Sphinx API reference](https://github.com/blaylockbk/Herbie/pull/600) |
 | In review<br>🇨🇭 Switzerland | [bachp/git-mirror](https://github.com/bachp/git-mirror) · Developer tools<br>[feat: support push mirroring with a destination field](https://github.com/bachp/git-mirror/pull/566) |
 | In review<br>country not stated | [OpenTabletDriver/opentabletdriver.github.io](https://github.com/OpenTabletDriver/opentabletdriver.github.io) · Digital art<br>[workflows: Sync the tablet list from the matching OpenTabletDriver release](https://github.com/OpenTabletDriver/opentabletdriver.github.io/pull/433) |
 | In review<br>🇨🇦 Canada | [wintercms/wn-sitemap-plugin](https://github.com/wintercms/wn-sitemap-plugin) · Web development<br>[Let child themes inherit the parent sitemap definition](https://github.com/wintercms/wn-sitemap-plugin/pull/33) |
@@ -61,7 +61,7 @@
 
 The second link of a line opens the change in the project's own repository, with everything that was said about it. The country is the one the project or whoever keeps it states.
 
-亮子（@superbling）参与建设了 50 个开源项目，17 个国家，23 个行业。对方收下了 9 件，还有 44 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
+亮子（@superbling）参与建设了 50 个开源项目，17 个国家，23 个行业。对方收下了 10 件，还有 43 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
 ## Passport
 
