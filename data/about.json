@@ -79,6 +79,7 @@
   "mmastrac/linktime": {"field": "Developer tools", "zh": "底层基础小库"},
   "moov-io/ach-web-viewer": {"country": "🇺🇸 United States", "field": "Banking", "zh": "转账文件查看器"},
   "mozilla/probe-scraper": {"country": "🇺🇸 United States", "field": "Web browsers", "zh": "火狐统计项目录"},
+  "mse-org/mseide-msegui": {"field": "Developer tools", "zh": "编程软件"},
   "mulkieran/justbases": {"field": "Science", "zh": "数制换算小库"},
   "NeilMacMullen/kusto-loco": {"country": "🇬🇧 United Kingdom", "field": "Data analysis", "zh": "数据查询绘图"},
   "NWACus/avy": {"country": "🇺🇸 United States", "field": "Public safety", "zh": "雪崩预报应用"},
