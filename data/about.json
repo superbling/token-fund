@@ -21,6 +21,7 @@
   "": ["GITHUB", "五湖四海"]
  },
  "fields": {
+  "Digital art": "数字绘画",
   "Data analysis": "数据分析",
   "Banking": "银行",
   "Chemical engineering": "化工",
@@ -72,6 +73,7 @@
   "NeilMacMullen/kusto-loco": {"country": "🇬🇧 United Kingdom", "field": "Data analysis", "zh": "数据查询绘图"},
   "NWACus/avy": {"country": "🇺🇸 United States", "field": "Public safety", "zh": "雪崩预报应用"},
   "openforis/sepal-doc": {"organization": "🇺🇳 United Nations (FAO)", "field": "Environment", "zh": "粮农组织看森林"},
+  "OpenTabletDriver/opentabletdriver.github.io": {"field": "Digital art", "zh": "数位板驱动官网"},
   "pluginkollektiv/antivirus": {"country": "🇩🇪 Germany", "field": "Cybersecurity", "zh": "网站杀毒插件"},
   "pyOpenSci/pyosMeta": {"country": "🇺🇸 United States", "field": "Science", "zh": "开放科学工具"},
   "ra3xdh/qucs_s-help": {"field": "Electronics", "zh": "电路仿真说明书"},
