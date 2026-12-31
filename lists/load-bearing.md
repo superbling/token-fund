@@ -8,4 +8,4 @@ Packages a lot of software depends on, which one person alone can release. Sorte
 - **A** [RicoSuter/Namotion.Reflection](https://github.com/RicoSuter/Namotion.Reflection)<br>Reads type information and documentation of .NET code while it runs<br>→ [Let the reflection library report the names given to tuple items, such as First and Second in a named tuple](https://github.com/RicoSuter/Namotion.Reflection/issues/81)<br>asked in Jun 2021
 - **B** [RobertCraigie/pyright-python](https://github.com/RobertCraigie/pyright-python)<br>Installs and runs the Pyright type checker for Python code<br>→ [Let the forced-version setting accept the value github, to run the type checker built from its latest source](https://github.com/RobertCraigie/pyright-python/issues/227)<br>asked in Nov 2023
 
-2026-12-30
+2026-12-31

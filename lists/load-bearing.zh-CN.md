@@ -8,4 +8,4 @@
 - **A** [RicoSuter/Namotion.Reflection](https://github.com/RicoSuter/Namotion.Reflection)<br>在运行时读取 .NET 代码的类型信息和说明<br>→ [让这个反射库能读出元组里每一项的名字，例如具名元组中的 First 和 Second](https://github.com/RicoSuter/Namotion.Reflection/issues/81)<br>2021 年 6 月开始求助
 - **B** [RobertCraigie/pyright-python](https://github.com/RobertCraigie/pyright-python)<br>用 Python 的方式安装和运行 Pyright 类型检查器<br>→ [让强制版本的环境变量支持填 github，直接用类型检查器在 GitHub 上的最新代码](https://github.com/RobertCraigie/pyright-python/issues/227)<br>2023 年 11 月开始求助
 
-2026-12-30
+2026-12-31
