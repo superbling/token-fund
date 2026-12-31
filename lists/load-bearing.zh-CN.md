@@ -2,7 +2,6 @@
 
 很多软件都依赖它，却只有一个人能发新版。 先按等级排，同级的谁等得久谁在前。 [English](load-bearing.md)
 
-- **AA** [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj)<br>在 Clojure 程序里把 Markdown 转成网页<br>→ [支持在引用式链接和图片的定义后面写 class、rel 等属性](https://github.com/yogthos/markdown-clj/issues/134)<br>2017 年 4 月开始求助
 - **AA** [mglaman/phpstan-drupal](https://github.com/mglaman/phpstan-drupal)<br>让 PHPStan 代码检查工具能理解 Drupal 代码<br>→ [实体映射里可以登记各 bundle 的类，并和实体类一起作为联合类型返回](https://github.com/mglaman/phpstan-drupal/issues/274)<br>→ [补写文档：怎样用泛型让 referencedEntities 返回正确的实体类型](https://github.com/mglaman/phpstan-drupal/issues/490)<br>2021 年 12 月开始求助
 - **A** [nfrasser/linkifyjs](https://github.com/nfrasser/linkifyjs)<br>在纯文本中找出网址、邮箱、话题和提及并变成可点链接<br>→ [加一个选项，让话题标签只在词的边界处识别，test\#foo 这类夹在词中间的不算](https://github.com/nfrasser/linkifyjs/issues/521)<br>→ [把日文括号「」『』【】加入链接识别的括号配对逻辑](https://github.com/nfrasser/linkifyjs/issues/408)<br>2022 年 11 月开始求助
 - **A** [RicoSuter/Namotion.Reflection](https://github.com/RicoSuter/Namotion.Reflection)<br>在运行时读取 .NET 代码的类型信息和说明<br>→ [让这个反射库能读出元组里每一项的名字，例如具名元组中的 First 和 Second](https://github.com/RicoSuter/Namotion.Reflection/issues/81)<br>2021 年 6 月开始求助
