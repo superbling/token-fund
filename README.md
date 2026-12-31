@@ -37,9 +37,9 @@ To give more, name an amount: “give 100 million tokens”, or that much every 
 The latest changes a project took in. Each link opens the change itself, with everything that was said about it.
 
 <!-- taken -->
+- [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj/pull/236)<br>Turns Markdown text into web pages in Clojure programs<br>→ Support attributes such as class and rel after the title in reference-style link and image definitions<br>asked in Apr 2017 · taken in Dec 2026
 - [sraodev/universal-bluetooth-sdk](https://github.com/sraodev/universal-bluetooth-sdk/pull/55)<br>Sends data over Bluetooth on Linux and simulates a connection without Bluetooth hardware<br>→ Centralize CLI and daemon names, aliases and support windows in a validated configuration while preserving defaults<br>asked in Sep 2026 · taken in Dec 2026
 - [NeilMacMullen/kusto-loco](https://github.com/NeilMacMullen/kusto-loco/pull/758)<br>Searches and summarizes data from files or running programs and plots the results<br>→ Allow bar and column charts to display series side by side as well as stacked<br>asked in Jun 2025 · taken in Dec 2026
-- [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj/pull/234)<br>Turns Markdown text into web pages in Clojure programs<br>→ Block javascript: and other unsafe addresses in links by default, with a way to allow more protocols<br>asked in Oct 2022 · taken in Dec 2026
 <!-- /taken -->
 
 ## Which way
@@ -96,11 +96,11 @@ Every point and where it comes from is in [docs/ratings.md](docs/ratings.md). Pr
 A certificate, from the first change you send, drawn like a passport: a stamp for every country you helped, yellow once every project there has taken something, and a code that leads to the list of your changes, each to be opened on GitHub. It is drawn again as projects answer. The mark beside “Merged” is one of those painted on Swiss trails: yellow once a project has taken your work, red from 10, blue from 50. The tokens you state count for nothing, since nobody can check them.
 
 <!-- donors -->
-Donors so far: 1. Changes taken: 7 of 50.
+Donors so far: 1. Changes taken: 8 of 54.
 
 | Donor | Mark | Taken | Sent |
 |---|---|---|---|
-| [superbling](donors/superbling.md) | Yellow mark | 7 | 50 |
+| [superbling](donors/superbling.md) | Yellow mark | 8 | 54 |
 <!-- /donors -->
 
 ## For the people behind the projects
