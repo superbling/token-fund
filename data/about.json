@@ -55,6 +55,7 @@
   "dennybiasiolli/gestione-donatori": {"country": "🇮🇹 Italy", "field": "Health", "zh": "献血者网页"},
   "dsccommunity/DscResource.Test": {"country": "🇸🇪 Sweden", "field": "Developer tools", "zh": "质检工具说明书"},
   "eesast/web": {"country": "🇨🇳 China", "field": "Education", "zh": "清华电子科协网站"},
+  "elmcraft/elmcraft.org": {"field": "Education", "zh": "编程资料网站"},
   "es-ude/elasticAI.runtime": {"country": "🇩🇪 Germany", "field": "Electronics", "zh": "人工智能开发板"},
   "galaxyproject/galaxy-language-server": {"field": "Science", "zh": "数据分析平台插件"},
   "HackRVA/memberdashboard": {"country": "🇺🇸 United States", "field": "Community", "zh": "创客空间报表"},
