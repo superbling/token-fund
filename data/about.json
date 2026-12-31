@@ -3,6 +3,7 @@
   "superbling": {"en": "Liangzi", "zh": "亮子"}
  },
  "places": {
+  "🇧🇪 Belgium": ["BELGICA", "比利时"],
   "🇨🇭 Switzerland": ["HELVETIA", "瑞士"],
   "🇬🇧 United Kingdom": ["UNITED KINGDOM", "英国"],
   "🇮🇳 India": ["BHĀRAT", "印度"],
@@ -22,6 +23,7 @@
   "": ["GITHUB", "五湖四海"]
  },
  "fields": {
+  "Smart home": "智能家居",
   "Translation": "翻译",
   "Digital art": "数字绘画",
   "Data analysis": "数据分析",
@@ -65,6 +67,7 @@
   "iLCSoft/LCIO": {"country": "🇩🇪 Germany", "field": "Particle physics", "zh": "对撞机数据读写库"},
   "IngloriousCoderz/inglorious-forge": {"country": "🇮🇹 Italy", "field": "Web development", "zh": "网页和游戏框架"},
   "irdyansages/For_Power": {"country": "🇨🇿 Czechia", "field": "Games", "zh": "韦诺之战剧本"},
+  "joleys/niko-home-control-II": {"country": "🇧🇪 Belgium", "field": "Smart home", "zh": "智能家居插件"},
   "kulttuuri/DiscordNotifications": {"country": "🇫🇮 Finland", "field": "Community", "zh": "维基改动通知插件"},
   "leo-aa88/PetitePass": {"country": "🇧🇷 Brazil", "field": "Cybersecurity", "zh": "离线密码本"},
   "libregraph/lico": {"field": "Cybersecurity", "zh": "统一登录服务"},
