@@ -114,7 +114,7 @@ class Sweep(unittest.TestCase):
 class Turns(unittest.TestCase):
     """What is heavy is handed out of the fence, and run behind the same one when there is room."""
 
-    def play(self, script, room="exec /bin/sh -c \"$1\"", meanwhile=None, quick=None):
+    def play(self, script, room="exec /bin/sh -c \"$1\"", meanwhile=None, quick=None, page=None):
         """An agent that runs a script. room is how the computer deals with a line it is given; what the agent wrote down comes back."""
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -125,6 +125,7 @@ class Turns(unittest.TestCase):
             meanwhile(self.job)
         (self.root / "room").write_text(f"#!/bin/sh\n{room}\n")
         (self.root / "quick").write_text(f"#!/bin/sh\n{quick}\n")
+        (self.root / "page").write_text(f"#!/bin/sh\n{page}\n")
 
         class Player(agents.Agent):
             fenced = lambda self, folder, command: command
@@ -133,7 +134,8 @@ class Turns(unittest.TestCase):
             def ready(self, folder, prompt):
                 yield ["/bin/sh", "-c", script], prompt, {"cwd": folder, "env": self.own(folder)}
 
-        lines = {"TOKEN_FUND_TURN": f"/bin/sh '{self.root / 'room'}'", "TOKEN_FUND_QUICK": f"/bin/sh '{self.root / 'quick'}'" if quick else ""}
+        lines = {name: f"/bin/sh '{self.root / file}'" if there else "" for name, file, there in
+                 (("TOKEN_FUND_TURN", "room", room), ("TOKEN_FUND_QUICK", "quick", quick), ("TOKEN_FUND_PAGE", "page", page))}
         with mock.patch.dict(os.environ, lines):
             Player("m", "high", cores=2).run(self.job, "work")
         said = self.job / "said"
@@ -153,6 +155,24 @@ class Turns(unittest.TestCase):
         self.assertEqual(self.play(script, quick="echo quick >> \"$0.used\"; exec /bin/sh -c \"$1\""), ["cores 1", "cores 2"])
         self.assertEqual((self.root / "quick.used").read_text(), "quick\n")
         self.assertEqual(self.play(script), ["cores 1", "cores 2"])  # where there is no such line it takes the usual one
+
+    def test_a_page_is_opened_outside_and_its_picture_comes_back(self):
+        script = """echo 'menu.click()' > steps.js; page http://127.0.0.1:8123/a?b=1 390 steps.js > said; echo $? >> said; cat .turn/*.png >> said"""
+        for room in ("exec /bin/sh -c \"$1\"", None):  # with a line for what is heavy, and without
+            said = self.play(script, room=room, page="echo \"$1 at $2\"; cat \"$4\"; printf picture > \"$3\"")
+            self.assertRegex(said.pop(2), r"^Picture of the whole page: \.turn/\d+-\d+\.png$")
+            self.assertEqual(said, ["http://127.0.0.1:8123/a?b=1 at 390", "menu.click()", "0", "picture"])
+
+    def test_only_a_page_of_this_computer_is_opened(self):
+        for asked in ("https://example.org/ 390", "file:///etc/passwd 390", "http://127.0.0.1:80@example.org/ 390", "http://127.0.0.1:8123/ wide", "http://127.0.0.1:8123/ 390x"):
+            with self.subTest(asked):
+                said = self.play(f"page {asked} > said; echo $? >> said", page="echo opened > \"$0.used\"")
+                self.assertIn("address on this computer", said[0])
+                self.assertEqual(said[-1], "1")
+                self.assertFalse((self.root / "page.used").exists())
+
+    def test_a_browser_that_fails_is_said(self):
+        self.assertEqual(self.play("page http://localhost:8123 > said; echo $? >> said", page="echo no such page >&2; exit 7"), ["no such page", "7"])
 
     def test_a_fence_or_a_command_that_is_not_there_is_said_at_once(self):
         with mock.patch.dict(os.environ, {"TOKEN_FUND_TURN": "/no/such/queue run"}), tempfile.TemporaryDirectory() as job:
