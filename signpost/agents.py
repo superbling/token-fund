@@ -57,6 +57,17 @@ until [ -e "$at.end" ]; do touch "$at.$kind"; sleep 1; done
 cat "$at.out"
 exit "$(cat "$at.end")"
 """
+# No browser starts inside the fence of Codex on macOS: it aborts when the system will not take its registration. TOKEN_FUND_PAGE is a command that
+# opens a page outside. The agent asks for it with `page`, and page.py carries the request out and the picture back.
+PAGE = r"""#!/bin/sh
+at=$(dirname "$0")/$(date +%s)-$$
+printf '%s\n' "$1" "${2:-1280}" > "$at.part"
+[ $# -lt 3 ] || cat "$3" >> "$at.part"
+mv "$at.part" "$at.page"
+until [ -e "$at.end" ]; do touch "$at.page"; sleep 1; done
+cat "$at.out"
+exit "$(cat "$at.end")"
+"""
 TAKEN = """/bin/sh "$0.$1" > "$0.out" 2>&1 < /dev/null; echo $? > "$0.part"; mv "$0.part" "$0.end\""""
 REFUSED = """[ -e "$0.end" ] || { printf '%s\\n' "$2" >> "$0.out"; echo "$1" > "$0.part"; mv "$0.part" "$0.end"; }"""
 GONE = 120  # seconds without a sign of the one who asked
@@ -65,6 +76,12 @@ TURNS = """
 Somebody works on this computer meanwhile, so what is heavy waits for its turn. Put `turn` before every command that installs, compiles, checks the whole project or runs tests, with the whole line in quotes: `turn 'npm ci && npm test' | tail -60`. It waits up to an hour until there is room, runs the line where you are, with your environment and behind the same fence, then prints what it said and ends with the same code; 75 means that there was no room, so do something else and ask again. Put what belongs together into one line, a server that a test needs too, and ask for one at a time, each on at most %s cores. Reading, searching, writing and git need no turn.
 """
 QUICK = """A single test file that ends within two minutes on one core goes sooner with `turn --quick 'pytest tests/test_one.py'`; 124 means that it was stopped because it took longer, so ask without `--quick`. Whole builds and test suites never go that way.
+"""
+SHUT = """
+No browser starts inside your fence, so do not fetch or start one. """
+PAGES = """`page http://127.0.0.1:8123/docs/ 390` opens a page you serve yourself in a browser outside, that many pixels wide. It prints the title, how wide the content really is, what sticks out and what the console said, and names a picture of the whole page: look at that picture. Keep the server running meanwhile, in the same command: `python3 -m http.server 8123 --bind 127.0.0.1 --directory _site > /dev/null 2>&1 & page http://127.0.0.1:8123/ 390; page http://127.0.0.1:8123/ 1280; kill $!`. A third word names a script of yours to run in the page before the picture, to open a menu for example. It takes a minute or two and needs no turn.
+"""
+UNSEEN = """What only a browser can show, you cannot see here: say so in one line and go on.
 """
 
 
@@ -159,15 +176,16 @@ def open_paths():
 class Agent:
     """One run of an agent: a group of processes of its own, its plan watched, its tokens counted, and nothing left behind that goes on writing."""
     look, waits = 15, WAIT  # seconds between two looks at the plan, and what it is told about waiting
+    shut = False  # whether its fence keeps browsers from starting
 
     def __init__(self, model, effort, line=95, cores=None):
         self.model, self.effort, self.line, self.cores = model, effort, line, cores
-        self.turn, self.quick = (shlex.split(os.environ.get(name, "")) for name in ("TOKEN_FUND_TURN", "TOKEN_FUND_QUICK"))
+        self.turn, self.quick, self.page = (shlex.split(os.environ.get(name, "")) for name in ("TOKEN_FUND_TURN", "TOKEN_FUND_QUICK", "TOKEN_FUND_PAGE"))
 
     def own(self, folder):
         """The environment of what it runs."""
         home = pathlib.Path.home()
-        own = {"PATH": f"{folder / '.turn'}:{os.environ['PATH']}" if self.turn else os.environ["PATH"], "HOME": folder / ".home", "TMPDIR": folder / ".tmp", "LANG": os.environ.get("LANG", "en_US.UTF-8")}
+        own = {"PATH": f"{folder / '.turn'}:{os.environ['PATH']}" if self.turn or self.page else os.environ["PATH"], "HOME": folder / ".home", "TMPDIR": folder / ".tmp", "LANG": os.environ.get("LANG", "en_US.UTF-8")}
         if (home / ".rustup").exists():
             own["RUSTUP_HOME"] = home / ".rustup"
         if self.cores:
@@ -178,35 +196,40 @@ class Agent:
         """told is called with the state of the plan whenever there is news of it."""
         folder = pathlib.Path(folder).resolve()
         prompt += self.waits
-        if self.turn:
+        if self.turn or self.page:
             self.fenced(folder, [])  # an agent without such a fence says so before it starts
-            for name, words in (("TOKEN_FUND_TURN", self.turn), ("TOKEN_FUND_QUICK", self.quick)):
+            for name, words in (("TOKEN_FUND_TURN", self.turn), ("TOKEN_FUND_QUICK", self.quick), ("TOKEN_FUND_PAGE", self.page)):
                 if words and not shutil.which(words[0]):
                     raise AgentError(f"{name} names {words[0]}, and there is no such command")
-            prompt += TURNS % (self.cores or "all") + (QUICK if self.quick else "")
             self.lay(folder / ".turn")
+        if self.turn:
+            prompt += TURNS % (self.cores or "all") + (QUICK if self.quick else "")
         elif self.cores:
             prompt += f"\n\nSomebody works on this computer meanwhile. Run one build or one test run at a time, never two side by side, each on at most {self.cores} cores, as with `-j{self.cores}`.\n"
+        if self.page or self.shut:
+            prompt += SHUT * self.shut + (PAGES if self.page else UNSEEN)
         for name in (".home", ".tmp"):
             (folder / name).mkdir(parents=True, exist_ok=True)
         with self.ready(folder, prompt) as (command, words, more):
             return self.watched(folder, command, words, more, told)
 
     def lay(self, place):
-        """Put `turn` where the agent finds it, whatever an earlier run left there."""
+        """Put what it asks with where the agent finds it, whatever an earlier run left there."""
         if place.is_symlink() or place.is_file():
             place.unlink()
         shutil.rmtree(place, ignore_errors=True)
         place.mkdir()
-        (place / "turn").write_text(TURN.replace("ONE_CORE", " ".join(f"{name}=1" for name in CORES)), encoding="utf-8")
-        (place / "turn").chmod(0o755)
+        for name, words, script in (("turn", self.turn, TURN.replace("ONE_CORE", " ".join(f"{name}=1" for name in CORES))), ("page", self.page, PAGE)):
+            if words:
+                (place / name).write_text(script, encoding="utf-8")
+                (place / name).chmod(0o755)
 
     def fenced(self, folder, command):
         """The same command behind the fence of the agent."""
-        raise AgentError(f"{self.name} has no fence to run a turn behind; leave TOKEN_FUND_TURN out")
+        raise AgentError(f"{self.name} has no fence to run a turn behind; leave TOKEN_FUND_TURN and TOKEN_FUND_PAGE out")
 
     def turns(self, folder, over):
-        """Have run what the agent put `turn` before, until the agent is done."""
+        """Have run what the agent put `turn` before, and opened what it asked `page` for, until the agent is done."""
         def stop(one):
             one.terminate()
             with contextlib.suppress(subprocess.TimeoutExpired):
@@ -217,9 +240,15 @@ class Agent:
         asked, place = {}, folder / ".turn"
         while not over.wait(1):
             for name in os.listdir(place) if place.is_dir() else ():
-                if name in asked or not re.fullmatch(r"\d+-\d+\.(ask|quick)", name):
+                found = re.fullmatch(r"(\d+-\d+)\.(ask|quick|page)", name)
+                if name in asked or not found or not (self.page if found[2] == "page" else self.turn):
                     continue
-                at, kind = name.split(".")
+                at, kind = found.groups()
+                if kind == "page":
+                    asked[name] = subprocess.Popen([sys.executable, "-I", str(pathlib.Path(__file__).with_name("page.py")), f".turn/{at}", json.dumps(self.fenced(folder, [])), *self.page],
+                                                   cwd=folder, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, start_new_session=True)
+                    WAITING.add(asked[name])
+                    continue
                 line = f"cd {shlex.quote(str(folder))} && {shlex.join(self.fenced(folder, ['/bin/sh', '-c', TAKEN, f'.turn/{at}', kind]))}"
                 room = self.quick if kind == "quick" and self.quick else self.turn
                 asked[name] = subprocess.Popen([*room, line], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, start_new_session=True)
@@ -261,7 +290,7 @@ class Agent:
         errors, turns = [], threading.Thread(target=self.turns, args=(folder, over), daemon=True)
         for work in (watch, feed, lambda: errors.extend(process.stderr)):
             threading.Thread(target=work, daemon=True).start()
-        if self.turn:
+        if self.turn or self.page:
             turns.start()
         try:
             for line in process.stdout:
@@ -273,7 +302,7 @@ class Agent:
             with contextlib.suppress(ProcessLookupError, PermissionError):
                 os.killpg(process.pid, signal.SIGKILL)
             process.wait()
-            if self.turn:
+            if self.turn or self.page:
                 turns.join()
             sweep(folder)  # nothing it started may go on writing while its work is looked at
             with GATE:
@@ -298,7 +327,7 @@ class Agent:
 
 class Codex(Agent):
     """OpenAI Codex, on the plan it is signed in to."""
-    name, waits = "Codex", CODEX_WAITS
+    name, waits, shut = "Codex", CODEX_WAITS, platform.system() == "Darwin"
     enough = {"hours": 60, "week": 80}
     one_takes = 25
 
