@@ -1,10 +1,11 @@
 # Liangzi (@superbling) contributed to 45 open-source projects
 
-**15 countries · 21 fields · 5 merged · 43 in review** · as of 31 Dec 2026 · [passport](#passport)
+**15 countries · 21 fields · 6 merged · 42 in review** · as of 31 Dec 2026 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|
 | **Merged**<br>🇨🇦 Canada | [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj) · Web development<br>[Restrict URL protocols in Markdown links and images by default](https://github.com/yogthos/markdown-clj/pull/234) |
+| **Merged**<br>🇮🇳 India | [sraodev/universal-bluetooth-sdk](https://github.com/sraodev/universal-bluetooth-sdk) · Developer tools<br>[refactor(cli): centralize product identity and compatibility names](https://github.com/sraodev/universal-bluetooth-sdk/pull/55) |
 | **Merged**<br>🇨🇦 Canada | [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj) · Web development<br>[Allow extra HTML attributes on generated links and images](https://github.com/yogthos/markdown-clj/pull/233) |
 | **Merged**<br>country not stated | [ra3xdh/qucs\_s-help](https://github.com/ra3xdh/qucs_s-help) · Electronics<br>[Add the license and a build note to the PDF and EPUB manuals](https://github.com/ra3xdh/qucs_s-help/pull/51) |
 | **Merged**<br>🇳🇱 The Netherlands | [marcofranssen/setup-kubectl](https://github.com/marcofranssen/setup-kubectl) · Cloud<br>[Cache installed Krew plugins across workflow runs](https://github.com/marcofranssen/setup-kubectl/pull/375) |
@@ -17,7 +18,6 @@
 | In review<br>country not stated | [OpenTabletDriver/opentabletdriver.github.io](https://github.com/OpenTabletDriver/opentabletdriver.github.io) · Digital art<br>[workflows: Sync the tablet list from the matching OpenTabletDriver release](https://github.com/OpenTabletDriver/opentabletdriver.github.io/pull/433) |
 | In review<br>🇨🇦 Canada | [wintercms/wn-sitemap-plugin](https://github.com/wintercms/wn-sitemap-plugin) · Web development<br>[Let child themes inherit the parent sitemap definition](https://github.com/wintercms/wn-sitemap-plugin/pull/33) |
 | In review<br>country not stated | [vegastrike/Assets-Production](https://github.com/vegastrike/Assets-Production) · Games<br>[Document Vega Strike launch commands and install paths for DEB and RPM packages](https://github.com/vegastrike/Assets-Production/pull/375) |
-| In review<br>🇮🇳 India | [sraodev/universal-bluetooth-sdk](https://github.com/sraodev/universal-bluetooth-sdk) · Developer tools<br>[refactor(cli): centralize product identity and compatibility names](https://github.com/sraodev/universal-bluetooth-sdk/pull/55) |
 | In review<br>country not stated | [robotpy/robotpy-installer](https://github.com/robotpy/robotpy-installer) · Robotics<br>[Test SshController against a fake Paramiko server](https://github.com/robotpy/robotpy-installer/pull/184) |
 | In review<br>🇩🇪 Germany | [pluginkollektiv/antivirus](https://github.com/pluginkollektiv/antivirus) · Cybersecurity<br>[Ignore PHP comments when scanning theme files](https://github.com/pluginkollektiv/antivirus/pull/177) |
 | In review<br>🇺🇸 United States | [mozilla/probe-scraper](https://github.com/mozilla/probe-scraper) · Web browsers<br>[Allow setting a start date for Glean commits in repositories.yaml (fixes \#316)](https://github.com/mozilla/probe-scraper/pull/1120) |
@@ -56,7 +56,7 @@
 
 The second link of a line opens the change in the project's own repository, with everything that was said about it. The country is the one the project or whoever keeps it states.
 
-亮子（@superbling）参与建设了 45 个开源项目，15 个国家，21 个行业。对方收下了 5 件，还有 43 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
+亮子（@superbling）参与建设了 45 个开源项目，15 个国家，21 个行业。对方收下了 6 件，还有 42 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
 ## Passport
 
