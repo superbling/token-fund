@@ -790,5 +790,23 @@
   "tokens": 2900000,
   "issue": "https://github.com/OpenTabletDriver/opentabletdriver.github.io/issues/3",
   "asked": "2023-10-28"
+ },
+ {
+  "donor": "superbling",
+  "repo": "yogthos/markdown-clj",
+  "number": 236,
+  "url": "https://github.com/yogthos/markdown-clj/pull/236",
+  "title": "Support attributes on reference-style links and images",
+  "opened": "2026-12-31",
+  "accepted": null,
+  "state": "open",
+  "counts": true,
+  "grade": "AA",
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "account": 200555048,
+  "tokens": 7300000,
+  "issue": "https://github.com/yogthos/markdown-clj/issues/134",
+  "asked": "2017-04-13"
  }
 ]
