@@ -108,7 +108,7 @@
     },
     {
      "number": 186,
-     "why": "unchecked"
+     "why": "big"
     }
    ],
    "guide": "https://github.com/adapt-it/adapt-it-mobile/blob/master/CONTRIBUTING.md",
@@ -2091,7 +2091,7 @@
    "not_offered": [
     {
      "number": 153,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -2295,7 +2295,7 @@
    "not_offered": [
     {
      "number": 23,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -2736,13 +2736,29 @@
    "what_zh": "帮助研究人员按输入和输出的数据查找并串联生物医学在线服务",
    "language": "Vue",
    "asked_since": "2020-02-28",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 1,
+     "labels": [
+      "help wanted",
+      "newapi",
+      "annotate"
+     ],
      "number": 63,
-     "why": "unchecked"
+     "since": "2020-02-28",
+     "title": "Annotate ChEMBL service for drug indications",
+     "updated": "2020-06-30T05:17:46Z",
+     "url": "https://github.com/SmartAPI/smartAPI/issues/63",
+     "job": "Annotate the ChEMBL drug indication endpoint with its molecule ID filter and response fields",
+     "job_zh": "为 ChEMBL 药物适应证接口标注分子 ID 筛选参数和响应字段",
+     "needs": [
+      "python"
+     ],
+     "found": "Issue #64 points to NCATS-Tangerine/translator-api-registry. Its chembl/smartapi.yaml covers only /data/mechanism.json. Add /data/drug_indication.json there. API_LIST.yml omits ChEMBL, so the registry tests may skip the file. The MyChem files in smartAPI are fixtures.",
+     "looked": "2027-01-01"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 8,
@@ -3337,82 +3353,6 @@
    "checked": "2027-01-01"
   },
   {
-   "repo": "SeC-Hikit/Hikit",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "civic",
-   "what": "Helps trail groups share maps, track accident reports and plan repairs",
-   "what_zh": "帮助步道管理组织发布地图、跟踪事故报告和安排维修",
-   "language": "Java",
-   "asked_since": "2021-09-26",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 166,
-     "why": "unchecked"
-    },
-    {
-     "number": 154,
-     "why": "unchecked"
-    },
-    {
-     "number": 140,
-     "why": "unclear"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 8,
-   "room": 7,
-   "worth_points": [
-    [
-     "does public good: civic",
-     3
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 1923 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-05",
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2027-01-01"
-  },
-  {
    "repo": "exercism/fortran-test-runner",
    "grade": "AA",
    "ways": [
@@ -3612,6 +3552,115 @@
    "invites_agents": false,
    "terms": null,
    "last_seen": "2026-12-27",
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2027-01-01"
+  },
+  {
+   "repo": "SeC-Hikit/Hikit",
+   "grade": "AA",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "civic",
+   "what": "Helps trail groups share maps, track accident reports and plan repairs",
+   "what_zh": "帮助步道管理组织发布地图、跟踪事故报告和安排维修",
+   "language": "Java",
+   "asked_since": "2022-01-30",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted",
+      "technical enhancement"
+     ],
+     "number": 166,
+     "since": "2022-02-09",
+     "title": "Add a rollback implementation on trail import",
+     "updated": "2022-02-09T16:56:43Z",
+     "url": "https://github.com/SeC-Hikit/Hikit/issues/166",
+     "job": "Roll back newly created places if trail import finalization fails",
+     "job_zh": "在步道导入的最后一步失败时回滚本次新建的地点",
+     "needs": [
+      "java",
+      "docker"
+     ],
+     "found": "TrailImporterService.kt creates or reuses places in two passes. An empty trailsManager.save result hits a rollback TODO and then first(). Track only IDs created in this import, including partial failures. PlaceManager.kt has deleteById. Build Hikit-Common first.",
+     "looked": "2027-01-01"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 154,
+     "since": "2022-01-30",
+     "title": "Enforce calculation limit in /geo-tool/distance endpoint",
+     "updated": "2022-01-30T15:32:59Z",
+     "url": "https://github.com/SeC-Hikit/Hikit/issues/154",
+     "job": "Reject lists of more than 50 elements at /geo-tool/distance",
+     "job_zh": "让 /geo-tool/distance 拒绝超过 50 个元素的列表",
+     "needs": [
+      "java",
+      "docker"
+     ],
+     "found": "GeoToolsController.java validates each coordinate in radialDistance but passes the entire list to GeoToolManager.kt without a size check. Reject 51 before iterating and test that 50 still pass. CI builds Hikit-Common first.",
+     "looked": "2027-01-01"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 140,
+     "why": "unclear"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 8,
+   "room": 7,
+   "worth_points": [
+    [
+     "does public good: civic",
+     3
+    ],
+    [
+     "nobody from outside came in a year",
+     2
+    ],
+    [
+     "asked for help 1923 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-05",
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2027-01-01"
@@ -6716,7 +6765,7 @@
    "not_offered": [
     {
      "number": 121,
-     "why": "unchecked"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -7098,78 +7147,6 @@
    "checked": "2027-01-01"
   },
   {
-   "repo": "airtower-luna/referer-mod",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "safety",
-   "what": "Lets Firefox users hide or change which page websites see as the source of a visit",
-   "what_zh": "让 Firefox 用户隐藏或更改网站看到的访问来源页",
-   "language": "JavaScript",
-   "asked_since": "2019-12-27",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 13,
-     "why": "unchecked"
-    },
-    {
-     "number": 9,
-     "why": "decision"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 7,
-   "room": 7,
-   "worth_points": [
-    [
-     "does public good: safety",
-     3
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 2562 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-27",
-   "answers_soon": false,
-   "takes": 0.33,
-   "checked": "2026-12-31"
-  },
-  {
    "repo": "sPyOpenSource/applications",
    "grade": "AA",
    "ways": [
@@ -7362,6 +7339,97 @@
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2027-01-01"
+  },
+  {
+   "repo": "airtower-luna/referer-mod",
+   "grade": "AA",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "safety",
+   "what": "Lets Firefox users hide or change which page websites see as the source of a visit",
+   "what_zh": "让 Firefox 用户隐藏或更改网站看到的访问来源页",
+   "language": "JavaScript",
+   "asked_since": "2020-07-09",
+   "doors": [
+    {
+     "comments": 4,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 13,
+     "since": "2020-07-09",
+     "title": "Add searching/filtering/sorting the site list",
+     "updated": "2022-08-30T11:29:23Z",
+     "url": "https://github.com/airtower-luna/referer-mod/issues/13",
+     "job": "Let users filter the site rules by searching for a domain or subdomain",
+     "job_zh": "支持按域名或子域名搜索并筛选网站规则",
+     "needs": [
+      "node",
+      "python",
+      "docker",
+      "shell"
+     ],
+     "found": "options.html has manual reorder buttons but no search. In options.js, saveOptions serializes every ref_entry in DOM order. Hide unmatched rows so saving a filtered view preserves other rules and their priority. Check both hostname and origin-domain inputs and localize the control.",
+     "looked": "2027-01-01"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 9,
+     "why": "decision"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 7,
+   "room": 7,
+   "worth_points": [
+    [
+     "does public good: safety",
+     3
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 2562 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-27",
+   "answers_soon": false,
+   "takes": 0.33,
+   "checked": "2026-12-31"
   },
   {
    "repo": "Unidata/tds",
@@ -9592,78 +9660,6 @@
    "checked": "2027-01-01"
   },
   {
-   "repo": "GrossfieldLab/loos",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "science",
-   "what": "Analyzes the structure and movement of molecules in computer simulations",
-   "what_zh": "分析计算机模拟中分子的结构和运动",
-   "language": "C++",
-   "asked_since": "2023-03-02",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 114,
-     "why": "unchecked"
-    },
-    {
-     "number": 104,
-     "why": "big"
-    }
-   ],
-   "guide": "https://github.com/GrossfieldLab/loos/blob/main/.github/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 7,
-   "room": 7,
-   "worth_points": [
-    [
-     "does public good: science",
-     3
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 1401 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "2 waiting for review",
-     3
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-17",
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2027-01-01"
-  },
-  {
    "repo": "CanCLID/jyutping.net",
    "grade": "AA",
    "ways": [
@@ -10010,6 +10006,95 @@
    "answers_soon": false,
    "takes": 0.73,
    "checked": "2026-12-30"
+  },
+  {
+   "repo": "GrossfieldLab/loos",
+   "grade": "AA",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "science",
+   "what": "Analyzes the structure and movement of molecules in computer simulations",
+   "what_zh": "分析计算机模拟中分子的结构和运动",
+   "language": "C++",
+   "asked_since": "2024-01-17",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 114,
+     "since": "2024-01-17",
+     "title": "New tool to do density-based clustering of macromolecules",
+     "updated": "2024-01-17T14:36:56Z",
+     "url": "https://github.com/GrossfieldLab/loos/issues/114",
+     "job": "Add DBSCAN as a drop-in alternative to k-means for clustering macromolecules",
+     "job_zh": "为大分子聚类添加可直接替代 k-means 的 DBSCAN 算法",
+     "needs": [
+      "python",
+      "c"
+     ],
+     "found": "Packages/PyLOOS/cluster-structures.py runs SciPy kmeans and vq on aligned coordinates or their t-SNE embedding. It already uses scikit-learn. DBSCAN must handle noise label -1 separately when choosing representative frames and writing centroid PDBs.",
+     "looked": "2027-01-01"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 104,
+     "why": "big"
+    }
+   ],
+   "guide": "https://github.com/GrossfieldLab/loos/blob/main/.github/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 7,
+   "room": 7,
+   "worth_points": [
+    [
+     "does public good: science",
+     3
+    ],
+    [
+     "2 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 1401 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "2 waiting for review",
+     3
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-17",
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2027-01-01"
   },
   {
    "repo": "andreasvarga/DescriptorSystems.jl",
@@ -10717,13 +10802,30 @@
    "what_zh": "显示易受雨水影响的岩场的降雨情况，在岩石湿滑时推荐其他攀岩地点",
    "language": "Ruby",
    "asked_since": "2024-10-05",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "help wanted",
+      "good first issue"
+     ],
      "number": 96,
-     "why": "unchecked"
+     "since": "2024-10-05",
+     "title": "Add fade in animation styling to landing page",
+     "updated": "2024-10-05T16:58:16Z",
+     "url": "https://github.com/Syntaf/wetrockpolice/issues/96",
+     "job": "Fade in all content below the landing screen from bottom to top on scroll on desktop and mobile",
+     "job_zh": "让桌面端和移动端首页首屏下方的所有内容在滚动时自下而上淡入",
+     "needs": [
+      "ruby",
+      "node",
+      "docker"
+     ],
+     "found": "app/views/area/watched_area/index.html.erb groups the header, graph and text under weatherBreakdown. scroll_to_controller.js only scrolls on click. The appear animation in application.scss targets the particle canvas. There is no scroll reveal in landing.scss. System tests require Chrome.",
+     "looked": "2027-01-01"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 7,
@@ -11723,7 +11825,7 @@
    "not_offered": [
     {
      "number": 104,
-     "why": "unchecked"
+     "why": "decision"
     },
     {
      "number": 93,
@@ -11731,7 +11833,7 @@
     },
     {
      "number": 88,
-     "why": "unchecked"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/TUDelftGeodesy/DePSI/blob/main/docs/CONTRIBUTING.md",
@@ -13315,86 +13417,6 @@
    "checked": "2027-01-01"
   },
   {
-   "repo": "argosopentech/argos-train",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "culture",
-   "what": "Trains translation models and packages them for use in translation apps",
-   "what_zh": "训练机器翻译模型，并打包供翻译软件使用",
-   "language": "Python",
-   "asked_since": "2022-10-29",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 25,
-     "why": "unread"
-    },
-    {
-     "number": 22,
-     "why": "unread"
-    },
-    {
-     "number": 27,
-     "why": "unread"
-    },
-    {
-     "number": 23,
-     "why": "unread"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 8,
-   "room": 6,
-   "worth_points": [
-    [
-     "does public good: culture",
-     3
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 1525 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "no automatic checks",
-     0
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-31",
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2027-01-01"
-  },
-  {
    "repo": "biothings/mychem.info",
    "grade": "AA",
    "ways": [
@@ -13458,6 +13480,103 @@
    "invites_agents": false,
    "terms": null,
    "last_seen": "2026-12-10",
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2027-01-01"
+  },
+  {
+   "repo": "argosopentech/argos-train",
+   "grade": "AA",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "culture",
+   "what": "Trains translation models and packages them for use in translation apps",
+   "what_zh": "训练机器翻译模型，并打包供翻译软件使用",
+   "language": "Python",
+   "asked_since": "2023-04-05",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue"
+     ],
+     "number": 27,
+     "since": "2023-04-05",
+     "title": "Better CLI support",
+     "updated": "2023-04-05T22:39:20Z",
+     "url": "https://github.com/argosopentech/argos-train/issues/27",
+     "job": "Accept --from_code and --to_code on the training command line to select source and target languages",
+     "job_zh": "让训练命令支持用 --from_code 和 --to_code 指定源语言和目标语言",
+     "needs": [
+      "python"
+     ],
+     "found": "setup.py installs bin/argos-train, which unconditionally prompts for both codes, both names and a version. Preserve prompts for omitted values. Test argument forwarding with a stub for argostrain.train before importing the training stack so no CUDA run is needed.",
+     "looked": "2027-01-01"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 25,
+     "why": "stale"
+    },
+    {
+     "number": 22,
+     "why": "decision"
+    },
+    {
+     "number": 23,
+     "why": "unclear"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 8,
+   "room": 6,
+   "worth_points": [
+    [
+     "does public good: culture",
+     3
+    ],
+    [
+     "nobody from outside came in a year",
+     2
+    ],
+    [
+     "asked for help 1525 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "0 waiting for review",
+     4
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "no automatic checks",
+     0
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-31",
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2027-01-01"
@@ -14633,11 +14752,11 @@
    "not_offered": [
     {
      "number": 182,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 152,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -14985,7 +15104,7 @@
    "not_offered": [
     {
      "number": 1,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -17949,7 +18068,7 @@
    "not_offered": [
     {
      "number": 73,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -18765,15 +18884,15 @@
    "not_offered": [
     {
      "number": 205,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 142,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 168,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/archlinux/arch-security-tracker/blob/master/CONTRIBUTING.md",
@@ -18845,7 +18964,7 @@
     },
     {
      "number": 192,
-     "why": "unchecked"
+     "why": "decision"
     },
     {
      "number": 84,
@@ -19291,11 +19410,11 @@
    "not_offered": [
     {
      "number": 380,
-     "why": "unchecked"
+     "why": "stale"
     },
     {
      "number": 213,
-     "why": "unchecked"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/TigerAppsOrg/TigerPath/blob/master/CONTRIBUTING.md",
@@ -20052,82 +20171,6 @@
    "checked": "2027-01-01"
   },
   {
-   "repo": "OpenGreekAndLatin/First1KGreek",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "culture",
-   "what": "Collects digital editions of early Greek texts organized by author and work",
-   "what_zh": "收录早期希腊文著作的电子版，按作者和作品整理",
-   "language": "XSLT",
-   "asked_since": "2020-06-03",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 2580,
-     "why": "unchecked"
-    },
-    {
-     "number": 2578,
-     "why": "access"
-    },
-    {
-     "number": 2577,
-     "why": "big"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 6,
-   "room": 7,
-   "worth_points": [
-    [
-     "does public good: culture",
-     3
-    ],
-    [
-     "6 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 2403 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "5 waiting for review",
-     2
-    ],
-    [
-     "2 of 3 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-23",
-   "answers_soon": true,
-   "takes": 0.6,
-   "checked": "2027-01-01"
-  },
-  {
    "repo": "elimu-ai/webapp",
    "grade": "AA",
    "ways": [
@@ -20263,102 +20306,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "jrchamp/moodle-mod_zoom",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "education",
-   "what": "Lets teachers schedule Zoom meetings in Moodle courses and grade the meeting activities",
-   "what_zh": "让教师在 Moodle 课程中安排 Zoom 会议并为会议活动评分",
-   "language": "PHP",
-   "asked_since": "2020-10-26",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 729,
-     "why": "decision"
-    },
-    {
-     "number": 462,
-     "why": "access"
-    },
-    {
-     "number": 652,
-     "why": "decision"
-    },
-    {
-     "number": 164,
-     "why": "decision"
-    },
-    {
-     "number": 564,
-     "why": "access"
-    },
-    {
-     "number": 625,
-     "why": "unchecked"
-    },
-    {
-     "number": 592,
-     "why": "decision"
-    },
-    {
-     "number": 152,
-     "why": "access"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 6,
-   "room": 6,
-   "worth_points": [
-    [
-     "does public good: education",
-     3
-    ],
-    [
-     "11 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 2258 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "4 waiting for review",
-     2
-    ],
-    [
-     "6 of 11 people from outside had their changes merged within 30 days",
-     3
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-18",
-   "answers_soon": true,
-   "takes": 0.54,
-   "checked": "2027-01-01"
-  },
-  {
    "repo": "NOAA-EMC/global-workflow",
    "grade": "AA",
    "ways": [
@@ -20378,7 +20325,7 @@
     },
     {
      "number": 1244,
-     "why": "unchecked"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -20575,194 +20522,6 @@
    "checked": "2027-01-01"
   },
   {
-   "repo": "MLopez-Ibanez/irace",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "science",
-   "what": "Tests different settings to find which work best for a set of optimization problems",
-   "what_zh": "自动测试多组参数，找出最适合求解一组优化问题的设置",
-   "language": "R",
-   "asked_since": "2021-02-16",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 45,
-     "why": "unchecked"
-    },
-    {
-     "number": 89,
-     "why": "big"
-    },
-    {
-     "number": 31,
-     "why": "decision"
-    },
-    {
-     "number": 43,
-     "why": "unclear"
-    },
-    {
-     "number": 42,
-     "why": "unchecked"
-    },
-    {
-     "number": 15,
-     "why": "unchecked"
-    },
-    {
-     "number": 18,
-     "why": "decision"
-    },
-    {
-     "number": 20,
-     "why": "decision"
-    },
-    {
-     "number": 5,
-     "why": "decision"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 6,
-   "room": 9,
-   "worth_points": [
-    [
-     "does public good: science",
-     3
-    ],
-    [
-     "4 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 2145 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "4 of 4 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-07",
-   "answers_soon": false,
-   "takes": 0.83,
-   "checked": "2027-01-01"
-  },
-  {
-   "repo": "Materials-Consortia/optimade-python-tools",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "science",
-   "what": "Lets materials databases share and search records of crystal structures and material properties",
-   "what_zh": "让不同材料数据库共享和检索晶体结构与材料性质数据",
-   "language": "Python",
-   "asked_since": "2021-03-30",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 1235,
-     "why": "unchecked"
-    },
-    {
-     "number": 2339,
-     "why": "big"
-    },
-    {
-     "number": 1424,
-     "why": "unchecked"
-    },
-    {
-     "number": 1419,
-     "why": "big"
-    },
-    {
-     "number": 1467,
-     "why": "big"
-    },
-    {
-     "number": 1013,
-     "why": "unchecked"
-    }
-   ],
-   "guide": "https://github.com/Materials-Consortia/optimade-python-tools/blob/main/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 6,
-   "room": 8,
-   "worth_points": [
-    [
-     "does public good: science",
-     3
-    ],
-    [
-     "7 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 2103 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "8 waiting for review",
-     2
-    ],
-    [
-     "5 of 6 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-07",
-   "answers_soon": false,
-   "takes": 0.75,
-   "checked": "2027-01-01"
-  },
-  {
    "repo": "HEPData/hepdata-cli",
    "grade": "AA",
    "ways": [
@@ -20954,11 +20713,11 @@
    "not_offered": [
     {
      "number": 524,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 535,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/bioimage-io/spec-bioimage-io/blob/main/CONTRIBUTING.md",
@@ -21531,59 +21290,93 @@
    "checked": "2027-01-01"
   },
   {
-   "repo": "NeuroML/pyNeuroML",
+   "repo": "Materials-Consortia/optimade-python-tools",
    "grade": "AA",
    "ways": [
     "raised-hand",
     "public-good"
    ],
    "field": "science",
-   "what": "Reads, writes and runs models of nerve cells and analyzes the results",
-   "what_zh": "读写和运行神经细胞模型，分析模拟结果",
+   "what": "Lets materials databases share and search records of crystal structures and material properties",
+   "what_zh": "让不同材料数据库共享和检索晶体结构与材料性质数据",
    "language": "Python",
-   "asked_since": "2021-12-01",
-   "doors": [],
-   "not_offered": [
+   "asked_since": "2021-12-02",
+   "doors": [
     {
-     "number": 454,
-     "why": "unchecked"
+     "comments": 0,
+     "labels": [
+      "help wanted",
+      "OPTIMADE v1.2"
+     ],
+     "number": 1424,
+     "since": "2022-12-06",
+     "title": "Fix typos in models versus specification ",
+     "updated": "2024-03-15T16:47:58Z",
+     "url": "https://github.com/Materials-Consortia/optimade-python-tools/issues/1424",
+     "job": "Update model and field descriptions to match corrections and clarifications in the v1.2 specification",
+     "job_zh": "根据 v1.2 规范中的勘误和说明更新模型及字段描述",
+     "needs": [
+      "python"
+     ],
+     "found": "The v1.1 to v1.2 optimade.rst diff fixes “first two sites contains” and “it it is” and clarifies the 2D slab example. All three old versions remain in optimade/models/structures.py. PR #2442 adds property definitions but leaves that file untouched. Check the generated OpenAPI schemas too.",
+     "looked": "2027-01-01"
     },
     {
-     "number": 319,
+     "comments": 0,
+     "labels": [
+      "help wanted",
+      "priority/medium",
+      "validator",
+      "suggestions"
+     ],
+     "number": 1013,
+     "since": "2021-12-02",
+     "title": "Validation of HAS ONLY queries",
+     "updated": "2022-05-29T20:19:40Z",
+     "url": "https://github.com/Materials-Consortia/optimade-python-tools/issues/1013",
+     "job": "Test that servers supporting HAS ONLY return entries whose values form a proper subset of the queried set",
+     "job_zh": "在验证器中检查支持 HAS ONLY 的服务是否返回取值为查询集合真子集的记录",
+     "needs": [
+      "python",
+      "docker"
+     ],
+     "found": "optimade/validator/config.py lists HAS, HAS ALL, HAS ANY and LENGTH. In validator.py only ALL and ANY format multiple values. For servers that support HAS ONLY, check that a known matching entry still qualifies after adding a distinct query value.",
+     "looked": "2027-01-01"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 1235,
+     "why": "decision"
+    },
+    {
+     "number": 2339,
      "why": "big"
     },
     {
-     "number": 318,
-     "why": "decision"
+     "number": 1419,
+     "why": "big"
     },
     {
-     "number": 241,
-     "why": "unclear"
-    },
-    {
-     "number": 192,
-     "why": "decision"
-    },
-    {
-     "number": 150,
-     "why": "decision"
+     "number": 1467,
+     "why": "big"
     }
    ],
-   "guide": "https://github.com/NeuroML/pyNeuroML/blob/master/CONTRIBUTING.md",
+   "guide": "https://github.com/Materials-Consortia/optimade-python-tools/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 6,
-   "room": 6,
+   "room": 8,
    "worth_points": [
     [
      "does public good: science",
      3
     ],
     [
-     "5 from outside came lately",
+     "7 from outside came lately",
      0
     ],
     [
-     "asked for help 1857 days ago",
+     "asked for help 2103 days ago",
      2
     ],
     [
@@ -21593,12 +21386,12 @@
    ],
    "room_points": [
     [
-     "6 waiting for review",
+     "8 waiting for review",
      2
     ],
     [
-     "too few came from outside to tell",
-     2
+     "5 of 6 people from outside had their changes merged within 30 days",
+     4
     ],
     [
      "has automatic checks",
@@ -21609,13 +21402,13 @@
      1
     ]
    ],
-   "ai": "rules",
-   "ai_rule": "Submit all AI-assisted changes through a pull request, explain in detail what the AI contributed, and personally review, understand and test all code it wrote",
+   "ai": "none",
+   "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-11-10",
+   "last_seen": "2026-12-07",
    "answers_soon": false,
-   "takes": 0.5,
+   "takes": 0.75,
    "checked": "2027-01-01"
   },
   {
@@ -21797,6 +21590,99 @@
    "last_seen": "2026-11-30",
    "answers_soon": false,
    "takes": 0.67,
+   "checked": "2027-01-01"
+  },
+  {
+   "repo": "OpenGreekAndLatin/First1KGreek",
+   "grade": "AA",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "culture",
+   "what": "Collects digital editions of early Greek texts organized by author and work",
+   "what_zh": "收录早期希腊文著作的电子版，按作者和作品整理",
+   "language": "XSLT",
+   "asked_since": "2022-01-02",
+   "doors": [
+    {
+     "comments": 1,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "typo"
+     ],
+     "number": 2580,
+     "since": "2022-01-02",
+     "title": "Report an issue: urn:cts:greekLit:tlg0527.tlg033.1st1K-grc1:16.1",
+     "updated": "2022-01-03T21:47:52Z",
+     "url": "https://github.com/OpenGreekAndLatin/First1KGreek/issues/2580",
+     "job": "Renumber chapters 16–20 of the Wisdom of Solomon XML as chapters 15–19",
+     "job_zh": "将《所罗门智训》XML 中误标为第 16 至 20 章的章节改为第 15 至 19 章",
+     "needs": [
+      "none"
+     ],
+     "found": "In data/tlg0527/tlg033/tlg0527.tlg033.1st1K-grc1.xml chapters still jump from 14 to 16 and end at 20 after PR #2824. Change only the five chapter n attributes. The wider review in #2581 mentions work on Ecclesiastes and Genesis but makes no specific claim on this numbering fix.",
+     "looked": "2027-01-01"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 2578,
+     "why": "access"
+    },
+    {
+     "number": 2577,
+     "why": "big"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 6,
+   "room": 7,
+   "worth_points": [
+    [
+     "does public good: culture",
+     3
+    ],
+    [
+     "6 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 2403 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "5 waiting for review",
+     2
+    ],
+    [
+     "2 of 3 people from outside had their changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-23",
+   "answers_soon": true,
+   "takes": 0.6,
    "checked": "2027-01-01"
   },
   {
@@ -22012,6 +21898,158 @@
    "terms": null,
    "last_seen": "2026-12-27",
    "answers_soon": true,
+   "takes": 0.83,
+   "checked": "2027-01-01"
+  },
+  {
+   "repo": "MLopez-Ibanez/irace",
+   "grade": "AA",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "science",
+   "what": "Tests different settings to find which work best for a set of optimization problems",
+   "what_zh": "自动测试多组参数，找出最适合求解一组优化问题的设置",
+   "language": "R",
+   "asked_since": "2022-02-19",
+   "doors": [
+    {
+     "comments": 3,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "waiting for info",
+      "postselection"
+     ],
+     "number": 45,
+     "since": "2022-11-18",
+     "title": "Report all surviving configurations from postselection",
+     "updated": "2026-09-11T01:30:50Z",
+     "url": "https://github.com/MLopez-Ibanez/irace/issues/45",
+     "job": "Report all surviving configurations and their parameters after postselection as in a standard iteration",
+     "job_zh": "后筛选结束后，按常规迭代的格式列出所有保留的配置及其参数",
+     "needs": [
+      "r",
+      "c"
+     ],
+     "found": "R/psRace.R prints the selected IDs before racing and only the extracted elites afterward. R/irace.R caps extractElites at minSurvival and removes duplicates. R/race.R returns all survivors in raceResults$configurations. Print those with configurations_print when quiet is off, preserving the elite return value.",
+     "looked": "2027-01-01"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue"
+     ],
+     "number": 42,
+     "since": "2022-10-11",
+     "title": "better handling of stderr in target.runner.default()",
+     "updated": "2022-10-11T08:48:23Z",
+     "url": "https://github.com/MLopez-Ibanez/irace/issues/42",
+     "job": "Save target runner stderr in a temporary file, delete empty files and display errors only on failure",
+     "job_zh": "将目标运行器的标准错误保存到临时文件，删除空文件，仅在运行失败时显示内容",
+     "needs": [
+      "r",
+      "c"
+     ],
+     "found": "R/utils.R still calls system2 with both streams set to TRUE, so diagnostics reach the numeric parser in R/race-wrapper.R. The default runner is now target_runner_default. Its runcommand helper also serves the evaluator. Keep nonempty stderr files even on success.",
+     "looked": "2027-01-01"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 15,
+     "since": "2022-02-19",
+     "title": "Error when applying relational order to categorical parameters",
+     "updated": "2022-04-30T09:42:18Z",
+     "url": "https://github.com/MLopez-Ibanez/irace/issues/15",
+     "job": "Reject ordering comparisons on categorical parameters in conditions and forbidden expressions",
+     "job_zh": "在条件和禁用组合表达式中禁止对分类参数进行大小比较",
+     "needs": [
+      "r",
+      "c"
+     ],
+     "found": "R/readParameters.R passes expressions to parametersNew. R/parameters.R checks forbidden names and condition syntax but does not check operand types. Inspect each ordering comparison separately so categorical equality can coexist with numeric ordering. The old example needs a single ampersand.",
+     "looked": "2027-01-01"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 89,
+     "why": "big"
+    },
+    {
+     "number": 31,
+     "why": "decision"
+    },
+    {
+     "number": 43,
+     "why": "unclear"
+    },
+    {
+     "number": 18,
+     "why": "decision"
+    },
+    {
+     "number": 20,
+     "why": "decision"
+    },
+    {
+     "number": 5,
+     "why": "decision"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 6,
+   "room": 9,
+   "worth_points": [
+    [
+     "does public good: science",
+     3
+    ],
+    [
+     "4 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 2145 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "0 waiting for review",
+     4
+    ],
+    [
+     "4 of 4 people from outside had their changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-07",
+   "answers_soon": false,
    "takes": 0.83,
    "checked": "2027-01-01"
   },
@@ -22424,86 +22462,6 @@
    "last_seen": "2026-12-12",
    "answers_soon": false,
    "takes": 0.57,
-   "checked": "2027-01-01"
-  },
-  {
-   "repo": "Cytnx-dev/Cytnx",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "science",
-   "what": "Simulates quantum systems using a mathematical method called tensor networks",
-   "what_zh": "用张量网络模拟量子系统",
-   "language": "C++",
-   "asked_since": "2022-05-09",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 72,
-     "why": "decision"
-    },
-    {
-     "number": 329,
-     "why": "unchecked"
-    },
-    {
-     "number": 472,
-     "why": "stale"
-    },
-    {
-     "number": 431,
-     "why": "unclear"
-    }
-   ],
-   "guide": "https://github.com/Cytnx-dev/Cytnx/blob/master/CONTRIBUTING.md",
-   "agents_guide": true,
-   "worth": 6,
-   "room": 7,
-   "worth_points": [
-    [
-     "does public good: science",
-     3
-    ],
-    [
-     "3 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 1698 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "10 waiting for review",
-     1
-    ],
-    [
-     "3 of 3 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-29",
-   "answers_soon": false,
-   "takes": 0.8,
    "checked": "2027-01-01"
   },
   {
@@ -23418,106 +23376,6 @@
    "last_seen": "2026-12-29",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2027-01-01"
-  },
-  {
-   "repo": "italia/design-scuole-wordpress-theme",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "education",
-   "what": "Gives Italian schools a WordPress template that follows the government’s website design guidelines",
-   "what_zh": "为意大利学校提供符合政府网站设计规范的 WordPress 模板",
-   "language": "PHP",
-   "asked_since": "2023-03-13",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 296,
-     "why": "decision"
-    },
-    {
-     "number": 665,
-     "why": "decision"
-    },
-    {
-     "number": 647,
-     "why": "stale"
-    },
-    {
-     "number": 744,
-     "why": "decision"
-    },
-    {
-     "number": 714,
-     "why": "unchecked"
-    },
-    {
-     "number": 740,
-     "why": "unchecked"
-    },
-    {
-     "number": 732,
-     "why": "decision"
-    },
-    {
-     "number": 727,
-     "why": "unchecked"
-    },
-    {
-     "number": 717,
-     "why": "decision"
-    }
-   ],
-   "guide": "https://github.com/italia/design-scuole-wordpress-theme/blob/main/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 6,
-   "room": 8,
-   "worth_points": [
-    [
-     "does public good: education",
-     3
-    ],
-    [
-     "6 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 1390 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "7 waiting for review",
-     2
-    ],
-    [
-     "3 of 5 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-29",
-   "answers_soon": false,
-   "takes": 0.57,
    "checked": "2027-01-01"
   },
   {
@@ -24491,6 +24349,104 @@
    "last_seen": "2026-12-15",
    "answers_soon": false,
    "takes": 0.33,
+   "checked": "2027-01-01"
+  },
+  {
+   "repo": "Cytnx-dev/Cytnx",
+   "grade": "AA",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "science",
+   "what": "Simulates quantum systems using a mathematical method called tensor networks",
+   "what_zh": "用张量网络模拟量子系统",
+   "language": "C++",
+   "asked_since": "2023-10-26",
+   "doors": [
+    {
+     "comments": 5,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "suggestion"
+     ],
+     "number": 329,
+     "since": "2023-10-26",
+     "title": "All UniTensor initializers should share the same standard arguments",
+     "updated": "2026-11-29T18:11:21Z",
+     "url": "https://github.com/Cytnx-dev/Cytnx/issues/329",
+     "job": "Align optional arguments across UniTensor initializers so they all accept labels, name, dtype and rowrank",
+     "job_zh": "统一 UniTensor 各初始化方法的可选参数，均支持标签、名称、数据类型和行秩",
+     "needs": [
+      "c",
+      "python"
+     ],
+     "found": "pybind/unitensor_py.cpp uses in_labels for normal and uniform but labels elsewhere. The one-argument arange overload also lacks dtype. include/UniTensor.hpp and src/UniTensor.cpp hard-code default rowrank in generator calls. Preserve positional calls and test both shape and size overloads.",
+     "looked": "2027-01-01"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 72,
+     "why": "decision"
+    },
+    {
+     "number": 472,
+     "why": "stale"
+    },
+    {
+     "number": 431,
+     "why": "unclear"
+    }
+   ],
+   "guide": "https://github.com/Cytnx-dev/Cytnx/blob/master/CONTRIBUTING.md",
+   "agents_guide": true,
+   "worth": 6,
+   "room": 7,
+   "worth_points": [
+    [
+     "does public good: science",
+     3
+    ],
+    [
+     "3 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 1698 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "10 waiting for review",
+     1
+    ],
+    [
+     "3 of 3 people from outside had their changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-29",
+   "answers_soon": false,
+   "takes": 0.8,
    "checked": "2027-01-01"
   },
   {
@@ -25556,6 +25512,153 @@
    "checked": "2027-01-01"
   },
   {
+   "repo": "italia/design-scuole-wordpress-theme",
+   "grade": "AA",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "education",
+   "what": "Gives Italian schools a WordPress template that follows the government’s website design guidelines",
+   "what_zh": "为意大利学校提供符合政府网站设计规范的 WordPress 模板",
+   "language": "PHP",
+   "asked_since": "2024-09-11",
+   "doors": [
+    {
+     "comments": 13,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 714,
+     "since": "2024-09-11",
+     "title": "Visualizzare data pubblicazione degli articoli/circolari in home",
+     "updated": "2025-03-31T16:48:05Z",
+     "url": "https://github.com/italia/design-scuole-wordpress-theme/issues/714",
+     "job": "Show a clearly labeled publication date for each article and circular on the homepage",
+     "job_zh": "在首页为每篇文章和每份通知标明发布日期",
+     "needs": [
+      "php",
+      "node"
+     ],
+     "found": "home.php selects two layouts. Both use card-vertical-thumb.php for articles, but circulars use card-circolare.php or card-vertical-thumb-circolare.php. Only the horizontal restricted notice shows a date. Put a labeled publication date after each title, preserve access checks and leave event dates alone.",
+     "looked": "2027-01-01"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 740,
+     "since": "2025-01-14",
+     "title": "Albo online incompleto",
+     "updated": "2025-03-09T17:26:32Z",
+     "url": "https://github.com/italia/design-scuole-wordpress-theme/issues/740",
+     "job": "Show categories on public notices and add a category index for filtering notices",
+     "job_zh": "在公开公告中显示分类，并添加可按分类筛选公告的索引页",
+     "needs": [
+      "php",
+      "node"
+     ],
+     "found": "inc/admin/documento.php already registers albo-pretorio for categories. The Albo online archive is a separate tipologia-documento term. Add the category index to that archive and show assigned terms in single-documento.php and template-parts/list/article-documento.php. Preserve the restrictions on expired notices.",
+     "looked": "2027-01-01"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 727,
+     "since": "2024-10-14",
+     "title": "Posizione del blocco \"Circolari\" in home",
+     "updated": "2025-03-09T17:24:47Z",
+     "url": "https://github.com/italia/design-scuole-wordpress-theme/issues/727",
+     "job": "Add a setting to place homepage circulars before or after articles",
+     "job_zh": "添加设置，让学校选择在首页文章列表之前或之后显示通知",
+     "needs": [
+      "php",
+      "node"
+     ],
+     "found": "inc/admin/options.php controls visibility and counts. Both template-parts/home/novita-orizzontale.php and novita-verticale.php render articles, events, then circulars. Keep that default and honor the new order in both layouts without duplicating the circulars query.",
+     "looked": "2027-01-01"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 296,
+     "why": "decision"
+    },
+    {
+     "number": 665,
+     "why": "decision"
+    },
+    {
+     "number": 647,
+     "why": "stale"
+    },
+    {
+     "number": 744,
+     "why": "decision"
+    },
+    {
+     "number": 732,
+     "why": "decision"
+    },
+    {
+     "number": 717,
+     "why": "decision"
+    }
+   ],
+   "guide": "https://github.com/italia/design-scuole-wordpress-theme/blob/main/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 6,
+   "room": 8,
+   "worth_points": [
+    [
+     "does public good: education",
+     3
+    ],
+    [
+     "6 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 1390 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "7 waiting for review",
+     2
+    ],
+    [
+     "3 of 5 people from outside had their changes merged within 30 days",
+     4
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-29",
+   "answers_soon": false,
+   "takes": 0.57,
+   "checked": "2027-01-01"
+  },
+  {
    "repo": "tethysplatform/tethys",
    "grade": "AA",
    "ways": [
@@ -25896,6 +25999,120 @@
    "last_seen": "2026-12-11",
    "answers_soon": false,
    "takes": 0.33,
+   "checked": "2027-01-01"
+  },
+  {
+   "repo": "jrchamp/moodle-mod_zoom",
+   "grade": "AA",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "education",
+   "what": "Lets teachers schedule Zoom meetings in Moodle courses and grade the meeting activities",
+   "what_zh": "让教师在 Moodle 课程中安排 Zoom 会议并为会议活动评分",
+   "language": "PHP",
+   "asked_since": "2024-10-11",
+   "doors": [
+    {
+     "comments": 3,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 625,
+     "since": "2024-10-11",
+     "title": "Enhancement request: allow meeting recording sync to be scoped",
+     "updated": "2024-10-17T20:22:53Z",
+     "url": "https://github.com/jrchamp/moodle-mod_zoom/issues/625",
+     "job": "Let admins reset the recording sync start time to recover missed recordings and advance it after successful runs",
+     "job_zh": "允许管理员重设录制同步起点以补录遗漏内容，并在同步成功后自动推进起点",
+     "needs": [
+      "php",
+      "node",
+      "docker"
+     ],
+     "found": "classes/task/get_meeting_recordings.php still requests yesterday through tomorrow per host. cli/get_meeting_report.php only covers reports. Keep overlap for processing delays and bound catch-up windows. In classes/webservice.php get_user_recordings catches Moodle exceptions and returns an empty list, so failed requests can look successful.",
+     "looked": "2027-01-01"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 729,
+     "why": "decision"
+    },
+    {
+     "number": 462,
+     "why": "access"
+    },
+    {
+     "number": 652,
+     "why": "decision"
+    },
+    {
+     "number": 164,
+     "why": "decision"
+    },
+    {
+     "number": 564,
+     "why": "access"
+    },
+    {
+     "number": 592,
+     "why": "decision"
+    },
+    {
+     "number": 152,
+     "why": "access"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 6,
+   "room": 6,
+   "worth_points": [
+    [
+     "does public good: education",
+     3
+    ],
+    [
+     "11 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 2258 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "4 waiting for review",
+     2
+    ],
+    [
+     "6 of 11 people from outside had their changes merged within 30 days",
+     3
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-18",
+   "answers_soon": true,
+   "takes": 0.54,
    "checked": "2027-01-01"
   },
   {
@@ -26414,11 +26631,11 @@
    "not_offered": [
     {
      "number": 678,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 690,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -26747,6 +26964,113 @@
    "last_seen": "2026-12-31",
    "answers_soon": true,
    "takes": 0.6,
+   "checked": "2027-01-01"
+  },
+  {
+   "repo": "NeuroML/pyNeuroML",
+   "grade": "AA",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "science",
+   "what": "Reads, writes and runs models of nerve cells and analyzes the results",
+   "what_zh": "读写和运行神经细胞模型，分析模拟结果",
+   "language": "Python",
+   "asked_since": "2025-07-04",
+   "doors": [
+    {
+     "comments": 1,
+     "labels": [
+      "T: enhancement",
+      "Help wanted"
+     ],
+     "number": 454,
+     "since": "2025-07-04",
+     "title": "pynml-modchananalysis: investigate setting of minimum stepV",
+     "updated": "2026-02-08T09:51:52Z",
+     "url": "https://github.com/NeuroML/pyNeuroML/issues/454",
+     "job": "Allow positive fractional stepV values below one in channel analysis",
+     "job_zh": "让离子通道分析支持小于 1 的正小数电压步长",
+     "needs": [
+      "python",
+      "java",
+      "shell",
+      "c"
+     ],
+     "found": "pyneuroml/neuron/analysis/HHanalyse.py parses -stepV as int and uses range for the voltage sweep. Both need changes. The NEURON example in test-ghactions.sh uses only a whole step. The February 2026 offer to work on this has no matching PR.",
+     "looked": "2027-01-01"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 319,
+     "why": "big"
+    },
+    {
+     "number": 318,
+     "why": "decision"
+    },
+    {
+     "number": 241,
+     "why": "unclear"
+    },
+    {
+     "number": 192,
+     "why": "decision"
+    },
+    {
+     "number": 150,
+     "why": "decision"
+    }
+   ],
+   "guide": "https://github.com/NeuroML/pyNeuroML/blob/master/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 6,
+   "room": 6,
+   "worth_points": [
+    [
+     "does public good: science",
+     3
+    ],
+    [
+     "5 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 1857 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "6 waiting for review",
+     2
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "rules",
+   "ai_rule": "Submit all AI-assisted changes through a pull request, explain in detail what the AI contributed, and personally review, understand and test all code it wrote",
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-11-10",
+   "answers_soon": false,
+   "takes": 0.5,
    "checked": "2027-01-01"
   },
   {
@@ -27550,7 +27874,7 @@
     },
     {
      "number": 347,
-     "why": "unchecked"
+     "why": "big"
     },
     {
      "number": 346,
@@ -28071,13 +28395,30 @@
    "what_zh": "直接在浏览器中生成密钥、加密或解密数据",
    "language": "HTML",
    "asked_since": "2026-08-21",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue"
+     ],
      "number": 18,
-     "why": "unchecked"
+     "since": "2026-08-21",
+     "title": "add import / export of keys",
+     "updated": "2026-08-22T10:01:56Z",
+     "url": "https://github.com/MarinX/agewasm/issues/18",
+     "job": "Import and export key files in the CLI format with creation time and public key comments",
+     "job_zh": "支持按命令行工具的格式导入和导出密钥文件，注释中包含创建时间和公钥",
+     "needs": [
+      "go",
+      "node"
+     ],
+     "found": "The Keys form in src/index.html only generates and copies keys. src/main.js already has downloadBlob for payload files. generate.go now supports both X25519 and hybrid identities, so key file handling should cover both. The Makefile builds Go WASM and bundles the UI with pnpm.",
+     "looked": "2027-01-01"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 6,
@@ -30452,11 +30793,11 @@
    "not_offered": [
     {
      "number": 48,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 66,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -30524,7 +30865,7 @@
    "not_offered": [
     {
      "number": 6,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -33583,7 +33924,7 @@
    "not_offered": [
     {
      "number": 304,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/aquasecurity/vuln-list-update/blob/main/CONTRIBUTING.md",
@@ -33795,7 +34136,7 @@
    "not_offered": [
     {
      "number": 212,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -33863,7 +34204,7 @@
    "not_offered": [
     {
      "number": 447,
-     "why": "unread"
+     "why": "unclear"
     }
    ],
    "guide": null,
@@ -35837,11 +36178,11 @@
    "not_offered": [
     {
      "number": 14,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 37,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/bazelbuild/rules_closure/blob/master/CONTRIBUTING.md",
@@ -35908,7 +36249,7 @@
    "not_offered": [
     {
      "number": 10,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/bennylope/django-taggit-labels/blob/master/CONTRIBUTING.rst",
@@ -37276,15 +37617,32 @@
    "what_zh": "跟踪各项任务的耗时并在 Jira 中登记工时",
    "language": "C#",
    "asked_since": "2017-04-22",
-   "doors": [],
+   "doors": [
+    {
+     "comments": 1,
+     "labels": [
+      "Enhancement",
+      "Help Wanted"
+     ],
+     "number": 216,
+     "since": "2017-04-22",
+     "title": "Add/Edit Auto Complete",
+     "updated": "2018-02-25T08:03:52Z",
+     "url": "https://github.com/BlythMeister/Gallifrey/issues/216",
+     "job": "Suggest recently used Jira issues from the saved list in the add and edit forms",
+     "job_zh": "在新增和编辑表单中根据已保存的列表提示最近用过的 Jira 工单",
+     "needs": [
+      "dotnet",
+      "windows"
+     ],
+     "found": "AddTimer.xaml and EditTimer.xaml still bind JiraReference to plain TextBoxes on develop, the PR target. Search.xaml.cs already calls GetJiraReferencesForLastDays(50) for the separate search flyout. Reuse that list for inline suggestions.",
+     "looked": "2027-01-01"
+    }
+   ],
    "not_offered": [
     {
      "number": 259,
      "why": "decision"
-    },
-    {
-     "number": 216,
-     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/BlythMeister/Gallifrey/blob/master/.github/CONTRIBUTING.md",
@@ -37777,11 +38135,11 @@
    "not_offered": [
     {
      "number": 62,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 12,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -38069,7 +38427,7 @@
    "not_offered": [
     {
      "number": 6,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -38310,31 +38668,31 @@
     },
     {
      "number": 98,
-     "why": "unread"
+     "why": "access"
     },
     {
      "number": 90,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 94,
-     "why": "unread"
+     "why": "access"
     },
     {
      "number": 89,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 88,
-     "why": "unread"
+     "why": "access"
     },
     {
      "number": 86,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 85,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -38859,7 +39217,7 @@
    "not_offered": [
     {
      "number": 54,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -39060,7 +39418,7 @@
    "not_offered": [
     {
      "number": 23,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -40296,7 +40654,7 @@
    "not_offered": [
     {
      "number": 1,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": null,
@@ -40466,7 +40824,7 @@
    "not_offered": [
     {
      "number": 1,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -40529,13 +40887,27 @@
    "what_zh": "检查记录的状态变更是否符合应用设定的规则",
    "language": "Ruby",
    "asked_since": "2018-10-23",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
      "number": 1,
-     "why": "unchecked"
+     "since": "2018-10-23",
+     "title": "Add a true ActiveRecord integration test.",
+     "updated": "2018-10-29T18:06:39Z",
+     "url": "https://github.com/Betterment/steady_state/issues/1",
+     "job": "Add an integration test using a real ActiveRecord model backed by a test database",
+     "job_zh": "用连接测试数据库的真实 ActiveRecord 模型添加集成测试",
+     "needs": [
+      "ruby"
+     ],
+     "found": "spec/steady_state/attribute_spec.rb stubs ActiveRecord::Base and mixes in ActiveModel::Model. Add ActiveRecord and SQLite as development dependencies and use an in-memory table to verify transitions survive a reload. A dummy Rails app is optional.",
+     "looked": "2027-01-01"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 5,
@@ -40824,7 +41196,7 @@
    "not_offered": [
     {
      "number": 106,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -42535,7 +42907,7 @@
    "not_offered": [
     {
      "number": 12,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/bgauduch/call-of-duty-2-docker-server/blob/main/CONTRIBUTING.md",
@@ -43354,7 +43726,7 @@
    "not_offered": [
     {
      "number": 20,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -43622,7 +43994,7 @@
    "not_offered": [
     {
      "number": 41,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -44450,7 +44822,7 @@
    "not_offered": [
     {
      "number": 26,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 27,
@@ -44978,7 +45350,7 @@
    "not_offered": [
     {
      "number": 1,
-     "why": "unread"
+     "why": "unclear"
     }
    ],
    "guide": null,
@@ -45179,11 +45551,11 @@
    "not_offered": [
     {
      "number": 248,
-     "why": "unread"
+     "why": "access"
     },
     {
      "number": 197,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": null,
@@ -46427,113 +46799,6 @@
    "checked": "2027-01-01"
   },
   {
-   "repo": "Akuli/porcupine",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Edits code with color highlighting, automatic suggestions and shortcuts to find definitions",
-   "what_zh": "用颜色区分代码内容，提供自动补全和跳转到定义的快捷操作",
-   "language": "Python",
-   "asked_since": "2021-03-19",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 1409,
-     "why": "unchecked"
-    },
-    {
-     "number": 1519,
-     "why": "unchecked"
-    },
-    {
-     "number": 1461,
-     "why": "unchecked"
-    },
-    {
-     "number": 1498,
-     "why": "unchecked"
-    },
-    {
-     "number": 1497,
-     "why": "unchecked"
-    },
-    {
-     "number": 1490,
-     "why": "unchecked"
-    },
-    {
-     "number": 1293,
-     "why": "unchecked"
-    },
-    {
-     "number": 1251,
-     "why": "unchecked"
-    },
-    {
-     "number": 1450,
-     "why": "unchecked"
-    },
-    {
-     "number": 1425,
-     "why": "unchecked"
-    },
-    {
-     "number": 1269,
-     "why": "unclear"
-    }
-   ],
-   "guide": "https://github.com/Akuli/porcupine/blob/main/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 5,
-   "room": 6,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 2114 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "5 waiting for review",
-     2
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-18",
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2027-01-01"
-  },
-  {
    "repo": "Blueshoe/django-secure-passwords",
    "grade": "A",
    "ways": [
@@ -46696,7 +46961,7 @@
    "not_offered": [
     {
      "number": 28,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": "https://github.com/beuaaa/pywinauto_recorder/blob/master/CONTRIBUTING.rst",
@@ -49913,7 +50178,7 @@
    "not_offered": [
     {
      "number": 3,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": "https://github.com/aryamangodara/Arcade-Plaza/blob/master/CONTRIBUTING.md",
@@ -50510,7 +50775,7 @@
    "not_offered": [
     {
      "number": 3,
-     "why": "unchecked"
+     "why": "refused"
     }
    ],
    "guide": null,
@@ -50987,7 +51252,7 @@
    "not_offered": [
     {
      "number": 22,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -51732,7 +51997,7 @@
    "not_offered": [
     {
      "number": 10,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -52424,7 +52689,7 @@
    "not_offered": [
     {
      "number": 21,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -53866,6 +54131,271 @@
    "checked": "2026-12-30"
   },
   {
+   "repo": "Akuli/porcupine",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Edits code with color highlighting, automatic suggestions and shortcuts to find definitions",
+   "what_zh": "用颜色区分代码内容，提供自动补全和跳转到定义的快捷操作",
+   "language": "Python",
+   "asked_since": "2023-03-01",
+   "doors": [
+    {
+     "comments": 6,
+     "labels": [
+      "help wanted",
+      "good first issue",
+      "docs",
+      "embarrassing"
+     ],
+     "number": 1409,
+     "since": "2023-08-11",
+     "title": "screenshot in README is outdated",
+     "updated": "2026-02-03T19:25:50Z",
+     "url": "https://github.com/Akuli/porcupine/issues/1409",
+     "job": "Replace the outdated README screenshot with a current view of the editor",
+     "job_zh": "用当前编辑器界面的截图替换自述文件中的旧图",
+     "needs": [
+      "python"
+     ],
+     "found": "README.md embeds the root screenshot.png. Its last update was commit 4101676 in January 2021, before the issue. Capture the current Tk editor and replace that file. The discussion about automating screenshots was optional.",
+     "looked": "2027-01-01"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted",
+      "good first issue",
+      "directory tree"
+     ],
+     "number": 1519,
+     "since": "2024-12-09",
+     "title": "cut/paste directory not working",
+     "updated": "2024-12-09T15:06:44Z",
+     "url": "https://github.com/Akuli/porcupine/issues/1519",
+     "job": "Fix cutting and pasting directories in the file tree with Ctrl+X and Ctrl+V",
+     "job_zh": "修复文件树中无法用 Ctrl+X 和 Ctrl+V 剪切粘贴目录的问题",
+     "needs": [
+      "python"
+     ],
+     "found": "In porcupine/plugins/filemanager.py, Cut rejects directories and can_paste requires paste_state.path.is_file(). Allow cut directories through both checks while protecting project roots and blocking moves into descendants. move_with_git_or_otherwise already updates open tab paths.",
+     "looked": "2027-01-01"
+    },
+    {
+     "comments": 9,
+     "labels": [
+      "help wanted",
+      "good first issue"
+     ],
+     "number": 1461,
+     "since": "2024-03-29",
+     "title": "settings dialog says \"Pygments style\"",
+     "updated": "2024-10-20T18:50:54Z",
+     "url": "https://github.com/Akuli/porcupine/issues/1461",
+     "job": "Rename the Pygments style labels to Color theme for editing and Color theme for output of commands",
+     "job_zh": "将设置中的 Pygments 样式标签改为编辑配色主题和命令输出配色主题",
+     "needs": [
+      "python"
+     ],
+     "found": "porcupine/settings.py and porcupine/plugins/run/no_terminal.py still pass Pygments style labels to add_pygments_style_button. Akuli asked for both UI changes in one PR and confirmed the internal keys pygments_style and run_output_pygments_style can stay unchanged.",
+     "looked": "2027-01-01"
+    },
+    {
+     "comments": 2,
+     "labels": [
+      "help wanted",
+      "good first issue",
+      "directory tree"
+     ],
+     "number": 1498,
+     "since": "2024-04-06",
+     "title": "Deleting file from directory tree asks if you want to save, if you have unsaved changes",
+     "updated": "2024-06-09T22:18:13Z",
+     "url": "https://github.com/Akuli/porcupine/issues/1498",
+     "job": "Skip the save prompt when deleting a file with unsaved edits from the directory tree",
+     "job_zh": "从目录树删除有未保存更改的文件时跳过保存提示",
+     "needs": [
+      "python"
+     ],
+     "found": "In porcupine/plugins/filemanager.py, delete and trash call close_tabs before removal. It calls FileTab.can_be_closed in porcupine/tabs.py, which prompts to save. Keep deletion confirmation and use TabManager.close_tab after successful removal so a failed delete preserves unsaved edits.",
+     "looked": "2027-01-01"
+    },
+    {
+     "comments": 2,
+     "labels": [
+      "help wanted",
+      "good first issue"
+     ],
+     "number": 1497,
+     "since": "2024-04-05",
+     "title": "It is possible to open multiple instances of the about dialog",
+     "updated": "2024-04-17T19:32:37Z",
+     "url": "https://github.com/Akuli/porcupine/issues/1497",
+     "job": "Allow only one About dialog to be open at a time",
+     "job_zh": "确保同一时间只能打开一个“关于”对话框",
+     "needs": [
+      "python"
+     ],
+     "found": "show_about_dialog in porcupine/plugins/aboutdialog.py creates a fresh Toplevel every time. wait_window still processes menu events. Follow show_dialog in porcupine/pluginmanager.py to lift and focus a live dialog, and create a new one after it closes.",
+     "looked": "2027-01-01"
+    },
+    {
+     "comments": 1,
+     "labels": [
+      "help wanted",
+      "good first issue"
+     ],
+     "number": 1490,
+     "since": "2024-03-31",
+     "title": "Second column in plugin manager is not quite wide enough",
+     "updated": "2024-04-14T01:27:59Z",
+     "url": "https://github.com/Akuli/porcupine/issues/1490",
+     "job": "Widen the plugin manager’s second column so the full origin label is visible by default",
+     "job_zh": "加宽插件管理器的第二列，让来源标签默认完整显示",
+     "needs": [
+      "python"
+     ],
+     "found": "porcupine/pluginmanager.py sets the Type column width and minimum to 150 pixels. Its value Came with Porcupine can clip depending on the font. The left pane minimum also uses the sum of column_sizes, so adjust the middle entry there and allow for cell padding.",
+     "looked": "2027-01-01"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted",
+      "good first issue"
+     ],
+     "number": 1293,
+     "since": "2023-05-08",
+     "title": "More tab right click options",
+     "updated": "2024-04-01T00:03:37Z",
+     "url": "https://github.com/Akuli/porcupine/issues/1293",
+     "job": "Add tab menu commands to close tabs for unmodified files or deleted files",
+     "job_zh": "在标签页右键菜单中添加分别关闭未修改文件和已删除文件标签页的选项",
+     "needs": [
+      "python"
+     ],
+     "found": "porcupine/plugins/tab_closing.py only selects the clicked tab, tabs on either side or all others. Use FileTab.has_unsaved_changes() and check for a missing path on disk in tabs.py. Skip untitled tabs and retain can_be_closed() so a deleted file with edits still prompts.",
+     "looked": "2027-01-01"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted",
+      "good first issue",
+      "directory tree",
+      "embarrassing"
+     ],
+     "number": 1251,
+     "since": "2023-03-01",
+     "title": "Discarding non-added changes accidentally",
+     "updated": "2024-03-20T23:04:05Z",
+     "url": "https://github.com/Akuli/porcupine/issues/1251",
+     "job": "Ask for confirmation before running git restore from the directory tree and let users disable future prompts",
+     "job_zh": "从目录树执行 git restore 前请求确认，并允许用户选择不再提示",
+     "needs": [
+      "python"
+     ],
+     "found": "In porcupine/plugins/git_right_click.py the discard command immediately runs git checkout -- for compatibility. The separate undo-add action uses reset. Gate only the discard command and follow the saved checkbox pattern in pastebin.py.",
+     "looked": "2027-01-01"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted",
+      "good first issue",
+      "run plugin"
+     ],
+     "number": 1450,
+     "since": "2024-03-12",
+     "title": "Clickable things in output area don't accept enter presses",
+     "updated": "2024-03-12T17:04:25Z",
+     "url": "https://github.com/Akuli/porcupine/issues/1450",
+     "job": "Make Enter activate the link at the cursor in the run output just like a mouse click",
+     "job_zh": "让回车键像鼠标点击一样打开运行输出中光标所在的链接",
+     "needs": [
+      "python"
+     ],
+     "found": "In run/no_terminal.py, handle_enter_press sends editable input to stdin and consumes Return even on read-only output. LinkManager in textutils.py looks up callbacks at the mouse position (current). Use the insertion cursor (insert) for keyboard activation and preserve normal stdin handling.",
+     "looked": "2027-01-01"
+    },
+    {
+     "comments": 2,
+     "labels": [
+      "help wanted",
+      "good first issue"
+     ],
+     "number": 1425,
+     "since": "2023-11-27",
+     "title": "Hide minimap when window is narrow",
+     "updated": "2023-11-29T22:19:27Z",
+     "url": "https://github.com/Akuli/porcupine/issues/1425",
+     "job": "Hide the minimap when the window is narrow and show it again when space permits",
+     "job_zh": "窗口变窄时隐藏代码缩略图，空间足够时恢复显示",
+     "needs": [
+      "python"
+     ],
+     "found": "In plugins/minimap.py, on_new_filetab always adds a non-stretching pane. settings.py remembers its width but never hides it. Watch the containing window for resizes and preserve the saved minimap_width when showing the pane again.",
+     "looked": "2027-01-01"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 1269,
+     "why": "unclear"
+    }
+   ],
+   "guide": "https://github.com/Akuli/porcupine/blob/main/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 5,
+   "room": 6,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "nobody from outside came in a year",
+     2
+    ],
+    [
+     "asked for help 2114 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "5 waiting for review",
+     2
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-18",
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2027-01-01"
+  },
+  {
    "repo": "brainsaysno/Portal-ORT",
    "grade": "A",
    "ways": [
@@ -54170,7 +54700,7 @@
    "not_offered": [
     {
      "number": 48,
-     "why": "unread"
+     "why": "unclear"
     }
    ],
    "guide": "https://github.com/bifravst/e118-iin-list/blob/saga/CONTRIBUTING.md",
@@ -55723,23 +56253,23 @@
    "not_offered": [
     {
      "number": 7,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 6,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 3,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 4,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 5,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -66352,12 +66882,47 @@
    "what_zh": "在浏览器里把语音转成可编辑的文字和字幕，并提供翻译",
    "language": "JavaScript",
    "asked_since": "2026-10-18",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
      "number": 17,
-     "why": "unchecked"
+     "since": "2026-10-18",
+     "title": "privacy: verify no audio or transcript text leaves the browser",
+     "updated": "2026-10-18T20:00:45Z",
+     "url": "https://github.com/DineshDhanoki/FreeScribe/issues/17",
+     "job": "Add a browser test that allows model downloads and detects uploads of audio, transcripts or project data",
+     "job_zh": "添加浏览器测试，允许模型下载并检测音频、转录文本或项目数据是否外传",
+     "needs": [
+      "node"
+     ],
+     "found": "tests/e2e/mobile.spec.js exercises recording and translation, but helpers/mockBrowserApis.js replaces both model workers. That hides their network traffic. Keep the synthetic inputs and observe real worker requests across cold and warm loads. PRIVACY.md only says downloads may be cached.",
+     "looked": "2027-01-01"
     },
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 9,
+     "since": "2026-10-18",
+     "title": "translation: handle long transcripts without truncation or lost segments",
+     "updated": "2026-10-18T19:59:39Z",
+     "url": "https://github.com/DineshDhanoki/FreeScribe/issues/9",
+     "job": "Split long transcripts into bounded translation units and preserve order, punctuation and per-unit errors",
+     "job_zh": "分段翻译长转录文本，限制每段长度，保留顺序和标点并逐段报告错误",
+     "needs": [
+      "node"
+     ],
+     "found": "Information.jsx flattens segments with transcriptToText. src/utils/translate.worker.js sends the entire string to NLLB once and joins the results. Its request gate already suppresses cancelled output. Check it between units too, and use translate.worker.test.js to simulate one failed unit.",
+     "looked": "2027-01-01"
+    }
+   ],
+   "not_offered": [
     {
      "number": 15,
      "why": "big"
@@ -66381,10 +66946,6 @@
     {
      "number": 10,
      "why": "decision"
-    },
-    {
-     "number": 9,
-     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/DineshDhanoki/FreeScribe/blob/main/CONTRIBUTING.md",
@@ -67213,86 +67774,6 @@
    "checked": "2027-01-01"
   },
   {
-   "repo": "CityZenApp/AndroidApp",
-   "grade": "A",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "culture",
-   "what": "Lets Android users view and contribute to the shared map on OpenStreetMap",
-   "what_zh": "让安卓用户查看并参与完善 OpenStreetMap 的共享地图",
-   "language": "Java",
-   "asked_since": "2017-08-17",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 87,
-     "why": "unchecked"
-    },
-    {
-     "number": 43,
-     "why": "stale"
-    },
-    {
-     "number": 55,
-     "why": "stale"
-    },
-    {
-     "number": 54,
-     "why": "unchecked"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 8,
-   "room": 4,
-   "worth_points": [
-    [
-     "does public good: culture",
-     3
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 3424 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "4 waiting for review",
-     2
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "no automatic checks",
-     0
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-19",
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2027-01-01"
-  },
-  {
    "repo": "cboard-org/cboard",
    "grade": "A",
    "ways": [
@@ -67355,6 +67836,104 @@
    "invites_agents": false,
    "terms": null,
    "last_seen": "2027-01-01",
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2027-01-01"
+  },
+  {
+   "repo": "CityZenApp/AndroidApp",
+   "grade": "A",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "culture",
+   "what": "Lets Android users view and contribute to the shared map on OpenStreetMap",
+   "what_zh": "让安卓用户查看并参与完善 OpenStreetMap 的共享地图",
+   "language": "Java",
+   "asked_since": "2018-03-12",
+   "doors": [
+    {
+     "comments": 1,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "important"
+     ],
+     "number": 87,
+     "since": "2018-03-12",
+     "title": "Offer ability to set different opening hours per day",
+     "updated": "2022-02-12T12:24:18Z",
+     "url": "https://github.com/CityZenApp/AndroidApp/issues/87",
+     "job": "Allow different opening hours to be entered for each day of the week",
+     "job_zh": "允许按星期几分别设置营业时间",
+     "needs": [
+      "java",
+      "android"
+     ],
+     "found": "CreatePoiFragment.java and EditPoiFragment.java share opening_hours_layout.xml but each filterOpeningHours collapses selected days into one range. Reuse the time pickers for separate day rules, emit ranges like Mo 09:00-17:00 and extend OpeningHoursUtils.java beyond its two-rule limit.",
+     "looked": "2027-01-01"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 43,
+     "why": "stale"
+    },
+    {
+     "number": 55,
+     "why": "stale"
+    },
+    {
+     "number": 54,
+     "why": "big"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 8,
+   "room": 4,
+   "worth_points": [
+    [
+     "does public good: culture",
+     3
+    ],
+    [
+     "nobody from outside came in a year",
+     2
+    ],
+    [
+     "asked for help 3424 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "4 waiting for review",
+     2
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "no automatic checks",
+     0
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-19",
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2027-01-01"
@@ -70231,7 +70810,7 @@
    "not_offered": [
     {
      "number": 843,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/bilby-dev/bilby/blob/main/CONTRIBUTING.md",
@@ -71678,105 +72257,6 @@
    "checked": "2027-01-01"
   },
   {
-   "repo": "Barracuda09/SATPI",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Streams satellite, cable and over-the-air TV from a Linux device to other devices on a network",
-   "what_zh": "把 Linux 设备接收的卫星、有线和地面电视节目传给网络中的其他设备",
-   "language": "C++",
-   "asked_since": "2015-01-29",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 138,
-     "why": "access"
-    },
-    {
-     "number": 194,
-     "why": "unclear"
-    },
-    {
-     "number": 153,
-     "why": "access"
-    },
-    {
-     "number": 133,
-     "why": "access"
-    },
-    {
-     "number": 144,
-     "why": "access"
-    },
-    {
-     "number": 63,
-     "why": "decision"
-    },
-    {
-     "number": 131,
-     "why": "stale"
-    },
-    {
-     "number": 79,
-     "why": "unchecked"
-    },
-    {
-     "number": 57,
-     "why": "stale"
-    }
-   ],
-   "guide": "https://github.com/Barracuda09/SATPI/blob/master/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 4,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 4355 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "2 waiting for review",
-     3
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-22",
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2027-01-01"
-  },
-  {
    "repo": "smhg/gettext-handlebars",
    "grade": "A",
    "ways": [
@@ -71915,8 +72395,30 @@
    "what": "Lets PHP programs control and monitor several Docker containers at once",
    "what_zh": "让 PHP 程序同时控制和监测多个 Docker 容器",
    "language": "PHP",
-   "asked_since": "2015-06-17",
-   "doors": [],
+   "asked_since": "2015-06-20",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted",
+      "new feature",
+      "easy pick"
+     ],
+     "number": 19,
+     "since": "2015-06-20",
+     "title": "Add imageGet API endpoint",
+     "updated": "2019-09-19T13:28:56Z",
+     "url": "https://github.com/clue/reactphp-docker/issues/19",
+     "job": "Add an imageGet method that streams Docker images as a TAR archive",
+     "job_zh": "添加 imageGet 方法，以流式方式导出 Docker 镜像的 TAR 包",
+     "needs": [
+      "php",
+      "docker"
+     ],
+     "found": "src/Client.php has no image export. The issue points to the multi-image GET /images/get route. Use containerArchiveStream as the raw TAR streaming example. The queryString helper only encodes scalar values, so account for repeated names parameters. FunctionalClientTest.php uses a Docker daemon.",
+     "looked": "2027-01-01"
+    }
+   ],
    "not_offered": [
     {
      "number": 100,
@@ -71925,10 +72427,6 @@
     {
      "number": 75,
      "why": "unclear"
-    },
-    {
-     "number": 19,
-     "why": "unchecked"
     },
     {
      "number": 20,
@@ -72283,15 +72781,15 @@
    "not_offered": [
     {
      "number": 78,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 54,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 29,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -75664,15 +76162,15 @@
    "not_offered": [
     {
      "number": 128,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 56,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 9,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -76045,77 +76543,6 @@
    "last_seen": "2026-12-31",
    "answers_soon": true,
    "takes": 0.67,
-   "checked": "2027-01-01"
-  },
-  {
-   "repo": "Cloud-CV/evalai-cli",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Lets people take part in AI competitions by typing commands in a terminal",
-   "what_zh": "让用户在终端输入命令参加人工智能竞赛",
-   "language": "Python",
-   "asked_since": "2018-06-28",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 145,
-     "why": "unchecked"
-    },
-    {
-     "number": 105,
-     "why": "unchecked"
-    }
-   ],
-   "guide": "https://github.com/Cloud-CV/evalai-cli/blob/master/.github/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 4,
-   "room": 4,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 3109 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "57 waiting for review",
-     0
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-25",
-   "answers_soon": false,
-   "takes": 0.25,
    "checked": "2027-01-01"
   },
   {
@@ -76516,6 +76943,95 @@
    "last_seen": "2026-12-30",
    "answers_soon": false,
    "takes": 0.5,
+   "checked": "2027-01-01"
+  },
+  {
+   "repo": "Cloud-CV/evalai-cli",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Lets people take part in AI competitions by typing commands in a terminal",
+   "what_zh": "让用户在终端输入命令参加人工智能竞赛",
+   "language": "Python",
+   "asked_since": "2018-09-13",
+   "doors": [
+    {
+     "comments": 5,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue"
+     ],
+     "number": 105,
+     "since": "2018-09-13",
+     "title": "Multiple tokens",
+     "updated": "2020-01-27T07:23:32Z",
+     "url": "https://github.com/Cloud-CV/evalai-cli/issues/105",
+     "job": "Store multiple tokens in a file and let users switch between host and participant accounts",
+     "job_zh": "在文件中保存多个令牌，支持在主办方和参赛者账号之间切换",
+     "needs": [
+      "python",
+      "docker"
+     ],
+     "found": "evalai/add_token.py and login.py overwrite ~/.evalai/token.json. Both get_token.py and utils/auth.py read one token field. PR #186 validates a single token. Keep existing files readable when adding account selection. The full suite starts a Docker registry in tests/test_submissions.py.",
+     "looked": "2027-01-01"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 145,
+     "why": "stale"
+    }
+   ],
+   "guide": "https://github.com/Cloud-CV/evalai-cli/blob/master/.github/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 4,
+   "room": 4,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "2 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 3109 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "57 waiting for review",
+     0
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-25",
+   "answers_soon": false,
+   "takes": 0.25,
    "checked": "2027-01-01"
   },
   {
@@ -77897,7 +78413,7 @@
    "not_offered": [
     {
      "number": 135,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -77948,81 +78464,6 @@
    "answers_soon": false,
    "takes": 0.33,
    "checked": "2026-12-31"
-  },
-  {
-   "repo": "1c-syntax/bsl-parser",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Breaks down 1C code, database queries and descriptions of how functions work into their parts",
-   "what_zh": "解析 1C 代码、数据库查询语句和方法说明的结构",
-   "language": "1C Enterprise",
-   "asked_since": "2019-03-28",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 23,
-     "why": "big"
-    },
-    {
-     "number": 167,
-     "why": "unchecked"
-    },
-    {
-     "number": 55,
-     "why": "unclear"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 6,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 2836 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "3 waiting for review",
-     3
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-11-13",
-   "answers_soon": false,
-   "takes": 0.67,
-   "checked": "2027-01-01"
   },
   {
    "repo": "abstools/abstools",
@@ -80056,6 +80497,123 @@
    "checked": "2026-12-31"
   },
   {
+   "repo": "Barracuda09/SATPI",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Streams satellite, cable and over-the-air TV from a Linux device to other devices on a network",
+   "what_zh": "把 Linux 设备接收的卫星、有线和地面电视节目传给网络中的其他设备",
+   "language": "C++",
+   "asked_since": "2019-11-11",
+   "doors": [
+    {
+     "comments": 3,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue"
+     ],
+     "number": 79,
+     "since": "2019-11-11",
+     "title": "Suggestion: PID list in Frontend Info page",
+     "updated": "2021-05-10T11:33:52Z",
+     "url": "https://github.com/Barracuda09/SATPI/issues/79",
+     "job": "Show the virtual tuner’s session PID list in the Stream Info section of the Frontend Info page",
+     "job_zh": "在前端信息页的流信息区显示虚拟调谐器的会话 PID 列表",
+     "needs": [
+      "c",
+      "linux"
+     ],
+     "found": "web/frontend.html shows pidcsv under Monitor Info only. PidTable.cpp lists opened filters, and input/file/TSReaderData.cpp reads only the URI. Track session requests in Stream.cpp before device parsing, including addpids and delpids, and expose them beside Session ID. PR #179 concerns RTCP and DESCRIBE.",
+     "looked": "2027-01-01"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 138,
+     "why": "access"
+    },
+    {
+     "number": 194,
+     "why": "unclear"
+    },
+    {
+     "number": 153,
+     "why": "access"
+    },
+    {
+     "number": 133,
+     "why": "access"
+    },
+    {
+     "number": 144,
+     "why": "access"
+    },
+    {
+     "number": 63,
+     "why": "decision"
+    },
+    {
+     "number": 131,
+     "why": "stale"
+    },
+    {
+     "number": 57,
+     "why": "stale"
+    }
+   ],
+   "guide": "https://github.com/Barracuda09/SATPI/blob/master/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 4,
+   "room": 7,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 4355 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "2 waiting for review",
+     3
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-22",
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2027-01-01"
+  },
+  {
    "repo": "nextcloud/event_update_notification",
    "grade": "A",
    "ways": [
@@ -80628,101 +81186,6 @@
    "checked": "2026-12-31"
   },
   {
-   "repo": "10up/windows-azure-storage",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Stores images and other files uploaded to a WordPress site in Microsoft Azure",
-   "what_zh": "将上传到 WordPress 网站的图片等文件存到微软 Azure 云端",
-   "language": "PHP",
-   "asked_since": "2020-01-23",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 282,
-     "why": "unchecked"
-    },
-    {
-     "number": 206,
-     "why": "access"
-    },
-    {
-     "number": 148,
-     "why": "access"
-    },
-    {
-     "number": 115,
-     "why": "access"
-    },
-    {
-     "number": 239,
-     "why": "unchecked"
-    },
-    {
-     "number": 189,
-     "why": "unchecked"
-    },
-    {
-     "number": 119,
-     "why": "decision"
-    },
-    {
-     "number": 150,
-     "why": "decision"
-    }
-   ],
-   "guide": "https://github.com/10up/windows-azure-storage/blob/develop/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 4,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 2535 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "1 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-22",
-   "answers_soon": false,
-   "takes": 0.33,
-   "checked": "2027-01-01"
-  },
-  {
    "repo": "dotslash/recent2",
    "grade": "A",
    "ways": [
@@ -81204,7 +81667,7 @@
    "not_offered": [
     {
      "number": 37,
-     "why": "unchecked"
+     "why": "decision"
     },
     {
      "number": 2,
@@ -81819,13 +82282,30 @@
    "what_zh": "检查 Elm 文档里的代码示例能否按说明运行",
    "language": "Elm",
    "asked_since": "2020-04-16",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 5,
+     "labels": [
+      "bug",
+      "help wanted"
+     ],
      "number": 93,
-     "why": "unchecked"
+     "since": "2020-04-16",
+     "title": "Generates invalid code when parsing backtics-separated code",
+     "updated": "2020-04-20T18:27:32Z",
+     "url": "https://github.com/stoeffel/elm-verify-examples/issues/93",
+     "job": "Parse fenced code examples in documentation comments without dropping the first unindented line",
+     "job_zh": "解析文档注释中用反引号围起的示例代码，保留未缩进的首行",
+     "needs": [
+      "node",
+      "other",
+      "shell"
+     ],
+     "found": "In src/VerifyExamples/Elm/Snippet.elm, cleanComment blanks lines with fewer than four leading spaces before unindenting. This erases the first expression but leaves the indented pipeline. Markdown/Snippet.elm only handles elm-tagged fences in separate Markdown input.",
+     "looked": "2027-01-01"
     }
    ],
+   "not_offered": [],
    "guide": "https://github.com/stoeffel/elm-verify-examples/blob/master/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 4,
@@ -83244,7 +83724,7 @@
    "not_offered": [
     {
      "number": 62,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -86885,25 +87365,85 @@
    "what_zh": "检查可复用网页组件的代码，找出名称无效等错误",
    "language": "TypeScript",
    "asked_since": "2021-05-10",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
      "number": 62,
-     "why": "unchecked"
+     "since": "2021-05-17",
+     "title": "Enhance `wc/no-closed-shadow-root` with fix ",
+     "updated": "2021-05-17T23:36:19Z",
+     "url": "https://github.com/43081j/eslint-plugin-wc/issues/62",
+     "job": "Add an autofix that changes closed shadow roots to open in attachShadow calls",
+     "job_zh": "添加自动修复，将 attachShadow 调用中的封闭模式改为开放模式",
+     "needs": [
+      "node"
+     ],
+     "found": "src/rules/no-closed-shadow-root.ts already finds the mode property and reports closedRoot without a fixer. Replace just the value literal, preserve its quotation marks and skip dynamic computed keys. Add expected output to the existing tests for quoted and unquoted keys.",
+     "looked": "2027-01-01"
     },
     {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
      "number": 60,
-     "why": "unchecked"
+     "since": "2021-05-17",
+     "title": "Enhance `wc/guard-super-call` with fix ",
+     "updated": "2021-05-17T23:26:57Z",
+     "url": "https://github.com/43081j/eslint-plugin-wc/issues/60",
+     "job": "Add an autofix that checks whether a superclass lifecycle method exists before calling it",
+     "job_zh": "添加自动修复，在调用父类生命周期方法前检查该方法是否存在",
+     "needs": [
+      "node"
+     ],
+     "found": "src/rules/guard-super-call.ts stores the offending expression statement in errNode and only reports it. Wrap that statement while preserving arguments and any surrounding if/else binding. Open PR #135 changes which guards count via requireTypeCheck and contains no autofix.",
+     "looked": "2027-01-01"
     },
     {
+     "comments": 0,
+     "labels": [
+      "help wanted",
+      "new lint rule"
+     ],
      "number": 55,
-     "why": "unchecked"
+     "since": "2021-05-10",
+     "title": "Disallow setting `innerHTML` inside the constructor",
+     "updated": "2021-05-10T15:57:53Z",
+     "url": "https://github.com/43081j/eslint-plugin-wc/issues/55",
+     "job": "Flag innerHTML writes in web component constructors, including writes to the shadow root",
+     "job_zh": "标记 Web 组件构造函数中的 innerHTML 赋值，包括对影子根的赋值",
+     "needs": [
+      "node"
+     ],
+     "found": "src/rules/no-constructor-attributes.ts already flags this.innerHTML. Its test in src/test/rules/no-constructor-attributes_test.ts explicitly allows this.shadowRoot.innerHTML assignments. A separate performance rule can catch those writes and suggest cloning a static template while leaving reads alone.",
+     "looked": "2027-01-01"
     },
     {
+     "comments": 0,
+     "labels": [
+      "help wanted",
+      "new lint rule"
+     ],
      "number": 54,
-     "why": "unchecked"
+     "since": "2021-05-10",
+     "title": "Optional stylistic rule for requiring a static name",
+     "updated": "2021-05-10T15:54:25Z",
+     "url": "https://github.com/43081j/eslint-plugin-wc/issues/54",
+     "job": "Add an optional rule requiring a static component name getter or field with a configurable key defaulting to is",
+     "job_zh": "添加可选规则，要求用静态取值器或字段声明组件名，键名可配置且默认为 is",
+     "needs": [
+      "node"
+     ],
+     "found": "src/rules/tag-name-matches-class.ts compares a literal tag in customElements.define with the class name. No rule requires a static member. Use isCustomElement as in no-constructor.ts, check both getters and fields, and export the rule in src/index.ts without enabling it in recommended configs.",
+     "looked": "2027-01-01"
     }
    ],
+   "not_offered": [],
    "guide": null,
    "agents_guide": false,
    "worth": 4,
@@ -90058,6 +90598,97 @@
    "checked": "2027-01-01"
   },
   {
+   "repo": "1c-syntax/bsl-parser",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Breaks down 1C code, database queries and descriptions of how functions work into their parts",
+   "what_zh": "解析 1C 代码、数据库查询语句和方法说明的结构",
+   "language": "1C Enterprise",
+   "asked_since": "2022-01-15",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted",
+      "bsl parser"
+     ],
+     "number": 167,
+     "since": "2022-01-15",
+     "title": "Ошибка парсинга Перем и методов",
+     "updated": "2022-03-04T18:53:30Z",
+     "url": "https://github.com/1c-syntax/bsl-parser/issues/167",
+     "job": "Allow Асинх as a variable or function name in BSL declarations",
+     "job_zh": "允许在 BSL 声明中使用 Асинх 作为变量名或函数名",
+     "needs": [
+      "java"
+     ],
+     "found": "src/main/antlr/BSLLexer.g4 pushes ASYNC_MODE whenever it sees Асинх or ASYNC in default mode. BSLParser.g4 requires IDENTIFIER for var_name and subName. Accepting another token in the parser alone would leave the lexer in the wrong mode. Test both names alongside real async routines with JDK 21.",
+     "looked": "2027-01-01"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 23,
+     "why": "big"
+    },
+    {
+     "number": 55,
+     "why": "unclear"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 4,
+   "room": 6,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 2836 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "3 waiting for review",
+     3
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-11-13",
+   "answers_soon": false,
+   "takes": 0.67,
+   "checked": "2027-01-01"
+  },
+  {
    "repo": "theflyingbirdsmc/TFB-Network",
    "grade": "A",
    "ways": [
@@ -92269,15 +92900,33 @@
    "what_zh": "自动测试为《盖瑞模组》编写的脚本",
    "language": "Lua",
    "asked_since": "2022-06-09",
-   "doors": [],
+   "doors": [
+    {
+     "comments": 1,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 10,
+     "since": "2022-06-09",
+     "title": "Add GLua syntax highlighting to the Error output",
+     "updated": "2024-06-26T19:42:38Z",
+     "url": "https://github.com/CFC-Servers/GLuaTest/issues/10",
+     "job": "Highlight GLua syntax in error output using ANSI color codes",
+     "job_zh": "用 ANSI 颜色代码高亮显示错误输出中的 GLua 语法",
+     "needs": [
+      "lua",
+      "docker",
+      "shell"
+     ],
+     "found": "In lua/gluatest/runner/logger.lua, ResultLogger.drawLine sends the whole source line to MsgC in grey. Pass colored token spans there and keep raw text for pointer alignment. The old MsgC patch is gone, and run_tests.yml strips ANSI from the saved log.",
+     "looked": "2027-01-01"
+    }
+   ],
    "not_offered": [
     {
      "number": 83,
      "why": "decision"
-    },
-    {
-     "number": 10,
-     "why": "unchecked"
     },
     {
      "number": 9,
@@ -93329,7 +93978,7 @@
    "not_offered": [
     {
      "number": 197,
-     "why": "unchecked"
+     "why": "refused"
     },
     {
      "number": 150,
@@ -93483,19 +94132,19 @@
    "not_offered": [
     {
      "number": 307,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 178,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 361,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 83,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/aspect-build/bazel-examples/blob/main/CONTRIBUTING.md",
@@ -94121,11 +94770,11 @@
    "not_offered": [
     {
      "number": 29,
-     "why": "unread"
+     "why": "access"
     },
     {
      "number": 36,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": "https://github.com/atsams-rs/atsamx7x-rust/blob/development/CONTRIBUTING.md",
@@ -97825,7 +98474,7 @@
    "not_offered": [
     {
      "number": 2,
-     "why": "unchecked"
+     "why": "decision"
     },
     {
      "number": 4,
@@ -99125,7 +99774,7 @@
    "not_offered": [
     {
      "number": 21,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -100040,6 +100689,155 @@
    "answers_soon": true,
    "takes": 0.67,
    "checked": "2026-12-31"
+  },
+  {
+   "repo": "10up/windows-azure-storage",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Stores images and other files uploaded to a WordPress site in Microsoft Azure",
+   "what_zh": "将上传到 WordPress 网站的图片等文件存到微软 Azure 云端",
+   "language": "PHP",
+   "asked_since": "2023-07-21",
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted"
+     ],
+     "number": 282,
+     "since": "2026-06-02",
+     "title": "Improve Error Handling for Invalid Azure Storage Credentials",
+     "updated": "2026-06-02T15:58:43Z",
+     "url": "https://github.com/10up/windows-azure-storage/issues/282",
+     "job": "Show a clear admin notice when Azure Storage authentication fails because of invalid credentials",
+     "job_zh": "当 Azure 存储凭据无效导致身份验证失败时，在管理后台显示明确提示",
+     "needs": [
+      "php",
+      "node",
+      "docker",
+      "shell"
+     ],
+     "found": "In includes/class-windows-azure-rest-api-client.php, list_containers maps every caught exception to 401. Preserve the cause before distinguishing authentication from network errors. windows-azure-storage-settings.php skips failed lists and can print raw creation errors. PR #289 only registers a test hook with no handler. Cypress settings tests require a live account. Mock failures locally.",
+     "looked": "2027-01-01"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "type:bug",
+      "help wanted"
+     ],
+     "number": 239,
+     "since": "2024-07-09",
+     "title": "\"Browse Azure storage\" isn't working properly",
+     "updated": "2024-07-09T20:38:32Z",
+     "url": "https://github.com/10up/windows-azure-storage/issues/239",
+     "job": "Restore scrolling in the Browse Azure Storage tab of the Gallery block’s media picker",
+     "job_zh": "修复相册区块的媒体选择器中无法滚动浏览 Azure 存储的问题",
+     "needs": [
+      "php",
+      "node",
+      "docker",
+      "shell"
+     ],
+     "found": "windows-azure-storage.php renders Browse in an iframe. css/windows-azure-storage.css forces absolute positioning on .attachments even when WordPress scrolls .attachments-wrapper. Check both load-more modes with a stubbed query-azure-attachments response large enough to overflow. Browser behavior remains unverified.",
+     "looked": "2027-01-01"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "type:enhancement",
+      "help wanted"
+     ],
+     "number": 189,
+     "since": "2023-07-21",
+     "title": "moving assets to azure storage",
+     "updated": "2024-01-16T22:09:47Z",
+     "url": "https://github.com/10up/windows-azure-storage/issues/189",
+     "job": "Use the Azure storage URL and relative upload path for migrated attachments missing Azure metadata",
+     "job_zh": "对缺少 Azure 元数据的已迁移附件，用存储地址和上传相对路径拼出网址",
+     "needs": [
+      "php",
+      "node",
+      "docker",
+      "shell"
+     ],
+     "found": "In windows-azure-storage.php the attachment URL filter still returns the local URL without windows_azure_storage_info. get_updated_upload_url runs on saved content. The proposed AZURE_STORAGE_URL is not a plugin constant. Keep the fallback opt-in for migrated sites so local-only attachments still work. Test with fixture post metadata. Live Cypress uploads need credentials.",
+     "looked": "2027-01-01"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 206,
+     "why": "access"
+    },
+    {
+     "number": 148,
+     "why": "access"
+    },
+    {
+     "number": 115,
+     "why": "access"
+    },
+    {
+     "number": 119,
+     "why": "decision"
+    },
+    {
+     "number": 150,
+     "why": "decision"
+    }
+   ],
+   "guide": "https://github.com/10up/windows-azure-storage/blob/develop/CONTRIBUTING.md",
+   "agents_guide": false,
+   "worth": 4,
+   "room": 8,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "2 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 2535 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-22",
+   "answers_soon": false,
+   "takes": 0.33,
+   "checked": "2027-01-01"
   },
   {
    "repo": "DO-SAY-GO/puppetromium",
@@ -101169,11 +101967,11 @@
    "not_offered": [
     {
      "number": 150,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 121,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/aspect-build/rules_webpack/blob/main/CONTRIBUTING.md",
@@ -102266,13 +103064,27 @@
    "what_zh": "测量处理网络请求所需的时间，供 Prometheus 监测",
    "language": "TypeScript",
    "asked_since": "2023-10-19",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 3,
+     "labels": [
+      "help wanted"
+     ],
      "number": 92,
-     "why": "unchecked"
+     "since": "2023-10-19",
+     "title": "Plugin type mismatch when using fastify-metrics in an ESM project",
+     "updated": "2023-11-03T17:39:07Z",
+     "url": "https://github.com/SkeLLLa/fastify-metrics/issues/92",
+     "job": "Support default plugin imports and registration in TypeScript ESM projects using NodeNext",
+     "job_zh": "支持在使用 NodeNext 的 TypeScript ESM 项目中默认导入并注册插件",
+     "needs": [
+      "node"
+     ],
+     "found": "package.json points main and module at the same dist/index.js with one declaration file and no ESM entry. src/index.ts uses export default in a CommonJS package. Test the built package in a NodeNext ESM consumer as well as CommonJS. The reporter withdrew the cast workaround.",
+     "looked": "2027-01-01"
     }
    ],
+   "not_offered": [],
    "guide": "https://github.com/SkeLLLa/fastify-metrics/blob/master/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 4,
@@ -107393,7 +108205,7 @@
     },
     {
      "number": 225,
-     "why": "unchecked"
+     "why": "decision"
     },
     {
      "number": 169,
@@ -107401,11 +108213,11 @@
     },
     {
      "number": 160,
-     "why": "unchecked"
+     "why": "decision"
     },
     {
      "number": 173,
-     "why": "unchecked"
+     "why": "stale"
     },
     {
      "number": 145,
@@ -108580,7 +109392,7 @@
     },
     {
      "number": 214,
-     "why": "unchecked"
+     "why": "stale"
     },
     {
      "number": 239,
@@ -112414,7 +113226,7 @@
    "not_offered": [
     {
      "number": 182,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/biomejs/biome-intellij/blob/main/CONTRIBUTING.md",
@@ -112615,7 +113427,7 @@
    "not_offered": [
     {
      "number": 1277,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -114902,7 +115714,7 @@
    "not_offered": [
     {
      "number": 43,
-     "why": "unchecked"
+     "why": "refused"
     }
    ],
    "guide": "https://github.com/AprilSylph/Filtering-Plus/blob/main/CONTRIBUTING.md",
@@ -115668,7 +116480,7 @@
    "not_offered": [
     {
      "number": 2,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": null,
@@ -117157,7 +117969,7 @@
    "not_offered": [
     {
      "number": 104,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -117981,7 +118793,7 @@
    "not_offered": [
     {
      "number": 520,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -118123,7 +118935,7 @@
    "not_offered": [
     {
      "number": 566,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -118360,11 +119172,11 @@
    "not_offered": [
     {
      "number": 298,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 268,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/bgruening/galaxytools/blob/master/CONTRIBUTING.md",
@@ -119302,7 +120114,7 @@
    "not_offered": [
     {
      "number": 17,
-     "why": "unchecked"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -119954,15 +120766,15 @@
    "not_offered": [
     {
      "number": 69,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 487,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 435,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -122126,7 +122938,7 @@
    "not_offered": [
     {
      "number": 318,
-     "why": "unchecked"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -122321,23 +123133,23 @@
    "not_offered": [
     {
      "number": 135,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 134,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 41,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 90,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 58,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 72,
@@ -122984,15 +123796,15 @@
     },
     {
      "number": 438,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 308,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 344,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/ament/ament_lint/blob/rolling/CONTRIBUTING.md",
@@ -124452,19 +125264,19 @@
     },
     {
      "number": 443,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 358,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 345,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 241,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/ament/ament_cmake/blob/rolling/CONTRIBUTING.md",
@@ -126086,7 +126898,7 @@
    "not_offered": [
     {
      "number": 10,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -128397,7 +129209,7 @@
    "not_offered": [
     {
      "number": 44,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/beetbox/mediafile/blob/master/CONTRIBUTING.md",
@@ -129792,7 +130604,7 @@
    "not_offered": [
     {
      "number": 1,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -131672,43 +132484,43 @@
    "not_offered": [
     {
      "number": 401,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 406,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 841,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 396,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 404,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 674,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 675,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 580,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 405,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 400,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -132055,7 +132867,7 @@
    "not_offered": [
     {
      "number": 229,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -133192,19 +134004,19 @@
    "not_offered": [
     {
      "number": 694,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 660,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 612,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 269,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -134073,7 +134885,7 @@
    "not_offered": [
     {
      "number": 28,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": null,
@@ -134915,7 +135727,7 @@
    "not_offered": [
     {
      "number": 161,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": null,
@@ -135049,7 +135861,7 @@
    "not_offered": [
     {
      "number": 91,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/bazelbuild/rules_android_ndk/blob/main/CONTRIBUTING.md",
@@ -135595,19 +136407,19 @@
    "not_offered": [
     {
      "number": 24,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 19,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 20,
-     "why": "unread"
+     "why": "stale"
     },
     {
      "number": 12,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/apache/dolphinscheduler-sdk-python/blob/main/CONTRIBUTING.md",
@@ -136526,23 +137338,23 @@
    "not_offered": [
     {
      "number": 330,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 626,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 208,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 453,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 572,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 305,
@@ -136763,15 +137575,15 @@
    "not_offered": [
     {
      "number": 1060,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 1046,
-     "why": "unread"
+     "why": "big"
     },
     {
      "number": 812,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/bazel-contrib/bazel-lib/blob/main/CONTRIBUTING.md",
@@ -137750,19 +138562,19 @@
    "not_offered": [
     {
      "number": 771,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 466,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 338,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 391,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/aspect-build/rules_ts/blob/main/CONTRIBUTING.md",
@@ -140142,19 +140954,19 @@
    "not_offered": [
     {
      "number": 87,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 51,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 73,
-     "why": "unread"
+     "why": "access"
     },
     {
      "number": 14,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": "https://github.com/bazel-contrib/rules_aws/blob/main/CONTRIBUTING.md",
@@ -140308,7 +141120,7 @@
    "not_offered": [
     {
      "number": 202,
-     "why": "unchecked"
+     "why": "decision"
     },
     {
      "number": 128,
@@ -140549,7 +141361,7 @@
    "not_offered": [
     {
      "number": 150,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/b-robotized/ros_team_workspace/blob/master/CONTRIBUTING.md",
@@ -142081,15 +142893,32 @@
    "what_zh": "为跳舞机比赛随机抽选曲目",
    "language": "TypeScript",
    "asked_since": "2023-12-08",
-   "doors": [],
+   "doors": [
+    {
+     "comments": 0,
+     "labels": [
+      "help wanted",
+      "good first issue",
+      "complexity-m"
+     ],
+     "number": 271,
+     "since": "2023-12-08",
+     "title": "Alternate weights mode: specific count of charts per difficulty",
+     "updated": "2023-12-12T01:40:46Z",
+     "url": "https://github.com/noahm/DDRCardDraw/issues/271",
+     "job": "Add a draw mode that takes an exact chart count for each difficulty",
+     "job_zh": "增加按各难度指定谱面抽取数量的模式",
+     "needs": [
+      "node"
+     ],
+     "found": "src/controls/controls-weights.tsx edits relative weights. Even forced distribution in src/card-draw.ts scales them to a separate chart count. Open PRs #629 and #637 add manual ranges, but both describe flat counts as a future extension to planDraw in src/draw-buckets.ts.",
+     "looked": "2027-01-01"
+    }
+   ],
    "not_offered": [
     {
      "number": 273,
      "why": "stale"
-    },
-    {
-     "number": 271,
-     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/noahm/DDRCardDraw/blob/main/docs/contributing.md",
@@ -143363,23 +144192,23 @@
    "not_offered": [
     {
      "number": 130,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 76,
-     "why": "unread"
+     "why": "decision"
     },
     {
      "number": 65,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 34,
-     "why": "unread"
+     "why": "unclear"
     },
     {
      "number": 54,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/bazel-contrib/rules_distroless/blob/main/CONTRIBUTING.md",
@@ -143446,7 +144275,7 @@
    "not_offered": [
     {
      "number": 391,
-     "why": "unread"
+     "why": "stale"
     }
    ],
    "guide": "https://github.com/bebleo/smtpdfix/blob/main/docs/CONTRIBUTING.md",
@@ -147579,7 +148408,7 @@
    "not_offered": [
     {
      "number": 495,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/aspect-build/rules_py/blob/main/CONTRIBUTING.md",
@@ -148631,11 +149460,11 @@
    "not_offered": [
     {
      "number": 223,
-     "why": "unread"
+     "why": "unchecked"
     },
     {
      "number": 293,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/bazel-contrib/rules_ruby/blob/main/CONTRIBUTING.md",
@@ -148797,7 +149626,7 @@
    "not_offered": [
     {
      "number": 358,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/bazel-contrib/.github/blob/master/CONTRIBUTING.md",
@@ -150284,11 +151113,11 @@
    "not_offered": [
     {
      "number": 176,
-     "why": "unread"
+     "why": "access"
     },
     {
      "number": 147,
-     "why": "unread"
+     "why": "unchecked"
     }
    ],
    "guide": "https://github.com/axieum/authme/blob/main/.github/CONTRIBUTING.md",
@@ -151381,7 +152210,7 @@
    "not_offered": [
     {
      "number": 111,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": "https://github.com/apache/otava/blob/master/docs/CONTRIBUTING.md",
@@ -151515,7 +152344,7 @@
    "not_offered": [
     {
      "number": 21,
-     "why": "unchecked"
+     "why": "stale"
     }
    ],
    "guide": null,
@@ -154438,7 +155267,7 @@
    "not_offered": [
     {
      "number": 4314,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -154505,7 +155334,7 @@
    "not_offered": [
     {
      "number": 319,
-     "why": "unread"
+     "why": "access"
     }
    ],
    "guide": "https://github.com/auroramod/x64-zt/blob/develop/CONTRIBUTING.md",
@@ -155153,7 +155982,7 @@
    "not_offered": [
     {
      "number": 74,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/bigmoby/addon-wireguard-client/blob/main/CONTRIBUTING.md",
@@ -156254,7 +157083,7 @@
    "not_offered": [
     {
      "number": 1514,
-     "why": "unread"
+     "why": "decision"
     }
    ],
    "guide": null,
@@ -156674,7 +157503,7 @@
    "not_offered": [
     {
      "number": 823,
-     "why": "unread"
+     "why": "big"
     }
    ],
    "guide": null,
@@ -161285,7 +162114,7 @@
    "not_offered": [
     {
      "number": 138,
-     "why": "unchecked"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/neomjs/create-app/blob/main/CONTRIBUTING.md",
@@ -161423,7 +162252,7 @@
    "not_offered": [
     {
      "number": 1536,
-     "why": "unchecked"
+     "why": "decision"
     }
    ],
    "guide": "https://github.com/cubrid-lab/sqlalchemy-cubrid/blob/main/CONTRIBUTING.md",
@@ -161486,13 +162315,33 @@
    "what_zh": "记录宠物就诊情况，方便人们领养或送养宠物",
    "language": "Java",
    "asked_since": "2026-12-31",
-   "doors": [],
-   "not_offered": [
+   "doors": [
     {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "development",
+      "good first issue",
+      "documentation",
+      "backlog"
+     ],
      "number": 961,
-     "why": "unchecked"
+     "since": "2026-12-31",
+     "title": "Update license year",
+     "updated": "2026-12-31T14:39:03Z",
+     "url": "https://github.com/josdem/vetlog-spring-boot/issues/961",
+     "job": "Update all Apache license headers and the license file to 2027 and run the tests",
+     "job_zh": "将所有 Apache 许可声明和许可证文件中的年份更新为 2027 年并运行测试",
+     "needs": [
+      "java",
+      "docker"
+     ],
+     "found": "LICENSE and 169 files under src/main and src/test say 2026. PetLogService.java still has a 2017 Apache header with an older email address, so replacing 2026 alone misses it. CONTRIBUTING.md calls for Java 21 and MySQL on port 3306 via Docker. GoogleServiceTest.kt skips without GOOGLE_API_KEY.",
+     "looked": "2027-01-01"
     }
    ],
+   "not_offered": [],
    "guide": "https://github.com/josdem/vetlog-spring-boot/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 2,

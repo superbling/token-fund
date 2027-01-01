@@ -47,28 +47,28 @@
 ## 往哪边走
 
 <!-- ways -->
-- **[挂求助牌的小项目](lists/raised-hand.zh-CN.md)**<br>做了三年以上的小项目，主人自己给问题挂了“求助”（help wanted）标签。<br>202 个项目，277 件活，一般等了 3 年 9 个月。
-- **[公益项目](lists/public-good.zh-CN.md)**<br>医疗、教育、科研、气候、公共服务。在[数字公益产品登记册](https://www.digitalpublicgoods.net)上，或者做的是同一类好事。<br>48 个项目，70 件活，一般等了 2 年 11 个月。
+- **[挂求助牌的小项目](lists/raised-hand.zh-CN.md)**<br>做了三年以上的小项目，主人自己给问题挂了“求助”（help wanted）标签。<br>231 个项目，326 件活，一般等了 3 年 10 个月。
+- **[公益项目](lists/public-good.zh-CN.md)**<br>医疗、教育、科研、气候、公共服务。在[数字公益产品登记册](https://www.digitalpublicgoods.net)上，或者做的是同一类好事。<br>64 个项目，93 件活，一般等了 3 年 2 个月。
 - **[一个人撑着的底层库](lists/load-bearing.zh-CN.md)**<br>很多软件都依赖它，却只有一个人能发新版。<br>4 个项目，6 件活，一般等了 4 年 7 个月。
 
-每件活上名单之前，都由 AI 读过求助，再对过现在的代码。目前读了 4,909 条，留下 443 条；其余的早就做完了，在等项目主人拿主意，或者说得太少。
+每件活上名单之前，都由 AI 读过求助，再对过现在的代码。目前读了 5,068 条，留下 494 条；其余的早就做完了，在等项目主人拿主意，或者说得太少。
 <!-- /ways -->
 
 眼下排在前面的几个：
 
 <!-- top -->
 - **AA** [overture-stack/lectern](https://github.com/overture-stack/lectern)<br>保存数据字典并管理版本，用于校验基因组研究的表格数据<br>科研 · 2019 年 11 月开始求助 · 1 件活等人做
+- **AA** [SmartAPI/smartAPI](https://github.com/SmartAPI/smartAPI)<br>帮助研究人员按输入和输出的数据查找并串联生物医学在线服务<br>科研 · 2020 年 2 月开始求助 · 1 件活等人做
 - **AA** [PucelaBits/websegura](https://github.com/PucelaBits/websegura)<br>检查公共网站有没有用安全连接，列出可能让访客有风险的网站<br>安全 · 2021 年 2 月开始求助 · 2 件活等人做
+- **AA** [SeC-Hikit/Hikit](https://github.com/SeC-Hikit/Hikit)<br>帮助步道管理组织发布地图、跟踪事故报告和安排维修<br>公共事务 · 2022 年 1 月开始求助 · 2 件活等人做
 - **AA** [JuBiotech/detl](https://github.com/JuBiotech/detl)<br>读取并分析 DASware 生物反应器软件导出的原始数据<br>科研 · 2022 年 7 月开始求助 · 1 件活等人做
 - **AA** [CRSU-Apps/MetaInsight](https://github.com/CRSU-Apps/MetaInsight)<br>汇总多项医学研究的结果，比较不同疗法并显示排名<br>医疗 · 2023 年 2 月开始求助 · 1 件活等人做
 - **AA** [EastsidePreparatorySchool/epschedule](https://github.com/EastsidePreparatorySchool/epschedule)<br>让伊斯特赛德预备学校的学生查看课表<br>教育 · 2023 年 9 月开始求助 · 1 件活等人做
 - **AA** [OpenSourceAWE/AtmosphericModels.jl](https://github.com/OpenSourceAWE/AtmosphericModels.jl)<br>模拟风速随高度的变化，用于研究高空风力发电系统<br>环境 · 2025 年 7 月开始求助 · 1 件活等人做
-- **AA** [RadioAstronomySoftwareGroup/pyradiosky](https://github.com/RadioAstronomySoftwareGroup/pyradiosky)<br>绘制天体射电源分布图，并在不同坐标系之间转换位置<br>科研 · 2019 年 2 月开始求助 · 1 件活等人做
 - **AA** [nextcloud/privacy](https://github.com/nextcloud/privacy)<br>显示文件存放的位置，以及哪些人有权查看，包括管理员<br>安全 · 2019 年 11 月开始求助 · 2 件活等人做
+- **AA** [airtower-luna/referer-mod](https://github.com/airtower-luna/referer-mod)<br>让 Firefox 用户隐藏或更改网站看到的访问来源页<br>安全 · 2020 年 7 月开始求助 · 1 件活等人做
 - **AA** [ClimateImpactLab/dodola](https://github.com/ClimateImpactLab/dodola)<br>校正气候模型数据的偏差，并细化到更小的地区<br>环境 · 2022 年 3 月开始求助 · 2 件活等人做
 - **AA** [public-convenience-ltd/toiletmap](https://github.com/public-convenience-ltd/toiletmap)<br>英国公共厕所地图，收录超过 1.4 万处<br>公共事务 · 2024 年 10 月开始求助 · 1 件活等人做
-- **AA** [OMR-PRAIG-UA-ES/kernpy](https://github.com/OMR-PRAIG-UA-ES/kernpy)<br>处理用现代记谱法或古代有量记谱法记录的数字乐谱，供音乐分析使用<br>文化 · 2025 年 2 月开始求助 · 1 件活等人做
-- **AA** [toonarmycaptain/dionysus](https://github.com/toonarmycaptain/dionysus)<br>面向教师的命令行程序，用头像、昵称或姓名绘制学生成绩图<br>教育 · 2025 年 8 月开始求助 · 1 件活等人做
 <!-- /top -->
 
 拿不定主意就让 AI 抽。等级越高、答复越快的项目，被抽到的次数越多。
