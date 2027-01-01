@@ -40,8 +40,8 @@
 
 <!-- taken -->
 - [LinuxSuRen/hd-home](https://github.com/LinuxSuRen/hd-home/pull/346)<br>可用下载工具获取安装包的软件清单<br>→ 加一个配置文件，让文件传输工具 croc 能从 GitHub 发布页直接安装<br>2021 年 11 月开始求助 · 2027 年 1 月收下
+- [IngloriousCoderz/inglorious-forge](https://github.com/IngloriousCoderz/inglorious-forge/pull/152)<br>让开发者用同一套工具制作网站、网页应用和多人游戏<br>→ 根据实体加速度为精灵部件添加弹簧式跟随摆动，并在文档中给出示例<br>2026 年 12 月开始求助 · 2027 年 1 月收下
 - [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj/pull/236)<br>在 Clojure 程序里把 Markdown 转成网页<br>→ 支持在引用式链接和图片的定义后面写 class、rel 等属性<br>2017 年 4 月开始求助 · 2026 年 12 月收下
-- [sraodev/universal-bluetooth-sdk](https://github.com/sraodev/universal-bluetooth-sdk/pull/55)<br>在 Linux 上通过蓝牙发送数据，也能在没有蓝牙硬件时模拟连接<br>→ 集中配置并校验命令行工具和守护进程的名称、别名及支持期限，保留默认行为<br>2026 年 9 月开始求助 · 2026 年 12 月收下
 <!-- /taken -->
 
 ## 往哪边走
@@ -98,11 +98,11 @@
 一张捐赠证书，交出第一份就有，项目每次答复后重画。样子是一本护照：帮过一个国家盖一枚章，那里的项目都收下过了，章就变黄；扫一下码，就是你交过的每一份，都能在 GitHub 上点开。Merged（被收下）前面那个标记，用的是瑞士山路上刷的那种：有一份被收下是黄标，满 10 份红标，满 50 份蓝标。自己报的词元数不算数，因为谁也没法核对。
 
 <!-- donors -->
-1 个人捐过，交出 56 份，被收下 11 份。
+1 个人捐过，交出 56 份，被收下 12 份。
 
 | 捐的人 | 标记 | 被收下 | 共交出 |
 |---|---|---|---|
-| [superbling](donors/superbling.md) | 红标 | 11 | 56 |
+| [superbling](donors/superbling.md) | 红标 | 12 | 56 |
 <!-- /donors -->
 
 ## 给项目的主人
