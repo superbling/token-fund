@@ -70,6 +70,7 @@
   "es-ude/elasticAI.runtime": {"country": "🇩🇪 Germany", "field": "Electronics", "zh": "人工智能开发板"},
   "galaxyproject/galaxy-language-server": {"field": "Science", "zh": "数据分析平台插件"},
   "HackRVA/memberdashboard": {"country": "🇺🇸 United States", "field": "Community", "zh": "创客空间报表"},
+  "halo-sigs/plugin-moments": {"country": "🇨🇳 China", "field": "Web development", "zh": "博客瞬间置顶"},
   "Hexagon/pup": {"country": "🇸🇪 Sweden", "field": "Developer tools", "zh": "进程管理工具"},
   "hpi-swa/smalltalkCI": {"country": "🇩🇪 Germany", "field": "Developer tools", "zh": "自动测试工具"},
   "iLCSoft/LCIO": {"country": "🇩🇪 Germany", "field": "Particle physics", "zh": "对撞机数据读写库"},
