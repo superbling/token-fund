@@ -2594,6 +2594,15 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "https://github.com/BeipDev/BeipMU/issues/21": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2019-09-26T21:35:14Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/BelledonneCommunications/linphone-sdk/issues/150": {
   "verdict": "stale",
   "needs": [],
@@ -3245,6 +3254,24 @@
   "seen": "2026-11-03T16:29:10Z",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
+ },
+ "https://github.com/CMakePP/CMinx/issues/167": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-07-17T20:40:27Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/CMakePP/CMinx/issues/173": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-07-17T20:41:50Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/CNSeniorious000/free-chat/issues/15": {
   "verdict": "big",
@@ -6525,6 +6552,15 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "https://github.com/EyuCoder/jotty/issues/3": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2021-08-21T07:20:40Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/F-i-f/tweaks-system-menu/issues/29": {
   "verdict": "access",
   "needs": [],
@@ -7591,6 +7627,60 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "https://github.com/GPS-Sample/GPS-Sample/issues/13": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-03-17T15:05:01Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/GPS-Sample/GPS-Sample/issues/14": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-08-14T13:58:46Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/GPS-Sample/GPS-Sample/issues/15": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-08-14T14:01:29Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/GPS-Sample/GPS-Sample/issues/4": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-05-20T18:27:05Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/GPS-Sample/GPS-Sample/issues/5": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-05-20T18:26:52Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/GPS-Sample/GPS-Sample/issues/6": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-05-20T18:26:33Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/GRTLCollaboration/GRTeclyn/issues/199": {
   "verdict": "decision",
   "needs": [],
@@ -7676,6 +7766,15 @@
   "by": "GPT-6.3 Astra",
   "on": "2026-12-27"
  },
+ "https://github.com/GarrettBeatty/arXiv-eXplorer/issues/31": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2018-04-04T04:35:30Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/GemsTracker/gemstracker-library/issues/755": {
   "verdict": "access",
   "needs": [],
@@ -7720,6 +7819,96 @@
   "seen": "2025-07-07T01:18:30Z",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "https://github.com/GhostofGoes/getmac/issues/13": {
+  "verdict": "ready",
+  "needs": [
+   "python",
+   "linux"
+  ],
+  "en": "Support looking up MAC addresses of remote IPv6 hosts on Linux",
+  "zh": "支持在 Linux 上查询远程 IPv6 主机的 MAC 地址",
+  "seen": "2021-10-29T19:26:13Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/GhostofGoes/getmac/issues/14": {
+  "verdict": "ready",
+  "needs": [
+   "python",
+   "windows"
+  ],
+  "en": "Support looking up MAC addresses of remote IPv6 hosts on Windows",
+  "zh": "支持在 Windows 上查询远程 IPv6 主机的 MAC 地址",
+  "seen": "2021-10-29T19:26:13Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/GhostofGoes/getmac/issues/20": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2021-10-29T19:24:19Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/GhostofGoes/getmac/issues/44": {
+  "verdict": "ready",
+  "needs": [
+   "python",
+   "linux"
+  ],
+  "en": "Test host, interface and default interface detection on openSUSE and add tests using captured command output",
+  "zh": "在 openSUSE 上验证主机、网卡和默认网卡检测，并用命令输出样本补充测试",
+  "seen": "2021-10-29T19:23:32Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/GhostofGoes/getmac/issues/46": {
+  "verdict": "ready",
+  "needs": [
+   "python"
+  ],
+  "en": "Resolve hostnames to both IPv4 and IPv6 addresses and route IPv6 results through the existing IPv6 logic",
+  "zh": "支持将主机名解析为 IPv4 和 IPv6 地址，并用现有 IPv6 逻辑处理 IPv6 结果",
+  "seen": "2021-10-29T19:26:14Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/GhostofGoes/getmac/issues/60": {
+  "verdict": "ready",
+  "needs": [
+   "python",
+   "windows",
+   "linux"
+  ],
+  "en": "Verify MAC address lookup under WSL 2 and fix any compatibility issues",
+  "zh": "在 WSL 2 下验证 MAC 地址查询并修复兼容性问题",
+  "seen": "2021-10-29T19:23:32Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/GhostofGoes/getmac/issues/69": {
+  "verdict": "ready",
+  "needs": [
+   "python",
+   "windows"
+  ],
+  "en": "Verify Windows 11 support, add command output samples and tests, and update the supported platforms list",
+  "zh": "验证 Windows 11 兼容性，补充命令输出样本和测试，并更新支持的平台列表",
+  "seen": "2022-05-12T03:52:13Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/GhostofGoes/getmac/issues/89": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-10-04T21:54:11Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/Gig-o-Matic/GO3/issues/198": {
   "verdict": "stale",
@@ -10240,6 +10429,17 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "https://github.com/KelvinShadewing/supertux-advance/issues/124": {
+  "verdict": "ready",
+  "needs": [
+   "other"
+  ],
+  "en": "Prevent the player from falling through one-way slopes when moving uphill",
+  "zh": "修复玩家沿单向斜坡上行时穿过平台掉落的问题",
+  "seen": "2023-05-27T17:39:50Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/KenEucker/biketag-api/issues/206": {
   "verdict": "stale",
   "needs": [],
@@ -11157,6 +11357,26 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "https://github.com/LibrePCB/librepcb-parts-generator/issues/76": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2020-01-26T13:00:03Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/LibrePCB/librepcb-parts-generator/issues/78": {
+  "verdict": "ready",
+  "needs": [
+   "python"
+  ],
+  "en": "Generate API documentation for the entity classes",
+  "zh": "为实体类生成 API 文档",
+  "seen": "2020-01-27T08:49:48Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/LibreSign/libresign/issues/4116": {
   "verdict": "stale",
   "needs": [],
@@ -11239,6 +11459,15 @@
   "seen": "2025-05-18T17:55:56Z",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "https://github.com/LightAPIs/free-export-bookmarks/issues/10": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-06-04T11:45:11Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/LightBlueProject/LightBlue/issues/38": {
   "verdict": "unclear",
@@ -11739,6 +11968,33 @@
   "seen": "2026-01-08T21:35:43Z",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-31"
+ },
+ "https://github.com/MLopez-Ibanez/revision/issues/7": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-04-02T10:22:38Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/MLopez-Ibanez/revision/issues/8": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-31T14:38:41Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/MLopez-Ibanez/revision/issues/9": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-11-28T12:53:41Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/MRoth1910/Vesperale-Romanum/issues/1": {
   "verdict": "decision",
@@ -14149,6 +14405,15 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-31"
  },
+ "https://github.com/NazaraEngine/NZSL/issues/82": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-10-08T20:00:06Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/NazaraEngine/ShaderLang/issues/82": {
   "verdict": "decision",
   "needs": [],
@@ -14384,6 +14649,62 @@
   "seen": "2026-11-19T07:43:32Z",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "https://github.com/NeuroML/pyNeuroML/issues/150": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2021-12-20T20:54:08Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/NeuroML/pyNeuroML/issues/192": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-09-30T11:10:59Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/NeuroML/pyNeuroML/issues/241": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-03-22T17:34:14Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/NeuroML/pyNeuroML/issues/318": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-04-08T16:50:47Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/NeuroML/pyNeuroML/issues/319": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-02-27T09:55:45Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/NeuroML/pyNeuroML/issues/454": {
+  "verdict": "ready",
+  "needs": [
+   "python"
+  ],
+  "en": "Allow positive fractional stepV values below one in channel analysis",
+  "zh": "让离子通道分析支持小于 1 的正小数电压步长",
+  "seen": "2026-02-08T09:51:52Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/NeuroTechX/moabb/issues/186": {
   "verdict": "decision",
@@ -14948,6 +15269,15 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "https://github.com/OWASP/cornucopia/issues/3409": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2027-01-01T09:50:00Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/Ofisalita/OfisalitaBot/issues/65": {
   "verdict": "unclear",
   "needs": [],
@@ -15052,6 +15382,44 @@
   "seen": "2024-03-20T17:54:46Z",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-31"
+ },
+ "https://github.com/OpenBeta/sandbag/issues/124": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2023-06-19T23:04:53Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/OpenBeta/sandbag/issues/161": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2023-11-10T00:24:38Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/OpenBeta/sandbag/issues/171": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2023-11-10T00:56:19Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/OpenBeta/sandbag/issues/80": {
+  "verdict": "ready",
+  "needs": [
+   "node"
+  ],
+  "en": "Support A and C aid grades and US climbing grades that combine mandatory free and aid ratings such as 5.9 C1",
+  "zh": "支持 A 类和 C 类人工攀登等级，以及 5.9 C1 这类美式自由攀登与人工攀登组合等级",
+  "seen": "2023-11-10T00:57:47Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/OpenCloning/OpenCloning/issues/154": {
   "verdict": "stale",
@@ -15624,6 +15992,15 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "https://github.com/OpenVoiceOS/ovos-PHAL-plugin-alsa/issues/25": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-01-07T18:25:56Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/OpenVoiceOS/ovos-audio/issues/86": {
   "verdict": "stale",
   "needs": [],
@@ -15685,15 +16062,15 @@
   "on": "2026-12-27"
  },
  "https://github.com/OpenwaterHealth/openlifu-python/issues/532": {
-  "verdict": "decision",
-  "needs": [],
-  "en": null,
-  "zh": null,
-  "seen": "2026-12-23T11:56:06Z",
-  "looked": "2026-12-28",
-  "found": "The maintainers ask for a claim comment and assignment first. examples/tutorials stops at 03 and has no two-site comparison. Follow the percent cells in 02_Database_Interaction.py. No run summary helper surfaced, so the issue allows pandas groupby and requires the caption “Synthetic data. Research use only.”",
+  "verdict": "ready",
+  "needs": [
+   "python"
+  ],
+  "en": "Write a Jupytext tutorial charting total and successful runs per protocol side by side for two synthetic sites",
+  "zh": "编写 Jupytext 教程，用并列柱状图按方案比较两个模拟站点的运行总数和成功次数",
+  "seen": "2027-01-01T06:56:44Z",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-28"
+  "on": "2027-01-01"
  },
  "https://github.com/OpenwaterHealth/openlifu-python/issues/533": {
   "verdict": "decision",
@@ -15903,6 +16280,60 @@
   "seen": "2021-10-18T03:18:45Z",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "https://github.com/PNDeb/pinenote-debian-image/issues/31": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2023-01-11T09:55:55Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/PNDeb/pinenote-debian-image/issues/32": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2023-01-11T09:57:09Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/PNDeb/pinenote-debian-image/issues/77": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-10-16T08:31:14Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/PNDeb/pinenote-debian-image/issues/78": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-03-26T21:15:52Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/PNDeb/pinenote-debian-image/issues/79": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-10-16T14:57:23Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/PNDeb/pinenote-debian-image/issues/81": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-12-11T07:51:18Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/POSSF/POSSF/issues/50": {
   "verdict": "ready",
@@ -16744,6 +17175,15 @@
   "seen": "2026-06-26T23:18:12Z",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-31"
+ },
+ "https://github.com/PrincesOfDarknessMod/princesofdarknessmod-for-ck3/issues/766": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-31T16:11:26Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/PrivateBin/zlib-wasm/issues/2": {
   "verdict": "access",
@@ -17877,18 +18317,13 @@
   "on": "2026-12-27"
  },
  "https://github.com/RohanRajesh55/MediSense-AI/issues/45": {
-  "verdict": "ready",
-  "needs": [
-   "python",
-   "node"
-  ],
-  "en": "Add the listed symptom synonym pairs to all three runtimes and add matching parity test cases",
-  "zh": "把列出的症状同义词对加进三个运行时并补上对应测试用例",
-  "seen": "2026-12-09T04:41:50Z",
-  "looked": "2026-12-27",
-  "found": "None of the listed terms (dysphagia, tinnitus, paresthesia, jaundice and so on) appear in the repo. Add to SYMPTOM_SYNONYMS in src/medisense/connectors/text_utils.py, web/worker/connectors.ts and skills/medisense-evidence-brief/scripts/medisense_lite.py, then tests in tests/test_research_features.py and web/worker/research.test.ts. No PR open.",
-  "by": "Claude Sonnet 5.5",
-  "on": "2026-12-27"
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2027-01-01T10:11:10Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/RohanRajesh55/MediSense-AI/issues/46": {
   "verdict": "access",
@@ -18557,9 +18992,9 @@
   "needs": [],
   "en": null,
   "zh": null,
-  "seen": "2026-12-29T20:55:28Z",
+  "seen": "2026-12-31T00:58:43Z",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-30"
+  "on": "2027-01-01"
  },
  "https://github.com/SciML/MathML.jl/issues/148": {
   "verdict": "decision",
@@ -18879,6 +19314,24 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-31"
  },
+ "https://github.com/SharedStake/SharedStake-ui/issues/154": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-05-21T20:32:44Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/SharedStake/SharedStake-ui/issues/155": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-05-21T20:32:44Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/SharedStake/SharedStake-ui/issues/156": {
   "verdict": "unclear",
   "needs": [],
@@ -18948,14 +19401,12 @@
  },
  "https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/issues/103": {
   "verdict": "big",
-  "needs": [
-   "python"
-  ],
+  "needs": [],
   "en": null,
   "zh": null,
-  "seen": "2026-12-04T09:48:45Z",
-  "by": "Claude Sonnet 5.5",
-  "on": "2026-12-27"
+  "seen": "2026-12-31T12:59:01Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/issues/202": {
   "verdict": "big",
@@ -18970,14 +19421,12 @@
  },
  "https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/issues/205": {
   "verdict": "big",
-  "needs": [
-   "none"
-  ],
+  "needs": [],
   "en": null,
   "zh": null,
-  "seen": "2026-11-23T11:41:42Z",
-  "by": "Claude Sonnet 5.5",
-  "on": "2026-12-27"
+  "seen": "2026-12-30T20:46:12Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/Siderite/lichessTools/issues/588": {
   "verdict": "access",
@@ -19425,6 +19874,15 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "https://github.com/StablerCharacter/StoryTailor/issues/4": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-31T15:46:59Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/StackStorm-Exchange/stackstorm-zabbix/issues/36": {
   "verdict": "big",
   "needs": [],
@@ -19691,6 +20149,15 @@
   "seen": "2025-06-04T18:09:25Z",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-31"
+ },
+ "https://github.com/StefanSchubert/aquarium_IoT/issues/7": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2023-12-17T09:57:17Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/StefanSchubert/sabi/issues/230": {
   "verdict": "access",
@@ -20129,6 +20596,15 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "https://github.com/TECH7Fox/asterisk-hass-addons/issues/88": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-03-16T12:10:02Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/THEGOLDENPRO/aghpb-api/issues/21": {
   "verdict": "ready",
   "needs": [
@@ -20510,6 +20986,15 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-31"
  },
+ "https://github.com/The-New-Platinum-Team/PlatinumQuest-Dev/issues/35": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-12-31T06:04:39Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/The-New-Platinum-Team/PlatinumQuest-Dev/issues/51": {
   "verdict": "stale",
   "needs": [],
@@ -20518,6 +21003,15 @@
   "seen": "2025-12-31T07:29:12Z",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-31"
+ },
+ "https://github.com/The-New-Platinum-Team/PlatinumQuest-Dev/issues/87": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-12-31T06:03:47Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/The-OAG-Development-Project/Application-Gateway/issues/5": {
   "verdict": "ready",
@@ -20719,6 +21213,15 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-31"
  },
+ "https://github.com/TheStonedTurtle/banked-experience/issues/19": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2020-05-15T03:18:11Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/TheStonedTurtle/banked-experience/issues/193": {
   "verdict": "stale",
   "needs": [],
@@ -20727,6 +21230,35 @@
   "seen": "2025-07-29T18:45:22Z",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-31"
+ },
+ "https://github.com/TheStonedTurtle/banked-experience/issues/33": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2021-04-21T12:22:43Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/TheStonedTurtle/banked-experience/issues/51": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2021-08-15T09:34:02Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/TheStonedTurtle/banked-experience/issues/96": {
+  "verdict": "ready",
+  "needs": [
+   "java"
+  ],
+  "en": "Add a toggle to hide ignored items and show them again so users can remove them from the ignore list",
+  "zh": "添加开关以隐藏或重新显示已忽略的物品，方便用户取消忽略",
+  "seen": "2023-02-12T00:41:42Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/TheochemUI/eOn/issues/117": {
   "verdict": "big",
@@ -20805,6 +21337,30 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-31"
  },
+ "https://github.com/TigerAppsOrg/TigerPath/issues/213": {
+  "verdict": "ready",
+  "needs": [
+   "python",
+   "node"
+  ],
+  "en": "Make collapsed and expanded requirements easier to distinguish in the requirements tree",
+  "zh": "让课程要求树中各项的折叠和展开状态更易区分",
+  "seen": "2019-02-05T07:09:29Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/TigerAppsOrg/TigerPath/issues/380": {
+  "verdict": "ready",
+  "needs": [
+   "python",
+   "node"
+  ],
+  "en": "Fix adding external credit to the first semester so the credit is saved instead of the page just reloading",
+  "zh": "修复向第一学期添加外部学分时页面刷新却未保存学分的问题",
+  "seen": "2020-07-31T10:18:08Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/TinyChain-Inc/b-table/issues/4": {
   "verdict": "unclear",
   "needs": [],
@@ -20872,6 +21428,24 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-31"
  },
+ "https://github.com/ToastHawaii/osm-apps-catalog/issues/282": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-28T11:30:01Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ToastHawaii/osm-apps-catalog/issues/347": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-10-24T16:08:52Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/TomographicImaging/CIL/issues/1652": {
   "verdict": "decision",
   "needs": [],
@@ -20919,6 +21493,37 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-31"
  },
+ "https://github.com/TooAngel/worlddriven/issues/183": {
+  "verdict": "ready",
+  "needs": [
+   "node"
+  ],
+  "en": "Thank first-time contributors in the merge comment and explain how their reviews affect future merges",
+  "zh": "在合并评论中感谢首次贡献者，并说明他们的评审如何影响后续合并速度",
+  "seen": "2025-09-06T08:32:09Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/TooAngel/worlddriven/issues/184": {
+  "verdict": "ready",
+  "needs": [
+   "node"
+  ],
+  "en": "Cache pull request data in the database and refresh it through webhooks and the scheduled worker",
+  "zh": "将拉取请求数据缓存在数据库中，并通过 Webhook 和定时任务刷新",
+  "seen": "2025-09-06T08:32:09Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/TooAngel/worlddriven/issues/185": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-09-06T08:32:08Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/TooAngel/worlddriven/issues/187": {
   "verdict": "stale",
   "needs": [],
@@ -20927,6 +21532,51 @@
   "seen": "2026-09-03T15:46:43Z",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-31"
+ },
+ "https://github.com/TooAngel/worlddriven/issues/196": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-09-06T08:32:07Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/TorstenRobitzki/bluetoe/issues/18": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2018-01-24T17:09:16Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/TorstenRobitzki/bluetoe/issues/22": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2018-06-22T20:16:21Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/TorstenRobitzki/bluetoe/issues/37": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-09-21T12:32:12Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/TorstenRobitzki/bluetoe/issues/48": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-03-25T07:25:04Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/Toxblh/youtube-speed-control/issues/18": {
   "verdict": "ready",
@@ -20965,6 +21615,15 @@
   "seen": "2024-02-23T22:54:21Z",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-31"
+ },
+ "https://github.com/TrackMyIndoorWorkout/TrackMyIndoorWorkout/issues/400": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-02-07T18:35:08Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/TrackMyIndoorWorkout/TrackMyIndoorWorkout/issues/471": {
   "verdict": "access",
@@ -21244,6 +21903,33 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-31"
  },
+ "https://github.com/UbuntuBudgie/budgie-extras/issues/129": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2020-01-30T09:23:40Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/UbuntuBudgie/budgie-extras/issues/130": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2020-01-30T09:20:39Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/UbuntuBudgie/budgie-extras/issues/299": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2020-05-29T10:03:55Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/UbuntuBudgie/budgie-extras/issues/305": {
   "verdict": "decision",
   "needs": [],
@@ -21286,6 +21972,128 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-31"
  },
+ "https://github.com/UbuntuBudgie/budgie-welcome/issues/144": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2019-03-28T13:34:47Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/UbuntuBudgie/budgie-welcome/issues/193": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2019-03-28T13:34:46Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/UbuntuBudgie/budgie-welcome/issues/217": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2019-04-05T11:58:06Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/UbuntuBudgie/budgie-welcome/issues/263": {
+  "verdict": "ready",
+  "needs": [
+   "python",
+   "node"
+  ],
+  "en": "Remove code, files and HTML references for unsupported Ubuntu releases",
+  "zh": "移除与已停止支持的 Ubuntu 版本有关的代码、文件和网页引用",
+  "seen": "2021-07-29T12:25:34Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/UbuntuBudgie/budgie-welcome/issues/265": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2021-04-27T08:11:21Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/UbuntuBudgie/budgie-welcome/issues/275": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2021-12-13T13:17:18Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/UbuntuBudgie/budgie-welcome/issues/276": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2021-12-14T15:31:55Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/UbuntuBudgie/budgie-welcome/issues/283": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-02-08T16:34:34Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/UbuntuBudgie/budgie-welcome/issues/288": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-04-19T12:26:11Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/UbuntuBudgie/budgie-welcome/issues/289": {
+  "verdict": "ready",
+  "needs": [
+   "none"
+  ],
+  "en": "Remove the 32-bit and 64-bit architecture listing from the Getting Started page",
+  "zh": "删除入门页面上列出的 32 位和 64 位架构信息",
+  "seen": "2022-04-19T12:27:15Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/UbuntuBudgie/budgie-welcome/issues/96": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2017-05-03T18:33:41Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/UltiRequiem/ddlc_api/issues/5": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-03-06T03:16:27Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/UltiRequiem/ddlc_api/issues/6": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-03-07T19:36:48Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/UltiRequiem/ranmess/issues/6": {
   "verdict": "stale",
   "needs": [],
@@ -21294,6 +22102,56 @@
   "seen": "2022-03-17T02:17:05Z",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "https://github.com/UltiRequiem/react-run/issues/1": {
+  "verdict": "ready",
+  "needs": [
+   "rust"
+  ],
+  "en": "Watch the input file and reload the running component when it changes",
+  "zh": "监听输入文件的变化并自动重新加载运行中的组件",
+  "seen": "2022-01-26T19:45:08Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/UltiRequiem/react-run/issues/10": {
+  "verdict": "ready",
+  "needs": [
+   "rust",
+   "shell",
+   "mac",
+   "linux"
+  ],
+  "en": "Write a macOS and Linux shell installer that downloads the binary to a directory on PATH",
+  "zh": "编写适用于 macOS 和 Linux 的安装脚本，将二进制文件下载到 PATH 中的目录",
+  "seen": "2023-01-27T01:20:19Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/UltiRequiem/react-run/issues/11": {
+  "verdict": "ready",
+  "needs": [
+   "rust",
+   "other",
+   "windows"
+  ],
+  "en": "Write a PowerShell script to install the command-line tool on Windows",
+  "zh": "编写 PowerShell 脚本，在 Windows 上安装命令行工具",
+  "seen": "2022-03-16T17:42:08Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/UltiRequiem/react-run/issues/7": {
+  "verdict": "ready",
+  "needs": [
+   "rust",
+   "node"
+  ],
+  "en": "Package the command-line tool for installation through npm",
+  "zh": "将命令行工具打包成可通过 npm 安装的软件包",
+  "seen": "2022-03-14T20:33:32Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/UltraStar-Deluxe/ultrastar-deluxe.github.io/issues/1": {
   "verdict": "unclear",
@@ -21330,6 +22188,24 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "https://github.com/UmbrellaDocs/linkspector/issues/7": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2023-09-25T09:36:25Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/Umplify/xunit-dependency-injection/issues/265": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-08-29T11:36:46Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/Unidata/cftime/issues/51": {
   "verdict": "decision",
   "needs": [],
@@ -21349,6 +22225,27 @@
   "found": "The supplied fetch-and-plot task is already covered by startup/jupyter_notebooks/default_viewer.ipynb. It uses Siphon to resolve the selected catalog dataset, slices a variable and plots two-dimensional data with imshow. PR 318 closed unmerged without plotting. The broader invitation is for additional viewers.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "https://github.com/Uninett/Argus/issues/1438": {
+  "verdict": "ready",
+  "needs": [
+   "python",
+   "node"
+  ],
+  "en": "Send stateful=false for the new Stateless filter and true for Stateful, and omit the flag for All renamed from Both",
+  "zh": "新增无状态筛选并传入假值，有状态时传入真值，将“两者”改为“全部”并省略该参数",
+  "seen": "2025-05-19T07:39:12Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/Uninett/Argus/issues/1470": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-05-22T08:19:20Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/UniversalScientificTechnologies/AIRDOS04/issues/34": {
   "verdict": "access",
@@ -21424,6 +22321,87 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "https://github.com/UziTech/NSF2SQL/issues/1": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-02-12T13:54:00Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/VQEG/siti-tools/issues/6": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-06-28T17:47:14Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/Valiec/DeeperCaves/issues/57": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-10-20T13:31:14Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ValkyrjaProject/Valkyrja.core/issues/10": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2018-04-14T03:36:44Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ValkyrjaProject/Valkyrja.core/issues/13": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2018-04-14T03:36:44Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ValkyrjaProject/Valkyrja.core/issues/21": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2018-04-14T03:45:23Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ValkyrjaProject/Valkyrja.core/issues/38": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2018-04-14T03:47:15Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ValkyrjaProject/Valkyrja.core/issues/63": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2018-10-21T13:18:45Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ValkyrjaProject/Valkyrja.core/issues/65": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2018-12-17T00:01:52Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/ValkyrjaProject/Valkyrja.discord/issues/12": {
   "verdict": "decision",
   "needs": [],
@@ -21442,6 +22420,15 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "https://github.com/ViaVersion/ViaRewind-Legacy-Support/issues/87": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-29T15:05:58Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/VilledeMontreal/angular-ui/issues/156": {
   "verdict": "ready",
   "needs": [
@@ -21454,6 +22441,55 @@
   "found": "Under projects/angular-ui/src/lib, snack-bar has stories elsewhere but no specs. Reuse TestBed and OverlayContainer from modal/tests/modal.spec.ts. In snack-bar/snack-bar.ts, showClose disables timed dismissal. Karma CI uses headless Chrome.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-28"
+ },
+ "https://github.com/ViorelMocanu/digital-resources/issues/122": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2023-10-23T19:08:44Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ViorelMocanu/digital-resources/issues/132": {
+  "verdict": "ready",
+  "needs": [
+   "node"
+  ],
+  "en": "Simplify existing object merges with lodash.merge while preserving their behavior",
+  "zh": "用 lodash.merge 简化现有的对象合并逻辑并保持行为不变",
+  "seen": "2023-10-26T15:12:06Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ViorelMocanu/digital-resources/issues/134": {
+  "verdict": "ready",
+  "needs": [
+   "node"
+  ],
+  "en": "Redirect or rewrite URLs so paths with and without a trailing slash resolve to one canonical form",
+  "zh": "通过重定向或重写统一带尾斜杠和不带尾斜杠的网址",
+  "seen": "2023-10-26T15:43:13Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ViorelMocanu/digital-resources/issues/153": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2023-11-12T18:00:59Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ViorelMocanu/digital-resources/issues/49": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2023-10-04T09:52:47Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/VirtualProgrammingLab/viplab-websocket-api/issues/292": {
   "verdict": "decision",
@@ -21522,6 +22558,68 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "https://github.com/VorTECHsa/dynamicio/issues/131": {
+  "verdict": "ready",
+  "needs": [
+   "python"
+  ],
+  "en": "Add an optional environment allowlist to IOConfig and report invalid names with their source and closest match",
+  "zh": "为 IOConfig 添加可选的环境白名单，报错时列出无效名称、所属数据源和最接近的合法名称",
+  "seen": "2026-11-12T16:04:16Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/VorTECHsa/dynamicio/issues/132": {
+  "verdict": "ready",
+  "needs": [
+   "python"
+  ],
+  "en": "Add an offline validation command that reports all resource errors by file and source and exits nonzero on failure",
+  "zh": "添加离线校验命令，按文件和数据源列出所有资源定义错误，失败时返回非零退出码",
+  "seen": "2026-11-12T16:04:17Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/VorTECHsa/dynamicio/issues/133": {
+  "verdict": "ready",
+  "needs": [
+   "python"
+  ],
+  "en": "Add opt-in checks for unknown reader and writer options at load time and suggest the closest valid names",
+  "zh": "添加可选的加载时检查，列出未知的读写选项并建议最接近的有效名称",
+  "seen": "2026-11-12T16:04:01Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/VorTECHsa/dynamicio/issues/134": {
+  "verdict": "ready",
+  "needs": [
+   "python"
+  ],
+  "en": "Generate a JSON Schema for resource definitions, test that it stays current and document editor and CI use",
+  "zh": "为资源定义生成 JSON Schema，添加同步检查测试并说明如何在编辑器和持续集成中使用",
+  "seen": "2026-11-12T16:04:02Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/VorTECHsa/dynamicio/issues/135": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-11-12T16:04:04Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/VorTECHsa/dynamicio/issues/15": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-11-12T15:57:57Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/VorpalBlade/chezmoi_modify_manager/issues/131": {
   "verdict": "big",
   "needs": [],
@@ -21558,6 +22656,26 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "https://github.com/WFCD/genesis/issues/642": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-27T23:48:45Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/WFCD/genesis/issues/934": {
+  "verdict": "ready",
+  "needs": [
+   "node"
+  ],
+  "en": "Add a notification option to track which faction is invading the Zariman TZ",
+  "zh": "添加通知选项，跟踪当前入侵扎里曼号 TZ 的阵营",
+  "seen": "2026-12-27T23:47:03Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/WLAN-Pi/wlanpi-common/issues/138": {
   "verdict": "decision",
   "needs": [],
@@ -21566,6 +22684,18 @@
   "seen": "2026-10-14T21:25:56Z",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "https://github.com/WLAN-Pi/wlanpi-profiler/issues/8": {
+  "verdict": "ready",
+  "needs": [
+   "python",
+   "linux"
+  ],
+  "en": "Test that reading a capture profiles every unique association request and document batch analysis",
+  "zh": "测试读取抓包文件时能否逐一分析所有不重复的关联请求，并补充批量分析文档",
+  "seen": "2023-07-28T14:13:36Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/WWAWing/WWAWing/issues/356": {
   "verdict": "decision",
@@ -21589,6 +22719,15 @@
   "by": "GPT-6.3 Astra",
   "on": "2026-12-27"
  },
+ "https://github.com/WasmEdge/wasmedge-rust-sdk/issues/54": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2023-10-24T09:04:56Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/Weasy666/bevy_svg/issues/13": {
   "verdict": "unclear",
   "needs": [],
@@ -21607,6 +22746,113 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "https://github.com/Weasyl/weasyl/issues/1391": {
+  "verdict": "ready",
+  "needs": [
+   "python",
+   "other"
+  ],
+  "en": "Add a Flash test case to verify script access and network restrictions in the embedded Ruffle player",
+  "zh": "添加 Flash 测试用例，验证内嵌 Ruffle 播放器的脚本访问和网络限制",
+  "seen": "2025-08-28T08:26:02Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/Weasyl/weasyl/issues/1464": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-04-03T22:57:40Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/Weasyl/weasyl/issues/1653": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-10-06T09:06:51Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/Weasyl/weasyl/issues/1662": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-02-02T01:41:34Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/Weasyl/weasyl/issues/197": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2017-01-16T16:41:28Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/WebOfTrust/keripy/issues/96": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-07-09T17:25:50Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/WeblateOrg/docker/issues/1988": {
+  "verdict": "ready",
+  "needs": [
+   "shell",
+   "docker"
+  ],
+  "en": "Support a configurable container user ID so mounted files and SSH keys work with UIDs other than 1000",
+  "zh": "允许配置容器用户 ID，确保使用非 1000 的 UID 时也能访问挂载文件和 SSH 密钥",
+  "seen": "2025-03-13T11:36:04Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/Wei-1/Scala-Machine-Learning/issues/11": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2020-12-28T03:02:11Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/Wei-1/Scala-Machine-Learning/issues/36": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2020-12-28T03:01:46Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/Wei-1/Scala-Machine-Learning/issues/37": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2020-12-28T03:03:25Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/Wei-1/Scala-Machine-Learning/issues/44": {
+  "verdict": "ready",
+  "needs": [
+   "scala"
+  ],
+  "en": "Move the Scala test workflow from Travis CI to GitHub Actions",
+  "zh": "将 Scala 测试流程从 Travis CI 迁移到 GitHub Actions",
+  "seen": "2021-04-21T02:02:07Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/Wheeledparasite/BananaWars/issues/2": {
   "verdict": "ready",
   "needs": [
@@ -21620,6 +22866,33 @@
   "by": "GPT-6.3 Astra",
   "on": "2026-12-27"
  },
+ "https://github.com/WillemSleegers/tidystats-Google-Docs-add-in/issues/1": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2023-01-01T22:59:15Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/WinLua/lua-persist/issues/1": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2017-10-07T07:14:44Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/WinLua/lua-persist/issues/2": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2017-10-07T07:14:30Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/WoWs-Builder-Team/WoWs-ShipBuilder/issues/91": {
   "verdict": "big",
   "needs": [],
@@ -21630,6 +22903,45 @@
   "found": "ShipViewModel.cs tracks changes to a whole build. ShipStatsPanel.razor renders only current values, mixing custom rows such as dispersion with nested groups in SharedFragments.razor. Highlighting every changed stat requires matching stock and build rows across module changes and covering both rendering paths.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "https://github.com/WordPress/phpunit-test-runner/issues/102": {
+  "verdict": "ready",
+  "needs": [
+   "php",
+   "shell"
+  ],
+  "en": "Write sample scripts for the hosting handbook showing how to invoke the test runner",
+  "zh": "为托管手册编写调用测试运行器的示例脚本",
+  "seen": "2026-06-02T04:30:00Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/WordPress/phpunit-test-runner/issues/114": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-09-29T21:20:28Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/WordPress/phpunit-test-runner/issues/51": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2020-02-27T14:08:56Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/WordPress/phpunit-test-runner/issues/67": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-09-29T09:49:54Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/WorldEnterpriseGroup/iguanahive/issues/16": {
   "verdict": "decision",
@@ -21694,6 +23006,45 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "https://github.com/WorldWideTelescope/pywwt/issues/90": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2019-03-14T20:50:58Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/Wottrich/android-smart-checklist/issues/85": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2023-10-09T15:05:12Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/WowOpenBox/WowOpenBox/issues/134": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-07-15T22:00:38Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/WyriHaximusNet/docker-php/issues/56": {
+  "verdict": "ready",
+  "needs": [
+   "php",
+   "docker"
+  ],
+  "en": "Install and enable the PCOV extension in development images for faster PHP code coverage",
+  "zh": "在开发镜像中安装并启用 PCOV 扩展，加快 PHP 代码覆盖率统计",
+  "seen": "2019-12-26T11:54:48Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/XENONnT/alea/issues/172": {
   "verdict": "decision",
   "needs": [],
@@ -21703,6 +23054,24 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "https://github.com/XLSForm/pyxform/issues/640": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-11-10T16:03:31Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/Xujiayao/Discord-MC-Chat/issues/160": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-03-27T14:55:09Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/YCSRobotics/GrizzlyTime/issues/20": {
   "verdict": "access",
   "needs": [],
@@ -21711,6 +23080,15 @@
   "seen": "2022-01-06T16:16:50Z",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "https://github.com/Yale-Libs/yalexs-ble/issues/350": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-08T15:32:24Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/Yazhou-Li/edgesafe-vision/issues/15": {
   "verdict": "ready",
@@ -21763,6 +23141,42 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "https://github.com/YunoHost-Apps/invoiceninja5_ynh/issues/228": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-04-17T13:58:30Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/YunoHost-Apps/mattermost_ynh/issues/189": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-09-14T16:47:06Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/YunoHost-Apps/peertube_ynh/issues/409": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2023-12-30T21:06:46Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/YunoHost-Apps/pixelfed_ynh/issues/355": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-20T10:14:06Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/YunoHost-Apps/snserver_ynh/issues/68": {
   "verdict": "decision",
   "needs": [],
@@ -21771,6 +23185,72 @@
   "seen": "2023-02-08T17:35:30Z",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "https://github.com/YunoHost-Apps/wallabag2_ynh/issues/152": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-02-13T21:14:27Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/YunoHost-Apps/wallabag2_ynh/issues/154": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-09-04T21:11:11Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/YunoHost-Apps/wallabag2_ynh/issues/66": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2019-04-24T09:16:56Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/YunoHost-Apps/wallabag2_ynh/issues/82": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2020-06-08T17:21:54Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/YunoHost-Apps/wallabag2_ynh/issues/87": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-04-24T10:58:11Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/YunoHost-Apps/wikijs_ynh/issues/199": {
+  "verdict": "ready",
+  "needs": [
+   "shell",
+   "linux"
+  ],
+  "en": "Offer optional LDAP setup during installation and grant the selected user admin rights",
+  "zh": "安装时允许选择是否自动配置 LDAP，并在启用时将指定用户设为管理员",
+  "seen": "2022-09-09T18:22:02Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ZBT-Tools/pemfc-core/issues/31": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-03-29T13:05:22Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/Zachatoo/obsidian-css-editor/issues/80": {
   "verdict": "access",
@@ -21789,6 +23269,77 @@
   "seen": "2025-02-09T00:02:22Z",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "https://github.com/ZeroK-RTS/Zero-K-Infrastructure/issues/1847": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2017-11-03T16:07:02Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ZeroK-RTS/Zero-K-Infrastructure/issues/2369": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2018-08-13T13:37:34Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ZeroK-RTS/Zero-K-Infrastructure/issues/2605": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2019-07-27T02:09:58Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/a-mabe/OpenHIIT/issues/118": {
+  "verdict": "ready",
+  "needs": [
+   "dart"
+  ],
+  "en": "Ask for confirmation when the back button would end an active workout",
+  "zh": "在训练中按返回键时弹窗确认是否退出训练",
+  "seen": "2025-03-10T23:04:09Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/a-mabe/OpenHIIT/issues/119": {
+  "verdict": "ready",
+  "needs": [
+   "dart"
+  ],
+  "en": "Offer 25 to 40 timer colors that contrast well with the default text",
+  "zh": "提供 25 至 40 种与默认文字颜色对比鲜明的计时器配色",
+  "seen": "2026-04-14T22:55:53Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/a-mabe/OpenHIIT/issues/120": {
+  "verdict": "ready",
+  "needs": [
+   "dart"
+  ],
+  "en": "Add a button on the sound settings page to set all timer effects to None",
+  "zh": "在音效设置页添加按钮，一键关闭计时器的所有音效",
+  "seen": "2025-11-02T21:39:13Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/a-mabe/OpenHIIT/issues/76": {
+  "verdict": "ready",
+  "needs": [
+   "dart"
+  ],
+  "en": "Show a visual cue halfway through each work interval",
+  "zh": "在每个运动时段过半时显示视觉提示",
+  "seen": "2025-03-10T23:03:53Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/a-r-j/graphein/issues/129": {
   "verdict": "unclear",
@@ -21889,6 +23440,54 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "https://github.com/aafanasev/sekret/issues/39": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-01-17T08:29:33Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/aardvark-platform/aardvark.media/issues/25": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2019-08-05T16:35:58Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/aardvark-platform/aardvark.media/issues/26": {
+  "verdict": "ready",
+  "needs": [
+   "node",
+   "dotnet"
+  ],
+  "en": "Fix mouse panning and zooming so they still move the camera at very low sensitivity",
+  "zh": "修复灵敏度极低时鼠标平移和缩放无法移动相机的问题",
+  "seen": "2019-08-19T09:17:57Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/aaronpk/Meetable/issues/53": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2020-01-18T17:52:00Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/aatrubilin/hassio-torrserver/issues/77": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-07-22T11:15:26Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/abaire/nv2a_vsh_cpu/issues/13": {
   "verdict": "access",
   "needs": [],
@@ -21906,6 +23505,17 @@
   "seen": "2026-10-19T05:53:08Z",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "https://github.com/abdes/cryptopp-cmake/issues/8": {
+  "verdict": "ready",
+  "needs": [
+   "c"
+  ],
+  "en": "Add 32-bit and 64-bit CI builds and test that both installs coexist in the correct directories",
+  "zh": "添加 32 位和 64 位持续集成构建，并测试两者能否在正确目录中共存",
+  "seen": "2022-08-26T19:36:05Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/abhiksark/pythonlings/issues/10": {
   "verdict": "decision",
@@ -22000,6 +23610,46 @@
   "by": "Claude Sonnet 5.5",
   "on": "2026-12-27"
  },
+ "https://github.com/abraham/nutmeg/issues/716": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2019-01-22T16:00:50Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/abstools/abstools/issues/250": {
+  "verdict": "ready",
+  "needs": [
+   "java"
+  ],
+  "en": "Make the pretty-printer use operator precedence to parenthesize subexpressions only when needed",
+  "zh": "让代码格式化器根据运算符优先级仅在必要时给子表达式加括号",
+  "seen": "2019-06-06T14:28:12Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/academic-innovation/django-lti/issues/8": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-04-01T16:48:14Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/academic-innovation/django-lti/issues/9": {
+  "verdict": "ready",
+  "needs": [
+   "python"
+  ],
+  "en": "Add a Django Debug Toolbar panel showing the contents of the current LTI launch",
+  "zh": "在 Django 调试工具栏中添加面板，展示当前 LTI 启动请求的内容",
+  "seen": "2022-08-19T13:22:10Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/accessiblepixel/oneclickaccessibility2-fork/issues/19": {
   "verdict": "decision",
   "needs": [],
@@ -22026,6 +23676,77 @@
   "seen": "2026-10-06T05:30:53Z",
   "by": "Claude Sonnet 5.5",
   "on": "2026-12-27"
+ },
+ "https://github.com/acm19/aws-request-signing-apache-interceptor/issues/20": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-07-14T01:39:47Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/acrosman/Salesforce2Sql/issues/107": {
+  "verdict": "ready",
+  "needs": [
+   "node"
+  ],
+  "en": "Replace the proposed schema JSON viewer with a compact summary of tables, fields and types",
+  "zh": "将拟建数据库结构的 JSON 视图改为精简的表、字段和类型摘要",
+  "seen": "2023-04-16T13:16:32Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/acrosman/Salesforce2Sql/issues/156": {
+  "verdict": "ready",
+  "needs": [
+   "node"
+  ],
+  "en": "Test sortObjectTable in both directions using sample objects and the existing HTML fixture",
+  "zh": "用示例对象和现有 HTML 测试模板验证 sortObjectTable 的升序和降序排序",
+  "seen": "2022-05-08T21:51:06Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/acrosman/Salesforce2Sql/issues/157": {
+  "verdict": "ready",
+  "needs": [
+   "node"
+  ],
+  "en": "Test refreshObjectDisplay using the existing HTML fixture to verify the rendered object list",
+  "zh": "用现有 HTML 测试模板验证 refreshObjectDisplay 渲染的对象列表",
+  "seen": "2022-05-08T21:52:39Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/acrosman/Salesforce2Sql/issues/180": {
+  "verdict": "ready",
+  "needs": [
+   "node"
+  ],
+  "en": "Require Trusted Types for scripts on both HTML pages and update the renderers to comply",
+  "zh": "在两个 HTML 页面的内容安全策略中强制脚本使用可信类型，并相应修改渲染代码",
+  "seen": "2022-11-20T02:07:29Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/acrosman/Salesforce2Sql/issues/27": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2021-05-30T20:25:40Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/acrosman/Salesforce2Sql/issues/39": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2021-06-22T20:26:55Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/activescott/libmspack4n/issues/6": {
   "verdict": "access",
@@ -22091,6 +23812,226 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "https://github.com/adafruit/ci-arduino/issues/83": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2020-07-27T14:31:49Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/adammpkins/llama-terminal-completion/issues/21": {
+  "verdict": "ready",
+  "needs": [
+   "go"
+  ],
+  "en": "Index definitions and references for one of C#, Kotlin or Swift in the project map and add tests and documentation",
+  "zh": "为项目索引添加 C#、Kotlin 或 Swift 中一种语言的定义和引用识别，并补齐测试和文档",
+  "seen": "2026-12-30T00:18:16Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/adammpkins/llama-terminal-completion/issues/22": {
+  "verdict": "ready",
+  "needs": [
+   "go",
+   "other"
+  ],
+  "en": "Add and document a PowerShell 7 Ctrl-G widget that replaces input on success without running it and preserves it on failure",
+  "zh": "添加 PowerShell 7 的 Ctrl-G 快捷键及说明，成功时替换输入但不执行，失败时保留原文",
+  "seen": "2026-12-30T00:18:18Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/adapt-it/adapt-it-mobile/issues/186": {
+  "verdict": "ready",
+  "needs": [
+   "node"
+  ],
+  "en": "Add EPUB export for the translated text so it can be reviewed in an ebook reader",
+  "zh": "支持将译文导出为 EPUB 文件，方便在电子书阅读器中校对",
+  "seen": "2017-10-18T21:50:15Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/adapt-it/adapt-it-mobile/issues/229": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2018-04-17T21:41:37Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/add-ons/plugin.video.vrt.nu/issues/382": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2019-08-13T23:06:50Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/add-ons/plugin.video.vrt.nu/issues/485": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2020-01-16T02:57:48Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/add-ons/plugin.video.vrt.nu/issues/539": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2020-05-26T18:41:02Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/adda-team/adda/issues/295": {
+  "verdict": "ready",
+  "needs": [
+   "c"
+  ],
+  "en": "Add a right prism shape defined by an XY contour file and a height in physical units",
+  "zh": "支持用 XY 平面轮廓文件和以实际长度单位表示的高度定义直棱柱",
+  "seen": "2026-09-09T06:23:55Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/adda-team/adda/issues/341": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-11-27T11:20:55Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/adda-team/adda/issues/346": {
+  "verdict": "ready",
+  "needs": [
+   "c"
+  ],
+  "en": "Allow an explicit seed for granule generation, keep automatic seeding by default and log the seed used",
+  "zh": "允许为颗粒生成指定随机种子，默认仍自动生成，并在日志中记录实际使用的种子",
+  "seen": "2026-09-09T06:25:47Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/adipiciu/Travian-scripts/issues/4": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-10-08T14:57:03Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/adoptium/adoptium-support/issues/328": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2023-02-11T05:40:05Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/adoptium/adoptium-support/issues/546": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-09-13T22:37:46Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/adoptium/adoptium-support/issues/598": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-10-20T21:23:50Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/adoptium/adoptium-support/issues/704": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2023-05-09T11:47:16Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/adoptium/adoptium-support/issues/733": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2023-06-18T22:09:37Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/adoptium/aqa-tests/issues/3514": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-04-01T13:20:38Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/adoptium/ci-jenkins-pipelines/issues/48": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2021-02-18T17:27:18Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/adoptium/installer/issues/201": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2020-07-17T10:23:35Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/adoptium/installer/issues/447": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-10-09T16:31:29Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/adoptium/installer/issues/448": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-03-01T13:50:26Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/adoptium/installer/issues/717": {
+  "verdict": "ready",
+  "needs": [
+   "none"
+  ],
+  "en": "Document how to use the latest Leap version instead of Tumbleweed’s date-based VERSION_ID in the RPM repository URL",
+  "zh": "注明 Tumbleweed 用户应在 RPM 仓库地址中用最新 Leap 版本号替代日期型版本号",
+  "seen": "2023-08-28T08:28:05Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/adplug/adplug/issues/125": {
   "verdict": "ready",
   "needs": [
@@ -22119,6 +24060,71 @@
   "seen": "2026-05-28T20:42:13Z",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "https://github.com/aeecleclair/Hyperion/issues/716": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-02-11T21:35:47Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/aeecleclair/Titan/issues/120": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-02-11T21:55:21Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/aeecleclair/Titan/issues/379": {
+  "verdict": "ready",
+  "needs": [
+   "dart"
+  ],
+  "en": "Send a single token request with the correct code verifier on login after signup or logout",
+  "zh": "确保注册或退出后立即登录时仅发送一次令牌请求，并携带正确的 code_verifier",
+  "seen": "2026-02-11T21:49:14Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/aff3ct/my_project_with_aff3ct/issues/10": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-03-24T08:41:09Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/agaman1792/node-dummy-api/issues/12": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2015-10-03T09:22:06Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/agilare/ladecadanse/issues/136": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-09-07T07:50:16Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/agilare/ladecadanse/issues/137": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-09-07T07:50:17Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/agirussia/agirussia.github.io/issues/10": {
   "verdict": "big",
@@ -22156,6 +24162,15 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "https://github.com/agude/wayback-machine-archiver/issues/6": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2021-12-27T17:41:40Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/ahaenggli/AzureAD-LDAP-wrapper/issues/73": {
   "verdict": "decision",
   "needs": [],
@@ -22165,6 +24180,160 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "https://github.com/aiarena/aiarena-stream/issues/67": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-01-11T08:11:52Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/aiarena/aiarena-web/issues/169": {
+  "verdict": "ready",
+  "needs": [
+   "python"
+  ],
+  "en": "Let owners delete their bots so they disappear from profiles and match requests while past replays remain available",
+  "zh": "允许用户删除自己的机器人，使其从个人主页和对战请求中消失，同时保留历史回放",
+  "seen": "2022-11-28T09:37:50Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/aiarena/aiarena-web/issues/244": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2021-11-08T11:23:34Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/aiarena/aiarena-web/issues/365": {
+  "verdict": "ready",
+  "needs": [
+   "python"
+  ],
+  "en": "Reject oversized profile images and show a clear resolution error on upload",
+  "zh": "上传头像时拒绝分辨率过高的图片并显示明确的错误提示",
+  "seen": "2022-03-19T21:11:32Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/aiarena/aiarena-web/issues/588": {
+  "verdict": "ready",
+  "needs": [
+   "python"
+  ],
+  "en": "Match usernames case-insensitively during login",
+  "zh": "登录时匹配用户名不区分大小写",
+  "seen": "2023-06-13T04:34:48Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/aiarena/aiarena-web/issues/616": {
+  "verdict": "ready",
+  "needs": [
+   "python"
+  ],
+  "en": "Change the rounds endpoint’s competition query parameter from a string to an integer",
+  "zh": "将轮次接口的 competition 查询参数从字符串改为整数",
+  "seen": "2023-08-31T02:30:52Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/aio-libs/aiozipkin/issues/120": {
+  "verdict": "ready",
+  "needs": [
+   "python"
+  ],
+  "en": "Use aiohttp tracing signals to record client request and response body sizes on each span",
+  "zh": "利用 aiohttp 跟踪信号在每个追踪区段中记录客户端请求体和响应体的大小",
+  "seen": "2018-03-31T18:45:34Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/aio-libs/aiozipkin/issues/2": {
+  "verdict": "ready",
+  "needs": [
+   "python"
+  ],
+  "en": "Introduce SamplerAbc for the existing sampler and a new deterministic sampler based on trace ID hashes",
+  "zh": "引入 SamplerAbc 基类，让现有采样器和新增的追踪 ID 哈希采样器继承它",
+  "seen": "2018-04-30T19:34:44Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/aio-libs/aiozipkin/issues/82": {
+  "verdict": "ready",
+  "needs": [
+   "python",
+   "docker"
+  ],
+  "en": "Update the queue demo to start RabbitMQ with Docker and have workers fetch URLs submitted through the frontend",
+  "zh": "更新队列示例，用 Docker 启动 RabbitMQ，让工作进程抓取前端提交的网址",
+  "seen": "2018-04-30T19:31:43Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/aiorazabala/qmethod/issues/243": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2015-08-22T13:20:44Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/airtower-luna/referer-mod/issues/13": {
+  "verdict": "ready",
+  "needs": [
+   "node"
+  ],
+  "en": "Let users filter the site rules by searching for a domain or subdomain",
+  "zh": "支持按域名或子域名搜索并筛选网站规则",
+  "seen": "2022-08-30T11:29:23Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/airtower-luna/referer-mod/issues/9": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-04-12T18:29:44Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/akkadotnet/Akka.Persistence.Sql/issues/19": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2021-02-06T19:33:30Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/akkadotnet/Akka.Persistence.Sql/issues/2": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-04-21T16:15:25Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/akkadotnet/Akka.Persistence.Sql/issues/9": {
+  "verdict": "ready",
+  "needs": [
+   "dotnet"
+  ],
+  "en": "Name each stream stage with Named so logs identify the stage",
+  "zh": "用 Named 为各个流处理阶段命名，方便在日志中识别",
+  "seen": "2021-02-07T16:22:23Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/aks129/HealthClawGuardrails/issues/55": {
   "verdict": "access",
   "needs": [],
@@ -22173,6 +24342,98 @@
   "seen": "2026-08-17T01:58:45Z",
   "by": "Claude Sonnet 5.5",
   "on": "2026-12-27"
+ },
+ "https://github.com/al8n/skl/issues/39": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-09-25T19:08:45Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/al8n/skl/issues/41": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-11-30T15:01:25Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/alanszlosek/voxeling/issues/18": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2019-06-25T12:07:28Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/alanszlosek/voxeling/issues/19": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2019-06-28T17:28:32Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/alanszlosek/voxeling/issues/9": {
+  "verdict": "ready",
+  "needs": [
+   "node"
+  ],
+  "en": "Explain what server, httpServer, websocketBindAddress and websocketBindPort each configure",
+  "zh": "说明 server、httpServer 和两个 WebSocket 绑定选项各自的用途",
+  "seen": "2019-06-20T11:14:58Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/alarmdisplay/hub/issues/11": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2021-11-15T14:51:48Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/albertogasparin/react-magnetic-di/issues/99": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-01-28T09:34:03Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/albertyw/reaction-pics/issues/13": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2018-03-11T05:14:58Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/albertyw/reaction-pics/issues/51": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2017-12-29T08:06:07Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/albertyw/reaction-pics/issues/52": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2017-12-29T08:07:57Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/albilu/netbeansPython/issues/2": {
   "verdict": "ready",
@@ -22212,6 +24473,124 @@
   "seen": "2025-06-16T02:58:41Z",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "https://github.com/alerque/git-warp-time/issues/7": {
+  "verdict": "ready",
+  "needs": [
+   "rust"
+  ],
+  "en": "Reset timestamps for Git LFS files using their last modifying commits without reporting them as untracked",
+  "zh": "按最后一次修改各文件的提交重设 Git LFS 文件时间戳，避免误报为未跟踪",
+  "seen": "2024-02-29T07:33:37Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/alexandrainst/node-red-contrib-postgresql/issues/45": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-03-20T11:02:17Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/alexferl/vyper/issues/15": {
+  "verdict": "ready",
+  "needs": [
+   "python"
+  ],
+  "en": "Add an example showing how to load configuration in a Django project",
+  "zh": "添加在 Django 项目中加载配置的示例",
+  "seen": "2018-11-28T17:01:23Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/alexwenzel/nova-dependency-container/issues/19": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-19T12:13:52Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/alexzorin/certbot-dns-multi/issues/8": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-01-31T07:51:08Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/alhassy/holy-books/issues/10": {
+  "verdict": "ready",
+  "needs": [
+   "other"
+  ],
+  "en": "Cache Bible lookups and show cached Bible and Quran passages in tooltips when hovering over links",
+  "zh": "缓存《圣经》查询结果，鼠标悬停在链接上时显示缓存的《圣经》或《古兰经》经文",
+  "seen": "2021-01-11T11:56:14Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/alhassy/holy-books/issues/11": {
+  "verdict": "ready",
+  "needs": [
+   "other"
+  ],
+  "en": "Add riyadussalihin links that show the requested narration in English by default or Arabic on request",
+  "zh": "添加 riyadussalihin 链接，默认显示英文圣训，也可指定阿拉伯语",
+  "seen": "2021-01-11T12:07:55Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/alhassy/holy-books/issues/14": {
+  "verdict": "ready",
+  "needs": [
+   "other"
+  ],
+  "en": "Let users retrieve Quran verses in Arabic while keeping English as the default",
+  "zh": "支持获取阿拉伯语《古兰经》经文，默认仍使用英语",
+  "seen": "2021-01-12T23:04:42Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/alibad/render-quest/issues/3": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-09-10T01:10:55Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/alix-tz/escriptorium-documentation/issues/35": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2023-02-08T10:29:55Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/alix-tz/escriptorium-documentation/issues/92": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-07-23T22:08:18Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/alix-tz/escriptorium-documentation/issues/96": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-14T16:50:56Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/alleyinteractive/byline-manager/issues/12": {
   "verdict": "ready",
@@ -22282,6 +24661,15 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "https://github.com/alt-romes/hegg/issues/43": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-10-30T14:45:51Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/alt3/Docusaurus.Powershell/issues/5": {
   "verdict": "stale",
   "needs": [],
@@ -22292,6 +24680,254 @@
   "found": "PR #241 switched to Microsoft.PowerShell.PlatyPS. Upstream TransformMaml.cs tags examples, while SyntaxItem.cs deliberately leaves syntax fences bare, as clarified in upstream issue #294. Source/Private/InsertPowerShellMonikers.ps1 now handles only that local syntax preference.",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
+ },
+ "https://github.com/altlinux/gpupdate/issues/30": {
+  "verdict": "ready",
+  "needs": [
+   "python",
+   "linux"
+  ],
+  "en": "Expand variables such as $HOME in paths returned by get_user_dir even when oddjobd lacks the user environment",
+  "zh": "让 get_user_dir 在 oddjobd 缺少用户环境时也能展开路径中的 $HOME 等变量",
+  "seen": "2023-06-06T18:07:16Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/altlinux/gpupdate/issues/43": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2020-04-16T16:24:52Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/altlinux/gpupdate/issues/58": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2020-04-28T20:03:03Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/amarradi/leafpad/issues/207": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-07-21T06:59:26Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ament/ament_cmake/issues/288": {
+  "verdict": "ready",
+  "needs": [
+   "none"
+  ],
+  "en": "Document the ament_cmake_auto macros and their arguments in the repository’s API reference",
+  "zh": "在仓库的 API 文档中说明 ament_cmake_auto 各宏的用途和参数",
+  "seen": "2023-05-26T07:16:56Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ament/ament_cmake/issues/545": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-08-29T21:15:28Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ament/ament_cmake/issues/559": {
+  "verdict": "ready",
+  "needs": [
+   "other",
+   "c"
+  ],
+  "en": "Use CMake’s default target destinations when symlink installs omit DESTINATION",
+  "zh": "用符号链接安装目标且未指定 DESTINATION 时，采用 CMake 的默认安装目录",
+  "seen": "2024-11-15T16:48:38Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ament/ament_cmake/issues/562": {
+  "verdict": "ready",
+  "needs": [
+   "other"
+  ],
+  "en": "Honor RENAME in CMake install(PROGRAMS) when installing via symlinks",
+  "zh": "用符号链接安装程序时支持 CMake install(PROGRAMS) 的 RENAME 参数",
+  "seen": "2024-12-12T18:50:09Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ament/ament_cmake/issues/591": {
+  "verdict": "ready",
+  "needs": [
+   "other"
+  ],
+  "en": "Add a global CMake cache option to set the retry count passed to vcs import by ament_vendor",
+  "zh": "添加全局 CMake 缓存选项，设置 ament_vendor 调用 vcs import 时的重试次数",
+  "seen": "2025-07-16T21:38:32Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ament/ament_lint/issues/158": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-02-15T10:39:07Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ament/ament_lint/issues/317": {
+  "verdict": "ready",
+  "needs": [
+   "python"
+  ],
+  "en": "Add main_with_errors to the PEP 257 linter so tests can report the exit code and individual violations",
+  "zh": "为 PEP 257 检查器添加 main_with_errors，让测试能报告退出码和各条违规信息",
+  "seen": "2025-04-21T06:58:35Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ament/ament_lint/issues/458": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-06-20T13:59:34Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ament/ament_lint/issues/483": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-04-05T14:34:00Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ament/ament_lint/issues/545": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-11-01T01:38:31Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/amervitz/xRM-Portals-Community-Edition/issues/101": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2019-03-15T02:26:09Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/amervitz/xRM-Portals-Community-Edition/issues/108": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2019-05-02T23:54:24Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/amervitz/xRM-Portals-Community-Edition/issues/109": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2019-05-02T23:54:14Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/amervitz/xRM-Portals-Community-Edition/issues/39": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2019-05-02T00:58:52Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/amervitz/xRM-Portals-Community-Edition/issues/68": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2020-05-04T02:17:12Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/amidesfahani/filament-tinyeditor/issues/118": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-06-11T12:41:53Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/amnsbr/cubnm/issues/44": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-07-02T15:10:49Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/amnsbr/cubnm/issues/50": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-07-02T15:10:36Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/amnsbr/cubnm/issues/51": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-08-21T09:53:48Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/amnsbr/cubnm/issues/57": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-07-25T09:22:15Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/amplify-rs/amplify/issues/75": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2022-11-22T13:29:53Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/amtep/tiger/issues/142": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-11-04T08:56:42Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/amtrack/sfdx-browserforce-plugin/issues/750": {
   "verdict": "decision",
@@ -22311,6 +24947,89 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "https://github.com/andreasvarga/DescriptorSystems.jl/issues/18": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-01-23T09:33:15Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/andy-portmen/country-flags/issues/56": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2018-05-16T06:55:27Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/andygrunwald/go-gerrit/issues/86": {
+  "verdict": "ready",
+  "needs": [
+   "none"
+  ],
+  "en": "Explain in the README that the client is handwritten and new API endpoints must be added manually",
+  "zh": "在 README 中说明客户端由手工编写，新增 API 端点也需手动实现",
+  "seen": "2021-09-22T18:05:19Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/angr/archinfo/issues/368": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-08-13T21:41:40Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/angr/archinfo/issues/369": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-08-16T20:46:11Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ankidroid/Anki-Android/issues/18286": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-10-03T10:21:02Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ankidroid/Anki-Android/issues/18413": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-10-26T10:04:21Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ankidroid/Anki-Android/issues/22139": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-10-13T10:45:49Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ankidroid/Anki-Android/issues/22433": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-10-23T14:46:43Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/ansforge/annuaire-sante-fhir-documentation/issues/437": {
   "verdict": "decision",
   "needs": [],
@@ -22320,6 +25039,33 @@
   "by": "Claude Sonnet 5.5",
   "on": "2026-12-27"
  },
+ "https://github.com/ansible-collections/community.libvirt/issues/201": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-07-07T11:12:39Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ansible-collections/community.libvirt/issues/208": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-07-29T07:46:25Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ansible-collections/community.libvirt/issues/70": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2021-12-14T03:46:02Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/ansible-collections/community.mongodb/issues/518": {
   "verdict": "stale",
   "needs": [],
@@ -22328,6 +25074,111 @@
   "seen": "2026-12-09T20:34:23Z",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "https://github.com/ansible-community/antsibull-build/issues/539": {
+  "verdict": "ready",
+  "needs": [
+   "python"
+  ],
+  "en": "Rename --sdist-dir to --dist-dir and update wording for outputs that include both source archives and wheels",
+  "zh": "将 --sdist-dir 改为 --dist-dir，更新同时包含源码包和 wheel 的产物说明",
+  "seen": "2023-07-13T04:01:35Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ansible-community/antsibull-build/issues/78": {
+  "verdict": "ready",
+  "needs": [
+   "python"
+  ],
+  "en": "Show collection installation commands on both the all-collections index and each collection’s own page",
+  "zh": "在集合总索引和各集合页面上显示对应的安装命令",
+  "seen": "2020-07-13T19:24:01Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ansible-community/antsibull-changelog/issues/20": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-02-10T19:41:08Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ansible/ansible-documentation/issues/4134": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-23T20:47:01Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ansible/django-ansible-base/issues/219": {
+  "verdict": "ready",
+  "needs": [
+   "python"
+  ],
+  "en": "Move access_qs to a custom Django manager on registered models and preserve permission filtering",
+  "zh": "将 access_qs 移到已注册模型的自定义 Django 管理器中，保留原有权限筛选逻辑",
+  "seen": "2024-04-02T14:49:31Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ansible/pylibssh/issues/800": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-02-26T17:29:32Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ansible/pylibssh/issues/806": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-08-05T15:54:16Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/ansible/pylibssh/issues/822": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-08-05T15:54:24Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/anthonyharrison/distro2SBOM/issues/41": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-07-24T10:02:42Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/anthonyharrison/sbom4python/issues/14": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-07-10T21:30:39Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/anthonyharrison/sbom4python/issues/23": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-09-20T14:27:57Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/antonkarliner/timer-coffee/issues/72": {
   "verdict": "stale",
@@ -32182,6 +35033,17 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "https://github.com/josdem/vetlog-spring-boot/issues/961": {
+  "verdict": "ready",
+  "needs": [
+   "java"
+  ],
+  "en": "Update all Apache license headers and the license file to 2027 and run the tests",
+  "zh": "将所有 Apache 许可声明和许可证文件中的年份更新为 2027 年并运行测试",
+  "seen": "2026-12-31T14:39:03Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/jrchamp/moodle-mod_zoom/issues/152": {
   "verdict": "access",
   "needs": [],
@@ -33465,9 +36327,9 @@
   "needs": [],
   "en": null,
   "zh": null,
-  "seen": "2026-12-29T20:37:27Z",
+  "seen": "2026-12-30T15:20:52Z",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-30"
+  "on": "2027-01-01"
  },
  "https://github.com/lorserker/ben/issues/98": {
   "verdict": "decision",
@@ -34760,15 +37622,15 @@
   "on": "2026-12-30"
  },
  "https://github.com/meshery-extensions/meshery-extensions-packages/issues/202": {
-  "verdict": "access",
-  "needs": [],
-  "en": null,
-  "zh": null,
-  "seen": "2026-12-27T16:51:24Z",
-  "looked": "2026-12-30",
-  "found": "meshery-design-embed/lib/main.jsx loads an external viewer and has no stacking commands. build-and-release-kanvas.yml checks out the editor from layer5labs/meshery-extensions with a token. That repository returns 404 publicly. CONTRIBUTING.md also requires assignment before work starts.",
+  "verdict": "ready",
+  "needs": [
+   "node"
+  ],
+  "en": "Add keyboard shortcuts for all four layer ordering actions and show them in the tooltips",
+  "zh": "为四个图层排序操作添加快捷键，并在工具提示中显示",
+  "seen": "2027-01-01T05:49:07Z",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-30"
+  "on": "2027-01-01"
  },
  "https://github.com/meshery-extensions/meshery-extensions-packages/issues/463": {
   "verdict": "access",
@@ -35784,6 +38646,15 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "https://github.com/mse-org/mseide-msegui/issues/110": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-12-31T17:44:38Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/mse-org/mseide-msegui/issues/8": {
   "verdict": "ready",
   "needs": [
@@ -35814,6 +38685,15 @@
   "seen": "2025-01-18T22:51:12Z",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "https://github.com/mufeedali/Wordbook/issues/81": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2025-11-06T16:57:21Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/mulkieran/justbases/issues/17": {
   "verdict": "decision",
@@ -35854,6 +38734,24 @@
   "seen": "2016-07-15T19:08:58Z",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "https://github.com/multikitty/New-Programming-Languages-Showcase/issues/1": {
+  "verdict": "unclear",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-07-26T06:00:32Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/multikitty/New-Programming-Languages-Showcase/issues/2": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2023-06-26T19:27:11Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/munich-quantum-toolkit/syrec/issues/244": {
   "verdict": "decision",
@@ -36130,15 +39028,15 @@
   "on": "2026-12-27"
  },
  "https://github.com/neomjs/create-app/issues/138": {
-  "verdict": "decision",
-  "needs": [],
-  "en": null,
-  "zh": null,
-  "seen": "2026-12-28T16:56:39Z",
-  "looked": "2026-12-29",
-  "found": "tasks/neo-app.mjs has no upgrade mode. tasks/createSrcFolder.mjs preserves an existing loader, so reusing it would also skip stale generated copies. The maintainer confirmed availability on Dec 28 and asks for a claim before starting. CONTRIBUTING.md gives an accepted /claim 24 hours to link a substantive PR.",
+  "verdict": "ready",
+  "needs": [
+   "node"
+  ],
+  "en": "Add workspace upgrades with a dry run that previews dependency, build tool and loader changes while preserving local edits",
+  "zh": "添加工作区升级和预览功能，更新依赖、构建工具和加载器时保留本地修改",
+  "seen": "2027-01-01T07:26:04Z",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-29"
+  "on": "2027-01-01"
  },
  "https://github.com/nextcloud-libraries/eslint-config/issues/1001": {
   "verdict": "decision",
@@ -36436,6 +39334,26 @@
   "seen": "2024-05-01T14:13:14Z",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "https://github.com/noahm/DDRCardDraw/issues/271": {
+  "verdict": "ready",
+  "needs": [
+   "node"
+  ],
+  "en": "Add a draw mode that takes an exact chart count for each difficulty",
+  "zh": "增加按各难度指定谱面抽取数量的模式",
+  "seen": "2023-12-12T01:40:46Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
+ "https://github.com/noahm/DDRCardDraw/issues/273": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-07-12T05:13:10Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/nodejs/merve/issues/40": {
   "verdict": "unclear",
@@ -37927,11 +40845,9 @@
   "needs": [],
   "en": null,
   "zh": null,
-  "seen": "2017-03-09T20:40:53Z",
-  "looked": "2026-12-30",
-  "found": "In index.js, getConfig now calls require directly for both PELIAS_CONFIG and the local file. The catch that hid syntax errors is gone. Node 22 and newer, required by package.json, include the filename and native parse details such as line and column for misplaced tokens.",
+  "seen": "2026-12-30T13:03:57Z",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-30"
+  "on": "2027-01-01"
  },
  "https://github.com/pelias/config/issues/80": {
   "verdict": "stale",
@@ -39438,6 +42354,15 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "https://github.com/renecotyfanboy/jaxspec/issues/25": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2024-10-01T14:09:50Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/repobuddy/jest-watch-repeat/issues/22": {
   "verdict": "unclear",
   "needs": [],
@@ -39994,6 +42919,15 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "https://github.com/s4u/pgpverify-maven-plugin/issues/130": {
+  "verdict": "decision",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2021-04-25T06:47:52Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/sPyOpenSource/applications/issues/34": {
   "verdict": "unclear",
   "needs": [],
@@ -40031,6 +42965,15 @@
   "seen": "2022-03-28T12:29:42Z",
   "by": "Claude Sonnet 5.5",
   "on": "2026-12-27"
+ },
+ "https://github.com/sandialabs/sceptre-phenix-apps/issues/162": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-10-16T04:10:40Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/sanskrit-lexicon/SKD/issues/11": {
   "verdict": "decision",
@@ -41825,6 +44768,17 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "https://github.com/stoeffel/elm-verify-examples/issues/93": {
+  "verdict": "ready",
+  "needs": [
+   "other"
+  ],
+  "en": "Parse fenced code examples in documentation comments without dropping the first unindented line",
+  "zh": "解析文档注释中用反引号围起的示例代码，保留未缩进的首行",
+  "seen": "2020-04-20T18:27:32Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/storaged-project/libblockdev/issues/573": {
   "verdict": "ready",
   "needs": [
@@ -42212,6 +45166,15 @@
   "seen": "2023-01-26T14:22:55Z",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "https://github.com/svrooij/node-sonos-ts/issues/155": {
+  "verdict": "access",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2027-01-01T13:37:11Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/svroonland/rezilience/issues/49": {
   "verdict": "unclear",
@@ -43152,6 +46115,15 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "https://github.com/tmke8/math-core/issues/1214": {
+  "verdict": "big",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2026-11-03T14:14:34Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
+ },
  "https://github.com/tonysimpson/pointbreak/issues/1": {
   "verdict": "decision",
   "needs": [],
@@ -43209,6 +46181,15 @@
   "seen": "2022-02-17T15:49:51Z",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "https://github.com/trilbymedia/grav-plugin-tntsearch/issues/67": {
+  "verdict": "stale",
+  "needs": [],
+  "en": null,
+  "zh": null,
+  "seen": "2019-05-09T15:57:03Z",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2027-01-01"
  },
  "https://github.com/tsg-ut/slackbot/issues/766": {
   "verdict": "decision",
