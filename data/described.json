@@ -400,12 +400,15 @@
   "on": "2026-12-29"
  },
  "academysoftwarefoundation/rawtoaces": {
-  "en": "Converts raw camera photos to the ACES format for consistent color handling",
-  "zh": "把相机原始照片转换成 ACES 格式，便于统一处理色彩",
+  "en": "Converts raw digital camera files into images that use the ACES color standard",
+  "zh": "把数码相机的原始文件转换为采用 ACES 色彩标准的图像",
   "field": null,
   "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "Read the AI coding policy and add an Assisted-by: TOOL / MODEL line to the pull request description",
+  "ai_read": "27dd70b4b7a7",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-30"
+  "on": "2026-12-31"
  },
  "access-nri/access-nri-intake-catalog": {
   "en": "Helps administrators maintain a data catalog for ACCESS-NRI",
@@ -424,12 +427,15 @@
   "on": "2026-12-27"
  },
  "accuguide/accuguide": {
-  "en": "Helps people with disabilities find and rate accessible places and services",
-  "zh": "让残障人士查找并评价无障碍的场所和服务",
+  "en": "Helps people with disabilities find places and services and rate their accessibility",
+  "zh": "帮助残障人士查找场所和服务，评价其无障碍程度",
   "field": "accessibility",
   "serves": "others",
-  "by": "Claude Opus",
-  "on": "2026-12-27"
+  "takes_ai": true,
+  "ai_rule": "No conditions beyond the usual review",
+  "ai_read": "ae21d2965352",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "acf-team/cfw": {
   "en": "Tracks which parts are connected in a device and reports when parts are added or removed",
@@ -947,12 +953,15 @@
   "on": "2026-12-27"
  },
  "almalinux/almalinux.org": {
-  "en": "Publishes news, newsletters and event details for a Linux distribution",
-  "zh": "发布一个 Linux 发行版的新闻、通讯和活动信息",
+  "en": "Publishes news, newsletters and event details on a Linux distribution’s official website",
+  "zh": "在一个 Linux 发行版的官网发布新闻、简报和活动信息",
   "field": null,
   "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "Mention any help from an AI assistant in the pull request description",
+  "ai_read": "e5b261c3b1b4",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-30"
+  "on": "2026-12-31"
  },
  "almalinux/wiki": {
   "en": "Publishes guides for people using a Linux operating system",
@@ -1546,12 +1555,15 @@
   "on": "2026-12-29"
  },
  "aramis-lab/clinicadl": {
-  "en": "Trains and tests AI models on brain scans in a way that other researchers can repeat",
-  "zh": "用脑部影像训练和检验 AI 模型，过程可供其他研究者重复",
+  "en": "Helps researchers use AI to analyze brain scans and repeat the same analysis in later studies",
+  "zh": "帮助研究人员用人工智能分析脑部扫描图像，并在后续研究中重复同样的分析",
   "field": "science",
   "serves": "others",
-  "by": "Claude Opus",
-  "on": "2026-12-27"
+  "takes_ai": true,
+  "ai_rule": "Check every applicable box in the pull request to show whether AI helped with code, tests, documentation or research",
+  "ai_read": "49fd47b73fac",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "arbor-sim/arbor": {
   "en": "Simulates networks of finely modelled nerve cells on powerful computers",
@@ -1760,12 +1772,15 @@
   "on": "2026-12-30"
  },
  "asls-org/studio": {
-  "en": "Controls stage lights from a browser and previews lighting effects in 3D in real time",
+  "en": "Controls stage lights from a browser and previews lighting effects in 3D",
   "zh": "在浏览器里控制舞台灯光，实时预览三维灯光效果",
   "field": null,
   "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "No conditions beyond the usual review",
+  "ai_read": "65fd99fe7093",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-30"
+  "on": "2026-12-31"
  },
  "asottile/babi-grammars": {
   "en": "Syntax highlighting grammars for the babi text editor",
@@ -2127,6 +2142,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "ballsdex-team/ballsdex-discordbot": {
+  "en": "Lets friends collect and trade cartoon balls representing countries on Discord",
+  "zh": "让好友在 Discord 上收集和交换代表不同国家的卡通球",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "bamru-tech/bamru_net": {
   "en": "Internal website built with Django for a team's own use",
   "zh": "用 Django 写的团队内部网站",
@@ -2283,15 +2306,15 @@
   "on": "2026-12-29"
  },
  "beihaili/get-started-with-web3": {
-  "en": "Teaches beginners about Bitcoin, Ethereum, wallets and blockchains, in Chinese and English",
-  "zh": "中英双语的区块链入门课程，讲比特币、以太坊和钱包等",
+  "en": "Teaches beginners about Bitcoin, Ethereum and digital wallets in English and Chinese",
+  "zh": "用中英双语向初学者介绍比特币、以太坊和数字钱包",
   "field": null,
   "serves": "coin",
   "takes_ai": true,
   "ai_rule": "No conditions beyond the usual review",
-  "ai_read": "4809288128aa",
-  "by": "Claude Opus",
-  "on": "2026-12-27"
+  "ai_read": "3b91034f197c",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "belledonnecommunications/linphone-sdk": {
   "en": "Bundles software components for building apps on phones and computers",
@@ -2343,14 +2366,14 @@
  },
  "bentoboxworld/acidisland": {
   "en": "Adds a survival game where players expand islands in a sea of acid and travel between them by boat",
-  "zh": "添加海岛生存玩法，玩家在酸液海洋中扩建岛屿，乘船往来",
+  "zh": "增加海岛生存玩法，玩家在酸海中扩建岛屿，乘船往来",
   "field": null,
   "serves": "others",
   "takes_ai": true,
-  "ai_rule": "Understand your code, answer questions and make requested fixes until it is accepted, and submit translations only if you are a native speaker who has checked the wording",
-  "ai_read": "eee42a8e675e",
+  "ai_rule": "Understand the code, answer questions and fix problems until acceptance, and submit translations only if you are a native speaker who has checked the wording",
+  "ai_read": "bf5fb6984d52",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-29"
+  "on": "2026-12-31"
  },
  "betagouv/espace-membre-next": {
   "en": "Web app for managing members, missions, products and accounts of a public-sector incubator community",
@@ -3570,6 +3593,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "chuckjonas/vscode-apex-pmd": {
+  "en": "Checks Apex code and Visualforce files for problems as you edit them in Visual Studio Code",
+  "zh": "在 VS Code 中随编辑检查 Apex 代码和 Visualforce 文件中的问题",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "cidarlab/3duf": {
   "en": "Helps researchers draw channels for tiny amounts of liquid to flow through a laboratory chip",
   "zh": "帮助研究人员在实验芯片上设计供微量液体流过的通道",
@@ -3804,6 +3835,22 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "clue/reactphp-docker": {
+  "en": "Lets PHP programs control and monitor several Docker containers at once",
+  "zh": "让 PHP 程序同时控制和监测多个 Docker 容器",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "clue/reactphp-eventsource": {
+  "en": "Lets PHP programs receive live updates from a web server",
+  "zh": "让 PHP 程序实时接收网站服务器推送的消息",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "cmu-delphi/www-main": {
   "en": "Source of a university research group's homepage built with Hugo",
@@ -4294,6 +4341,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "crossroads-development/crossroads": {
+  "en": "Adds steampunk machines that Minecraft players can combine to automate tasks",
+  "zh": "为《我的世界》加入蒸汽朋克机械，玩家可将它们组合起来自动完成任务",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "crsu-apps/metainsight": {
   "en": "Combines results from multiple medical studies to compare treatments and show how they rank",
   "zh": "汇总多项医学研究的结果，比较不同疗法并显示排名",
@@ -4366,6 +4421,17 @@
   "ai_read": "f99addb36796",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "cubrid-lab/sqlalchemy-cubrid": {
+  "en": "Lets Python programs read and update CUBRID databases through SQLAlchemy",
+  "zh": "让 Python 程序通过 SQLAlchemy 读写 CUBRID 数据库",
+  "field": null,
+  "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "Direct and review the work yourself, credit authors accurately, keep AI feedback separate from test results and never let an agent take over beginner tasks or count as a human reviewer",
+  "ai_read": "7eeed691c69e",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "cuesoftinc/expendit": {
   "en": "App for recording and categorising personal and business expenses and importing statements",
@@ -4475,44 +4541,59 @@
   "on": "2026-12-30"
  },
  "cyclonedx/cyclonedx-javascript-library": {
-  "en": "Helps JavaScript apps work with standard lists of the parts that make up a computer system",
-  "zh": "帮助 JavaScript 应用处理标准格式的计算机系统组件清单",
+  "en": "Lets JavaScript programs work with standard lists of the parts that make up a computer system",
+  "zh": "让 JavaScript 程序处理标准格式的计算机系统组件清单",
   "field": null,
   "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "Check the AI disclosure and affirmation boxes, name the tools and models with their versions and summarize the key prompts in the pull request",
+  "ai_read": "410dd7409e96",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-30"
+  "on": "2026-12-31"
  },
  "cyclonedx/cyclonedx-node-npm": {
-  "en": "Lists the software packages a Node.js project uses through npm",
-  "zh": "列出 Node.js 项目通过 npm 使用的软件包",
+  "en": "Lists the software packages a project uses through npm",
+  "zh": "列出项目通过 npm 使用的软件包",
   "field": null,
   "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "Check the AI disclosure and affirmation boxes, name the tools and models with their versions and summarize the key prompts in the pull request",
+  "ai_read": "b3f690fc6d51",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-30"
+  "on": "2026-12-31"
  },
  "cyclonedx/cyclonedx-node-yarn": {
-  "en": "Lists the software packages used in a project managed with Yarn",
-  "zh": "列出用 Yarn 管理的项目所用的软件包",
+  "en": "Lists the software packages a project uses through Yarn",
+  "zh": "列出项目通过 Yarn 使用的软件包",
   "field": null,
   "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "Check the AI disclosure and affirmation boxes, name the tools and models with their versions and summarize the key prompts in the pull request",
+  "ai_read": "3100375a85d8",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-30"
+  "on": "2026-12-31"
  },
  "cyclonedx/cyclonedx-php-composer": {
   "en": "Lists the software packages a PHP project uses through Composer",
   "zh": "列出 PHP 项目通过 Composer 使用的软件包",
   "field": null,
   "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "Check the AI disclosure and affirmation boxes, name the tools and models with their versions and summarize the key prompts in the pull request",
+  "ai_read": "f40abc1a18bb",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-30"
+  "on": "2026-12-31"
  },
  "cyclonedx/cyclonedx-php-library": {
-  "en": "Helps PHP apps work with standard lists of the parts that make up a computer system",
-  "zh": "帮助 PHP 应用处理标准格式的计算机系统组件清单",
+  "en": "Lets PHP programs work with standard lists of the parts that make up a computer system",
+  "zh": "让 PHP 程序处理标准格式的计算机系统组件清单",
   "field": null,
   "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "Check the AI disclosure and affirmation boxes, name the tools and models with their versions and summarize the key prompts in the pull request",
+  "ai_read": "16d9a8722fff",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-30"
+  "on": "2026-12-31"
  },
  "cyclonedx/cyclonedx-property-taxonomy": {
   "en": "Lists and groups the official names for extra details in software component inventories",
@@ -4523,12 +4604,15 @@
   "on": "2026-12-29"
  },
  "cyclonedx/cyclonedx-python-lib": {
-  "en": "Lets Python programs create, read and check inventories of software and hardware",
-  "zh": "让 Python 程序生成、读取和检查软硬件清单",
+  "en": "Lets Python programs create, read and check lists of the parts that make up a computer system",
+  "zh": "让 Python 程序创建、读取和检查计算机系统组件清单",
   "field": null,
   "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "Check the AI disclosure and affirmation boxes, name the tools and models with their versions and summarize the key prompts in the pull request",
+  "ai_read": "5e5baeef0e5a",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-30"
+  "on": "2026-12-31"
  },
  "cyclonedx/sbom-utility": {
   "en": "Checks and compares software component lists and reports on licenses and security flaws",
@@ -4848,6 +4932,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "demiangomez/geode": {
+  "en": "Processes satellite measurements to track how positions on Earth change over time",
+  "zh": "处理卫星定位数据，追踪地表测量点的位置变化",
+  "field": "science",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "democracyclub/uk-polling-stations": {
   "en": "Helps UK voters find where to vote using information from local councils",
   "zh": "用地方议会提供的信息帮英国选民查找投票地点",
@@ -5043,6 +5135,17 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "dineshdhanoki/freescribe": {
+  "en": "Turns speech into editable text and subtitles and translates them in your browser",
+  "zh": "在浏览器里把语音转成可编辑的文字和字幕，并提供翻译",
+  "field": "accessibility",
+  "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "No conditions beyond the usual review",
+  "ai_read": "23ebd6d18a1c",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "diodeproject/mumot": {
   "en": "Lets people model chemical reactions, population changes and group behavior without writing equations",
@@ -5387,15 +5490,15 @@
   "on": "2026-12-27"
  },
  "dspace/dspace": {
-  "en": "Stores the digital works of universities and other institutions and gives lasting access to them",
-  "zh": "保存高校和各类机构的数字资料，并让人长期查阅",
+  "en": "Helps institutions preserve digital collections and keep them available over time",
+  "zh": "帮助机构保存数字馆藏，供人长期查阅",
   "field": "culture",
   "serves": "others",
   "takes_ai": true,
-  "ai_rule": "Say openly that you used AI and describe how you checked the code it wrote",
-  "ai_read": "62b7ca264a26",
-  "by": "Claude Opus",
-  "on": "2026-12-27"
+  "ai_rule": "Complete the AI disclosure, select No for incidental help alone and otherwise describe what AI did and how you checked accuracy, security and compliance with coding standards",
+  "ai_read": "14886cc8eeee",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "dspace/dspace-angular": {
   "en": "Lets people browse digital collections preserved by institutions",
@@ -5634,19 +5737,25 @@
  },
  "edgexfoundry/device-modbus-go": {
   "en": "Connects devices that communicate using Modbus to the EdgeX platform",
-  "zh": "将使用 Modbus 通信的设备接入 EdgeX 平台",
+  "zh": "把使用 Modbus 通信的设备接入 EdgeX 平台",
   "field": null,
   "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "No conditions beyond the usual review",
+  "ai_read": "a4bbedbcd4a8",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-30"
+  "on": "2026-12-31"
  },
  "edgexfoundry/device-mqtt-go": {
-  "en": "Feeds messages from an MQTT channel into EdgeX as readings from a device or sensor",
-  "zh": "把 MQTT 频道中的消息作为设备或传感器读数传给 EdgeX",
+  "en": "Lets EdgeX read messages sent over MQTT as sensor readings",
+  "zh": "让 EdgeX 把通过 MQTT 收到的消息当作传感器读数",
   "field": null,
   "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "No conditions beyond the usual review",
+  "ai_read": "a4bbedbcd4a8",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-29"
+  "on": "2026-12-31"
  },
  "edgexfoundry/device-rest-go": {
   "en": "Lets apps send data to EdgeX and lets EdgeX send commands to devices over the web",
@@ -6031,6 +6140,17 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "equalframework/equal": {
+  "en": "Helps developers build web apps and automatically create ways for other programs to use them",
+  "zh": "帮助开发者搭建网页应用，并自动生成供其他程序调用的接口",
+  "field": null,
+  "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "Keep changes within one package where possible, avoid dependencies on core internals, update data definitions, views and translations together, and report checks and compatibility issues",
+  "ai_read": "39e904254174",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "equinor/fusion-react-components": {
   "en": "Custom React components for a company's internal Fusion apps",
   "zh": "某公司内部Fusion应用的自定义React组件",
@@ -6094,6 +6214,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "eriknn/ha-pax_ble": {
+  "en": "Connects Pax and Vent-Axia extractor fans to Home Assistant over Bluetooth",
+  "zh": "通过蓝牙把 Pax 和 Vent-Axia 排气扇接入 Home Assistant",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "erlef/website": {
   "en": "Runs the website and blog of the foundation supporting the Erlang programming community",
@@ -6417,6 +6545,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "falling-fruit/falling-fruit-web": {
+  "en": "Shows places to forage for food on a map that works on phones and computers",
+  "zh": "在手机和电脑的地图上标出可以采集食物的地点",
+  "field": "environment",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "fanmixco/toastmasters-timer": {
   "en": "Times speeches at public speaking club meetings",
@@ -7061,8 +7197,11 @@
   "zh": "列出并下载仿真用的机器人模型和虚拟场景",
   "field": null,
   "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "Disclose AI use in the pull request and include an Assisted-by line in each affected commit",
+  "ai_read": "a505175299c2",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-29"
+  "on": "2026-12-31"
  },
  "gbif/registry-console": {
   "en": "Web front end for browsing and managing the registry of a biodiversity data network",
@@ -8624,15 +8763,15 @@
   "on": "2026-12-27"
  },
  "imagingdatacommons/slim": {
-  "en": "Lets researchers view and mark up microscope slides and analysis results in a browser",
-  "zh": "让研究人员在浏览器中查看和标注显微切片及分析结果",
-  "field": "science",
+  "en": "Lets people view and mark up digital microscope slides and their analysis results in a browser",
+  "zh": "在浏览器中查看和标注数字病理切片及其分析结果",
+  "field": "health",
   "serves": "others",
   "takes_ai": true,
-  "ai_rule": "Review, test and be ready to explain your work, list a human author and omit AI credits and chat links except for an Assisted-by line or GitHub’s automatic Copilot credit",
-  "ai_read": "025229c5ae58",
+  "ai_rule": "Review, test and explain the work yourself, omit AI authorship, credits and session links from commits and pull requests, and use an optional Assisted-by line for disclosure",
+  "ai_read": "0e7130e6c89c",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-30"
+  "on": "2026-12-31"
  },
  "imagoxv/nanoasv": {
   "en": "Works out which organisms are in a sample from marker genes read by Nanopore sequencing machines",
@@ -8681,6 +8820,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "improv-wifi/sdk-cpp": {
+  "en": "Helps device makers add Wi-Fi setup to their products",
+  "zh": "帮助设备厂商为产品添加无线网络设置功能",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "in-tech-gration/wdx-180": {
   "en": "Free introductory course in web development, split into 180 days",
@@ -8906,6 +9053,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "istador/smoo.it": {
+  "en": "Hosts a website for an add-on that lets people play Super Mario Odyssey online",
+  "zh": "为超级马力欧奥德赛的联机模组提供网站",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "istio/test-infra": {
   "en": "Runs automated tests and keeps the software used by the Istio project up to date",
   "zh": "自动运行测试并更新 Istio 项目所用的软件",
@@ -8963,15 +9118,15 @@
   "on": "2026-12-27"
  },
  "itzg/mc-image-helper": {
-  "en": "Unpacks files and installs packs of game modifications for Minecraft servers",
-  "zh": "为《我的世界》服务器解压文件并安装模组包",
+  "en": "Unpacks files and installs collections of mods for Minecraft servers",
+  "zh": "为《我的世界》服务器解压文件、安装模组整合包",
   "field": null,
   "serves": "others",
   "takes_ai": true,
-  "ai_rule": "Lead with questions and trade-offs, summarize the problem and fix yourself, review everything, explain each line, follow project style, omit AI co-authors and flag drafts with specific questions",
-  "ai_read": "d7ed19a23ccf",
+  "ai_rule": "Review everything, explain each change, follow project style, handwrite a summary with questions first, mark drafts and credit AI in an Assisted-by line instead of as a co-author",
+  "ai_read": "960f17480b96",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-30"
+  "on": "2026-12-31"
  },
  "iudeen/asgijwtsignaturevalidatormiddleware": {
   "en": "Rejects web requests whose signed JSON body was changed on the way",
@@ -8990,15 +9145,15 @@
   "on": "2026-12-27"
  },
  "iyanuoluwa007/signlytic_ai": {
-  "en": "Translates between British Sign Language and English, with an animated figure that signs",
-  "zh": "英国手语和英语互译，并用动画人物打出手语",
+  "en": "Translates British Sign Language videos into spoken or written English and English into animated signs",
+  "zh": "把英国手语视频译成英语语音或文字，也能把英语转成手语动画",
   "field": "accessibility",
   "serves": "others",
   "takes_ai": true,
-  "ai_rule": "Tick the AI box and say what the tool did, read, run and test every line, and have a fluent signer check anything about how signs are made",
-  "ai_read": "f839feef76c9",
-  "by": "Claude Opus",
-  "on": "2026-12-27"
+  "ai_rule": "Complete the PR checklist, name the AI and its role, read, run, test and explain every change, verify every claim and have a fluent British Sign Language user check all signing content",
+  "ai_read": "3e8a4e187688",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "j08ny/std-curves": {
   "en": "Lists the mathematical details of elliptic curves used in cryptography standards",
@@ -9449,6 +9604,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "juacas/zte_tracker": {
+  "en": "Lets Home Assistant manage a ZTE router and show which devices are connected",
+  "zh": "让用户在 Home Assistant 中管理中兴路由器并查看联网设备",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "juanep97/iop4": {
   "en": "Processes telescope photometry and polarimetry data from two observatories and stores results in a database",
   "zh": "处理两座天文台的光度与偏振观测数据并存入数据库",
@@ -9456,6 +9619,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "juarezr/solrcopy": {
+  "en": "Backs up, restores and moves documents stored in the Apache Solr search engine",
+  "zh": "备份、恢复和迁移 Apache Solr 搜索引擎中的文档",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "jubiotech/detl": {
   "en": "Reads and analyzes raw data exports from DASware bioreactor control software",
@@ -9496,6 +9667,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
+ },
+ "juliaai/mljlinearmodels.jl": {
+  "en": "Uses relationships in data to predict numbers or sort items into groups",
+  "zh": "根据数据中的关联预测数值或给事物分类",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "juliaconstraints/compositionalnetworks.jl": {
   "en": "Learns readable formulas for measuring how far a proposed solution falls short of the rules",
@@ -10009,12 +10188,15 @@
   "on": "2026-12-27"
  },
  "kitswas/virtualgamepad-pc": {
-  "en": "Lets Windows and Linux computers receive controls from a virtual gamepad",
-  "zh": "让 Windows 和 Linux 电脑接收虚拟游戏手柄的操作指令",
+  "en": "Lets a Windows or Linux computer receive input from a virtual game controller",
+  "zh": "让 Windows 或 Linux 电脑接收虚拟游戏手柄的操作指令",
   "field": null,
   "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "Select the AI option in the pull request, name the tool, describe what it generated and what you personally reviewed and tested, and make sure you understand the whole change",
+  "ai_read": "f06be6d1ef97",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-30"
+  "on": "2026-12-31"
  },
  "kittehorg/kittehircclientlib": {
   "en": "Lets Java programs connect to IRC chat rooms",
@@ -12706,15 +12888,15 @@
   "on": "2026-12-29"
  },
  "nextcloud/privacy": {
-  "en": "Shows where your data is stored and who can access it, including administrators",
-  "zh": "显示数据存放在哪里，以及哪些人有权访问，包括管理员",
+  "en": "Shows where your files are stored and who can see them, including administrators",
+  "zh": "显示文件存放的位置，以及哪些人有权查看，包括管理员",
   "field": "safety",
   "serves": "others",
   "takes_ai": true,
-  "ai_rule": "Disclose AI in the PR and AI-drafted messages, add Assisted-by: AGENT_NAME:MODEL_VERSION to affected commits, check licenses, review, clean up and test code, and personally test behavior changes live",
-  "ai_read": "fd0f4678747c",
+  "ai_rule": "Explain AI use in the PR, add Assisted-by: agent:model-version to each affected commit, review and test everything yourself, check behavior changes live and verify license compatibility",
+  "ai_read": "97e80849ba9d",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-29"
+  "on": "2026-12-31"
  },
  "nextcloud/recommendations": {
   "en": "Suggests files based on your favorites and how recently or often you use them",
@@ -13399,15 +13581,15 @@
   "on": "2026-12-29"
  },
  "openedx/edx-toggles": {
-  "en": "Helps programmers switch features of an online course platform on and off and report their status",
-  "zh": "在线课程平台的功能开关工具，可设置开关并汇报状态",
+  "en": "Lets teams switch software features on or off and see which ones are active",
+  "zh": "让团队启用或停用软件功能，并查看当前启用了哪些功能",
   "field": null,
   "serves": "others",
   "takes_ai": true,
-  "ai_rule": "Use only Copilot, Claude, OpenAI, Amazon or Google tools, say so in the pull request, and review, check and be able to explain everything you send",
-  "ai_read": "11f0739f5a4d",
-  "by": "Claude Opus",
-  "on": "2026-12-27"
+  "ai_rule": "Use only Microsoft Copilot, Claude, OpenAI, AWS or Google tools, disclose material help in PRs and issues, credit AI co-authors when applicable, verify all work and ensure you can license it",
+  "ai_read": "868b72da3f72",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "openedx/frontend-app-learner-record": {
   "en": "Web page where learners see their progress and grades in study programs and share their certificates",
@@ -16614,14 +16796,14 @@
  },
  "spenserblack/gengo": {
   "en": "Identifies the programming languages in a set of files and shows how much of each is used",
-  "zh": "识别一组文件所用的编程语言并统计各语言的占比",
+  "zh": "识别文件所用的编程语言并统计各自占比",
   "field": null,
   "serves": "others",
   "takes_ai": true,
-  "ai_rule": "Understand, review and clean up the changes yourself before submitting them and apply your own judgment when addressing issues or feedback",
-  "ai_read": "696b7979a277",
+  "ai_rule": "Understand, review and clean up the work yourself and use your own judgment throughout, including when addressing feedback",
+  "ai_read": "c42271e8e64b",
   "by": "Codex (gpt-6.3-astra)",
-  "on": "2026-12-29"
+  "on": "2026-12-31"
  },
  "sphereserver/scripts-x": {
   "en": "Collection of game world scripts for a server that runs Ultima Online style multiplayer games",

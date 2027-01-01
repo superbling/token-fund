@@ -47,8 +47,8 @@
 ## 往哪边走
 
 <!-- ways -->
-- **[挂求助牌的小项目](lists/raised-hand.zh-CN.md)**<br>做了三年以上的小项目，主人自己给问题挂了“求助”（help wanted）标签。<br>205 个项目，278 件活，一般等了 3 年 10 个月。
-- **[公益项目](lists/public-good.zh-CN.md)**<br>医疗、教育、科研、气候、公共服务。在[数字公益产品登记册](https://www.digitalpublicgoods.net)上，或者做的是同一类好事。<br>48 个项目，67 件活，一般等了 2 年 11 个月。
+- **[挂求助牌的小项目](lists/raised-hand.zh-CN.md)**<br>做了三年以上的小项目，主人自己给问题挂了“求助”（help wanted）标签。<br>210 个项目，287 件活，一般等了 3 年 10 个月。
+- **[公益项目](lists/public-good.zh-CN.md)**<br>医疗、教育、科研、气候、公共服务。在[数字公益产品登记册](https://www.digitalpublicgoods.net)上，或者做的是同一类好事。<br>49 个项目，69 件活，一般等了 3 年 1 个月。
 - **[一个人撑着的底层库](lists/load-bearing.zh-CN.md)**<br>很多软件都依赖它，却只有一个人能发新版。<br>4 个项目，6 件活，一般等了 4 年 7 个月。
 
 每件活上名单之前，都由 AI 读过求助，再对过现在的代码。目前读了 4,123 条，留下 444 条；其余的早就做完了，在等项目主人拿主意，或者说得太少。
@@ -64,11 +64,11 @@
 - **AA** [CRSU-Apps/MetaInsight](https://github.com/CRSU-Apps/MetaInsight)<br>汇总多项医学研究的结果，比较不同疗法并显示排名<br>医疗 · 2023 年 2 月开始求助 · 1 件活等人做
 - **AA** [EastsidePreparatorySchool/epschedule](https://github.com/EastsidePreparatorySchool/epschedule)<br>让伊斯特赛德预备学校的学生查看课表<br>教育 · 2023 年 9 月开始求助 · 1 件活等人做
 - **AA** [OpenSourceAWE/AtmosphericModels.jl](https://github.com/OpenSourceAWE/AtmosphericModels.jl)<br>模拟风速随高度的变化，用于研究高空风力发电系统<br>环境 · 2025 年 7 月开始求助 · 1 件活等人做
+- **AA** [nextcloud/privacy](https://github.com/nextcloud/privacy)<br>显示文件存放的位置，以及哪些人有权查看，包括管理员<br>安全 · 2019 年 11 月开始求助 · 2 件活等人做
 - **AA** [ClimateImpactLab/dodola](https://github.com/ClimateImpactLab/dodola)<br>校正气候模型数据的偏差，并细化到更小的地区<br>环境 · 2022 年 3 月开始求助 · 2 件活等人做
 - **AA** [public-convenience-ltd/toiletmap](https://github.com/public-convenience-ltd/toiletmap)<br>英国公共厕所地图，收录超过 1.4 万处<br>公共事务 · 2024 年 10 月开始求助 · 1 件活等人做
 - **AA** [OMR-PRAIG-UA-ES/kernpy](https://github.com/OMR-PRAIG-UA-ES/kernpy)<br>处理用现代记谱法或古代有量记谱法记录的数字乐谱，供音乐分析使用<br>文化 · 2025 年 2 月开始求助 · 1 件活等人做
 - **AA** [toonarmycaptain/dionysus](https://github.com/toonarmycaptain/dionysus)<br>面向教师的命令行程序，用头像、昵称或姓名绘制学生成绩图<br>教育 · 2025 年 8 月开始求助 · 1 件活等人做
-- **AA** [AndreaBozzo/Ceres](https://github.com/AndreaBozzo/Ceres)<br>把各个开放数据门户的数据集说明汇成一个目录，并持续更新<br>公共事务 · 2025 年 12 月开始求助 · 1 件活等人做
 <!-- /top -->
 
 拿不定主意就让 AI 抽。等级越高、答复越快的项目，被抽到的次数越多。
