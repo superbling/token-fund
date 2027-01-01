@@ -9,6 +9,7 @@ import urllib.parse
 import urllib.request
 
 API = "https://api.github.com"
+KEYCHAIN = 3  # seconds gh waits for the keychain; after that it says there is no sign-in, also when there is one (cli/cli, internal/keyring/keyring.go)
 _token = None
 
 
@@ -28,14 +29,18 @@ def token():
         if os.environ.get(name):
             _token = os.environ[name]
             return _token
-    try:
-        out = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True)
-    except FileNotFoundError:
-        raise GitHubError("GitHub CLI not found. Install gh, then run: gh auth login")
-    if out.returncode != 0 or not out.stdout.strip():
-        raise GitHubError("Not signed in to GitHub. Run: gh auth login")
-    _token = out.stdout.strip()
-    return _token
+    for _ in range(5):
+        asked = time.monotonic()
+        try:
+            out = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True)
+        except FileNotFoundError:
+            raise GitHubError("GitHub CLI not found. Install gh, then run: gh auth login")
+        if out.returncode == 0 and out.stdout.strip():
+            _token = out.stdout.strip()
+            return _token
+        if time.monotonic() - asked < KEYCHAIN:
+            raise GitHubError("Not signed in to GitHub. Run: gh auth login")
+    raise GitHubError("GitHub CLI could not read its sign-in, five times over: this computer is too busy, or you are not signed in (gh auth login)")
 
 
 def signed_in():
