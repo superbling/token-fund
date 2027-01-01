@@ -46,6 +46,7 @@
 - **A** [vcflib/vcflib](https://github.com/vcflib/vcflib)<br>读取和编辑记录基因组差异的文件<br>→ [修复 vcffilter 在大于等于和小于等于比较时的崩溃，确保包含边界值](https://github.com/vcflib/vcflib/issues/195)<br>→ [让 vcfhethomratio 在未指定输入文件时从标准输入读取数据](https://github.com/vcflib/vcflib/issues/261)<br>科研 · 2017 年 5 月开始求助 · 还有 1 件
 - **A** [consuldemocracy/consuldemocracy](https://github.com/consuldemocracy/consuldemocracy)<br>让居民提案、讨论并投票参与地方事务的公民参与平台<br>→ [自定义图片与默认图片同名时，让资源预编译优先用自定义图片，不再报错](https://github.com/consuldemocracy/consuldemocracy/issues/4882)<br>公共事务 · 2022 年 7 月开始求助
 - **A** [NOAA-GFDL/fre-cli](https://github.com/NOAA-GFDL/fre-cli)<br>用命令行编译、运行气候模型并处理其输出的工具<br>→ [构建子命令没按顺序执行时，明确提示缺了哪一步](https://github.com/NOAA-GFDL/fre-cli/issues/274)<br>科研 · 2024 年 11 月开始求助
+- **B** [OpenFn/lightning](https://github.com/OpenFn/lightning)<br>帮助政府和非营利组织跨系统共享数据，自动完成报表编制等工作<br>→ [让生产环境在没有配置 worker 密钥时也能单独运行数据库迁移](https://github.com/OpenFn/lightning/issues/2211)<br>公共事务 · 2024 年 6 月开始求助
 - **B** [fulcrumgenomics/fgbio](https://github.com/fulcrumgenomics/fgbio)<br>分析基因组数据的工具集，主要针对高通量测序<br>→ [让 SamBuilder 的 addPair 能分别给两端设置属性](https://github.com/fulcrumgenomics/fgbio/issues/244)<br>→ [让 identity 策略自动覆盖编辑距离参数并更新文档](https://github.com/fulcrumgenomics/fgbio/issues/905)<br>科研 · 2017 年 6 月开始求助
 - **B** [hail-is/hail](https://github.com/hail-is/hail)<br>把计算分到多台机器上，分析超大规模的基因组数据<br>→ [让 hailctl dataproc 读取项目 ID 时遵从 --configuration](https://github.com/hail-is/hail/issues/9587)<br>→ [给只用行键索引矩阵表的情况加上清晰的报错信息](https://github.com/hail-is/hail/issues/14237)<br>科研 · 2020 年 10 月开始求助
 

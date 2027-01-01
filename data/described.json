@@ -12938,6 +12938,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "nayjest/ai-microcore": {
+  "en": "Lets apps switch between AI models and search services without rewriting the app",
+  "zh": "让应用无需改写代码就能切换人工智能模型和搜索服务",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "nazaraengine/shaderlang": {
   "en": "Lets people write graphics effects once for use with both Vulkan and OpenGL",
   "zh": "让同一套图形特效代码能用于 Vulkan 和 OpenGL",
@@ -12994,6 +13002,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "necoro/feed2imap-go": {
+  "en": "Delivers updates from websites as messages in an email folder",
+  "zh": "把订阅的网站更新以邮件形式存入邮箱文件夹",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "needle-tools/asset-explorer": {
   "en": "Public gallery for comparing 3D glTF files with their USDZ conversions side by side",
   "zh": "并排对比 glTF 三维文件及其 USDZ 转换结果的公开图库",
@@ -13034,6 +13050,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "nemestats/nemestats": {
+  "en": "Tracks which board games a group plays and who wins each game",
+  "zh": "记录一群人玩过哪些桌游和每局的赢家",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "nemirtingas/ingame_overlay": {
   "en": "Shows custom controls and information over a running game or app",
   "zh": "在运行中的游戏或应用画面上叠加自定义控件和信息",
@@ -13069,6 +13093,22 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "neptune-crypto/neptune-core": {
+  "en": "Lets people send cryptocurrency directly to each other anonymously",
+  "zh": "让人们用加密货币直接向彼此匿名转账",
+  "field": null,
+  "serves": "coin",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "netcentric/accesscontroltool": {
+  "en": "Manages user groups and who can access content in Adobe Experience Manager",
+  "zh": "管理 Adobe Experience Manager 的用户组和内容访问权限",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "nethermindeth/docs": {
   "en": "Documentation website source for an Ethereum node software",
   "zh": "以太坊节点软件的文档网站源码",
@@ -13084,6 +13124,17 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "neuroml/pyneuroml": {
+  "en": "Reads, writes and runs models of nerve cells and analyzes the results",
+  "zh": "读写和运行神经细胞模型，分析模拟结果",
+  "field": "science",
+  "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "Submit all AI-assisted changes through a pull request, explain in detail what the AI contributed, and personally review, understand and test all code it wrote",
+  "ai_read": "cbf12b1be181",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "neurotechx/moabb": {
   "en": "Compares methods for controlling computers with brain signals, using many open EEG data sets",
@@ -13160,6 +13211,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "nextcommunity/nextcommunity.github.io": {
+  "en": "Lists profiles of open source programmers from around the world",
+  "zh": "汇集世界各地开源程序员的个人简介",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "nextflow-io/nf-ga4gh": {
   "en": "Lets Nextflow pipelines run tasks and fetch data through open genomics standards",
@@ -13292,6 +13351,14 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "nitrokey/libnitrokey": {
+  "en": "Lets programs communicate with Nitrokey USB security devices",
+  "zh": "让程序与 Nitrokey USB 安全设备通信",
+  "field": null,
+  "serves": "company",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "nlnetlabs/simdzone": {
   "en": "Reads files that list domain names and their associated records, such as internet addresses",
   "zh": "读取列有域名及其对应网络地址等记录的文件",
@@ -13411,6 +13478,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "nodsoft/moltenobsidian": {
+  "en": "Turns Obsidian notes into web pages and lets readers browse whole collections",
+  "zh": "把 Obsidian 笔记转成网页，供读者浏览整个笔记库",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "noelierx/gameher": {
   "en": "Website for a French group promoting gender diversity in gaming, esports and streaming",
@@ -13666,6 +13741,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "oca/oca-github-bot": {
+  "en": "Alerts maintainers to proposed changes and automates routine work for the Odoo community on GitHub",
+  "zh": "在 GitHub 上通知维护者有人提出修改，并自动处理 Odoo 社区的日常事务",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "oca/sale-channel": {
   "en": "Odoo add-ons that add sales channels and link them to contacts and products",
   "zh": "给 Odoo 增加销售渠道，并与联系人和产品关联的插件",
@@ -13738,6 +13821,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "ohdsi/webapi": {
+  "en": "Groups patients by medical criteria and calculates how often new cases occur in each group",
+  "zh": "按医学标准划分患者群体，计算各组的发病率",
+  "field": "health",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "ohs-foundation/kotlin-fhir": {
   "en": "Helps apps on different devices share health records in a standard format",
   "zh": "帮助不同设备上的应用按统一格式交换健康记录",
@@ -13777,6 +13868,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "onroerenderfgoed/atramhasis": {
+  "en": "Lets people build and edit lists of terms online and show how the terms relate to each other",
+  "zh": "让人们在线编制和修改词表，标明词语之间的关系",
+  "field": "culture",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "open-cluster-management-io/argocd-pull-integration": {
   "en": "Lets each Kubernetes cluster fetch its assigned applications and report how they are running",
@@ -13818,6 +13917,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "openbeta/openbeta-graphql": {
+  "en": "Lets apps look up climbing areas and routes in a shared catalog",
+  "zh": "让应用从共享目录中查询攀岩地点和路线",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "opencadc/science-platform": {
   "en": "Gives researchers separate workspaces to run scientific software on CANFAR",
   "zh": "为研究人员提供独立工作空间，在 CANFAR 上运行科研软件",
@@ -13844,6 +13951,17 @@
   "ai_read": "bbbb855e3b2d",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "opencloning/opencloning": {
+  "en": "Helps researchers plan and record DNA cloning and gene editing experiments",
+  "zh": "帮助研究人员规划和记录 DNA 克隆与基因编辑实验",
+  "field": "science",
+  "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "No conditions beyond the usual review",
+  "ai_read": "9de1e2d919e6",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "opencollective/opencollective": {
   "en": "Issue list and planning papers of a website where communities raise money and share their finances openly",
@@ -13938,12 +14056,15 @@
   "on": "2026-12-30"
  },
  "openfn/lightning": {
-  "en": "Automates workflows and links information systems for governments and aid organisations",
-  "zh": "为政府和公益组织自动化工作流程并打通信息系统",
+  "en": "Helps governments and nonprofits share data across systems and automate tasks such as reporting",
+  "zh": "帮助政府和非营利组织跨系统共享数据，自动完成报表编制等工作",
   "field": "civic",
   "serves": "others",
-  "by": "Claude Sonnet",
-  "on": "2026-12-27"
+  "takes_ai": true,
+  "ai_rule": "Have AI review your code before submitting and tick the box in the pull request showing whether you used Claude Code, another model or no AI",
+  "ai_read": "811dbbd61182",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "openforis/sepal-doc": {
   "en": "User documentation for an online platform, available in English, French and Spanish",
@@ -13960,6 +14081,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "opengreekandlatin/first1kgreek": {
+  "en": "Collects digital editions of early Greek texts organized by author and work",
+  "zh": "收录早期希腊文著作的电子版，按作者和作品整理",
+  "field": "culture",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "openiss/openiss": {
   "en": "Combines motion data from different cameras for animation and visual effects",
@@ -14000,6 +14129,14 @@
   "serves": "others",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "openlittermap/openlittermap-web": {
+  "en": "Maps where people report litter and plastic pollution",
+  "zh": "在地图上标出人们报告的垃圾和塑料污染地点",
+  "field": "environment",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "openmethane/openmethane-prior": {
   "en": "Calculates a gridded estimate of methane emissions across Australia as a starting point for models",
@@ -14240,6 +14377,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "osiris-team/autoplug-client": {
+  "en": "Automatically updates server software and game add-ons, makes backups and schedules restarts",
+  "zh": "自动更新服务器软件和游戏插件，备份数据并安排定时重启",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "oskarstark/doctor-rst": {
   "en": "Checks whether documentation follows a chosen set of formatting rules",
   "zh": "按选定的格式规范检查文档",
@@ -14283,6 +14428,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "ossystems/compress-tools-rs": {
+  "en": "Lets programs work with compressed files",
+  "zh": "让程序处理压缩文件",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "ostaphep/ostap": {
   "en": "Helps physicists analyze data from particle experiments",
   "zh": "帮助物理学家分析粒子实验数据",
@@ -14323,6 +14476,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "outdatedguy/internet_connection_checker_plus": {
+  "en": "Checks whether an app can reach the internet by contacting sites outside the local network",
+  "zh": "通过访问外部网站检查应用能否连上互联网",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "overture-stack/lectern": {
   "en": "Stores and versions data dictionaries that define and validate tabular data collected for genomics research",
   "zh": "保存数据字典并管理版本，用于校验基因组研究的表格数据",
@@ -14338,6 +14499,17 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "owlet7/wadfusion": {
+  "en": "Combines classic Doom games into one file so players can choose a game from a single menu",
+  "zh": "把多款经典《毁灭战士》游戏合成一个文件，方便玩家从同一菜单选游戏",
+  "field": null,
+  "serves": "others",
+  "takes_ai": false,
+  "ai_rule": null,
+  "ai_read": "8aacb9a42d69",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "ownasaurus/usbton64v2": {
   "en": "Hardware and firmware that let USB keyboards and game controllers work as Nintendo 64 controllers",
@@ -14435,6 +14607,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "papermc/docs": {
+  "en": "Publishes online guides for a family of related software projects",
+  "zh": "为一系列相关软件项目发布在线指南",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "paradoxgameconverters/imperatortock3": {
   "en": "Turns saved games from Imperator: Rome into playable scenarios for Crusader Kings III",
   "zh": "把《大将军：罗马》的存档转成《十字军之王3》可玩的剧本",
@@ -14443,6 +14623,22 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "parthjadhav/rust_search": {
+  "en": "Lets apps find files and folders by name, file type, size or date",
+  "zh": "让应用按名称、文件类型、大小或日期查找文件和文件夹",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "partitionedarrays/partitionedarrays.jl": {
+  "en": "Splits calculations on large tables of mostly zeros across multiple computers",
+  "zh": "让多台计算机分担大型表格的运算，适用于大部分数值为零的表格",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "partman7/ps-client": {
   "en": "Connects bots and programs to Pokemon Showdown servers and keeps room and user data in sync",
   "zh": "让机器人和程序连接宝可梦对战服务器并同步房间与用户数据",
@@ -14450,6 +14646,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "patbox/universalgraves": {
+  "en": "Stores a player's belongings in a protected grave when their character dies",
+  "zh": "游戏角色死亡后，将随身物品存入受保护的墓地",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "pato-ontology/pato": {
   "en": "Defines standard terms for describing and measuring traits of living things",
@@ -14531,6 +14735,14 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "peculiarventures/webcrypto-liner": {
+  "en": "Adds missing encryption features to older web browsers so they can run newer web apps",
+  "zh": "为旧浏览器补上缺少的加密功能，让它们能运行较新的网页应用",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "peeweep-test/.github": {
   "en": "Shared workflows and settings for managing repositories, teams and checks across a GitHub organisation",
   "zh": "统一管理组织内仓库、团队和检查的共享工作流与设置",
@@ -14598,6 +14810,14 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "pepperdash/essentials": {
+  "en": "Lets people set up Crestron systems to control audio and video equipment",
+  "zh": "让用户配置 Crestron 系统来控制音视频设备",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "perchik71/creation-kit-platform-extended": {
   "en": "Fixes bugs and adds features to Bethesda’s editor for making game modifications",
   "zh": "修复贝塞斯达游戏模组编辑器的错误并扩充功能",
@@ -14605,6 +14825,22 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "percolatingstudio/prettyblocks": {
+  "en": "Lets shop owners build pages for their PrestaShop online stores",
+  "zh": "让店主为自己的 PrestaShop 网店搭建页面",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "perseusdl/canonical-greeklit": {
+  "en": "Collects Greek literary texts and annotations for a digital library",
+  "zh": "为数字图书馆汇集希腊文学作品及其注释",
+  "field": "culture",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "peternator7/strum": {
   "en": "Macros for Rust that convert enums to and from strings and numbers and list their variants",
@@ -14638,6 +14874,22 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "phenoapps/field-book": {
+  "en": "Lets researchers record the traits they observe in the field and transfer the data between devices",
+  "zh": "让研究人员记录野外观察到的生物性状，并在设备间传输数据",
+  "field": "science",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "philipreasa/var_dump": {
+  "en": "Makes data printed by PHP programs easier to read in Chrome",
+  "zh": "在 Chrome 中重新排版 PHP 程序输出的数据，方便阅读",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "phin1x/go-ipp": {
   "en": "Lets Go programs send files to network printers and read their replies",
   "zh": "让 Go 程序向网络打印机发送文件并读取打印机的回复",
@@ -14657,6 +14909,17 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "phoenix616/resourcepacksplugins": {
+  "en": "Lets Minecraft servers assign resource packs by world or let players choose their own",
+  "zh": "让 Minecraft 服务器按世界分配资源包，也可让玩家自行选择",
+  "field": null,
+  "serves": "others",
+  "takes_ai": false,
+  "ai_rule": null,
+  "ai_read": "3c38fe99cc7d",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "photolith/photolith": {
   "en": "Database for storing, annotating and reading images of fish ear bones",
   "zh": "保存、标注和判读鱼耳石图像的数据库",
@@ -14673,6 +14936,14 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "picolab/pico-engine": {
+  "en": "Runs rules that tell software how to respond to events",
+  "zh": "执行预设规则，让软件在事件发生时作出相应反应",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "pik-gane/vodle": {
   "en": "App that helps a group of people reach a fair decision together",
   "zh": "帮一群人一起商量出公平决定的应用",
@@ -14688,6 +14959,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "piwigo/piwigo-bootstrap-darkroom": {
+  "en": "Adapts photo galleries to phone screens and adds full-screen slideshows and video playback",
+  "zh": "让相册适配手机屏幕，并支持全屏幻灯片和视频播放",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "pjb518/foundryvtt-level-up-official": {
   "en": "Adds role-playing rules for spells, combat moves and item effects to a virtual tabletop",
@@ -14737,6 +15016,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "plotpystack/guidata": {
+  "en": "Automatically creates forms for viewing and editing data",
+  "zh": "自动生成供人查看和编辑数据的表单",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "pluginkollektiv/antivirus": {
   "en": "Scans WordPress themes daily and emails the site owner if it finds suspicious code",
   "zh": "每天扫描 WordPress 主题文件，发现可疑代码就发邮件提醒站长",
@@ -14769,6 +15056,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "podcastindex-org/web-ui": {
+  "en": "Lets visitors search a public podcast directory and listen to episodes on the website",
+  "zh": "让访客搜索公开的播客目录并在网站上收听节目",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "pokemonautomation/arduino-source": {
   "en": "Runs programs on Arduino boards to automate tasks in Pokémon games",
   "zh": "用 Arduino 开发板自动完成宝可梦游戏中的操作",
@@ -14779,6 +15074,14 @@
   "ai_read": "5d5956b8caef",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
+ },
+ "poly-haven/polyhaven.com": {
+  "en": "Runs the website for a public project",
+  "zh": "运行一个公共项目的网站",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "pomerium/cli": {
   "en": "Checks your identity and encrypts connections to services you use outside a browser",
@@ -14874,6 +15177,22 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "ppuc/zedmd": {
+  "en": "Runs a physical dot-matrix display for virtual and real pinball machines",
+  "zh": "驱动虚拟和实体弹球机使用的点阵显示屏",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "prabalsaxena01/obsidian-widgets": {
+  "en": "Adds clocks, quotes and countdowns to Obsidian notes and dashboards",
+  "zh": "在 Obsidian 笔记和仪表盘中添加时钟、引语和倒计时",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "prashant-bhapkar/awesome-security-resources": {
   "en": "Lists security tools and free lessons on protecting AI systems, websites and apps",
   "zh": "汇集安全工具和保护人工智能系统、网站及应用的免费教程",
@@ -14897,6 +15216,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "princesofdarknessmod/princesofdarknessmod-for-ck3": {
+  "en": "Lets players rule a medieval realm as a vampire or werewolf in Crusader Kings III",
+  "zh": "让玩家在《十字军之王3》中以吸血鬼或狼人的身份统治中世纪领地",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "priv-kweihmann/oelint-adv": {
   "en": "Checks BitBake software build instructions for common mistakes and style issues",
@@ -15053,6 +15380,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "pslmodels/og-core": {
+  "en": "Models how taxes and government spending affect wages, investment and the economy across generations",
+  "zh": "模拟税收和政府支出对不同世代的工资、投资和整体经济的影响",
+  "field": "science",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "psycopg/psycopg": {
   "en": "Connects Python programs to PostgreSQL databases",
   "zh": "让 Python 程序连接 PostgreSQL 数据库",
@@ -15068,6 +15403,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "ptrskay3/axum-prometheus": {
+  "en": "Counts requests to a web service and tracks how long they take and how many are still in progress",
+  "zh": "统计网络服务收到的请求数、处理耗时和仍在处理的请求数",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "ptt-official-app/go-pttbbs": {
   "en": "Runs an online bulletin board using the Go programming language",
@@ -15171,6 +15514,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "purpurmc/purpurextras": {
+  "en": "Adds gameplay features and settings for Minecraft server owners",
+  "zh": "为《我的世界》服务器增添新玩法和可调选项",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "puzzle/decidim-zuerich": {
   "en": "Customised participation platforms where Zurich residents join municipal processes and projects",
   "zh": "苏黎世市民参与市政流程和社区事务的定制化平台",
@@ -15187,6 +15538,22 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "pyabel/pyabel": {
+  "en": "Converts cross sections of objects with cylindrical symmetry to flat projections and back",
+  "zh": "在圆柱对称物体的截面图和平面投影之间相互转换",
+  "field": "science",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "pycalendar/recurring-ical-events": {
+  "en": "Works out when calendar events, tasks, reminders and journal entries repeat",
+  "zh": "计算日历中日程、任务、提醒和日记的重复时间",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "pyenphase/pyenphase": {
   "en": "Lets other programs control Enphase Envoy devices",
   "zh": "让其他程序控制 Enphase Envoy 设备",
@@ -15194,6 +15561,22 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
+ },
+ "pylons/pyramid_openapi3": {
+  "en": "Checks that requests to a web service and its replies follow the published rules",
+  "zh": "检查网络服务收到的请求和发出的回复是否符合公开的规范",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "pylops/pyproximal": {
+  "en": "Finds the best solution to a math problem even when the graph has sharp corners or choices are limited",
+  "zh": "即使函数图像有尖角或选择受限，也能求出数学问题的最优解",
+  "field": "science",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "pyopensci/pyos-sphinx-theme": {
   "en": "Visual theme for Sphinx documentation sites that keeps an open science organisation's guides looking alike",
@@ -15294,6 +15677,14 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "qendolin/better-clouds": {
+  "en": "Adds layers of blocky 3D clouds to Minecraft and lets players adjust how they look",
+  "zh": "给《我的世界》添上多层方块状立体云，玩家可调整云的外观",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "qiime2/q2-longitudinal": {
   "en": "Plugin for microbiome analysis software that compares paired samples and changes over time",
   "zh": "微生物组分析软件的插件，用于比较配对样本和随时间的变化",
@@ -15310,6 +15701,17 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "qiskit/documentation": {
+  "en": "Provides guides, tutorials and courses for IBM’s quantum computing platform",
+  "zh": "提供 IBM 量子计算平台的使用指南、教程和课程",
+  "field": null,
+  "serves": "company",
+  "takes_ai": true,
+  "ai_rule": "Use no AI for good first issues, disclose all AI use in the PR, post and explain code yourself, review it, add value beyond prompting, be concise and follow license, tool and authorship rules",
+  "ai_read": "c541d9fbdde2",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "qt3uw/qt3-utils": {
   "en": "Controls lab instruments and collects data for confocal microscope and quantum spin experiments",
   "zh": "控制实验室仪器并采集共聚焦显微镜和量子自旋实验的数据",
@@ -15325,6 +15727,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "quantumsavory/quantumclifford.jl": {
+  "en": "Simulates how certain quantum circuits change the states of thousands of quantum bits",
+  "zh": "模拟特定量子电路如何改动数千个量子比特的状态",
+  "field": "science",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "quelea-projection/planning-center-java-api": {
   "en": "Lets Java programs read and change data in Planning Center, a church scheduling service",
@@ -15350,6 +15760,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "qw-group/mvdsv": {
+  "en": "Hosts QuakeWorld matches and records each player’s view for replay",
+  "zh": "开设 QuakeWorld 对战服务器，录下每位玩家的视角供回放",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "r-anime/stylesheet": {
   "en": "Sets the appearance of Reddit's anime community pages",
   "zh": "设置 Reddit 动漫社区页面的外观",
@@ -15365,6 +15783,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "r2northstartools/flightcore": {
+  "en": "Installs, updates and launches Northstar for Titanfall 2 and manages game add-ons",
+  "zh": "安装、更新和启动《泰坦陨落2》的 Northstar，并管理游戏模组",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "ra3xdh/qucs_s-help": {
   "en": "User documentation for a circuit simulator, built as web pages, PDF and EPUB",
@@ -15416,6 +15842,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
+ },
+ "ramendr/ramen": {
+  "en": "Moves apps and their data to a second group of servers during maintenance or after a failure",
+  "zh": "在维护期间或发生故障后，将应用和数据转移到另一组服务器",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "rampaa/jl": {
   "en": "Looks up Japanese words and expressions in a pop-up dictionary",
@@ -15516,6 +15950,22 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "realdevsquad/website-backend": {
+  "en": "Handles requests from a developer group’s websites and web apps",
+  "zh": "处理开发者团体旗下网站和网页应用发来的请求",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "rebeltechnology/openware": {
+  "en": "Runs the electronics in Rebel Technology’s OWL synthesizer devices",
+  "zh": "控制 Rebel Technology 的 OWL 系列合成器设备",
+  "field": null,
+  "serves": "company",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "rebuttalchat/rebuttalserver": {
   "en": "Chat server with text channels and voice, webcam and livestream rooms, extended by plugins and themes",
   "zh": "聊天服务器，含文字频道和语音、摄像头、直播房间，可用插件和主题扩展",
@@ -15548,6 +15998,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "refactorio/redmew": {
+  "en": "Adds custom maps and scripted scenarios to public Factorio games",
+  "zh": "为《异星工厂》公开联机游戏提供自制地图和由脚本控制的场景",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "relistennet/relisten-mobile": {
   "en": "Streams recordings of over 200,000 concerts for free on phones",
   "zh": "让用户在手机上免费收听超过二十万场音乐会的录音",
@@ -15555,6 +16013,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
+ },
+ "relistennet/relisten-web": {
+  "en": "Streams an archive of more than 200,000 live concert recordings for free",
+  "zh": "提供超过20万场音乐会现场录音，供人免费在线收听",
+  "field": "culture",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "renierm26/ha-ezviz": {
   "en": "Lets Home Assistant users control EZVIZ cameras, view live video and take snapshots",
@@ -15669,15 +16135,15 @@
   "on": "2026-12-27"
  },
  "rhyanz46/go-map-validator": {
-  "en": "Checks that data sent to a program written in Go is complete and in the right form",
-  "zh": "检查发给 Go 程序的数据是否完整、格式是否正确",
+  "en": "Checks submitted forms, files and lists against rules set by the website",
+  "zh": "按网站设定的规则检查提交的表单、文件和列表",
   "field": null,
   "serves": "others",
   "takes_ai": true,
   "ai_rule": "No conditions beyond the usual review",
-  "ai_read": "63dfe9e09553",
-  "by": "Claude Opus",
-  "on": "2026-12-27"
+  "ai_read": "81126883a666",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "rich2/openstrat": {
   "en": "Draws maps, shapes and hexagonal grids for strategy games and other uses",
@@ -15727,6 +16193,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "riennevaplus/type-arango": {
+  "en": "Organizes records in ArangoDB, links them together and controls who can access them",
+  "zh": "整理 ArangoDB 中的记录，建立记录间的关联并管理访问权限",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "rit-launch-initiative/fsw": {
   "en": "Firmware for custom flight hardware of a student rocketry team, built on the Zephyr real-time operating system",
   "zh": "学生火箭队自制飞行硬件的固件，基于 Zephyr 实时操作系统",
@@ -15735,6 +16209,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "ritlug/ritlug.github.io": {
+  "en": "Publishes talks, events and meeting details for a university Linux user group",
+  "zh": "发布大学 Linux 用户小组的讲座、活动和聚会信息",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "rl-institut/django-simba": {
   "en": "Web platform for planning electric bus fleets: simulates charging, cuts vehicles needed, estimates cost",
   "zh": "规划电动公交车队的网页平台：模拟充电、减少车辆数并估算总成本",
@@ -15742,6 +16224,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "rlbot/core": {
+  "en": "Connects custom computer players and match managers to offline Rocket League games",
+  "zh": "让自制电脑玩家和比赛管理程序接入《火箭联盟》离线比赛",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "rm-hull/infix": {
   "en": "Lets people write formulas in Clojure with signs like plus and minus between numbers",
@@ -15782,6 +16272,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "robotxm/bettermiuiexpress": {
+  "en": "Shows parcel tracking details on Xiaomi phones without opening shopping or delivery apps",
+  "zh": "让小米手机直接显示物流详情，无需跳转到购物或快递应用",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "rocq-community/reduction-effects": {
   "en": "Plugin for the Coq proof assistant that lets some reduction strategies produce side effects such as printing",
@@ -16010,6 +16508,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "rws/ishremote": {
+  "en": "Automates business tasks in Tridion Docs Content Manager",
+  "zh": "在 Tridion Docs 内容管理系统中自动执行业务操作",
+  "field": null,
+  "serves": "company",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "ryukzak/wrench": {
   "en": "Simulates many kinds of computer processors for teaching and grades students' exercises",
   "zh": "能模拟多种处理器的教学软件，可自动批改学生作业",
@@ -16050,6 +16556,14 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "saic-ismart-api/saic-python-mqtt-gateway": {
+  "en": "Sends vehicle data from an MG iSMART account to home automation systems",
+  "zh": "把 MG iSMART 账户中的车辆数据发送到智能家居系统",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "sainsburywellcomecentre/aeon_mecha": {
   "en": "Checks the quality of raw research data, processes it and stores the results in a database",
   "zh": "检查原始研究数据的质量，处理后将结果存入数据库",
@@ -16057,6 +16571,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
+ },
+ "sakuraisayeki/wows-karma": {
+  "en": "Lets World of Warships players rate each other through public posts and tracks their reputations",
+  "zh": "让《战舰世界》玩家发帖公开互评，并记录各自的声誉变化",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "saladdais/hippolyzer": {
   "en": "Checks messages between Second Life players’ software and servers to find problems in virtual worlds",
@@ -16074,6 +16596,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "salieric/swim": {
+  "en": "Automates game actions and adds sound effects to SWADE tabletop games played on Foundry",
+  "zh": "在 Foundry 上玩 SWADE 桌游时自动执行游戏操作并添加音效",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "salsadsid/visualizer": {
   "en": "Shows step by step how sorting and other basic algorithms work, for beginners",
   "zh": "一步步演示排序等基础算法怎么运行，给初学者看",
@@ -16089,6 +16619,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "samclassicpatch/superproject": {
+  "en": "Adds gameplay features and updates the servers and editing tools for the classic Serious Sam games",
+  "zh": "为经典版《英雄萨姆》增添新玩法，并更新服务器和编辑工具",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "samgermain/create-animation-from-svgs": {
   "en": "Combines several versions of a vector drawing into one looping animation",
@@ -16122,6 +16660,17 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "sap/ui5-language-assistant": {
+  "en": "Adds support for editing SAPUI5 and OpenUI5 apps in Visual Studio Code",
+  "zh": "支持在 VS Code 中编辑 SAPUI5 和 OpenUI5 应用",
+  "field": null,
+  "serves": "company",
+  "takes_ai": true,
+  "ai_rule": "Use AI with similarity checks enabled, review matches, verify tool terms and permissions fit the project license, credit third-party work with license notices and follow employer rules",
+  "ai_read": "e736cd196d4d",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "sapphirepp/sapphirepp": {
   "en": "Simulates how charged particles such as cosmic rays travel and gain energy in space plasma",
   "zh": "模拟宇宙射线等带电粒子如何在太空等离子体中运动并获得能量",
@@ -16132,6 +16681,17 @@
   "ai_read": "5cfe3604b6ca",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
+ },
+ "sasanlabs/vulnerableapp-facade": {
+  "en": "Brings together apps built with different technologies to demonstrate a range of security flaws",
+  "zh": "汇集用不同技术搭建的应用，展示多种安全漏洞",
+  "field": null,
+  "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "No conditions beyond the usual review",
+  "ai_read": "fd472b33b1b7",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "sasanlabs/vulnerableapp-php": {
   "en": "Demonstrates security flaws in a deliberately vulnerable PHP web application",
@@ -16165,6 +16725,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "sav22999/emoji": {
+  "en": "Lets people search for emoji in their browser and copy one with a click",
+  "zh": "在浏览器里搜索表情符号，点一下就能复制",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "save-the-shoes/save-the-shoes": {
   "en": "Phone app for firefighters that calculates how long their oxygen lasts when entering buildings",
   "zh": "消防员手机应用，计算进入建筑时氧气能用多久",
@@ -16196,6 +16764,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "scanmountgoat/ldr_tools_blender": {
+  "en": "Imports digital LEGO models from LDraw and BrickLink Studio into Blender for rendering",
+  "zh": "把 LDraw 和 BrickLink Studio 的乐高模型导入 Blender 渲染",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "scanmountgoat/xc3_lib": {
   "en": "Reads and displays graphics from Xenoblade Chronicles game files",
@@ -16245,6 +16821,17 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "scicatproject/backend": {
+  "en": "Runs the server that manages a catalog of scientific data",
+  "zh": "在服务器上管理科研数据目录",
+  "field": "science",
+  "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "Submit the pull request yourself, review all AI code, check licenses, take responsibility, list the service, agent, model version and tools in an Assisted-by line and get human sign-off",
+  "ai_read": "9ef42bd2bd6d",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "scicatproject/frontend": {
   "en": "Lets researchers search, archive, publish and cite datasets online",
   "zh": "让研究人员在线检索、归档、发布和引用数据集",
@@ -16268,6 +16855,22 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-28"
+ },
+ "sciinstitute/scirun": {
+  "en": "Lets scientists connect steps in a simulation and explore the results visually",
+  "zh": "让科研人员串联模拟步骤，并通过交互式图像查看结果",
+  "field": "science",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "sciml/fastbroadcast.jl": {
+  "en": "Speeds up repeated calculations on lists of numbers in Julia",
+  "zh": "加快在 Julia 中对一组数字逐项进行的计算",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "sciml/functionwrapperswrappers.jl": {
   "en": "Lets Julia programs specify which types of input a function accepts and how to handle other inputs",
@@ -16293,6 +16896,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "sciml/modelingtoolkitstandardlibrary.jl": {
+  "en": "Provides ready-made parts for simulating machines, circuits, magnetism and heat",
+  "zh": "提供模拟机械、电路、磁现象和热现象的现成组件",
+  "field": "science",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "sciml/parallelparticleswarms.jl": {
   "en": "Uses graphics processors to try many possible solutions at once and search for the best one",
   "zh": "用图形处理器同时尝试多种方案，寻找最优解",
@@ -16300,6 +16911,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
+ },
+ "sciml/polychaos.jl": {
+  "en": "Uses polynomials to estimate how uncertainty in a model’s inputs affects its results",
+  "zh": "用多项式估算模型输入的不确定性对结果的影响",
+  "field": "science",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "sciml/runtimegeneratedfunctions.jl": {
   "en": "Lets Julia programs create and immediately run new pieces of code while they are running",
@@ -16325,6 +16944,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "scoopinstaller/php": {
+  "en": "Lets Scoop install and update different versions of PHP while keeping custom settings",
+  "zh": "让 Scoop 安装和更新不同版本的 PHP 并保留自定义设置",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "scorec/meshfields": {
   "en": "Stores field data on unstructured simulation meshes in a form that runs well on GPUs",
   "zh": "以适合 GPU 运行的形式存储非结构化仿真网格上的场数据",
@@ -16340,6 +16967,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
+ },
+ "scottbrenner/aws-cdk-action": {
+  "en": "Runs commands on GitHub to set up and manage Amazon cloud resources",
+  "zh": "在 GitHub 上自动运行命令来配置和管理亚马逊云资源",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "scottbucher/alpha": {
   "en": "Discord bot that gives experience points, manages roles and adds fun commands",
@@ -16432,6 +17067,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "sec-hikit/hikit": {
+  "en": "Helps trail groups share maps, track accident reports and plan repairs",
+  "zh": "帮助步道管理组织发布地图、跟踪事故报告和安排维修",
+  "field": "civic",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "security-experts-community/vscode-xp": {
   "en": "Helps people write and test rules for one company's paid security product",
   "zh": "帮助给一家公司的收费安全产品编写和测试规则",
@@ -16480,6 +17123,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "semro/syncwatch": {
+  "en": "Keeps video playback in sync so friends can watch together in their browsers",
+  "zh": "同步好友浏览器中的视频播放进度，方便一起观看",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "seq-code/registry": {
   "en": "Web application built with Ruby on Rails, with a placeholder readme that does not say what it is for",
   "zh": "用 Ruby on Rails 写的网站应用，说明文件未写用途",
@@ -16495,6 +17146,14 @@
   "serves": "company",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
+ },
+ "seravo/wordpress": {
+  "en": "Gives hosting customers a template for testing WordPress sites locally and publishing them",
+  "zh": "为托管服务客户提供在本地测试和发布 WordPress 网站的模板",
+  "field": null,
+  "serves": "company",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "servo/servo.org": {
   "en": "Publishes monthly project updates, including contributions and changes in browser test results",
@@ -16512,6 +17171,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "sesu8642/feudaltactics": {
+  "en": "Turn-based strategy game where players defend their kingdoms and conquer a randomly generated island",
+  "zh": "回合制策略游戏，玩家要保卫王国并征服随机生成的岛屿",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "severson-group/docs.amdc.dev": {
   "en": "Source files for the documentation website of a motor drive controller hardware platform",
   "zh": "电机驱动控制器硬件平台的文档网站源文件",
@@ -16519,6 +17186,22 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "sfdo-community-sprints/membership-essentials-app": {
+  "en": "Helps nonprofits track memberships, renewals, payments and benefits in Salesforce",
+  "zh": "帮助非营利组织在 Salesforce 中管理会员资格、续费、缴款和会员权益",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "sfdo-community/salesforce-indicators": {
+  "en": "Highlights key details and exceptions in Salesforce records using color",
+  "zh": "用颜色突出显示 Salesforce 记录中的关键信息和异常情况",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "shangrila-vhp/shangrila-vhp": {
   "en": "Open designs for low-cost earth-built housing meant as healing places for veterans and others",
@@ -16535,6 +17218,22 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "shapechange/shapechange": {
+  "en": "Checks and converts rules that define how geographic information is organized",
+  "zh": "检查和转换地理信息的组织规则",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "sharedstake/sharedstake-ui": {
+  "en": "Provides a web interface built with Vue",
+  "zh": "用 Vue 构建网站的用户界面",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "sharjeelfaiq/textbotonline": {
   "en": "Website with many small text tools such as case conversion, line joining, word counts and text encoding",
@@ -16576,6 +17275,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "shinoow/abyssalcraft": {
+  "en": "Adds custom textures, models and sounds to Minecraft",
+  "zh": "为《我的世界》添加自定义材质、模型和音效",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "shirazlug/shirazlug.github.io": {
   "en": "Website of the Shiraz Linux user community, written in Persian, with a guide for volunteers who help build it",
   "zh": "设拉子 Linux 用户社群的波斯语网站及志愿者协作指南",
@@ -16592,6 +17299,14 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "siderite/lichesstools": {
+  "en": "Adds chess study features to Lichess, including practice with different moves from the same position",
+  "zh": "在 Lichess 上增加棋局研习功能，可从同一局面练习不同走法",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "sienna-platform/powernetworkmatrices.jl": {
   "en": "Builds the number tables that computer models of electricity grids calculate with",
   "zh": "生成电网计算模型所用的各种矩阵",
@@ -16607,6 +17322,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "sigmmma/c20": {
+  "en": "Collects community guides to modifying Halo and making maps for the game",
+  "zh": "汇集玩家编写的《光环》游戏修改和地图制作指南",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "sign-language-processing/signwriting": {
   "en": "Checks how sign language symbols are written and converts them between digital formats",
@@ -16640,6 +17363,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "signaturebeef/open-terraria-api": {
+  "en": "Lets people change how Terraria servers and game clients work",
+  "zh": "让人修改《泰拉瑞亚》服务器和游戏客户端的运行方式",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "silkcorp/silkcorp": {
   "en": "Business analysis notes on the social, legal and economic setting of a health and wellness company",
   "zh": "关于一家健康养生公司社会、法律与经济环境的商业分析笔记",
@@ -16671,6 +17402,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
+ },
+ "simplyceo/rtl8188eus": {
+  "en": "Lets Linux computers use certain Realtek Wi-Fi adapters",
+  "zh": "让 Linux 电脑支持部分瑞昱无线网卡",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "simplyrets/simplyretswp": {
   "en": "Displays property listings from a shared real estate database on WordPress sites",
@@ -16744,6 +17483,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "sixlabors/zlibstream": {
+  "en": "Compresses images and other data in .NET programs across operating systems",
+  "zh": "在不同操作系统上为 .NET 程序压缩图像和其他数据",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "skaut/skautis-integration": {
   "en": "WordPress plugin that lets people log in and register on a site with their Czech scouting system account",
   "zh": "让用户用捷克童子军系统账号登录和注册 WordPress 的插件",
@@ -16759,6 +17506,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-28"
+ },
+ "skellla/fastify-metrics": {
+  "en": "Measures how long web requests take and shares the results with Prometheus",
+  "zh": "测量处理网络请求所需的时间，供 Prometheus 监测",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "skewedaspect/rpgkeeper": {
   "en": "Lets players manage character sheets online for different tabletop role-playing games",
@@ -16864,6 +17619,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "smartapi/smartapi": {
+  "en": "Helps researchers find and connect biomedical services by the data they accept and return",
+  "zh": "帮助研究人员按输入和输出的数据查找并串联生物医学在线服务",
+  "field": "science",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "smd-bioinformatics-lund/pgxmodule": {
   "en": "Workflow turning DNA sequencing files into reports on how a patient's genes affect drug response",
   "zh": "读测序文件并生成基因对药物反应及用药建议报告的流程",
@@ -16920,6 +17683,14 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "sofie-automation/sofie-mos-connection": {
+  "en": "Connects newsroom computers to television studio equipment so they can exchange information",
+  "zh": "连接新闻编辑部的电脑和电视演播室设备，让两者互通信息",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "softwareunderground/awesome-open-geoscience": {
   "en": "Curated list of open software, books and data for earth scientists",
   "zh": "地球科学方面的开放软件、书籍和数据精选清单",
@@ -16936,6 +17707,17 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "solidos/solidos": {
+  "en": "Provides an operating system and user interface for the Solid platform",
+  "zh": "为 Solid 平台提供操作系统和用户界面",
+  "field": null,
+  "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "If AI wrote all the code, credit it as a co-author in the commit, except for tests, minor refactoring or small bug fixes",
+  "ai_read": "868527a363c5",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "sonic182/aiosonic": {
   "en": "Lets Python programs fetch web pages, upload files and exchange live messages with servers",
   "zh": "让 Python 程序获取网页、上传文件并与服务器实时收发消息",
@@ -16943,6 +17725,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "sonypradana/convertcode": {
+  "en": "Turns long numbers into short codes and converts them back",
+  "zh": "把长数字转换成短码，也能还原成原来的数字",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "sophieships/sra_alignment_pipeline": {
   "en": "Workflow that downloads public DNA sequencing data, checks quality, aligns it to a genome, finds variants",
@@ -17051,6 +17841,14 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "sparcle-studio/srengine": {
+  "en": "Helps developers build 2D and 3D games for computers, Android and the web",
+  "zh": "帮助开发者制作可在电脑、安卓设备和网页上运行的二维和三维游戏",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "sparkeduab/sparked-next": {
   "en": "Web app for online learning that delivers educational materials to students",
   "zh": "向学生提供教学资料的在线学习网页应用",
@@ -17058,6 +17856,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "sparselinearalgebra/spla": {
+  "en": "Uses graphics processors to speed up calculations on tables of numbers that are mostly zeros",
+  "zh": "用图形处理器加快矩阵运算，适用于大多数元素为零的矩阵",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "spartan-ng/spartan": {
   "en": "Ready-made page parts, usable by people with disabilities, for websites built with Angular",
@@ -17085,6 +17891,14 @@
   "serves": "others",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "specy/rooc": {
+  "en": "Finds the best solution under given limits, even when some values must be whole numbers",
+  "zh": "在给定限制下求最优解，可指定某些数值只能取整数",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "spenserblack/gengo": {
   "en": "Identifies the programming languages in a set of files and shows how much of each is used",
@@ -17137,6 +17951,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "spongepowered/spongedocs": {
+  "en": "Provides documentation and translations for Sponge and its different implementations",
+  "zh": "提供 Sponge 及其不同实现版本的说明文档和译文",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "sputznik/orbit-bundle": {
   "en": "WordPress plugin for creating custom content types and filtered content lists using short codes",
   "zh": "创建自定义内容类型并用短代码筛选列表的 WordPress 插件",
@@ -17171,6 +17993,14 @@
   "ai_read": "23a792649f9d",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "sqfvm/runtime": {
+  "en": "Runs and tests scripts for Arma games without starting the game",
+  "zh": "无需启动《武装突袭》游戏即可运行和测试游戏脚本",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "sraodev/universal-bluetooth-sdk": {
   "en": "Sends data over Bluetooth on Linux and simulates a connection without Bluetooth hardware",
@@ -17212,6 +18042,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "ssc-ict-innovatie/nl-kat-coordination": {
+  "en": "Monitors computer networks and combines findings from several sources into reports on security flaws",
+  "zh": "监测计算机网络，汇总多方信息生成安全漏洞报告",
+  "field": "safety",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "ssm-lang/scoria": {
   "en": "Haskell embedded language for writing programs in a timing-oriented model aimed at small connected devices",
   "zh": "用 Haskell 嵌入的编程语言，用于编写面向小型联网设备的定时程序",
@@ -17235,6 +18073,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
+ },
+ "stackstorm/st2chatops": {
+  "en": "Packages a chat bot that lets teams run automated tasks from Slack",
+  "zh": "将能在 Slack 中启动自动化任务的聊天机器人打包供人安装",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "stanfordbdhg/xctestextensions": {
   "en": "Helpers for automated screen tests of iPhone apps, like resetting the app and typing in password fields",
@@ -17276,6 +18122,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "stardustxr/core": {
+  "en": "Connects virtual and augmented reality apps to their server",
+  "zh": "将虚拟现实和增强现实应用连接到服务器",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "stardustxr/server": {
   "en": "Shows desktop windows and 3D apps together in virtual or augmented reality headsets on Linux",
   "zh": "让 Linux 用户在虚拟或增强现实头显中同时看到桌面窗口和三维应用",
@@ -17316,6 +18170,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "stefanpeev/common-serif": {
+  "en": "Creates a multilingual serif typeface with Bulgarian Cyrillic letters in several weights and italics",
+  "zh": "制作支持保加利亚西里尔字母的多语种衬线字体，提供多种字重和斜体",
+  "field": "culture",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "stefanschubert/sabi": {
   "en": "Collects seawater aquarium measurements from hobbyists to find patterns that help keep reef tanks healthy",
   "zh": "汇集海水缸爱好者的水质测量数据，找出养缸规律",
@@ -17339,6 +18201,14 @@
   "serves": "others",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "stephcraft/project-16x16": {
+  "en": "Two-dimensional game where players jump between platforms",
+  "zh": "二维跳跃游戏，玩家要从一个平台跳到另一个平台",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "stevengbrown/javadoc-search-frame": {
   "en": "Searches Java documentation for packages and classes as you type in Firefox or Chrome",
@@ -17371,6 +18241,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "stieneee/mumble-discord-bridge": {
+  "en": "Relays voice and text between Mumble and Discord so people on either app can chat together",
+  "zh": "在 Mumble 和 Discord 之间转发语音和文字，让两边的用户一起聊天",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "stiftungswo/better-dime": {
   "en": "Web app for a foundation to track working hours, write offers, send invoices and manage customers",
@@ -17420,6 +18298,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "structed/godot-playfab": {
+  "en": "Connects games made in Godot to Microsoft’s PlayFab online services",
+  "zh": "让用 Godot 制作的游戏接入微软的 PlayFab 在线服务",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "studentenportal/web": {
   "en": "Lets university students share and rate study notes and past exams and review their instructors",
   "zh": "让大学生分享和评价学习笔记与历年试卷，并给教师打分",
@@ -17436,6 +18322,22 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "styleguides/writingstyleguide": {
+  "en": "Guides Red Hat writers on grammar, word choice and translation in technical and training materials",
+  "zh": "指导红帽的技术文档和培训材料作者处理语法、用词和翻译问题",
+  "field": null,
+  "serves": "company",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "subtitleedit/plugins": {
+  "en": "Checks and fixes subtitle formatting, including errors in subtitles prepared for ARTE broadcasts",
+  "zh": "检查并修正字幕格式，包括为 ARTE 电视台制作的字幕中的错误",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "suddengunter/rpi-hosted": {
   "en": "Backup of the configuration for services and file storage one person runs on a home Raspberry Pi",
   "zh": "个人树莓派上所运行服务和文件存储的配置备份",
@@ -17451,6 +18353,17 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
+ },
+ "suffolklitlab/docassemble-assemblyline": {
+  "en": "Turns paper court forms into online questionnaires that guide people through filling them out",
+  "zh": "把纸质法院表格转成在线问卷，逐步引导当事人填写",
+  "field": "civic",
+  "serves": "others",
+  "takes_ai": true,
+  "ai_rule": "Disclose AI use, aim for 50 changed lines or discuss more first, allow maintainer edits, show end-to-end tests and screenshots or explain gaps, and attach automated review with your replies",
+  "ai_read": "b9d5547e0103",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "suffolklitlab/docassemble-efspintegration": {
   "en": "Lets guided legal form interviews file court documents electronically through an e-filing service",
@@ -17519,6 +18432,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "suse/connect-ng": {
+  "en": "Registers computers with SUSE and enables software and services covered by their subscriptions",
+  "zh": "向 SUSE 注册计算机并启用订阅中包含的软件和服务",
+  "field": null,
+  "serves": "company",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "sustainability-zhaw/extraction-dspace": {
   "en": "Regularly collects publication records from a university digital collection into a graph database",
   "zh": "定期从大学数字馆藏收集出版物记录并存入图数据库",
@@ -17542,6 +18463,30 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "swi-prolog/packages-swipy": {
+  "en": "Lets Python and Prolog programs run each other’s code and exchange data",
+  "zh": "让 Python 和 Prolog 程序互相调用代码并交换数据",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "swiftgram/tdlibframework": {
+  "en": "Packages Telegram’s messaging software for use in apps on Apple devices",
+  "zh": "将 Telegram 的消息通信组件打包，供苹果设备上的应用使用",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "swiftyedit/swiftyedit": {
+  "en": "Manages web pages, blogs, online shops and event bookings on your own server",
+  "zh": "在自己的服务器上管理网页、博客、网店和活动预约",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "sylvan-energy/gridpath": {
   "en": "Simulates electricity systems to help plan which power plants to build and how to run them",
@@ -17578,6 +18523,14 @@
   "by": "Claude Opus",
   "on": "2026-12-27"
  },
+ "syntaf/wetrockpolice": {
+  "en": "Shows climbers rainfall at sensitive sites and suggests other places to climb when rocks are wet",
+  "zh": "显示易受雨水影响的岩场的降雨情况，在岩石湿滑时推荐其他攀岩地点",
+  "field": "safety",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "synthesizer-project/synthesizer": {
   "en": "Simulates what astronomers would observe from models of objects in space",
   "zh": "根据天体模型模拟天文学家能观测到的现象",
@@ -17609,6 +18562,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "systemcluster/the-witcher-3-mod-manager": {
+  "en": "Installs and organizes game modifications for The Witcher 3 on Windows, Linux and macOS",
+  "zh": "在 Windows、Linux 和 macOS 上安装和管理《巫师3》游戏模组",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "szymonpajzert/koryta": {
   "en": "Collects and maps links between politicians in Poland and the posts they hold",
@@ -17698,6 +18659,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "tarscloud/tarsweb": {
+  "en": "Provides a web dashboard for testing, launching and managing online services",
+  "zh": "提供网页控制台，用于测试、上线和管理网络服务",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "tattle-made/feluda": {
   "en": "Engine for analyzing text, images and video in many languages, configurable for content tasks",
   "zh": "可配置的多语言多媒体内容分析引擎",
@@ -17705,6 +18674,17 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "taucetistation/tauceticlassic": {
+  "en": "Offers a version of the game Space Station 13 for Russian-speaking players",
+  "zh": "为俄语玩家提供《空间站13》的俄语版",
+  "field": null,
+  "serves": "others",
+  "takes_ai": false,
+  "ai_rule": null,
+  "ai_read": "dc7226dabdd3",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "tcdsolar/xrayvision": {
   "en": "Python library that builds images of the Sun from solar X-ray measurements using Fourier techniques",
@@ -17738,6 +18718,22 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
  },
+ "teamatomecs/atomecs": {
+  "en": "Simulates experiments that use lasers to cool atoms to extremely low temperatures",
+  "zh": "模拟用激光将原子冷却到极低温度的实验",
+  "field": "science",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "teamcompas/compas": {
+  "en": "Simulates how pairs of stars evolve and what remains when they die",
+  "zh": "模拟双星的演化过程以及两颗恒星消亡后留下的天体",
+  "field": "science",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "technologyclassroom/rig.py": {
   "en": "Generates random fake personal identities and technology company names for test data or fiction",
   "zh": "生成随机虚构身份和科技公司名称，用于测试数据或小说",
@@ -17745,6 +18741,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "tecnativa/doodba-copier-template": {
+  "en": "Provides a template for setting up and updating Odoo installations",
+  "zh": "提供安装和更新 Odoo 的模板",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "tegonal/scripts": {
   "en": "Shell scripts shared by one software company that it reuses across its own projects",
@@ -17778,6 +18782,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "tencentcloud/tencentcloud-sdk-cpp": {
+  "en": "Lets programs written in C++ use Tencent Cloud services",
+  "zh": "让用 C++ 编写的程序接入腾讯云服务",
+  "field": null,
+  "serves": "company",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "terkelg/globrex": {
   "en": "Turns file name wildcards into search patterns for JavaScript programs",
   "zh": "把文件名通配符转成 JavaScript 能用的匹配规则",
@@ -17793,6 +18805,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "terraformersmc/cinderscapes": {
+  "en": "Adds four new areas to explore in Minecraft’s Nether and new blocks for building",
+  "zh": "为《我的世界》的下界增添四种生态群系和新的建筑方块",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "testablehttpclient/testablehttpclient": {
   "en": "Helps test .NET code that makes web requests, by recording and answering them without a real network",
@@ -17877,6 +18897,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "the-oag-development-project/application-gateway": {
+  "en": "Handles website logins and keeps track of who is signed in",
+  "zh": "处理网站登录并记录哪些用户处于登录状态",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "theangrybyrd/icedtasks": {
   "en": "Lets F# programs start tasks only when needed and cancel them while they run",
   "zh": "让 F# 程序按需启动任务，并能在运行中取消任务",
@@ -17900,6 +18928,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "thegoldenpro/aghpb-api": {
+  "en": "Supplies apps with pictures of anime girls holding programming books",
+  "zh": "为应用提供动漫女孩手捧编程书的图片",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "theguydangerous/voicerra": {
   "en": "Writes down speech, reads text aloud, translates and saves notes offline",
@@ -17932,6 +18968,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "themightygit/rssole": {
+  "en": "Brings updates from RSS subscriptions together on a web page hosted on your computer",
+  "zh": "在本机网页上集中显示各个 RSS 订阅源的更新",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "theochemui/eon": {
   "en": "Simulates how atoms move and rearrange over long periods",
@@ -17973,6 +19017,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "therandomlabs/scoop-nonportable": {
+  "en": "Adds programs that require installation to the Scoop software catalog",
+  "zh": "将需要安装才能使用的程序加入 Scoop 软件目录",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "theshellland/antsable": {
   "en": "Personal collection of Ansible automation playbooks and an inventory file",
   "zh": "个人的 Ansible 自动化剧本和主机清单集合",
@@ -17981,6 +19033,30 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "thespaghettidetective/moonraker-obico": {
+  "en": "Monitors Klipper 3D printers remotely and uses webcam images to detect and pause failed prints",
+  "zh": "远程监控使用 Klipper 的 3D 打印机，根据摄像画面识别打印故障并暂停打印",
+  "field": null,
+  "serves": "company",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "thespaghettidetective/octoprint-obico": {
+  "en": "Lets you watch a 3D printer remotely through OctoPrint and pauses printing when a camera spots a fault",
+  "zh": "支持通过 OctoPrint 远程查看 3D 打印，摄像头发现异常时自动暂停",
+  "field": null,
+  "serves": "company",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "thestonedturtle/banked-experience": {
+  "en": "Estimates how many experience points players can earn from items stored in their game bank",
+  "zh": "估算玩家用游戏银行里存放的物品能获得多少经验值",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "thestonedturtle/loot-logger": {
   "en": "Plugin for a game client that saves loot drops locally and shows them in a side panel",
   "zh": "游戏客户端插件，在本地保存战利品记录并在侧栏显示",
@@ -17988,6 +19064,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "thfriedrich/lammps_vscode": {
+  "en": "Highlights and suggests commands for simulating how molecules move in the VS Code editor",
+  "zh": "在 VS Code 中高亮显示并提示分子运动模拟命令",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "thheller/shadow-cljs": {
   "en": "Turns ClojureScript code into JavaScript",
@@ -18036,6 +19120,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "thronesdb/thronesdb": {
+  "en": "Helps players build decks for the second edition of the Game of Thrones card game",
+  "zh": "帮助玩家为第二版《权力的游戏》卡牌游戏组建牌组",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "thunderbird/knowledgebase-issues": {
   "en": "Tracks problems in the help articles of the Thunderbird email program",
@@ -18155,6 +19247,22 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "tktech/smartie": {
+  "en": "Lists computer drives and reports their models, serial numbers, temperatures and health",
+  "zh": "列出电脑中的硬盘及其型号、序列号、温度和健康状况",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "tlcfem/suanpan": {
+  "en": "Simulates how structures bend and move under forces such as earthquakes",
+  "zh": "模拟建筑结构在地震等外力作用下的变形和运动",
+  "field": "science",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "tmaguire/geoscout": {
   "en": "Geocaching project for a local Scout group using location codes, online maps and shared documents",
   "zh": "本地童子军团的地理藏宝活动项目，用位置码和在线地图",
@@ -18190,6 +19298,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "tomographicimaging/cil": {
+  "en": "Reconstructs cross-sectional images from scans even when measurements are noisy or incomplete",
+  "zh": "即使扫描数据有噪声或缺失，也能重建断层图像",
+  "field": "science",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "tonysimpson/pointbreak": {
   "en": "Python library for writing programs that debug and inspect other running programs",
   "zh": "用 Python 编写调试和分析其他运行中程序的库",
@@ -18214,6 +19330,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "topllab/warduino": {
+  "en": "Runs programs on tiny computer chips and helps find mistakes in them remotely",
+  "zh": "在微控制器上运行程序，方便远程排查程序错误",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "tor-actions/versions": {
   "en": "Builds and lists ready-to-use Tor binaries for the GitHub Actions build servers",
   "zh": "为 GitHub Actions 构建服务器编译并列出 Tor 可执行文件",
@@ -18221,6 +19345,30 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "toxblh/youtube-speed-control": {
+  "en": "Lets Firefox users change YouTube playback speed with the keyboard or mouse wheel",
+  "zh": "让 Firefox 用户用键盘或鼠标滚轮调节 YouTube 播放速度",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "trackmyindoorworkout/trackmyindoorworkout": {
+  "en": "Records indoor workouts and turns your speed on a fitness machine into a virtual GPS route",
+  "zh": "记录室内锻炼，并按健身器械上的速度生成虚拟 GPS 路线",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "tradeshift/spring-rabbitmq-tuning": {
+  "en": "Sets up Spring applications to send and receive messages through RabbitMQ",
+  "zh": "为 Spring 应用配置通过 RabbitMQ 收发消息的功能",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "transitmatters/regional-rail-explorer": {
   "en": "Trip planner comparing journeys on Boston's commuter rail with a proposed more frequent regional rail",
@@ -18297,6 +19445,22 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "tudelftgeodesy/depsi": {
+  "en": "Uses repeated radar images to measure how the ground shifts over time",
+  "zh": "对比不同时期的雷达图像，测量地表位移",
+  "field": "science",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "tum-dev/campus_flutter": {
+  "en": "Helps students at the Technical University of Munich check grades, find study rooms and view menus",
+  "zh": "方便慕尼黑工业大学学生查成绩、找自习室和看食堂菜单",
+  "field": "education",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "tum-ei-eda/muriscv-nn": {
   "en": "Speeds up neural network calculations on small devices with RISC-V chips",
   "zh": "加快搭载 RISC-V 芯片的小型设备上的神经网络运算",
@@ -18328,6 +19492,14 @@
   "serves": "others",
   "by": "Claude Opus",
   "on": "2026-12-27"
+ },
+ "twisterrob/glide-support": {
+  "en": "Shows how to reproduce and investigate problems loading images in Android apps",
+  "zh": "演示如何在安卓应用中重现和排查图片加载问题",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "twon/morpheus": {
   "en": "Game engine under development for making games that run on different systems",
@@ -18361,6 +19533,22 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "typo3-solr/ext-solr": {
+  "en": "Adds site search to websites built with TYPO3",
+  "zh": "为用 TYPO3 搭建的网站添加站内搜索",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "typo3/get.typo3.org": {
+  "en": "Lists changes in each TYPO3 release and directs visitors to the right download",
+  "zh": "列出 TYPO3 各版本的更新内容并引导用户下载对应版本",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "ual-re/sitelinkcheck": {
   "en": "Scheduled checks of websites for broken links, with the report published on a web page",
   "zh": "定期检查网站的失效链接并把报告发布成网页",
@@ -18376,6 +19564,14 @@
   "serves": "company",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "ubuntubudgie/budgie-extras": {
+  "en": "Adds notes, timers, weather reports and other features to the Budgie desktop",
+  "zh": "为 Budgie 桌面添加便笺、计时器和天气预报等功能",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "ubuntubudgie/budgie-welcome": {
   "en": "Shows a welcome screen the first time someone signs in to their Ubuntu Budgie desktop",
@@ -18417,6 +19613,22 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "uewbot/dipvis": {
+  "en": "Registers players, assigns tables and tracks live scores at Diplomacy board game tournaments",
+  "zh": "为《外交》桌游比赛登记选手、安排分桌并实时统计比分",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "ultirequiem/ddlc_api": {
+  "en": "Gives apps access to information about the game Doki Doki Literature Club",
+  "zh": "让应用获取游戏《心跳文学部》的相关信息",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "ultirequiem/ranmess": {
   "en": "Command-line tool and code library for fetching random quotations from a quotes service",
   "zh": "从名言服务获取随机名言的命令行工具和代码库",
@@ -18425,6 +19637,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "ultirequiem/react-run": {
+  "en": "Opens small pieces of React code in a browser so you can see how they look without setting up a project",
+  "zh": "无需创建项目就能在浏览器中预览 React 代码片段的效果",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "ultrastar-deluxe/ultrastar-deluxe.github.io": {
   "en": "Official website for a karaoke game",
   "zh": "一款卡拉 OK 游戏的官方网站",
@@ -18432,6 +19652,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
+ },
+ "umbrelladocs/linkspector": {
+  "en": "Finds broken links in Markdown and AsciiDoc documents",
+  "zh": "检查 Markdown 和 AsciiDoc 文档中哪些链接已失效",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "umd-lhcb/lhcb-ntuples-gen": {
   "en": "Scripts that turn particle collision recordings from a physics experiment into data tables for analysis",
@@ -18615,6 +19843,22 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "utdnebula/api-tools": {
+  "en": "Collects, checks and combines data from UTD sources for the community to use",
+  "zh": "收集、核对并整合来自 UTD 的数据，供社区使用",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
+ "utdnebula/utd-trends": {
+  "en": "Helps students choose classes by comparing grade distributions and instructor ratings over several years",
+  "zh": "帮助学生对比历年课程成绩分布和教师评分，方便选课",
+  "field": "education",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "uthvah/vaultguard": {
   "en": "Encrypts Obsidian notes and adds a password lock screen",
   "zh": "加密 Obsidian 笔记并添加密码锁屏",
@@ -18647,6 +19891,14 @@
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-29"
  },
+ "uwcubesat/lost": {
+  "en": "Uses stars to work out which way a small satellite is pointing",
+  "zh": "根据恒星位置确定小型卫星的朝向",
+  "field": "science",
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "uwolfer/gerrit-rest-java-client": {
   "en": "Lets Java programs work with code reviews in Gerrit",
   "zh": "让 Java 程序接入 Gerrit 的代码审查功能",
@@ -18678,6 +19930,14 @@
   "serves": "others",
   "by": "Claude Sonnet",
   "on": "2026-12-27"
+ },
+ "valiec/deepercaves": {
+  "en": "Adds multiple layers of caves beneath the main world in Minecraft",
+  "zh": "在《我的世界》的主世界下方添加多层洞穴",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "valkyrjaproject/valkyrja.core": {
   "en": "Powers a bot that helps manage Discord communities",
@@ -18895,6 +20155,14 @@
   "by": "Claude Sonnet",
   "on": "2026-12-27"
  },
+ "vkcom/vk-miniapps-deploy": {
+  "en": "Publishes mini apps on VK’s servers with one command",
+  "zh": "用一条命令将小程序发布到 VK 的服务器上",
+  "field": null,
+  "serves": "company",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
+ },
  "vocahq/vocalinux": {
   "en": "Types what you say into any Linux program, with the speech recognised on your own computer",
   "zh": "在 Linux 上把说的话直接打成文字，语音在本机识别",
@@ -18926,6 +20194,14 @@
   "serves": "others",
   "by": "Codex (gpt-6.3-astra)",
   "on": "2026-12-30"
+ },
+ "vqeg/siti-tools": {
+  "en": "Measures how much detail each video frame contains and how much changes between frames",
+  "zh": "测量视频每帧的画面细节和相邻帧之间的变化程度",
+  "field": null,
+  "serves": "others",
+  "by": "Codex (gpt-6.3-astra)",
+  "on": "2026-12-31"
  },
  "vvvv/vl.standardlibs": {
   "en": "Provides building blocks for drawing graphics and creating controls in the vvvv visual programming system",
