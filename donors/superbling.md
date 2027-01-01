@@ -1,6 +1,6 @@
-# Liangzi (@superbling) contributed to 57 open-source projects
+# Liangzi (@superbling) contributed to 58 open-source projects
 
-**17 countries · 23 fields · 12 merged · 48 in review** · as of 2 Jan 2027 · [passport](#passport)
+**17 countries · 23 fields · 12 merged · 49 in review** · as of 2 Jan 2027 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|
@@ -20,6 +20,7 @@
 | In review<br>country not stated | [roles-ansible/ansible\_role\_restic](https://github.com/roles-ansible/ansible_role_restic) · Cloud<br>[Handle restic\_backups dictionaries passed as role parameters](https://github.com/roles-ansible/ansible_role_restic/pull/204) |
 | In review<br>🇬🇧 United Kingdom | [rm-hull/infix](https://github.com/rm-hull/infix) · Developer tools<br>[Allow Unicode letters in from-string names](https://github.com/rm-hull/infix/pull/77) |
 | In review<br>🇩🇪 Germany | [hpi-swa/smalltalkCI](https://github.com/hpi-swa/smalltalkCI) · Developer tools<br>[Add --setup-only to prepare an image without running tests](https://github.com/hpi-swa/smalltalkCI/pull/709) |
+| In review<br>🇨🇳 China | [halo-sigs/plugin-moments](https://github.com/halo-sigs/plugin-moments) · Web development<br>[支持在控制台置顶和取消置顶瞬间](https://github.com/halo-sigs/plugin-moments/pull/220) |
 | In review<br>country not stated | [bridge-core/editor](https://github.com/bridge-core/editor) · Developer tools<br>[fix: restore the Discord icon and replace the Twitter bird with X](https://github.com/bridge-core/editor/pull/1811) |
 | In review<br>🇺🇸 United States | [activescott/serverless-aws-static-file-handler](https://github.com/activescott/serverless-aws-static-file-handler) · Web development<br>[fix: declare UTF-8 for HTML and JavaScript responses](https://github.com/activescott/serverless-aws-static-file-handler/pull/503) |
 | In review<br>🇸🇪 Sweden | [Hexagon/pup](https://github.com/Hexagon/pup) · Developer tools<br>[Allow cmd processes to exclude inherited environment variables](https://github.com/Hexagon/pup/pull/169) |
@@ -68,7 +69,7 @@
 
 The second link of a line opens the change in the project's own repository, with everything that was said about it. The country is the one the project or whoever keeps it states.
 
-亮子（@superbling）参与建设了 57 个开源项目，17 个国家，23 个行业。对方收下了 12 件，还有 48 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
+亮子（@superbling）参与建设了 58 个开源项目，17 个国家，23 个行业。对方收下了 12 件，还有 49 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
 ## Passport
 
