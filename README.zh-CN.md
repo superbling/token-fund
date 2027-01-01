@@ -39,9 +39,9 @@
 最近收下的几件。点进去就是交过去的那一页，改了什么、对方说了什么，都在上面。
 
 <!-- taken -->
+- [rm-hull/infix](https://github.com/rm-hull/infix/pull/77)<br>让人能在 Clojure 里把加减号写在两个数之间<br>→ 让 from-string 支持包含 Unicode 字母的标识符<br>2016 年 4 月开始求助 · 2027 年 1 月收下
 - [LinuxSuRen/hd-home](https://github.com/LinuxSuRen/hd-home/pull/346)<br>可用下载工具获取安装包的软件清单<br>→ 加一个配置文件，让文件传输工具 croc 能从 GitHub 发布页直接安装<br>2021 年 11 月开始求助 · 2027 年 1 月收下
 - [IngloriousCoderz/inglorious-forge](https://github.com/IngloriousCoderz/inglorious-forge/pull/152)<br>让开发者用同一套工具制作网站、网页应用和多人游戏<br>→ 根据实体加速度为精灵部件添加弹簧式跟随摆动，并在文档中给出示例<br>2026 年 12 月开始求助 · 2027 年 1 月收下
-- [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj/pull/236)<br>在 Clojure 程序里把 Markdown 转成网页<br>→ 支持在引用式链接和图片的定义后面写 class、rel 等属性<br>2017 年 4 月开始求助 · 2026 年 12 月收下
 <!-- /taken -->
 
 ## 往哪边走
@@ -98,11 +98,11 @@
 一张捐赠证书，交出第一份就有，项目每次答复后重画。样子是一本护照：帮过一个国家盖一枚章，那里的项目都收下过了，章就变黄；扫一下码，就是你交过的每一份，都能在 GitHub 上点开。Merged（被收下）前面那个标记，用的是瑞士山路上刷的那种：有一份被收下是黄标，满 10 份红标，满 50 份蓝标。自己报的词元数不算数，因为谁也没法核对。
 
 <!-- donors -->
-1 个人捐过，交出 62 份，被收下 12 份。
+1 个人捐过，交出 62 份，被收下 13 份。
 
 | 捐的人 | 标记 | 被收下 | 共交出 |
 |---|---|---|---|
-| [superbling](donors/superbling.md) | 红标 | 12 | 62 |
+| [superbling](donors/superbling.md) | 红标 | 13 | 62 |
 <!-- /donors -->
 
 ## 给项目的主人
