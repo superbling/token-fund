@@ -50,6 +50,7 @@
   "Web development": "网页开发"
  },
  "projects": {
+  "activescott/serverless-aws-static-file-handler": {"country": "🇺🇸 United States", "field": "Web development", "zh": "静态文件服务"},
   "APDevTeam/Movecraft-Warfare": {"field": "Games", "zh": "我的世界插件"},
   "authier-pm/authier": {"country": "🇨🇿 Czechia", "field": "Cybersecurity", "zh": "开源密码管理器"},
   "b0n541/jskat": {"country": "🇩🇪 Germany", "field": "Games", "zh": "斯卡特纸牌"},
@@ -91,6 +92,7 @@
   "pluginkollektiv/antivirus": {"country": "🇩🇪 Germany", "field": "Cybersecurity", "zh": "网站杀毒插件"},
   "pyOpenSci/pyosMeta": {"country": "🇺🇸 United States", "field": "Science", "zh": "开放科学工具"},
   "ra3xdh/qucs_s-help": {"field": "Electronics", "zh": "电路仿真说明书"},
+  "rm-hull/infix": {"country": "🇬🇧 United Kingdom", "field": "Developer tools", "zh": "数学表达式解析"},
   "robotpy/robotpy-installer": {"field": "Robotics", "zh": "竞赛机器人工具"},
   "SCOREC/meshFields": {"country": "🇺🇸 United States", "field": "Science", "zh": "工程仿真工具"},
   "SignalK/signalk-derived-data": {"field": "Sailing", "zh": "船用仪表换算插件"},
