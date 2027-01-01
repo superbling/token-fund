@@ -57,6 +57,7 @@
   "bachp/git-mirror": {"country": "🇨🇭 Switzerland", "field": "Developer tools", "zh": "代码仓库同步"},
   "bigraph-toolkit-suite/bigraphs.bigraph-framework": {"country": "🇩🇪 Germany", "field": "Science", "zh": "系统建模工具"},
   "blaylockbk/Herbie": {"country": "🇺🇸 United States", "field": "Science", "zh": "气象资料工具"},
+  "bridge-core/editor": {"field": "Developer tools", "zh": "扩展编辑器"},
   "cellarium-ai/cellarium-ml": {"country": "🇺🇸 United States", "field": "Science", "zh": "单细胞数据分析"},
   "CERT-Polska/karton-dashboard": {"country": "🇵🇱 Poland", "field": "Cybersecurity", "zh": "网络应急中心"},
   "ClimateImpactLab/dodola": {"field": "Environment", "zh": "气候数据工具"},
@@ -69,6 +70,8 @@
   "es-ude/elasticAI.runtime": {"country": "🇩🇪 Germany", "field": "Electronics", "zh": "人工智能开发板"},
   "galaxyproject/galaxy-language-server": {"field": "Science", "zh": "数据分析平台插件"},
   "HackRVA/memberdashboard": {"country": "🇺🇸 United States", "field": "Community", "zh": "创客空间报表"},
+  "Hexagon/pup": {"country": "🇸🇪 Sweden", "field": "Developer tools", "zh": "进程管理工具"},
+  "hpi-swa/smalltalkCI": {"country": "🇩🇪 Germany", "field": "Developer tools", "zh": "自动测试工具"},
   "iLCSoft/LCIO": {"country": "🇩🇪 Germany", "field": "Particle physics", "zh": "对撞机数据读写库"},
   "IngloriousCoderz/inglorious-forge": {"country": "🇮🇹 Italy", "field": "Web development", "zh": "网页和游戏框架"},
   "irdyansages/For_Power": {"country": "🇨🇿 Czechia", "field": "Games", "zh": "韦诺之战剧本"},
@@ -94,6 +97,7 @@
   "ra3xdh/qucs_s-help": {"field": "Electronics", "zh": "电路仿真说明书"},
   "rm-hull/infix": {"country": "🇬🇧 United Kingdom", "field": "Developer tools", "zh": "数学表达式解析"},
   "robotpy/robotpy-installer": {"field": "Robotics", "zh": "竞赛机器人工具"},
+  "roles-ansible/ansible_role_restic": {"field": "Cloud", "zh": "自动备份工具"},
   "SCOREC/meshFields": {"country": "🇺🇸 United States", "field": "Science", "zh": "工程仿真工具"},
   "SignalK/signalk-derived-data": {"field": "Sailing", "zh": "船用仪表换算插件"},
   "sraodev/universal-bluetooth-sdk": {"country": "🇮🇳 India", "field": "Developer tools", "zh": "蓝牙通信工具"},
@@ -102,6 +106,7 @@
   "UltraStar-Deluxe/ultrastar-deluxe.github.io": {"field": "Music", "zh": "电脑唱歌游戏"},
   "vegastrike/Assets-Production": {"field": "Games", "zh": "开源太空游戏"},
   "wintercms/wn-sitemap-plugin": {"country": "🇨🇦 Canada", "field": "Web development", "zh": "网站地图插件"},
+  "xenharmonic-devs/scale-workshop": {"field": "Music", "zh": "音阶调音工具"},
   "yogthos/markdown-clj": {"country": "🇨🇦 Canada", "field": "Web development", "zh": "网页排版小库"}
  }
 }
