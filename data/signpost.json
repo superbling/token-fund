@@ -2918,7 +2918,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-31",
+   "last_seen": "2027-01-01",
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2027-01-01"
@@ -3402,89 +3402,6 @@
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2026-12-30"
-  },
-  {
-   "repo": "Gunnstein/strid",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "science",
-   "what": "Uses measurements to find how a structure vibrates and how quickly the vibrations fade",
-   "what_zh": "根据实测数据分析结构的振动方式和衰减速度",
-   "language": "Python",
-   "asked_since": "2022-03-01",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "help wanted",
-      "good first issue"
-     ],
-     "number": 1,
-     "since": "2022-03-01",
-     "title": "Use `mode` consistently instead of `pole` in documentation",
-     "updated": "2022-03-01T14:06:55Z",
-     "url": "https://github.com/Gunnstein/strid/issues/1",
-     "job": "Replace the term pole with mode throughout the documentation",
-     "job_zh": "将文档中的术语 pole 统一改为 mode",
-     "needs": [
-      "python"
-     ],
-     "found": "strid/stabdiag.py still describes picking modes as picking poles, and both examples directories repeat this in helpers.py. Focus on prose about Mode objects. Preserve parameter names and mathematical references to transfer function poles in strid/_fdid.py.",
-     "looked": "2026-12-29"
-    }
-   ],
-   "not_offered": [],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 8,
-   "room": 7,
-   "worth_points": [
-    [
-     "does public good: science",
-     3
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 1767 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-29",
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2027-01-01"
   },
   {
    "repo": "erc-dharma/tfd-nusantara-philology",
@@ -6351,7 +6268,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-31",
+   "last_seen": "2027-01-01",
    "answers_soon": false,
    "takes": 0.33,
    "checked": "2027-01-01"
@@ -7709,6 +7626,69 @@
    "checked": "2026-12-30"
   },
   {
+   "repo": "Gunnstein/strid",
+   "grade": "AA",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "science",
+   "what": "Uses measurements to find how a structure vibrates and how quickly the vibrations fade",
+   "what_zh": "根据实测数据分析结构的振动方式和衰减速度",
+   "language": "Python",
+   "asked_since": "2022-03-01",
+   "doors": [],
+   "not_offered": [],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 7,
+   "room": 7,
+   "worth_points": [
+    [
+     "does public good: science",
+     3
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 1767 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-29",
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2027-01-01"
+  },
+  {
    "repo": "fvaleye/tracarbon",
    "grade": "AA",
    "ways": [
@@ -7874,6 +7854,73 @@
    "invites_agents": false,
    "terms": null,
    "last_seen": "2026-12-21",
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2027-01-01"
+  },
+  {
+   "repo": "mbhall88/rasusa",
+   "grade": "AA",
+   "ways": [
+    "public-good"
+   ],
+   "field": "science",
+   "what": "Cuts DNA sequencing data down to a chosen amount by keeping a random sample",
+   "what_zh": "从基因测序数据中随机抽样，缩减到指定的量",
+   "language": "Rust",
+   "asked_since": "2022-03-28",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 55,
+     "why": "decision"
+    }
+   ],
+   "guide": null,
+   "agents_guide": true,
+   "worth": 7,
+   "room": 7,
+   "worth_points": [
+    [
+     "does public good: science",
+     3
+    ],
+    [
+     "2 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 1740 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "3 waiting for review",
+     3
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2027-01-01",
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2027-01-01"
@@ -11178,7 +11225,7 @@
    "last_seen": "2026-12-21",
    "answers_soon": true,
    "takes": 0.75,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "volcanotech-sw/PyCamPermanent",
@@ -11992,7 +12039,7 @@
    "last_seen": "2026-12-22",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "pds-data-dictionaries/PDS4-LDD-Issue-Repo",
@@ -14409,73 +14456,6 @@
    "last_seen": "2026-12-30",
    "answers_soon": false,
    "takes": 0.57,
-   "checked": "2026-12-30"
-  },
-  {
-   "repo": "mbhall88/rasusa",
-   "grade": "AA",
-   "ways": [
-    "public-good"
-   ],
-   "field": "science",
-   "what": "Cuts DNA sequencing data down to a chosen amount by keeping a random sample",
-   "what_zh": "从基因测序数据中随机抽样，缩减到指定的量",
-   "language": "Rust",
-   "asked_since": "2022-03-28",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 55,
-     "why": "decision"
-    }
-   ],
-   "guide": null,
-   "agents_guide": true,
-   "worth": 7,
-   "room": 6,
-   "worth_points": [
-    [
-     "does public good: science",
-     3
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 1740 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "4 waiting for review",
-     2
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-30",
-   "answers_soon": false,
-   "takes": 0.5,
    "checked": "2026-12-30"
   },
   {
@@ -17787,7 +17767,7 @@
    ],
    "room_points": [
     [
-     "6 waiting for review",
+     "5 waiting for review",
      2
     ],
     [
@@ -17807,8 +17787,8 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-26",
-   "answers_soon": false,
+   "last_seen": "2027-01-01",
+   "answers_soon": true,
    "takes": 0.6,
    "checked": "2027-01-01"
   },
@@ -18247,74 +18227,6 @@
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2027-01-01"
-  },
-  {
-   "repo": "ME-ICA/tedana",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "science",
-   "what": "Reduces noise in brain activity scans by comparing MRI signals recorded at different times after each pulse",
-   "what_zh": "比较每次脉冲后不同时刻的磁共振信号，减少脑功能成像中的噪声",
-   "language": "Python",
-   "asked_since": "2019-02-04",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 212,
-     "why": "unread"
-    }
-   ],
-   "guide": "https://github.com/ME-ICA/tedana/blob/main/CONTRIBUTING.md",
-   "agents_guide": false,
-   "worth": 6,
-   "room": 8,
-   "worth_points": [
-    [
-     "does public good: science",
-     3
-    ],
-    [
-     "3 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 2888 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "7 waiting for review",
-     2
-    ],
-    [
-     "2 of 3 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-18",
-   "answers_soon": false,
-   "takes": 0.6,
-   "checked": "2026-12-30"
   },
   {
    "repo": "ivmartel/dwv",
@@ -21006,86 +20918,6 @@
    "checked": "2026-12-31"
   },
   {
-   "repo": "LinkedEarth/Pyleoclim_util",
-   "grade": "AA",
-   "ways": [
-    "raised-hand",
-    "public-good"
-   ],
-   "field": "environment",
-   "what": "Analyzes and plots past climate records even when dates are uncertain or measurements are missing",
-   "what_zh": "分析古气候记录并绘图，可处理年代不确定或数据缺失的情况",
-   "language": "Python",
-   "asked_since": "2022-09-21",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 674,
-     "why": "unchecked"
-    },
-    {
-     "number": 677,
-     "why": "decision"
-    },
-    {
-     "number": 676,
-     "why": "unchecked"
-    },
-    {
-     "number": 260,
-     "why": "unchecked"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 6,
-   "room": 6,
-   "worth_points": [
-    [
-     "does public good: environment",
-     3
-    ],
-    [
-     "3 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 1563 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "3 waiting for review",
-     3
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-03",
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2027-01-01"
-  },
-  {
    "repo": "Fields2Cover/Fields2Cover",
    "grade": "AA",
    "ways": [
@@ -22104,7 +21936,7 @@
    "guide": null,
    "agents_guide": true,
    "worth": 6,
-   "room": 8,
+   "room": 9,
    "worth_points": [
     [
      "does public good: science",
@@ -22125,11 +21957,11 @@
    ],
    "room_points": [
     [
-     "4 waiting for review",
-     2
+     "2 waiting for review",
+     3
     ],
     [
-     "13 of 15 people from outside had their changes merged within 30 days",
+     "14 of 15 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -22147,7 +21979,7 @@
    "terms": null,
    "last_seen": "2027-01-01",
    "answers_soon": true,
-   "takes": 0.82,
+   "takes": 0.88,
    "checked": "2027-01-01"
   },
   {
@@ -24567,7 +24399,7 @@
      3
     ],
     [
-     "8 from outside came lately",
+     "6 from outside came lately",
      0
     ],
     [
@@ -24585,7 +24417,7 @@
      4
     ],
     [
-     "9 of 15 people from outside had their changes merged within 30 days",
+     "4 of 6 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -24601,10 +24433,10 @@
    "ai_rule": "Write discussions yourself, label AI quotes, review and understand all affected code and take responsibility for it, and for numerical changes understand the math and cite the relevant research",
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-30",
+   "last_seen": "2027-01-01",
    "answers_soon": true,
-   "takes": 0.59,
-   "checked": "2026-12-30"
+   "takes": 0.62,
+   "checked": "2027-01-01"
   },
   {
    "repo": "key4hep/CLDConfig",
@@ -25383,7 +25215,7 @@
    "last_seen": "2026-12-20",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "OpenSourceAWE/KiteModels.jl",
@@ -26798,31 +26630,12 @@
    "what_zh": "依据公开医学数据库查用药安全、找临床试验、提示危险信号",
    "language": "TypeScript",
    "asked_since": "2026-12-09",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted",
-      "good first issue",
-      "biomedical"
-     ],
-     "number": 45,
-     "since": "2026-12-09",
-     "title": "[Biomedical]: Expand MedDRA / SNOMED symptom synonym crosswalk & pediatric/renal dosing terms",
-     "updated": "2026-12-09T04:41:50Z",
-     "url": "https://github.com/RohanRajesh55/MediSense-AI/issues/45",
-     "job": "Add the listed symptom synonym pairs to all three runtimes and add matching parity test cases",
-     "job_zh": "把列出的症状同义词对加进三个运行时并补上对应测试用例",
-     "needs": [
-      "python",
-      "node"
-     ],
-     "found": "None of the listed terms (dysphagia, tinnitus, paresthesia, jaundice and so on) appear in the repo. Add to SYMPTOM_SYNONYMS in src/medisense/connectors/text_utils.py, web/worker/connectors.ts and skills/medisense-evidence-brief/scripts/medisense_lite.py, then tests in tests/test_research_features.py and web/worker/research.test.ts. No PR open.",
-     "looked": "2026-12-27"
-    }
-   ],
+   "doors": [],
    "not_offered": [
+    {
+     "number": 45,
+     "why": "unread"
+    },
     {
      "number": 48,
      "why": "big"
@@ -27865,7 +27678,7 @@
    ],
    "room_points": [
     [
-     "11 waiting for review",
+     "12 waiting for review",
      1
     ],
     [
@@ -28025,10 +27838,10 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-31",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "turicas/brasil.io",
@@ -28984,7 +28797,7 @@
    ],
    "room_points": [
     [
-     "11 waiting for review",
+     "12 waiting for review",
      1
     ],
     [
@@ -29923,6 +29736,82 @@
    "checked": "2026-12-30"
   },
   {
+   "repo": "LinkedEarth/Pyleoclim_util",
+   "grade": "A",
+   "ways": [
+    "raised-hand",
+    "public-good"
+   ],
+   "field": "environment",
+   "what": "Analyzes and plots past climate records even when dates are uncertain or measurements are missing",
+   "what_zh": "分析古气候记录并绘图，可处理年代不确定或数据缺失的情况",
+   "language": "Python",
+   "asked_since": "2022-09-21",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 674,
+     "why": "unchecked"
+    },
+    {
+     "number": 677,
+     "why": "decision"
+    },
+    {
+     "number": 260,
+     "why": "unchecked"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 6,
+   "room": 5,
+   "worth_points": [
+    [
+     "does public good: environment",
+     3
+    ],
+    [
+     "4 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 1563 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "4 waiting for review",
+     2
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-03",
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2027-01-01"
+  },
+  {
    "repo": "cellarium-ai/cellarium-ml",
    "grade": "A",
    "ways": [
@@ -30537,6 +30426,85 @@
    "last_seen": "2026-12-23",
    "answers_soon": false,
    "takes": 0.5,
+   "checked": "2027-01-01"
+  },
+  {
+   "repo": "marimo-team/learn",
+   "grade": "A",
+   "ways": [
+    "public-good"
+   ],
+   "field": "education",
+   "what": "Interactive lessons on programming, probability, linear algebra and machine learning",
+   "what_zh": "讲编程、概率、线性代数和机器学习的交互式课程笔记本",
+   "language": "Python",
+   "asked_since": "2025-02-27",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 101,
+     "why": "decision"
+    },
+    {
+     "number": 42,
+     "why": "big"
+    },
+    {
+     "number": 65,
+     "why": "big"
+    },
+    {
+     "number": 64,
+     "why": "big"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 6,
+   "room": 5,
+   "worth_points": [
+    [
+     "does public good: education",
+     3
+    ],
+    [
+     "7 from outside came lately",
+     0
+    ],
+    [
+     "asked for help 673 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "8 waiting for review",
+     2
+    ],
+    [
+     "1 of 5 people from outside had their changes merged within 30 days",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-14",
+   "answers_soon": false,
+   "takes": 0.29,
    "checked": "2027-01-01"
   },
   {
@@ -33716,7 +33684,7 @@
    "last_seen": "2026-12-26",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "Meteor-Community-Packages/meteor-publication-collector",
@@ -34023,88 +33991,6 @@
    "checked": "2027-01-01"
   },
   {
-   "repo": "cpprefjp/crsearch",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Search widget for the Japanese C++ reference websites",
-   "what_zh": "日文 C++ 参考网站的搜索小部件",
-   "language": "JavaScript",
-   "asked_since": "2017-10-24",
-   "doors": [
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 15,
-     "since": "2017-10-24",
-     "title": "キーボードショートカットのヘルプ表示",
-     "updated": "2017-10-29T06:02:00Z",
-     "url": "https://github.com/cpprefjp/crsearch/issues/15",
-     "job": "Show an on-screen list of the keyboard shortcuts when ? is pressed, and mention it in the default help",
-     "job_zh": "按下 ? 键时在屏幕上显示键盘快捷键说明，并在默认帮助里写明这一点",
-     "needs": [
-      "node"
-     ],
-     "found": "js/crsearch/crsearch.js defines CRSearch._HELP and binds Escape via Mousetrap. A lone question mark currently falls into the one-character search hint. Add a shortcut overlay and mention it in the default help. Initialize the config submodule before building.",
-     "looked": "2026-12-27"
-    }
-   ],
-   "not_offered": [],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 5,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 3356 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-24",
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2027-01-01"
-  },
-  {
    "repo": "revelc/formatter-m2e-configurator",
    "grade": "A",
    "ways": [
@@ -34170,129 +34056,6 @@
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2026-12-30"
-  },
-  {
-   "repo": "cpprefjp/kunai",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Front end for the Japanese C++ reference site with quick jump and an in-page code playground",
-   "what_zh": "日文 C++ 参考网站的前端，带快速跳转和页内试运行",
-   "language": "JavaScript",
-   "asked_since": "2017-11-01",
-   "doors": [
-    {
-     "comments": 2,
-     "labels": [
-      "enhancement",
-      "help wanted",
-      "design"
-     ],
-     "number": 13,
-     "since": "2017-11-01",
-     "title": "Yata: Wandboxのパーマリンクを生成するボタンを追加",
-     "updated": "2017-11-12T18:58:40Z",
-     "url": "https://github.com/cpprefjp/kunai/issues/13",
-     "job": "Add a button that saves the code being tried on Wandbox and shows a permanent link to share it",
-     "job_zh": "加一个按钮，把正在试跑的代码存到 Wandbox，并给出可以分享的永久链接",
-     "needs": [
-      "node"
-     ],
-     "found": "js/kunai/yata.js builds the toolbar and calls Wand.compile. js/kunai/wand.js handles the API options but lacks a permalink path. Use a dedicated save action on current editor contents and display the returned URL. The discussion explicitly rules out saving every run.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "enhancement",
-      "help wanted"
-     ],
-     "number": 12,
-     "since": "2017-11-01",
-     "title": "Yata: 設定情報をブラウザに保存",
-     "updated": "2017-11-01T19:22:57Z",
-     "url": "https://github.com/cpprefjp/kunai/issues/12",
-     "job": "Save the Yata editor settings in the browser so they persist between visits",
-     "job_zh": "把 Yata 编辑器的设置保存在浏览器里以便下次沿用",
-     "needs": [
-      "node"
-     ],
-     "found": "No browser storage code anywhere in js/ or html/. Only setting today is the CodeMirror theme selector in js/kunai/yata.js (currentTheme, onThemeChange, default from js/kunai/mirror/default-options.js). Persist and restore it with localStorage, guarded by try/catch. No tests exist; build is webpack. No PR open.",
-     "looked": "2026-12-27"
-    }
-   ],
-   "not_offered": [
-    {
-     "number": 59,
-     "why": "stale"
-    },
-    {
-     "number": 70,
-     "why": "big"
-    },
-    {
-     "number": 2,
-     "why": "decision"
-    },
-    {
-     "number": 56,
-     "why": "unclear"
-    },
-    {
-     "number": 1,
-     "why": "unclear"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 5,
-   "room": 7,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 3348 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-30",
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2027-01-01"
   },
   {
    "repo": "HotcakesCommerce/hotcakes-commerce-core",
@@ -34541,7 +34304,7 @@
    "last_seen": "2026-12-14",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "Eneroth3/dialogs-lib",
@@ -40229,7 +39992,7 @@
    "last_seen": "2026-12-15",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "alhassy/holy-books",
@@ -41178,7 +40941,7 @@
    "last_seen": "2026-12-13",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "Agrimatics/activemodel-datastore",
@@ -42596,7 +42359,7 @@
    "last_seen": "2026-12-13",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "grodansparadis/vscpl2drv-tcpiplink",
@@ -50208,7 +49971,7 @@
    "last_seen": "2026-12-07",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "RANJITHROSAN17/GroundingDino",
@@ -51574,7 +51337,7 @@
    "last_seen": "2026-12-18",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "segin-GH/web-cereal",
@@ -51793,73 +51556,6 @@
    "checked": "2027-01-01"
   },
   {
-   "repo": "M-Yankov/TelemetryExporter",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Turns Garmin activity data into images that can be layered over video",
-   "what_zh": "将佳明设备记录的运动数据转成可叠加在视频上的图片",
-   "language": "C#",
-   "asked_since": "2024-01-16",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 10,
-     "why": "decision"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 5,
-   "room": 6,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "nobody from outside came in a year",
-     2
-    ],
-    [
-     "asked for help 1081 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "no automatic checks",
-     0
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-28",
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "JaCraig/Enlighten",
    "grade": "A",
    "ways": [
@@ -52004,27 +51700,7 @@
    "what_zh": "列出两张 Wesnoth 游戏地图之间的差异",
    "language": "TypeScript",
    "asked_since": "2024-01-29",
-   "doors": [
-    {
-     "comments": 2,
-     "labels": [
-      "bug",
-      "help wanted"
-     ],
-     "number": 79,
-     "since": "2024-01-29",
-     "title": "CI failure for any PR that adds a new map",
-     "updated": "2024-10-12T06:39:58Z",
-     "url": "https://github.com/cooljeanius/wesnoth-map-diff/issues/79",
-     "job": "Draw newly added maps with a blank left half instead of failing the CI job when there is no old version",
-     "job_zh": "新增地图没有旧版本时，让差异图左半留空、右半画新地图，不再让 CI 失败",
-     "needs": [
-      "node"
-     ],
-     "found": "src/index.ts unconditionally parses both files. src/paint.ts sizes the image from oldTilemap and indexes it when writing notes. Handle a missing old file by sizing from the new map and skipping left-side painting and comparison. Keep errors for malformed files.",
-     "looked": "2026-12-27"
-    }
-   ],
+   "doors": [],
    "not_offered": [],
    "guide": "https://github.com/cooljeanius/wesnoth-map-diff/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
@@ -52040,7 +51716,7 @@
      2
     ],
     [
-     "asked for help 1137 days ago",
+     "asked for help 1068 days ago",
      2
     ],
     [
@@ -54303,7 +53979,7 @@
    "last_seen": "2026-12-15",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "Matrix4348/Dragons-of-the-Void---Raid-Loot-Tiers",
@@ -54374,7 +54050,7 @@
    "last_seen": "2026-12-21",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "btzdnl/resizeit2",
@@ -56833,6 +56509,73 @@
    "checked": "2026-12-30"
   },
   {
+   "repo": "gocd/gocd-yum-repository-poller-plugin",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "GoCD plugin that checks yum repositories for new rpm packages",
+   "what_zh": "检查yum仓库中rpm新包的GoCD插件",
+   "language": "Java",
+   "asked_since": "2025-10-01",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 251,
+     "why": "unclear"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 5,
+   "room": 7,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "nobody from outside came in a year",
+     2
+    ],
+    [
+     "asked for help 457 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "0 waiting for review",
+     4
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-01",
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2027-01-01"
+  },
+  {
    "repo": "adventuregamestudio/ags-test-games",
    "grade": "A",
    "ways": [
@@ -59083,7 +58826,7 @@
      3
     ],
     [
-     "4 of 4 people from outside had their changes merged within 30 days",
+     "5 of 5 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -59101,7 +58844,7 @@
    "terms": null,
    "last_seen": "2026-12-21",
    "answers_soon": true,
-   "takes": 0.83,
+   "takes": 0.86,
    "checked": "2027-01-01"
   },
   {
@@ -59232,6 +58975,10 @@
    ],
    "not_offered": [
     {
+     "number": 532,
+     "why": "unread"
+    },
+    {
      "number": 534,
      "why": "decision"
     },
@@ -59249,10 +58996,6 @@
     },
     {
      "number": 536,
-     "why": "decision"
-    },
-    {
-     "number": 532,
      "why": "decision"
     }
    ],
@@ -60449,7 +60192,7 @@
    ],
    "room_points": [
     [
-     "25 waiting for review",
+     "29 waiting for review",
      0
     ],
     [
@@ -60657,7 +60400,7 @@
      5
     ],
     [
-     "13 from outside came lately",
+     "14 from outside came lately",
      0
     ],
     [
@@ -60691,7 +60434,7 @@
    "ai_rule": "Have a person carefully review and check everything before sending, and name the model in an AI-assisted-by line in the commit, never as a co-author",
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-30",
+   "last_seen": "2027-01-01",
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2027-01-01"
@@ -62166,85 +61909,6 @@
    "checked": "2027-01-01"
   },
   {
-   "repo": "marimo-team/learn",
-   "grade": "A",
-   "ways": [
-    "public-good"
-   ],
-   "field": "education",
-   "what": "Interactive lessons on programming, probability, linear algebra and machine learning",
-   "what_zh": "讲编程、概率、线性代数和机器学习的交互式课程笔记本",
-   "language": "Python",
-   "asked_since": "2025-02-27",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 101,
-     "why": "decision"
-    },
-    {
-     "number": 42,
-     "why": "big"
-    },
-    {
-     "number": 65,
-     "why": "big"
-    },
-    {
-     "number": 64,
-     "why": "big"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 6,
-   "room": 4,
-   "worth_points": [
-    [
-     "does public good: education",
-     3
-    ],
-    [
-     "6 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 673 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "7 waiting for review",
-     2
-    ],
-    [
-     "1 of 6 people from outside had their changes merged within 30 days",
-     1
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-14",
-   "answers_soon": false,
-   "takes": 0.25,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "AlphaTiles/AlphaTiles",
    "grade": "A",
    "ways": [
@@ -62623,24 +62287,24 @@
    "doors": [],
    "not_offered": [
     {
-     "number": 4762,
+     "number": 6086,
      "why": "unread"
     },
     {
-     "number": 6024,
+     "number": 4659,
      "why": "unread"
     },
     {
-     "number": 6082,
+     "number": 4620,
      "why": "unread"
     },
     {
-     "number": 6059,
-     "why": "decision"
+     "number": 6001,
+     "why": "unread"
     },
     {
-     "number": 5986,
-     "why": "decision"
+     "number": 5998,
+     "why": "unread"
     }
    ],
    "guide": "https://github.com/maziyarpanahi/openmed/blob/master/CONTRIBUTING.md",
@@ -62653,7 +62317,7 @@
      3
     ],
     [
-     "43 from outside came lately",
+     "22 from outside came lately",
      0
     ],
     [
@@ -62690,7 +62354,7 @@
    "last_seen": "2026-12-29",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "LightBlueProject/LightBlue",
@@ -64904,7 +64568,7 @@
    "last_seen": "2026-12-25",
    "answers_soon": true,
    "takes": 0.67,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "skaut/skautis-integration",
@@ -65174,6 +64838,68 @@
    "checked": "2027-01-01"
   },
   {
+   "repo": "cpprefjp/crsearch",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Search widget for the Japanese C++ reference websites",
+   "what_zh": "日文 C++ 参考网站的搜索小部件",
+   "language": "JavaScript",
+   "asked_since": "2017-10-24",
+   "doors": [],
+   "not_offered": [],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 4,
+   "room": 7,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 3356 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-24",
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2027-01-01"
+  },
+  {
    "repo": "cyberuni/assertron",
    "grade": "A",
    "ways": [
@@ -65240,6 +64966,125 @@
    "invites_agents": false,
    "terms": null,
    "last_seen": "2026-12-26",
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2027-01-01"
+  },
+  {
+   "repo": "cpprefjp/kunai",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Front end for the Japanese C++ reference site with quick jump and an in-page code playground",
+   "what_zh": "日文 C++ 参考网站的前端，带快速跳转和页内试运行",
+   "language": "JavaScript",
+   "asked_since": "2017-11-01",
+   "doors": [
+    {
+     "comments": 2,
+     "labels": [
+      "enhancement",
+      "help wanted",
+      "design"
+     ],
+     "number": 13,
+     "since": "2017-11-01",
+     "title": "Yata: Wandboxのパーマリンクを生成するボタンを追加",
+     "updated": "2017-11-12T18:58:40Z",
+     "url": "https://github.com/cpprefjp/kunai/issues/13",
+     "job": "Add a button that saves the code being tried on Wandbox and shows a permanent link to share it",
+     "job_zh": "加一个按钮，把正在试跑的代码存到 Wandbox，并给出可以分享的永久链接",
+     "needs": [
+      "node"
+     ],
+     "found": "js/kunai/yata.js builds the toolbar and calls Wand.compile. js/kunai/wand.js handles the API options but lacks a permalink path. Use a dedicated save action on current editor contents and display the returned URL. The discussion explicitly rules out saving every run.",
+     "looked": "2026-12-27"
+    },
+    {
+     "comments": 0,
+     "labels": [
+      "enhancement",
+      "help wanted"
+     ],
+     "number": 12,
+     "since": "2017-11-01",
+     "title": "Yata: 設定情報をブラウザに保存",
+     "updated": "2017-11-01T19:22:57Z",
+     "url": "https://github.com/cpprefjp/kunai/issues/12",
+     "job": "Save the Yata editor settings in the browser so they persist between visits",
+     "job_zh": "把 Yata 编辑器的设置保存在浏览器里以便下次沿用",
+     "needs": [
+      "node"
+     ],
+     "found": "No browser storage code anywhere in js/ or html/. Only setting today is the CodeMirror theme selector in js/kunai/yata.js (currentTheme, onThemeChange, default from js/kunai/mirror/default-options.js). Persist and restore it with localStorage, guarded by try/catch. No tests exist; build is webpack. No PR open.",
+     "looked": "2026-12-27"
+    }
+   ],
+   "not_offered": [
+    {
+     "number": 59,
+     "why": "stale"
+    },
+    {
+     "number": 70,
+     "why": "big"
+    },
+    {
+     "number": 2,
+     "why": "decision"
+    },
+    {
+     "number": 1,
+     "why": "unclear"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 4,
+   "room": 7,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 3348 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-30",
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2027-01-01"
@@ -68369,7 +68214,7 @@
    "guide": null,
    "agents_guide": false,
    "worth": 4,
-   "room": 9,
+   "room": 7,
    "worth_points": [
     [
      "public good not established",
@@ -68394,8 +68239,8 @@
      4
     ],
     [
-     "3 of 4 people from outside had their changes merged within 30 days",
-     4
+     "too few came from outside to tell",
+     2
     ],
     [
      "has automatic checks",
@@ -68410,10 +68255,10 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-31",
    "answers_soon": true,
    "takes": 0.67,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "bbtsoftware/chocolatey-packages",
@@ -68846,7 +68691,7 @@
    "guide": "https://github.com/mars-sim/mars-sim/blob/master/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 4,
-   "room": 10,
+   "room": 8,
    "worth_points": [
     [
      "public good not established",
@@ -68871,8 +68716,8 @@
      4
     ],
     [
-     "6 of 6 people from outside had their changes merged within 30 days",
-     4
+     "too few came from outside to tell",
+     2
     ],
     [
      "has automatic checks",
@@ -68887,10 +68732,10 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-30",
+   "last_seen": "2026-12-31",
    "answers_soon": true,
-   "takes": 0.88,
-   "checked": "2026-12-30"
+   "takes": 0.75,
+   "checked": "2027-01-01"
   },
   {
    "repo": "r-anime/stylesheet",
@@ -69771,7 +69616,7 @@
    "last_seen": "2026-12-14",
    "answers_soon": false,
    "takes": 0.33,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "wwade/jobrunner",
@@ -71437,7 +71282,7 @@
    ],
    "room_points": [
     [
-     "1 waiting for review",
+     "0 waiting for review",
      4
     ],
     [
@@ -71457,7 +71302,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-23",
+   "last_seen": "2027-01-01",
    "answers_soon": false,
    "takes": 0.33,
    "checked": "2027-01-01"
@@ -72050,7 +71895,7 @@
    ],
    "room_points": [
     [
-     "17 waiting for review",
+     "23 waiting for review",
      1
     ],
     [
@@ -72070,10 +71915,10 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-30",
+   "last_seen": "2027-01-01",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "Flexberry/NewPlatform.Flexberry.ORM",
@@ -73888,7 +73733,7 @@
    "last_seen": "2026-11-19",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "boku-ilen/geodot-plugin",
@@ -74205,85 +74050,6 @@
    "checked": "2027-01-01"
   },
   {
-   "repo": "LinuxSuRen/http-downloader",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Finds, downloads, installs and updates software released on GitHub",
-   "what_zh": "查找、下载、安装和更新在 GitHub 上发布的软件",
-   "language": "Go",
-   "asked_since": "2021-01-30",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 146,
-     "why": "unchecked"
-    },
-    {
-     "number": 30,
-     "why": "stale"
-    },
-    {
-     "number": 29,
-     "why": "unclear"
-    },
-    {
-     "number": 12,
-     "why": "unchecked"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 5,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 2162 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "8 waiting for review",
-     2
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2027-01-01",
-   "answers_soon": false,
-   "takes": 0.33,
-   "checked": "2027-01-01"
-  },
-  {
    "repo": "JDimproved/JDim",
    "grade": "A",
    "ways": [
@@ -74347,68 +74113,6 @@
    "terms": null,
    "last_seen": "2026-12-19",
    "answers_soon": true,
-   "takes": 0.67,
-   "checked": "2027-01-01"
-  },
-  {
-   "repo": "black-parrot-sdk/black-parrot-sdk",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Tools and benchmark programs for developing software for the BlackParrot RISC-V processor",
-   "what_zh": "为 BlackParrot RISC-V 处理器开发软件的工具和基准程序",
-   "language": "Makefile",
-   "asked_since": "2021-03-09",
-   "doors": [],
-   "not_offered": [],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 5,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 2124 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "9 waiting for review",
-     2
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-31",
-   "answers_soon": false,
    "takes": 0.67,
    "checked": "2027-01-01"
   },
@@ -77043,73 +76747,6 @@
    "checked": "2027-01-01"
   },
   {
-   "repo": "LinuxSuRen/hd-home",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "List of tools whose download files can be fetched with a download helper",
-   "what_zh": "可用下载工具获取安装包的软件清单",
-   "language": "Dockerfile",
-   "asked_since": "2021-11-07",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 118,
-     "why": "stale"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 5,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "2 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 1881 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "5 waiting for review",
-     2
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-22",
-   "answers_soon": true,
-   "takes": 0.67,
-   "checked": "2027-01-01"
-  },
-  {
    "repo": "aurovrata/cf7-grid-layout",
    "grade": "A",
    "ways": [
@@ -77292,7 +76929,7 @@
    "guide": "https://github.com/micro-ROS/micro_ros_diagnostics/blob/master/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 4,
-   "room": 6,
+   "room": 8,
    "worth_points": [
     [
      "public good not established",
@@ -77317,8 +76954,8 @@
      4
     ],
     [
-     "0 of 3 people from outside had their changes merged within 30 days",
-     0
+     "too few came from outside to tell",
+     2
     ],
     [
      "has automatic checks",
@@ -77333,10 +76970,10 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-27",
+   "last_seen": "2027-01-01",
    "answers_soon": false,
-   "takes": 0.2,
-   "checked": "2026-12-30"
+   "takes": 0.33,
+   "checked": "2027-01-01"
   },
   {
    "repo": "DSLFoundry/mbeddr.cpp",
@@ -80314,8 +79951,8 @@
    "terms": null,
    "last_seen": "2026-12-17",
    "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
+   "takes": 0.67,
+   "checked": "2027-01-01"
   },
   {
    "repo": "lambdaisland/classpath",
@@ -85060,7 +84697,7 @@
    "guide": "https://github.com/ecosyste-ms/.github/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 4,
-   "room": 8,
+   "room": 7,
    "worth_points": [
     [
      "public good not established",
@@ -85081,8 +84718,8 @@
    ],
    "room_points": [
     [
-     "1 waiting for review",
-     4
+     "2 waiting for review",
+     3
     ],
     [
      "too few came from outside to tell",
@@ -85101,7 +84738,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-31",
+   "last_seen": "2027-01-01",
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2027-01-01"
@@ -87402,10 +87039,10 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-12",
-   "answers_soon": false,
+   "last_seen": "2026-12-31",
+   "answers_soon": true,
    "takes": 0.67,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "versatiles-org/versatiles-documentation",
@@ -88725,6 +88362,85 @@
    "checked": "2026-12-30"
   },
   {
+   "repo": "AloisSeckar/WBSC-Scoring",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Web tool that draws baseball and softball scoring sheets in the WBSC style",
+   "what_zh": "按 WBSC 规则绘制棒球垒球记分表的网页工具",
+   "language": "TypeScript",
+   "asked_since": "2023-10-20",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 142,
+     "why": "access"
+    },
+    {
+     "number": 139,
+     "why": "access"
+    },
+    {
+     "number": 140,
+     "why": "access"
+    },
+    {
+     "number": 141,
+     "why": "access"
+    }
+   ],
+   "guide": null,
+   "agents_guide": true,
+   "worth": 4,
+   "room": 8,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "2 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 1169 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "0 waiting for review",
+     4
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "has automatic checks",
+     1
+    ],
+    [
+     "says how to contribute",
+     1
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-31",
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2027-01-01"
+  },
+  {
    "repo": "jxn-30/better-moodle",
    "grade": "A",
    "ways": [
@@ -89881,7 +89597,7 @@
    "guide": "https://github.com/MaineDSA/membership_dashboard/blob/main/CONTRIBUTING.md",
    "agents_guide": true,
    "worth": 4,
-   "room": 9,
+   "room": 8,
    "worth_points": [
     [
      "public good not established",
@@ -89906,8 +89622,8 @@
      4
     ],
     [
-     "2 of 4 people from outside had their changes merged within 30 days",
-     3
+     "too few came from outside to tell",
+     2
     ],
     [
      "has automatic checks",
@@ -89925,7 +89641,7 @@
    "last_seen": "2026-12-04",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "brainthee/CHAOTICA",
@@ -90233,6 +89949,73 @@
    "checked": "2027-01-01"
   },
   {
+   "repo": "M-Yankov/TelemetryExporter",
+   "grade": "A",
+   "ways": [
+    "raised-hand"
+   ],
+   "field": null,
+   "what": "Turns Garmin activity data into images that can be layered over video",
+   "what_zh": "将佳明设备记录的运动数据转成可叠加在视频上的图片",
+   "language": "C#",
+   "asked_since": "2024-01-16",
+   "doors": [],
+   "not_offered": [
+    {
+     "number": 10,
+     "why": "decision"
+    }
+   ],
+   "guide": null,
+   "agents_guide": false,
+   "worth": 4,
+   "room": 6,
+   "worth_points": [
+    [
+     "public good not established",
+     0
+    ],
+    [
+     "1 from outside came lately",
+     1
+    ],
+    [
+     "asked for help 1081 days ago",
+     2
+    ],
+    [
+     "its owner is still at it",
+     1
+    ]
+   ],
+   "room_points": [
+    [
+     "1 waiting for review",
+     4
+    ],
+    [
+     "too few came from outside to tell",
+     2
+    ],
+    [
+     "no automatic checks",
+     0
+    ],
+    [
+     "does not say how to contribute",
+     0
+    ]
+   ],
+   "ai": "none",
+   "ai_rule": null,
+   "invites_agents": false,
+   "terms": null,
+   "last_seen": "2026-12-30",
+   "answers_soon": false,
+   "takes": 0.5,
+   "checked": "2027-01-01"
+  },
+  {
    "repo": "JDiskMark/jdm-java",
    "grade": "A",
    "ways": [
@@ -90495,7 +90278,7 @@
    "guide": "https://github.com/MagicMirrorOrg/MagicMirror-3rd-Party-Modules/blob/main/docs/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 4,
-   "room": 10,
+   "room": 8,
    "worth_points": [
     [
      "public good not established",
@@ -90520,8 +90303,8 @@
      4
     ],
     [
-     "4 of 4 people from outside had their changes merged within 30 days",
-     4
+     "too few came from outside to tell",
+     2
     ],
     [
      "has automatic checks",
@@ -90536,10 +90319,10 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-28",
+   "last_seen": "2027-01-01",
    "answers_soon": true,
-   "takes": 0.83,
-   "checked": "2026-12-30"
+   "takes": 0.67,
+   "checked": "2027-01-01"
   },
   {
    "repo": "seq-code/registry",
@@ -90784,7 +90567,7 @@
    "last_seen": "2026-11-08",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "NoamGaash/playwright-advanced-har",
@@ -93099,73 +92882,6 @@
    "checked": "2027-01-01"
   },
   {
-   "repo": "matomo-org/plugin-GoogleAnalyticsImporter",
-   "grade": "A",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Imports website traffic data from Google Analytics into Matomo",
-   "what_zh": "将 Google Analytics 的网站访问数据导入 Matomo",
-   "language": "PHP",
-   "asked_since": "2024-07-05",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 533,
-     "why": "decision"
-    }
-   ],
-   "guide": null,
-   "agents_guide": false,
-   "worth": 4,
-   "room": 9,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "1 from outside came lately",
-     1
-    ],
-    [
-     "asked for help 910 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "3 of 3 people from outside had their changes merged within 30 days",
-     4
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "does not say how to contribute",
-     0
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-28",
-   "answers_soon": true,
-   "takes": 0.8,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "Lemkinator/OneUrl",
    "grade": "A",
    "ways": [
@@ -95267,7 +94983,7 @@
    "guide": "https://github.com/metanorma/.github/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 4,
-   "room": 7,
+   "room": 6,
    "worth_points": [
     [
      "public good not established",
@@ -95288,8 +95004,8 @@
    ],
    "room_points": [
     [
-     "3 waiting for review",
-     3
+     "5 waiting for review",
+     2
     ],
     [
      "too few came from outside to tell",
@@ -95308,10 +95024,10 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-29",
+   "last_seen": "2027-01-01",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "bcgov/nr-silva",
@@ -97269,7 +96985,7 @@
    "last_seen": "2026-12-28",
    "answers_soon": true,
    "takes": 0.67,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "Noaaan/MythicMetals",
@@ -97426,7 +97142,7 @@
    "guide": "https://github.com/metanorma/.github/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 4,
-   "room": 7,
+   "room": 6,
    "worth_points": [
     [
      "public good not established",
@@ -97447,8 +97163,8 @@
    ],
    "room_points": [
     [
-     "2 waiting for review",
-     3
+     "6 waiting for review",
+     2
     ],
     [
      "too few came from outside to tell",
@@ -97467,10 +97183,10 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-30",
+   "last_seen": "2026-12-31",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "wpnpeiris/nats-s3",
@@ -98824,26 +98540,6 @@
       "good first issue",
       "🚀 performance"
      ],
-     "number": 218,
-     "since": "2026-01-15",
-     "title": "Cache lints",
-     "updated": "2026-09-01T22:17:09Z",
-     "url": "https://github.com/caret-collective/Tally/issues/218",
-     "job": "Save spelling and grammar check results to local storage and restore them when the page loads",
-     "job_zh": "把拼写和语法检查结果存进本地存储，打开页面时直接恢复",
-     "needs": [
-      "node"
-     ],
-     "found": "src/stores/state.ts keeps lint chunks in memory and persists only input text. Mirror both subscriptions in src/effects/index.ts, including enabling rememberInputText after editing. Restore only matching text and lint settings.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 1,
-     "labels": [
-      "help wanted",
-      "good first issue",
-      "🚀 performance"
-     ],
      "number": 219,
      "since": "2026-01-15",
      "title": "Cache counts",
@@ -98902,7 +98598,7 @@
      0
     ],
     [
-     "1 from outside came lately",
+     "2 from outside came lately",
      1
     ],
     [
@@ -98916,7 +98612,7 @@
    ],
    "room_points": [
     [
-     "0 waiting for review",
+     "1 waiting for review",
      4
     ],
     [
@@ -99855,7 +99551,7 @@
    "last_seen": "2026-12-04",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "michaelmassee/Petanque-Turnier-Manager",
@@ -99914,10 +99610,10 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-29",
+   "last_seen": "2026-12-31",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "wizardmanannan/CX16Agi",
@@ -100510,105 +100206,6 @@
    "checked": "2026-12-30"
   },
   {
-   "repo": "medic/cht-core",
-   "grade": "B",
-   "ways": [
-    "public-good"
-   ],
-   "field": "health",
-   "what": "Framework for building offline-capable health apps that help community health workers care for patients",
-   "what_zh": "为社区卫生工作者搭建可离线使用的健康应用的框架",
-   "language": "JavaScript",
-   "asked_since": "2015-10-29",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 10155,
-     "why": "stale"
-    },
-    {
-     "number": 9261,
-     "why": "stale"
-    },
-    {
-     "number": 3641,
-     "why": "stale"
-    },
-    {
-     "number": 8867,
-     "why": "stale"
-    },
-    {
-     "number": 9860,
-     "why": "decision"
-    },
-    {
-     "number": 4098,
-     "why": "decision"
-    },
-    {
-     "number": 8217,
-     "why": "decision"
-    },
-    {
-     "number": 8617,
-     "why": "unclear"
-    },
-    {
-     "number": 3516,
-     "why": "unclear"
-    }
-   ],
-   "guide": "https://github.com/medic/cht-core/blob/master/CONTRIBUTING.md",
-   "agents_guide": true,
-   "worth": 8,
-   "room": 3,
-   "worth_points": [
-    [
-     "on the Digital Public Goods registry",
-     5
-    ],
-    [
-     "15 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 4082 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "26 waiting for review",
-     0
-    ],
-    [
-     "1 of 24 people from outside had their changes merged within 30 days",
-     1
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-23",
-   "answers_soon": false,
-   "takes": 0.08,
-   "checked": "2026-12-30"
-  },
-  {
    "repo": "Peternator7/strum",
    "grade": "B",
    "ways": [
@@ -101177,6 +100774,7 @@
    "repo": "melizeche/ayudapy",
    "grade": "B",
    "ways": [
+    "raised-hand",
     "public-good"
    ],
    "field": "civic",
@@ -101219,7 +100817,7 @@
      2
     ],
     [
-     "0 of 4 people from outside had their changes merged within 30 days",
+     "0 of 3 people from outside had their changes merged within 30 days",
      0
     ],
     [
@@ -101237,8 +100835,8 @@
    "terms": null,
    "last_seen": "2026-12-17",
    "answers_soon": false,
-   "takes": 0.17,
-   "checked": "2026-12-30"
+   "takes": 0.2,
+   "checked": "2027-01-01"
   },
   {
    "repo": "hail-is/hail",
@@ -101311,7 +100909,7 @@
      3
     ],
     [
-     "3 from outside came lately",
+     "4 from outside came lately",
      0
     ],
     [
@@ -101325,7 +100923,7 @@
    ],
    "room_points": [
     [
-     "69 waiting for review",
+     "70 waiting for review",
      0
     ],
     [
@@ -102373,7 +101971,7 @@
    ],
    "room_points": [
     [
-     "6 waiting for review",
+     "5 waiting for review",
      2
     ],
     [
@@ -102393,7 +101991,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-14",
+   "last_seen": "2027-01-01",
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2027-01-01"
@@ -102661,7 +102259,7 @@
    ],
    "room_points": [
     [
-     "7 waiting for review",
+     "8 waiting for review",
      2
     ],
     [
@@ -103000,7 +102598,7 @@
    "guide": null,
    "agents_guide": false,
    "worth": 3,
-   "room": 4,
+   "room": 5,
    "worth_points": [
     [
      "public good not established",
@@ -103021,8 +102619,8 @@
    ],
    "room_points": [
     [
-     "4 waiting for review",
-     2
+     "3 waiting for review",
+     3
     ],
     [
      "too few came from outside to tell",
@@ -103041,7 +102639,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-21",
+   "last_seen": "2027-01-01",
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2027-01-01"
@@ -103529,7 +103127,7 @@
      1
     ],
     [
-     "8 of 8 people from outside had their changes merged within 30 days",
+     "4 of 5 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -103547,8 +103145,8 @@
    "terms": null,
    "last_seen": "2026-12-07",
    "answers_soon": false,
-   "takes": 0.9,
-   "checked": "2026-12-30"
+   "takes": 0.71,
+   "checked": "2027-01-01"
   },
   {
    "repo": "storaged-project/libblockdev",
@@ -104613,7 +104211,7 @@
    "guide": null,
    "agents_guide": false,
    "worth": 3,
-   "room": 8,
+   "room": 7,
    "worth_points": [
     [
      "public good not established",
@@ -104638,8 +104236,8 @@
      4
     ],
     [
-     "2 of 4 people from outside had their changes merged within 30 days",
-     3
+     "too few came from outside to tell",
+     2
     ],
     [
      "has automatic checks",
@@ -104657,7 +104255,7 @@
    "last_seen": "2026-12-07",
    "answers_soon": false,
    "takes": 0.5,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "getgauge/html-report",
@@ -104826,25 +104424,6 @@
      "labels": [
       "help wanted"
      ],
-     "number": 3,
-     "since": "2018-11-13",
-     "title": "Make order of posts variable",
-     "updated": "2026-12-24T13:15:16Z",
-     "url": "https://github.com/gruz0/widget-to-display-posts-from-current-category/issues/3",
-     "job": "Add a widget setting that sorts the posts oldest first, newest first or by title",
-     "job_zh": "给小工具加一个排序设置：最早在前、最新在前或按标题",
-     "needs": [
-      "php",
-      "docker"
-     ],
-     "found": "widget-to-display-posts-from-current-category.php hardcodes ascending order. Add validated widget settings for date ascending, date descending and title, retaining the existing default. Use the Docker WordPress setup.",
-     "looked": "2026-12-27"
-    },
-    {
-     "comments": 0,
-     "labels": [
-      "help wanted"
-     ],
      "number": 4,
      "since": "2018-11-13",
      "title": "Display posts randomly",
@@ -104876,7 +104455,7 @@
      0
     ],
     [
-     "3 from outside came lately",
+     "4 from outside came lately",
      0
     ],
     [
@@ -104890,7 +104469,7 @@
    ],
    "room_points": [
     [
-     "2 waiting for review",
+     "3 waiting for review",
      3
     ],
     [
@@ -108596,7 +108175,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-30",
+   "last_seen": "2027-01-01",
    "answers_soon": true,
    "takes": 0.67,
    "checked": "2027-01-01"
@@ -109582,12 +109161,7 @@
    "language": "Go",
    "asked_since": "2021-05-28",
    "doors": [],
-   "not_offered": [
-    {
-     "number": 12,
-     "why": "big"
-    }
-   ],
+   "not_offered": [],
    "guide": "https://github.com/majewsky/schwift/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 3,
@@ -109598,7 +109172,7 @@
      0
     ],
     [
-     "4 from outside came lately",
+     "5 from outside came lately",
      0
     ],
     [
@@ -109612,7 +109186,7 @@
    ],
    "room_points": [
     [
-     "2 waiting for review",
+     "3 waiting for review",
      3
     ],
     [
@@ -109635,7 +109209,7 @@
    "last_seen": "2026-12-29",
    "answers_soon": true,
    "takes": 0.67,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "vegastrike/Assets-Production",
@@ -110201,7 +109775,7 @@
      3
     ],
     [
-     "2 of 3 people from outside had their changes merged within 30 days",
+     "3 of 4 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -110219,7 +109793,7 @@
    "terms": null,
    "last_seen": "2026-12-14",
    "answers_soon": false,
-   "takes": 0.6,
+   "takes": 0.67,
    "checked": "2027-01-01"
   },
   {
@@ -110673,14 +110247,14 @@
    "guide": null,
    "agents_guide": false,
    "worth": 3,
-   "room": 6,
+   "room": 5,
    "worth_points": [
     [
      "public good not established",
      0
     ],
     [
-     "4 from outside came lately",
+     "5 from outside came lately",
      0
     ],
     [
@@ -110694,8 +110268,8 @@
    ],
    "room_points": [
     [
-     "3 waiting for review",
-     3
+     "4 waiting for review",
+     2
     ],
     [
      "too few came from outside to tell",
@@ -112148,7 +111722,7 @@
      2
     ],
     [
-     "1 of 4 people from outside had their changes merged within 30 days",
+     "1 of 3 people from outside had their changes merged within 30 days",
      2
     ],
     [
@@ -112166,8 +111740,8 @@
    "terms": null,
    "last_seen": "2026-12-14",
    "answers_soon": false,
-   "takes": 0.33,
-   "checked": "2026-12-30"
+   "takes": 0.4,
+   "checked": "2027-01-01"
   },
   {
    "repo": "apache/ponymail-foal",
@@ -113847,7 +113421,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-26",
+   "last_seen": "2027-01-01",
    "answers_soon": true,
    "takes": 0.56,
    "checked": "2027-01-01"
@@ -116635,7 +116209,7 @@
    ],
    "room_points": [
     [
-     "2 waiting for review",
+     "3 waiting for review",
      3
     ],
     [
@@ -117437,7 +117011,7 @@
      4
     ],
     [
-     "1 of 4 people from outside had their changes merged within 30 days",
+     "1 of 3 people from outside had their changes merged within 30 days",
      2
     ],
     [
@@ -117455,8 +117029,8 @@
    "terms": null,
    "last_seen": "2026-11-30",
    "answers_soon": false,
-   "takes": 0.33,
-   "checked": "2026-12-30"
+   "takes": 0.4,
+   "checked": "2027-01-01"
   },
   {
    "repo": "clastix/cluster-api-control-plane-provider-kamaji",
@@ -118183,6 +117757,10 @@
    "doors": [],
    "not_offered": [
     {
+     "number": 202,
+     "why": "unread"
+    },
+    {
      "number": 128,
      "why": "stale"
     },
@@ -118205,10 +117783,6 @@
     {
      "number": 193,
      "why": "stale"
-    },
-    {
-     "number": 202,
-     "why": "access"
     },
     {
      "number": 463,
@@ -118251,7 +117825,7 @@
      2
     ],
     [
-     "6 of 6 people from outside had their changes merged within 30 days",
+     "7 of 7 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -118267,10 +117841,10 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-29",
+   "last_seen": "2026-12-31",
    "answers_soon": true,
-   "takes": 0.88,
-   "checked": "2026-12-30"
+   "takes": 0.89,
+   "checked": "2027-01-01"
   },
   {
    "repo": "ConSol-Monitoring/snclient",
@@ -118431,7 +118005,7 @@
    "guide": null,
    "agents_guide": false,
    "worth": 3,
-   "room": 8,
+   "room": 7,
    "worth_points": [
     [
      "public good not established",
@@ -118456,8 +118030,8 @@
      4
     ],
     [
-     "4 of 7 people from outside had their changes merged within 30 days",
-     3
+     "1 of 4 people from outside had their changes merged within 30 days",
+     2
     ],
     [
      "has automatic checks",
@@ -118473,9 +118047,9 @@
    "invites_agents": false,
    "terms": null,
    "last_seen": "2026-12-23",
-   "answers_soon": true,
-   "takes": 0.56,
-   "checked": "2026-12-30"
+   "answers_soon": false,
+   "takes": 0.33,
+   "checked": "2027-01-01"
   },
   {
    "repo": "EvHaus/youtube-hide-watched",
@@ -118747,7 +118321,7 @@
      4
     ],
     [
-     "3 of 3 people from outside had their changes merged within 30 days",
+     "4 of 4 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -118765,7 +118339,7 @@
    "terms": null,
    "last_seen": "2026-12-22",
    "answers_soon": true,
-   "takes": 0.8,
+   "takes": 0.83,
    "checked": "2027-01-01"
   },
   {
@@ -119392,85 +118966,6 @@
    "checked": "2027-01-01"
   },
   {
-   "repo": "AloisSeckar/WBSC-Scoring",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Web tool that draws baseball and softball scoring sheets in the WBSC style",
-   "what_zh": "按 WBSC 规则绘制棒球垒球记分表的网页工具",
-   "language": "TypeScript",
-   "asked_since": "2023-10-20",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 142,
-     "why": "access"
-    },
-    {
-     "number": 139,
-     "why": "access"
-    },
-    {
-     "number": 140,
-     "why": "access"
-    },
-    {
-     "number": 141,
-     "why": "access"
-    }
-   ],
-   "guide": null,
-   "agents_guide": true,
-   "worth": 3,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "3 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 1169 days ago",
-     2
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-31",
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2027-01-01"
-  },
-  {
    "repo": "apache/eventmesh-site",
    "grade": "B",
    "ways": [
@@ -119602,7 +119097,7 @@
    "last_seen": "2026-12-28",
    "answers_soon": true,
    "takes": 0.75,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "giterlizzi/perl-URI-PackageURL",
@@ -121941,7 +121436,7 @@
    "guide": null,
    "agents_guide": false,
    "worth": 3,
-   "room": 9,
+   "room": 8,
    "worth_points": [
     [
      "public good not established",
@@ -121962,8 +121457,8 @@
    ],
    "room_points": [
     [
-     "1 waiting for review",
-     4
+     "2 waiting for review",
+     3
     ],
     [
      "3 of 4 people from outside had their changes merged within 30 days",
@@ -123209,7 +122704,7 @@
      0
     ],
     [
-     "3 from outside came lately",
+     "4 from outside came lately",
      0
     ],
     [
@@ -123223,7 +122718,7 @@
    ],
    "room_points": [
     [
-     "4 waiting for review",
+     "5 waiting for review",
      2
     ],
     [
@@ -123246,7 +122741,7 @@
    "last_seen": "2026-11-26",
    "answers_soon": false,
    "takes": 0.4,
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "repo": "scribe-org/Scribe-i18n",
@@ -123826,7 +123321,7 @@
      3
     ],
     [
-     "5 of 6 people from outside had their changes merged within 30 days",
+     "6 of 7 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -123844,7 +123339,7 @@
    "terms": null,
    "last_seen": "2026-12-29",
    "answers_soon": true,
-   "takes": 0.75,
+   "takes": 0.78,
    "checked": "2027-01-01"
   },
   {
@@ -126283,14 +125778,6 @@
    "doors": [],
    "not_offered": [
     {
-     "number": 168,
-     "why": "decision"
-    },
-    {
-     "number": 169,
-     "why": "decision"
-    },
-    {
      "number": 185,
      "why": "stale"
     }
@@ -126298,14 +125785,14 @@
    "guide": null,
    "agents_guide": false,
    "worth": 3,
-   "room": 8,
+   "room": 7,
    "worth_points": [
     [
      "public good not established",
      0
     ],
     [
-     "7 from outside came lately",
+     "8 from outside came lately",
      0
     ],
     [
@@ -126319,11 +125806,11 @@
    ],
    "room_points": [
     [
-     "3 waiting for review",
-     3
+     "4 waiting for review",
+     2
     ],
     [
-     "4 of 6 people from outside had their changes merged within 30 days",
+     "3 of 5 people from outside had their changes merged within 30 days",
      4
     ],
     [
@@ -126341,8 +125828,8 @@
    "terms": null,
    "last_seen": "2026-12-29",
    "answers_soon": true,
-   "takes": 0.62,
-   "checked": "2026-12-30"
+   "takes": 0.57,
+   "checked": "2027-01-01"
   },
   {
    "repo": "LennysLounge/egui_ltreeview",
@@ -130757,7 +130244,7 @@
    "guide": "https://github.com/facioquo/stock-charts/blob/main/docs/CONTRIBUTING.md",
    "agents_guide": true,
    "worth": 3,
-   "room": 8,
+   "room": 7,
    "worth_points": [
     [
      "public good not established",
@@ -130778,8 +130265,8 @@
    ],
    "room_points": [
     [
-     "0 waiting for review",
-     4
+     "2 waiting for review",
+     3
     ],
     [
      "too few came from outside to tell",
@@ -133081,7 +132568,7 @@
    "guide": null,
    "agents_guide": false,
    "worth": 2,
-   "room": 7,
+   "room": 9,
    "worth_points": [
     [
      "public good not established",
@@ -133106,8 +132593,8 @@
      4
     ],
     [
-     "too few came from outside to tell",
-     2
+     "2 of 3 people from outside had their changes merged within 30 days",
+     4
     ],
     [
      "has automatic checks",
@@ -133124,8 +132611,8 @@
    "terms": null,
    "last_seen": "2026-12-03",
    "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
+   "takes": 0.6,
+   "checked": "2027-01-01"
   },
   {
    "repo": "amtrack/sfdx-browserforce-plugin",
@@ -134202,14 +133689,14 @@
    "guide": "https://github.com/yusufaf/quizaroni/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 2,
-   "room": 8,
+   "room": 7,
    "worth_points": [
     [
      "public good not established",
      0
     ],
     [
-     "11 from outside came lately",
+     "12 from outside came lately",
      0
     ],
     [
@@ -134223,8 +133710,8 @@
    ],
    "room_points": [
     [
-     "1 waiting for review",
-     4
+     "3 waiting for review",
+     3
     ],
     [
      "too few came from outside to tell",
@@ -134797,85 +134284,6 @@
    "answers_soon": true,
    "takes": 0.8,
    "checked": "2027-01-01"
-  },
-  {
-   "repo": "martinfrancois/android-chrome-tabs-exporter",
-   "grade": "B",
-   "ways": [
-    "raised-hand"
-   ],
-   "field": null,
-   "what": "Saves all open Chrome tabs from an Android phone into an Excel file over USB",
-   "what_zh": "通过 USB 把安卓手机 Chrome 的全部标签页导出到 Excel",
-   "language": "Java",
-   "asked_since": "2026-11-09",
-   "doors": [],
-   "not_offered": [
-    {
-     "number": 262,
-     "why": "unread"
-    },
-    {
-     "number": 240,
-     "why": "unread"
-    },
-    {
-     "number": 231,
-     "why": "unread"
-    },
-    {
-     "number": 225,
-     "why": "unread"
-    }
-   ],
-   "guide": "https://github.com/martinfrancois/android-chrome-tabs-exporter/blob/main/CONTRIBUTING.md",
-   "agents_guide": true,
-   "worth": 2,
-   "room": 8,
-   "worth_points": [
-    [
-     "public good not established",
-     0
-    ],
-    [
-     "6 from outside came lately",
-     0
-    ],
-    [
-     "asked for help 53 days ago",
-     1
-    ],
-    [
-     "its owner is still at it",
-     1
-    ]
-   ],
-   "room_points": [
-    [
-     "0 waiting for review",
-     4
-    ],
-    [
-     "too few came from outside to tell",
-     2
-    ],
-    [
-     "has automatic checks",
-     1
-    ],
-    [
-     "says how to contribute",
-     1
-    ]
-   ],
-   "ai": "none",
-   "ai_rule": null,
-   "invites_agents": false,
-   "terms": null,
-   "last_seen": "2026-12-29",
-   "answers_soon": false,
-   "takes": 0.5,
-   "checked": "2026-12-30"
   },
   {
    "repo": "Dsek-LTH/web",
@@ -135817,7 +135225,7 @@
    "guide": "https://github.com/fabriciolelis/terraform-ecs-rds-template/blob/main/CONTRIBUTING.md",
    "agents_guide": false,
    "worth": 2,
-   "room": 7,
+   "room": 8,
    "worth_points": [
     [
      "public good not established",
@@ -135838,8 +135246,8 @@
    ],
    "room_points": [
     [
-     "3 waiting for review",
-     3
+     "1 waiting for review",
+     4
     ],
     [
      "too few came from outside to tell",
@@ -135858,7 +135266,7 @@
    "ai_rule": null,
    "invites_agents": false,
    "terms": null,
-   "last_seen": "2026-12-30",
+   "last_seen": "2027-01-01",
    "answers_soon": false,
    "takes": 0.5,
    "checked": "2027-01-01"
