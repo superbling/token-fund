@@ -175,7 +175,12 @@ class Together(Gift):
 
     def go(self, maker, checker, at_once, wait=False):
         maker.fence_holds = checker.fence_holds = lambda: True
-        with mock.patch.object(give, "find", lambda *_: self.list.pop(0) if self.list else (None, None)), mock.patch.object(give, "rest", lambda *_, **__: {"login": "dona", "id": 5}), \
+
+        def find(*_):
+            if self.list and isinstance(self.list[0], Exception):
+                raise self.list.pop(0)
+            return self.list.pop(0) if self.list else (None, None)
+        with mock.patch.object(give, "find", find), mock.patch.object(give, "rest", lambda *_, **__: {"login": "dona", "id": 5}), \
                 mock.patch.object(give, "still_open", lambda entry, me: {"doors": entry["doors"]}):
             give.go((maker, checker), wait, self.said.append, self.told.append, at_once=at_once)
 
@@ -236,6 +241,33 @@ class Together(Gift):
         self.list.clear()
         self.go(maker, Player(says("PASS")), at_once=2)  # the next try takes up what was left, and only that
         self.assertEqual((self.states(), len(maker.told)), ({"ann/one": "waiting", "ann/two": "waiting"}, 3))
+
+    def one_is_long_at_work(self):
+        second = threading.Event()
+
+        def turn(folder):
+            if folder.name == "ann-one-7":
+                self.assertTrue(second.wait(20))  # until the second is at work beside it
+            second.set()
+            makes()(folder)
+        with mock.patch.object(give, "PAUSE", 0.1):
+            self.go(Player(*[turn] * 2), Player(*[says("PASS")] * 2), at_once=2, wait=True)
+        self.assertEqual(self.states(), {"ann/one": "waiting", "ann/two": "waiting"})
+        self.assertEqual(sum("no network" in line for line in self.said), 1)
+
+    def test_a_network_down_for_a_moment_leaves_no_place_empty_until_the_others_are_done(self):
+        self.list[1:] = [give.GitHubError("no network"), self.list[1]]
+        self.one_is_long_at_work()
+
+    def test_nor_does_a_job_that_could_not_ask_before_its_step(self):
+        del self.list[2:]
+        down = [give.GitHubError("no network")]
+
+        def late(key, *_):
+            if key == "ann-two-7" and down:
+                raise down.pop()
+        with mock.patch.object(give, "late", late):
+            self.one_is_long_at_work()
 
 
 class Faults(Gift):

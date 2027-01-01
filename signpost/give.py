@@ -518,8 +518,8 @@ def go(makers, wait, say, tell, hold=None, at_once=1):
         ended.put((key, trouble, done))
 
     last, listened, look, bare = None, 0, 0, False
-    try:
-        while True:
+    while True:
+        try:
             if under_way:
                 with contextlib.suppress(queue.Empty):
                     key, trouble, done = ended.get(timeout=look)
@@ -537,9 +537,9 @@ def go(makers, wait, say, tell, hold=None, at_once=1):
             with books() as book:
                 pass
             if in_state(book, OUT) and time.time() - listened > LISTEN:
-                listened = time.time()
                 for key, state, fresh in answers(say):
                     tell(f"{key}: " + (f"{fresh[-1]['user']['login']} wrote" if state == OUT else state))
+                listened = time.time()
                 continue
             # Who answers soon gets it first: while a job waits, somebody else may do it.
             held = next(iter(sorted(in_state(book, YES), key=lambda key: not book["jobs"][key].get("soon"))), None)
@@ -612,13 +612,17 @@ def go(makers, wait, say, tell, hold=None, at_once=1):
             last = None
             under_way.add(going)
             threading.Thread(target=bring, args=(going,), daemon=True).start()
-    except (AgentError, GitHubError):
-        while under_way:  # what the others have begun they finish first: the next try would take it up a second time
-            key, trouble, _ = ended.get()
-            under_way.remove(key)
-            if trouble:
-                say(f"in trouble too, {key}: {trouble!r}")
-        raise
+        except (AgentError, GitHubError) as error:
+            if wait and under_way and isinstance(error, GitHubError):  # those at work can do without it for hours, and the free places would stay empty as long
+                say(f"could not go on, trying again in {PAUSE // 60} minutes: {error}")
+                look = PAUSE
+                continue
+            while under_way:  # what the others have begun they finish first: the next try would take it up a second time
+                key, trouble, _ = ended.get()
+                under_way.remove(key)
+                if trouble:
+                    say(f"in trouble too, {key}: {trouble!r}")
+            raise
 
 
 def patiently(work, wait, say, tell):
