@@ -35,7 +35,7 @@ import time
 
 from . import ROOT, agents, config
 from .agents import AgentError, agent, end_together
-from .github import GitHubError, graphql, rest
+from .github import GitHubError, graphql, rest, token
 from .pick import choose, draw, needed_mark, show, still_open, todays_list
 from .triage import NEEDS, machine
 
@@ -68,7 +68,9 @@ def short(tokens):
 
 
 def run(*command, folder=None, check=True):
-    done = subprocess.run([str(part) for part in command], cwd=folder, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    """What talks to GitHub as the owner is handed the sign-in, which gh would otherwise read from the keychain every time; nothing else gets to see it."""
+    signed = {**os.environ, "GH_TOKEN": token()} if command[0] == "gh" or command[:2] == ("git", "push") else None
+    done = subprocess.run([str(part) for part in command], cwd=folder, env=signed, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if check and done.returncode:
         raise GitHubError(f"{shlex.join(map(str, command[:4]))}: {(done.stderr or done.stdout).strip()[-400:]}")
     return done.stdout

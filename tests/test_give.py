@@ -503,6 +503,17 @@ class Sending(Gift):
         self.assertEqual((self.job(key)["state"], self.job(key)["pr"]), ("sent", "https://github.com/ann/counter/pull/8"))
         self.assertFalse((give.GIFT / key / "project").exists())
 
+    def test_only_what_talks_to_github_sees_the_sign_in(self):
+        seen = {}
+
+        def play(command, **more):
+            seen[" ".join(command)] = (more.get("env") or {}).get("GH_TOKEN")
+            return subprocess.CompletedProcess(command, 0, "", "")
+        with mock.patch.object(give, "token", lambda: "gho_x"), mock.patch.object(give.subprocess, "run", play):
+            for command in ("gh pr create", "git push --quiet", "git clone --quiet", "git log"):
+                give.run(*command.split())
+        self.assertEqual(seen, {"gh pr create": "gho_x", "git push --quiet": "gho_x", "git clone --quiet": None, "git log": None})
+
     def test_an_agent_s_signature_stays_the_last_line(self):
         key = self.ready()
         give.write(give.GIFT / key, "SEND.md", "Count backwards\n\nAdds `back`, with a test.\n\nCloses #7.\n\n\U0001f916 Codex\n")

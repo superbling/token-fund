@@ -1,5 +1,6 @@
 import http.client
 import io
+import subprocess
 import unittest
 import urllib.error
 from unittest import mock
@@ -39,6 +40,31 @@ class Fetching(unittest.TestCase):
     def test_it_gives_up_loudly(self):
         with self.assertRaises(github.GitHubError):
             self.fetch(Broken(), Broken(), Broken())
+
+
+class SigningIn(unittest.TestCase):
+    def token(self, *answers):
+        """Ask for the sign-in while gh gives these answers, each after so many seconds."""
+        clock, left = [0], list(answers)
+
+        def run(command, **_):
+            seconds, said = left.pop(0)
+            clock[0] += seconds
+            return subprocess.CompletedProcess(command, 0 if said else 1, said, "" if said else "no oauth token found for github.com")
+        with mock.patch.object(github, "_token", None), mock.patch.dict(github.os.environ, {"GH_TOKEN": "", "GITHUB_TOKEN": ""}), \
+                mock.patch.object(github.time, "monotonic", lambda: clock[0]), mock.patch.object(github.subprocess, "run", run):
+            return github.token()
+
+    def test_a_keychain_that_is_slow_is_asked_again(self):
+        self.assertEqual(self.token((11, ""), (4, ""), (6, "gho_x\n")), "gho_x")
+
+    def test_it_is_not_asked_for_ever(self):
+        with self.assertRaisesRegex(github.GitHubError, "too busy"):
+            self.token(*[(11, "")] * 5)
+
+    def test_who_is_not_signed_in_hears_so_at_once(self):
+        with self.assertRaisesRegex(github.GitHubError, "Not signed in"):
+            self.token((0.2, ""))
 
 
 if __name__ == "__main__":
