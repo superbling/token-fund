@@ -970,5 +970,41 @@
   "tokens": 7300000,
   "issue": "https://github.com/yogthos/markdown-clj/issues/134",
   "asked": "2017-04-13"
+ },
+ {
+  "donor": "superbling",
+  "repo": "activescott/serverless-aws-static-file-handler",
+  "number": 503,
+  "url": "https://github.com/activescott/serverless-aws-static-file-handler/pull/503",
+  "title": "fix: declare UTF-8 for HTML and JavaScript responses",
+  "opened": "2027-01-01",
+  "accepted": null,
+  "state": "open",
+  "counts": true,
+  "grade": "A",
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "account": 200555048,
+  "tokens": null,
+  "issue": "https://github.com/activescott/serverless-aws-static-file-handler/issues/206",
+  "asked": "2022-12-21"
+ },
+ {
+  "donor": "superbling",
+  "repo": "rm-hull/infix",
+  "number": 77,
+  "url": "https://github.com/rm-hull/infix/pull/77",
+  "title": "Allow Unicode letters in from-string names",
+  "opened": "2027-01-01",
+  "accepted": null,
+  "state": "open",
+  "counts": true,
+  "grade": "A",
+  "agent": "Codex",
+  "model": "gpt-6.3-astra",
+  "account": 200555048,
+  "tokens": null,
+  "issue": "https://github.com/rm-hull/infix/issues/13",
+  "asked": "2016-04-25"
  }
 ]
