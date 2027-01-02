@@ -90,6 +90,7 @@
   "mozilla/probe-scraper": {"country": "🇺🇸 United States", "field": "Web browsers", "zh": "火狐统计项目录"},
   "mse-org/mseide-msegui": {"field": "Developer tools", "zh": "编程软件"},
   "mulkieran/justbases": {"field": "Science", "zh": "数制换算小库"},
+  "MysterionRise/pubchem-finder": {"country": "🇬🇧 United Kingdom", "field": "Science", "zh": "化学数据检索"},
   "NeilMacMullen/kusto-loco": {"country": "🇬🇧 United Kingdom", "field": "Data analysis", "zh": "数据查询绘图"},
   "NWACus/avy": {"country": "🇺🇸 United States", "field": "Public safety", "zh": "雪崩预报应用"},
   "openforis/sepal-doc": {"organization": "🇺🇳 United Nations (FAO)", "field": "Environment", "zh": "粮农组织看森林"},
