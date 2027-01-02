@@ -1116,6 +1116,24 @@
   "asked": "2022-12-02"
  },
  {
+  "donor": "shikam0524",
+  "repo": "Ajatt-Tools/PasteImagesAsWebP",
+  "number": 73,
+  "url": "https://github.com/Ajatt-Tools/PasteImagesAsWebP/pull/73",
+  "title": "Remember selected preset and keep paste dialog overrides local",
+  "opened": "2027-01-02",
+  "accepted": null,
+  "state": "open",
+  "counts": true,
+  "grade": "A",
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "account": 281098500,
+  "tokens": 10900000,
+  "issue": "https://github.com/Ajatt-Tools/PasteImagesAsWebP/issues/44",
+  "asked": "2026-03-04"
+ },
+ {
   "donor": "superbling",
   "repo": "KhalisFoundation/sttm-desktop",
   "number": 2465,
