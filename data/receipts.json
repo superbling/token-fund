@@ -1170,6 +1170,24 @@
   "asked": null
  },
  {
+  "donor": "shikam0524",
+  "repo": "OpenGreekAndLatin/First1KGreek",
+  "number": 2907,
+  "url": "https://github.com/OpenGreekAndLatin/First1KGreek/pull/2907",
+  "title": "(tlg0527.tlg033.1st1K-grc1) renumber chapters 16-20 to 15-19",
+  "opened": "2027-01-02",
+  "accepted": null,
+  "state": "open",
+  "counts": true,
+  "grade": "AA",
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "account": 281098500,
+  "tokens": 5800000,
+  "issue": "https://github.com/OpenGreekAndLatin/First1KGreek/issues/2580",
+  "asked": "2022-01-02"
+ },
+ {
   "donor": "superbling",
   "repo": "SkeLLLa/fastify-metrics",
   "number": 197,
