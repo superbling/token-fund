@@ -1,6 +1,6 @@
-# Liangzi (@superbling) contributed to 61 open-source projects
+# Liangzi (@superbling) contributed to 62 open-source projects
 
-**18 countries · 23 fields · 13 merged · 51 in review** · as of 2 Jan 2027 · [passport](#passport)
+**18 countries · 24 fields · 13 merged · 52 in review** · as of 2 Jan 2027 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|
@@ -20,6 +20,7 @@
 | In review<br>🇺🇦 Ukraine | [SkeLLLa/fastify-metrics](https://github.com/SkeLLLa/fastify-metrics) · Web development<br>[feat: support native ESM imports with NodeNext types](https://github.com/SkeLLLa/fastify-metrics/pull/197) |
 | In review<br>🇬🇧 United Kingdom | [MysterionRise/pubchem-finder](https://github.com/MysterionRise/pubchem-finder) · Science<br>[Clean up completed downloads after parallel index build failures](https://github.com/MysterionRise/pubchem-finder/pull/305) |
 | In review<br>country not stated | [Materials-Consortia/optimade-python-tools](https://github.com/Materials-Consortia/optimade-python-tools) · Science<br>[Align model descriptions and OpenAPI examples with OPTIMADE v1.2](https://github.com/Materials-Consortia/optimade-python-tools/pull/2474) |
+| In review<br>🇺🇸 United States | [KhalisFoundation/sttm-desktop](https://github.com/KhalisFoundation/sttm-desktop) · Religion<br>[Restore the selected verse after a misc slide](https://github.com/KhalisFoundation/sttm-desktop/pull/2465) |
 | In review<br>country not stated | [xenharmonic-devs/scale-workshop](https://github.com/xenharmonic-devs/scale-workshop) · Music<br>[Import AnaMark TUN v1 exact tuning tables](https://github.com/xenharmonic-devs/scale-workshop/pull/1016) |
 | In review<br>country not stated | [roles-ansible/ansible\_role\_restic](https://github.com/roles-ansible/ansible_role_restic) · Cloud<br>[Handle restic\_backups dictionaries passed as role parameters](https://github.com/roles-ansible/ansible_role_restic/pull/204) |
 | In review<br>🇩🇪 Germany | [hpi-swa/smalltalkCI](https://github.com/hpi-swa/smalltalkCI) · Developer tools<br>[Add --setup-only to prepare an image without running tests](https://github.com/hpi-swa/smalltalkCI/pull/709) |
@@ -72,7 +73,7 @@
 
 The second link of a line opens the change in the project's own repository, with everything that was said about it. The country is the one the project or whoever keeps it states.
 
-亮子（@superbling）参与建设了 61 个开源项目，18 个国家，23 个行业。对方收下了 13 件，还有 51 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
+亮子（@superbling）参与建设了 62 个开源项目，18 个国家，24 个行业。对方收下了 13 件，还有 52 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
 ## Passport
 
