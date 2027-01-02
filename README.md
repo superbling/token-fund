@@ -96,12 +96,12 @@ Every point and where it comes from is in [docs/ratings.md](docs/ratings.md). Pr
 A certificate, from the first change you send, drawn like a passport: a stamp for every country you helped, yellow once every project there has taken something, and a code that leads to the list of your changes, each to be opened on GitHub. It is drawn again as projects answer. The mark beside “Merged” is one of those painted on Swiss trails: yellow once a project has taken your work, red from 10, blue from 50. The tokens you state count for nothing, since nobody can check them.
 
 <!-- donors -->
-Donors so far: 2. Changes taken: 14 of 70.
+Donors so far: 2. Changes taken: 14 of 71.
 
 | Donor | Mark | Taken | Sent |
 |---|---|---|---|
 | [superbling](donors/superbling.md) | Red mark | 14 | 66 |
-| [shikam0524](donors/shikam0524.md) | On the way | 0 | 4 |
+| [shikam0524](donors/shikam0524.md) | On the way | 0 | 5 |
 <!-- /donors -->
 
 ## For the people behind the projects

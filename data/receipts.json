@@ -1258,5 +1258,23 @@
   "tokens": 8500000,
   "issue": "https://github.com/edgi-govdata-archiving/web-monitoring-processing/issues/942",
   "asked": "2026-06-08"
+ },
+ {
+  "donor": "shikam0524",
+  "repo": "syssi/xiaomi_raw",
+  "number": 47,
+  "url": "https://github.com/syssi/xiaomi_raw/pull/47",
+  "title": "Preserve numeric parameters in switch commands",
+  "opened": "2027-01-02",
+  "accepted": null,
+  "state": "open",
+  "counts": true,
+  "grade": "A",
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "account": 281098500,
+  "tokens": 5700000,
+  "issue": "https://github.com/syssi/xiaomi_raw/issues/9",
+  "asked": "2020-12-30"
  }
 ]
