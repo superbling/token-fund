@@ -67,4 +67,4 @@
 - **B** [fulcrumgenomics/fgbio](https://github.com/fulcrumgenomics/fgbio)<br>分析基因组数据的工具集，主要针对高通量测序<br>→ [让 SamBuilder 的 addPair 能分别给两端设置属性](https://github.com/fulcrumgenomics/fgbio/issues/244)<br>→ [让 identity 策略自动覆盖编辑距离参数并更新文档](https://github.com/fulcrumgenomics/fgbio/issues/905)<br>科研 · 2017 年 6 月开始求助
 - **B** [hail-is/hail](https://github.com/hail-is/hail)<br>把计算分到多台机器上，分析超大规模的基因组数据<br>→ [让 hailctl dataproc 读取项目 ID 时遵从 --configuration](https://github.com/hail-is/hail/issues/9587)<br>→ [给只用行键索引矩阵表的情况加上清晰的报错信息](https://github.com/hail-is/hail/issues/14237)<br>科研 · 2020 年 10 月开始求助
 
-2027-01-01
+2027-01-02

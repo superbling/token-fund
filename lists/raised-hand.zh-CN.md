@@ -234,4 +234,4 @@
 - **B** [IngloriousCoderz/inglorious-forge](https://github.com/IngloriousCoderz/inglorious-forge)<br>让开发者用同一套工具制作网站、网页应用和多人游戏<br>→ [停止输入后让实体在摩擦力作用下滑行，速度越快滑得越远，并支持可选的粒子效果](https://github.com/IngloriousCoderz/inglorious-forge/issues/143)<br>→ [按速度大小沿运动方向拉伸实体，默认保持面积不变](https://github.com/IngloriousCoderz/inglorious-forge/issues/142)<br>2026 年 12 月开始求助
 - **B** [josdem/vetlog-spring-boot](https://github.com/josdem/vetlog-spring-boot)<br>记录宠物就诊情况，方便人们领养或送养宠物<br>→ [将所有 Apache 许可声明和许可证文件中的年份更新为 2027 年并运行测试](https://github.com/josdem/vetlog-spring-boot/issues/961)<br>2026 年 12 月开始求助
 
-2027-01-01
+2027-01-02

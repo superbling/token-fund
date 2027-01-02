@@ -234,4 +234,4 @@ Small projects, kept for three years or more, whose owner put a “help wanted�
 - **B** [IngloriousCoderz/inglorious-forge](https://github.com/IngloriousCoderz/inglorious-forge)<br>Helps developers build websites, web apps and multiplayer games with the same set of tools<br>→ [Add friction-based skidding when input stops, with longer slides at higher speeds and optional particle bursts](https://github.com/IngloriousCoderz/inglorious-forge/issues/143)<br>→ [Stretch moving entities along their velocity in proportion to speed and preserve area by default](https://github.com/IngloriousCoderz/inglorious-forge/issues/142)<br>asked in Dec 2026
 - **B** [josdem/vetlog-spring-boot](https://github.com/josdem/vetlog-spring-boot)<br>Keeps records of pets’ vet visits and helps people find or offer pets for adoption<br>→ [Update all Apache license headers and the license file to 2027 and run the tests](https://github.com/josdem/vetlog-spring-boot/issues/961)<br>asked in Dec 2026
 
-2027-01-01
+2027-01-02

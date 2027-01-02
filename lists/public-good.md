@@ -67,4 +67,4 @@ Health, schools, science, climate, public services. On the [Digital Public Goods
 - **B** [fulcrumgenomics/fgbio](https://github.com/fulcrumgenomics/fgbio)<br>Tools for analysing genomic data, above all from high-throughput DNA sequencing<br>→ [Let SamBuilder addPair set attributes on each end of the pair individually](https://github.com/fulcrumgenomics/fgbio/issues/244)<br>→ [Make the identity strategy of GroupReadsByUmi override the edits option and update the docs](https://github.com/fulcrumgenomics/fgbio/issues/905)<br>science · asked in Jun 2017
 - **B** [hail-is/hail](https://github.com/hail-is/hail)<br>Analyses very large sets of genomic data by spreading the work over many computers<br>→ [Make hailctl dataproc start use the gcloud configuration given with --configuration when it reads the project ID](https://github.com/hail-is/hail/issues/9587)<br>→ [Raise a clear error message when a matrix table is indexed with only row keys](https://github.com/hail-is/hail/issues/14237)<br>science · asked in Oct 2020
 
-2027-01-01
+2027-01-02
