@@ -3,6 +3,7 @@
   "superbling": {"en": "Liangzi", "zh": "亮子"}
  },
  "places": {
+  "🇺🇦 Ukraine": ["UKRAINE", "乌克兰"],
   "🇪🇸 Spain": ["ESPAÑA", "西班牙"],
   "🇧🇪 Belgium": ["BELGICA", "比利时"],
   "🇨🇭 Switzerland": ["HELVETIA", "瑞士"],
@@ -103,6 +104,7 @@
   "roles-ansible/ansible_role_restic": {"field": "Cloud", "zh": "自动备份工具"},
   "SCOREC/meshFields": {"country": "🇺🇸 United States", "field": "Science", "zh": "工程仿真工具"},
   "SignalK/signalk-derived-data": {"field": "Sailing", "zh": "船用仪表换算插件"},
+  "SkeLLLa/fastify-metrics": {"country": "🇺🇦 Ukraine", "field": "Web development", "zh": "网页监控插件"},
   "sraodev/universal-bluetooth-sdk": {"country": "🇮🇳 India", "field": "Developer tools", "zh": "蓝牙通信工具"},
   "srebughini/JASALI": {"country": "🇮🇹 Italy", "field": "Chemical engineering", "zh": "气体计算库"},
   "taqueci/redmine_wysiwyg_editor": {"country": "🇯🇵 Japan", "field": "Developer tools", "zh": "任务说明编辑器"},
