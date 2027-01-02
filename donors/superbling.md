@@ -1,6 +1,6 @@
-# Liangzi (@superbling) contributed to 62 open-source projects
+# Liangzi (@superbling) contributed to 61 open-source projects
 
-**18 countries · 24 fields · 14 merged · 51 in review** · as of 2 Jan 2027 · [passport](#passport)
+**18 countries · 24 fields · 14 merged · 50 in review** · as of 2 Jan 2027 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|
@@ -26,7 +26,6 @@
 | In review<br>country not stated | [roles-ansible/ansible\_role\_restic](https://github.com/roles-ansible/ansible_role_restic) · Cloud<br>[Handle restic\_backups dictionaries passed as role parameters](https://github.com/roles-ansible/ansible_role_restic/pull/204) |
 | In review<br>🇩🇪 Germany | [hpi-swa/smalltalkCI](https://github.com/hpi-swa/smalltalkCI) · Developer tools<br>[Add --setup-only to prepare an image without running tests](https://github.com/hpi-swa/smalltalkCI/pull/709) |
 | In review<br>🇨🇳 China | [halo-sigs/plugin-moments](https://github.com/halo-sigs/plugin-moments) · Web development<br>[支持在控制台置顶和取消置顶瞬间](https://github.com/halo-sigs/plugin-moments/pull/220) |
-| In review<br>country not stated | [bridge-core/editor](https://github.com/bridge-core/editor) · Developer tools<br>[fix: restore the Discord icon and replace the Twitter bird with X](https://github.com/bridge-core/editor/pull/1811) |
 | In review<br>🇺🇸 United States | [activescott/serverless-aws-static-file-handler](https://github.com/activescott/serverless-aws-static-file-handler) · Web development<br>[fix: declare UTF-8 for HTML and JavaScript responses](https://github.com/activescott/serverless-aws-static-file-handler/pull/503) |
 | In review<br>🇸🇪 Sweden | [Hexagon/pup](https://github.com/Hexagon/pup) · Developer tools<br>[Allow cmd processes to exclude inherited environment variables](https://github.com/Hexagon/pup/pull/169) |
 | In review<br>🇯🇵 Japan | [taqueci/redmine\_wysiwyg\_editor](https://github.com/taqueci/redmine_wysiwyg_editor) · Developer tools<br>[Clear the submitted field when all text is deleted in the visual editor](https://github.com/taqueci/redmine_wysiwyg_editor/pull/225) |
@@ -69,11 +68,12 @@
 | In review<br>🇮🇹 Italy | [dennybiasiolli/gestione-donatori](https://github.com/dennybiasiolli/gestione-donatori) · Health<br>[Add superuser-only JSON export of the avis data](https://github.com/dennybiasiolli/gestione-donatori/pull/431) |
 | In review<br>🇯🇵 Japan | [coliff/popover-css-inspector](https://github.com/coliff/popover-css-inspector) · Web development<br>[Show the computed placeholder color for inputs](https://github.com/coliff/popover-css-inspector/pull/193) |
 | In review<br>country not stated | [APDevTeam/Movecraft-Warfare](https://github.com/APDevTeam/Movecraft-Warfare) · Games<br>[Make region ownership optional for assaults](https://github.com/APDevTeam/Movecraft-Warfare/pull/55) |
+| Closed, not merged<br>country not stated | [bridge-core/editor](https://github.com/bridge-core/editor) · Developer tools<br>[fix: restore the Discord icon and replace the Twitter bird with X](https://github.com/bridge-core/editor/pull/1811) |
 | Closed, not merged<br>🇺🇸 United States | [NWACus/avy](https://github.com/NWACus/avy) · Public safety<br>[Refresh weather station readings on app resume and pull-to-refresh](https://github.com/NWACus/avy/pull/1316) |
 
 The second link of a line opens the change in the project's own repository, with everything that was said about it. The country is the one the project or whoever keeps it states.
 
-亮子（@superbling）参与建设了 62 个开源项目，18 个国家，24 个行业。对方收下了 14 件，还有 51 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
+亮子（@superbling）参与建设了 61 个开源项目，18 个国家，24 个行业。对方收下了 14 件，还有 50 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
 ## Passport
 

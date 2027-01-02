@@ -1015,7 +1015,7 @@
   "title": "fix: restore the Discord icon and replace the Twitter bird with X",
   "opened": "2027-01-01",
   "accepted": null,
-  "state": "open",
+  "state": "closed",
   "counts": true,
   "grade": "A",
   "agent": null,
