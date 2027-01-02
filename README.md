@@ -38,8 +38,8 @@ The latest changes a project took in. Each link opens the change itself, with ev
 
 <!-- taken -->
 - [joleys/niko-home-control-II](https://github.com/joleys/niko-home-control-II/pull/359)<br>Connects a Niko smart home controller directly to Home Assistant<br>→ Add a video door unit password setting for accessing both live video and still images<br>asked in Apr 2026 · taken in Jan 2027
+- [Materials-Consortia/optimade-python-tools](https://github.com/Materials-Consortia/optimade-python-tools/pull/2474)<br>Lets materials databases share and search records of crystal structures and material properties<br>→ Align model descriptions and OpenAPI examples with OPTIMADE v1.2<br>taken in Jan 2027
 - [rm-hull/infix](https://github.com/rm-hull/infix/pull/77)<br>Lets people write formulas in Clojure with signs like plus and minus between numbers<br>→ Allow Unicode letters in identifiers parsed by from-string<br>asked in Apr 2016 · taken in Jan 2027
-- [LinuxSuRen/hd-home](https://github.com/LinuxSuRen/hd-home/pull/346)<br>List of tools whose download files can be fetched with a download helper<br>→ Add a config file so the croc file transfer tool can be installed from its GitHub releases<br>asked in Nov 2021 · taken in Jan 2027
 <!-- /taken -->
 
 ## Which way
@@ -96,11 +96,11 @@ Every point and where it comes from is in [docs/ratings.md](docs/ratings.md). Pr
 A certificate, from the first change you send, drawn like a passport: a stamp for every country you helped, yellow once every project there has taken something, and a code that leads to the list of your changes, each to be opened on GitHub. It is drawn again as projects answer. The mark beside “Merged” is one of those painted on Swiss trails: yellow once a project has taken your work, red from 10, blue from 50. The tokens you state count for nothing, since nobody can check them.
 
 <!-- donors -->
-Donors so far: 2. Changes taken: 14 of 71.
+Donors so far: 2. Changes taken: 15 of 71.
 
 | Donor | Mark | Taken | Sent |
 |---|---|---|---|
-| [superbling](donors/superbling.md) | Red mark | 14 | 66 |
+| [superbling](donors/superbling.md) | Red mark | 15 | 66 |
 | [shikam0524](donors/shikam0524.md) | On the way | 0 | 5 |
 <!-- /donors -->
 

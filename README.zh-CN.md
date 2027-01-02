@@ -40,8 +40,8 @@
 
 <!-- taken -->
 - [joleys/niko-home-control-II](https://github.com/joleys/niko-home-control-II/pull/359)<br>让 Home Assistant 直接连接 Niko 智能家居控制器<br>→ 添加可视门铃密码设置，用于访问实时视频和静态图像<br>2026 年 4 月开始求助 · 2027 年 1 月收下
+- [Materials-Consortia/optimade-python-tools](https://github.com/Materials-Consortia/optimade-python-tools/pull/2474)<br>让不同材料数据库共享和检索晶体结构与材料性质数据<br>→ Align model descriptions and OpenAPI examples with OPTIMADE v1.2<br>2027 年 1 月收下
 - [rm-hull/infix](https://github.com/rm-hull/infix/pull/77)<br>让人能在 Clojure 里把加减号写在两个数之间<br>→ 让 from-string 支持包含 Unicode 字母的标识符<br>2016 年 4 月开始求助 · 2027 年 1 月收下
-- [LinuxSuRen/hd-home](https://github.com/LinuxSuRen/hd-home/pull/346)<br>可用下载工具获取安装包的软件清单<br>→ 加一个配置文件，让文件传输工具 croc 能从 GitHub 发布页直接安装<br>2021 年 11 月开始求助 · 2027 年 1 月收下
 <!-- /taken -->
 
 ## 往哪边走
@@ -98,11 +98,11 @@
 一张捐赠证书，交出第一份就有，项目每次答复后重画。样子是一本护照：帮过一个国家盖一枚章，那里的项目都收下过了，章就变黄；扫一下码，就是你交过的每一份，都能在 GitHub 上点开。Merged（被收下）前面那个标记，用的是瑞士山路上刷的那种：有一份被收下是黄标，满 10 份红标，满 50 份蓝标。自己报的词元数不算数，因为谁也没法核对。
 
 <!-- donors -->
-2 个人捐过，交出 71 份，被收下 14 份。
+2 个人捐过，交出 71 份，被收下 15 份。
 
 | 捐的人 | 标记 | 被收下 | 共交出 |
 |---|---|---|---|
-| [superbling](donors/superbling.md) | 红标 | 14 | 66 |
+| [superbling](donors/superbling.md) | 红标 | 15 | 66 |
 | [shikam0524](donors/shikam0524.md) | 已上路 | 0 | 5 |
 <!-- /donors -->
 

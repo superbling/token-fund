@@ -1,9 +1,10 @@
 # Liangzi (@superbling) contributed to 61 open-source projects
 
-**18 countries · 24 fields · 14 merged · 50 in review** · as of 3 Jan 2027 · [passport](#passport)
+**18 countries · 24 fields · 15 merged · 49 in review** · as of 3 Jan 2027 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|
+| **Merged**<br>country not stated | [Materials-Consortia/optimade-python-tools](https://github.com/Materials-Consortia/optimade-python-tools) · Science<br>[Align model descriptions and OpenAPI examples with OPTIMADE v1.2](https://github.com/Materials-Consortia/optimade-python-tools/pull/2474) |
 | **Merged**<br>🇬🇧 United Kingdom | [rm-hull/infix](https://github.com/rm-hull/infix) · Developer tools<br>[Allow Unicode letters in from-string names](https://github.com/rm-hull/infix/pull/77) |
 | **Merged**<br>🇨🇦 Canada | [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj) · Web development<br>[Support attributes on reference-style links and images](https://github.com/yogthos/markdown-clj/pull/236) |
 | **Merged**<br>country not stated | [mse-org/mseide-msegui](https://github.com/mse-org/mseide-msegui) · Developer tools<br>[Fix Ctrl-click for Free Pascal generic classes and subclasses of specializations](https://github.com/mse-org/mseide-msegui/pull/192) |
@@ -20,7 +21,6 @@
 | **Merged**<br>🇨🇳 China | [LinuxSuRen/hd-home](https://github.com/LinuxSuRen/hd-home) · Developer tools<br>[Add schollz/croc](https://github.com/LinuxSuRen/hd-home/pull/346) |
 | In review<br>🇺🇦 Ukraine | [SkeLLLa/fastify-metrics](https://github.com/SkeLLLa/fastify-metrics) · Web development<br>[feat: support native ESM imports with NodeNext types](https://github.com/SkeLLLa/fastify-metrics/pull/197) |
 | In review<br>🇬🇧 United Kingdom | [MysterionRise/pubchem-finder](https://github.com/MysterionRise/pubchem-finder) · Science<br>[Clean up completed downloads after parallel index build failures](https://github.com/MysterionRise/pubchem-finder/pull/305) |
-| In review<br>country not stated | [Materials-Consortia/optimade-python-tools](https://github.com/Materials-Consortia/optimade-python-tools) · Science<br>[Align model descriptions and OpenAPI examples with OPTIMADE v1.2](https://github.com/Materials-Consortia/optimade-python-tools/pull/2474) |
 | In review<br>🇺🇸 United States | [KhalisFoundation/sttm-desktop](https://github.com/KhalisFoundation/sttm-desktop) · Religion<br>[Restore the selected verse after a misc slide](https://github.com/KhalisFoundation/sttm-desktop/pull/2465) |
 | In review<br>country not stated | [xenharmonic-devs/scale-workshop](https://github.com/xenharmonic-devs/scale-workshop) · Music<br>[Import AnaMark TUN v1 exact tuning tables](https://github.com/xenharmonic-devs/scale-workshop/pull/1016) |
 | In review<br>country not stated | [roles-ansible/ansible\_role\_restic](https://github.com/roles-ansible/ansible_role_restic) · Cloud<br>[Handle restic\_backups dictionaries passed as role parameters](https://github.com/roles-ansible/ansible_role_restic/pull/204) |
@@ -73,7 +73,7 @@
 
 The second link of a line opens the change in the project's own repository, with everything that was said about it. The country is the one the project or whoever keeps it states.
 
-亮子（@superbling）参与建设了 61 个开源项目，18 个国家，24 个行业。对方收下了 14 件，还有 50 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
+亮子（@superbling）参与建设了 61 个开源项目，18 个国家，24 个行业。对方收下了 15 件，还有 49 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
 ## Passport
 
