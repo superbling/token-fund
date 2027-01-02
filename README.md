@@ -45,9 +45,9 @@ The latest changes a project took in. Each link opens the change itself, with ev
 ## Which way
 
 <!-- ways -->
-- **[Raised hands](lists/raised-hand.md)**<br>Small projects, kept for three years or more, whose owner put a “help wanted” label on an issue.<br>231 projects with 326 open jobs. The typical one has waited 3 yr 10 mo.
-- **[Public goods](lists/public-good.md)**<br>Health, schools, science, climate, public services. On the [Digital Public Goods](https://www.digitalpublicgoods.net) registry, or doing the same kind of good.<br>64 projects with 93 open jobs. The typical one has waited 3 yr 2 mo.
-- **[Load-bearing](lists/load-bearing.md)**<br>Packages a lot of software depends on, which one person alone can release.<br>4 projects with 6 open jobs. The typical one has waited 4 yr 7 mo.
+- **[Raised hands](lists/raised-hand.md)**<br>Small projects, kept for three years or more, whose owner put a “help wanted” label on an issue.<br>215 projects with 306 open jobs. The typical one has waited 3 yr 11 mo.
+- **[Public goods](lists/public-good.md)**<br>Health, schools, science, climate, public services. On the [Digital Public Goods](https://www.digitalpublicgoods.net) registry, or doing the same kind of good.<br>63 projects with 91 open jobs. The typical one has waited 3 yr 1 mo.
+- **[Load-bearing](lists/load-bearing.md)**<br>Packages a lot of software depends on, which one person alone can release.<br>4 projects with 5 open jobs. The typical one has waited 4 yr 1 mo.
 
 An AI read every job before it went on the list, and held it against the code as it is now. Of 5,068 “help wanted” issues read so far, 494 passed; the others were finished long ago, wait for a decision, or say too little.
 <!-- /ways -->
@@ -96,11 +96,11 @@ Every point and where it comes from is in [docs/ratings.md](docs/ratings.md). Pr
 A certificate, from the first change you send, drawn like a passport: a stamp for every country you helped, yellow once every project there has taken something, and a code that leads to the list of your changes, each to be opened on GitHub. It is drawn again as projects answer. The mark beside “Merged” is one of those painted on Swiss trails: yellow once a project has taken your work, red from 10, blue from 50. The tokens you state count for nothing, since nobody can check them.
 
 <!-- donors -->
-Donors so far: 1. Changes taken: 13 of 62.
+Donors so far: 1. Changes taken: 13 of 63.
 
 | Donor | Mark | Taken | Sent |
 |---|---|---|---|
-| [superbling](donors/superbling.md) | Red mark | 13 | 62 |
+| [superbling](donors/superbling.md) | Red mark | 13 | 63 |
 <!-- /donors -->
 
 ## For the people behind the projects

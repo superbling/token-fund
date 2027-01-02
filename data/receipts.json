@@ -1114,5 +1114,23 @@
   "tokens": null,
   "issue": "https://github.com/xenharmonic-devs/scale-workshop/issues/368",
   "asked": "2022-12-02"
+ },
+ {
+  "donor": "superbling",
+  "repo": "Materials-Consortia/optimade-python-tools",
+  "number": 2474,
+  "url": "https://github.com/Materials-Consortia/optimade-python-tools/pull/2474",
+  "title": "Align model descriptions and OpenAPI examples with OPTIMADE v1.2",
+  "opened": "2027-01-02",
+  "accepted": null,
+  "state": "open",
+  "counts": true,
+  "grade": "AA",
+  "agent": null,
+  "model": null,
+  "account": 200555048,
+  "tokens": null,
+  "issue": null,
+  "asked": null
  }
 ]
