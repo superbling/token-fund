@@ -39,16 +39,16 @@
 最近收下的几件。点进去就是交过去的那一页，改了什么、对方说了什么，都在上面。
 
 <!-- taken -->
+- [joleys/niko-home-control-II](https://github.com/joleys/niko-home-control-II/pull/359)<br>让 Home Assistant 直接连接 Niko 智能家居控制器<br>→ 添加可视门铃密码设置，用于访问实时视频和静态图像<br>2026 年 4 月开始求助 · 2027 年 1 月收下
 - [rm-hull/infix](https://github.com/rm-hull/infix/pull/77)<br>让人能在 Clojure 里把加减号写在两个数之间<br>→ 让 from-string 支持包含 Unicode 字母的标识符<br>2016 年 4 月开始求助 · 2027 年 1 月收下
 - [LinuxSuRen/hd-home](https://github.com/LinuxSuRen/hd-home/pull/346)<br>可用下载工具获取安装包的软件清单<br>→ 加一个配置文件，让文件传输工具 croc 能从 GitHub 发布页直接安装<br>2021 年 11 月开始求助 · 2027 年 1 月收下
-- [IngloriousCoderz/inglorious-forge](https://github.com/IngloriousCoderz/inglorious-forge/pull/152)<br>让开发者用同一套工具制作网站、网页应用和多人游戏<br>→ 根据实体加速度为精灵部件添加弹簧式跟随摆动，并在文档中给出示例<br>2026 年 12 月开始求助 · 2027 年 1 月收下
 <!-- /taken -->
 
 ## 往哪边走
 
 <!-- ways -->
-- **[挂求助牌的小项目](lists/raised-hand.zh-CN.md)**<br>做了三年以上的小项目，主人自己给问题挂了“求助”（help wanted）标签。<br>215 个项目，306 件活，一般等了 3 年 11 个月。
-- **[公益项目](lists/public-good.zh-CN.md)**<br>医疗、教育、科研、气候、公共服务。在[数字公益产品登记册](https://www.digitalpublicgoods.net)上，或者做的是同一类好事。<br>63 个项目，91 件活，一般等了 3 年 1 个月。
+- **[挂求助牌的小项目](lists/raised-hand.zh-CN.md)**<br>做了三年以上的小项目，主人自己给问题挂了“求助”（help wanted）标签。<br>212 个项目，301 件活，一般等了 3 年 11 个月。
+- **[公益项目](lists/public-good.zh-CN.md)**<br>医疗、教育、科研、气候、公共服务。在[数字公益产品登记册](https://www.digitalpublicgoods.net)上，或者做的是同一类好事。<br>61 个项目，88 件活，一般等了 3 年 2 个月。
 - **[一个人撑着的底层库](lists/load-bearing.zh-CN.md)**<br>很多软件都依赖它，却只有一个人能发新版。<br>4 个项目，5 件活，一般等了 4 年 1 个月。
 
 每件活上名单之前，都由 AI 读过求助，再对过现在的代码。目前读了 5,068 条，留下 494 条；其余的早就做完了，在等项目主人拿主意，或者说得太少。
@@ -98,11 +98,11 @@
 一张捐赠证书，交出第一份就有，项目每次答复后重画。样子是一本护照：帮过一个国家盖一枚章，那里的项目都收下过了，章就变黄；扫一下码，就是你交过的每一份，都能在 GitHub 上点开。Merged（被收下）前面那个标记，用的是瑞士山路上刷的那种：有一份被收下是黄标，满 10 份红标，满 50 份蓝标。自己报的词元数不算数，因为谁也没法核对。
 
 <!-- donors -->
-1 个人捐过，交出 66 份，被收下 13 份。
+1 个人捐过，交出 66 份，被收下 14 份。
 
 | 捐的人 | 标记 | 被收下 | 共交出 |
 |---|---|---|---|
-| [superbling](donors/superbling.md) | 红标 | 13 | 66 |
+| [superbling](donors/superbling.md) | 红标 | 14 | 66 |
 <!-- /donors -->
 
 ## 给项目的主人

@@ -1200,6 +1200,12 @@
   ]
  },
  {
+  "repo": "adrienjoly/playemjs",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "Adsmurai-Google-Tag-Manager-Templates/adsmurai-facebook-pixel-and-conversions-api",
   "ways": [
    "raised-hand"
@@ -3267,6 +3273,12 @@
   ]
  },
  {
+  "repo": "Apollon77/ioBroker.meross",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "Apollon77/ioBroker.tuya",
   "ways": [
    "raised-hand"
@@ -3908,6 +3920,12 @@
  },
  {
   "repo": "asilvas/node-image-steam",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "asl97/Bingo-Spinner",
   "ways": [
    "raised-hand"
   ]
@@ -5399,6 +5417,12 @@
   ]
  },
  {
+  "repo": "besok/jsonpath-rust",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "beste/firebase-php",
   "ways": [
    "load-bearing"
@@ -5574,6 +5598,12 @@
  },
  {
   "repo": "bgruening/galaxytools",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "bhargavvader/pycobra",
   "ways": [
    "raised-hand"
   ]
@@ -7438,6 +7468,12 @@
   ]
  },
  {
+  "repo": "byu-imaal/dohjs",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "bzkf/obds-to-fhir",
   "ways": [
    "raised-hand"
@@ -9236,6 +9272,18 @@
   "dependents": 7904637
  },
  {
+  "repo": "CleanCocoa/FatSidebar",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "CleanCocoa/FloatingFilter",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "CleanCut/headtail",
   "ways": [
    "raised-hand"
@@ -10310,6 +10358,12 @@
   ]
  },
  {
+  "repo": "conda-forge/amrex-feedstock",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "conda-forge/conda-forge-bot",
   "ways": [
    "raised-hand"
@@ -11263,6 +11317,12 @@
   ]
  },
  {
+  "repo": "cs10/sp15",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "cs50/lab50.vsix",
   "ways": [
    "raised-hand"
@@ -12155,6 +12215,12 @@
   ]
  },
  {
+  "repo": "DarwinsBuddy/WienerNetzeSmartmeter",
+  "ways": [
+   "cause"
+  ]
+ },
+ {
   "repo": "darylldoyle/svg-sanitizer",
   "ways": [
    "load-bearing"
@@ -12541,6 +12607,12 @@
  },
  {
   "repo": "Dawncraft/Dawn-Desktop-Addons",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "Dawoodoz/DFPSR",
   "ways": [
    "raised-hand"
   ]
@@ -21390,6 +21462,12 @@
   ]
  },
  {
+  "repo": "go-rel/mssql",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "goalfeed/goalfeed",
   "ways": [
    "raised-hand"
@@ -22113,12 +22191,6 @@
   ]
  },
  {
-  "repo": "growblog/ghost-purge-images",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "GRTLCollaboration/GRTeclyn",
   "ways": [
    "raised-hand"
@@ -22530,9 +22602,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "IQKeyboardManagerSwift",
+  "package": "IQKeyboardManager",
   "registry": "cocoapods",
-  "dependents": 7515
+  "dependents": 4312
  },
  {
   "repo": "Hacknique/modular_computers",
@@ -23261,6 +23333,12 @@
   ]
  },
  {
+  "repo": "HERA-Team/uvtools",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "hercules-ci/hercules-ci-agent",
   "ways": [
    "raised-hand"
@@ -23513,6 +23591,12 @@
  },
  {
   "repo": "Hoglet/TimeIT",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "Hokkaydo/EPLBot",
   "ways": [
    "raised-hand"
   ]
@@ -33337,6 +33421,12 @@
   ]
  },
  {
+  "repo": "matsui528/faiss_build_monitor",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "mattbrictson/bundleup",
   "ways": [
    "raised-hand"
@@ -36272,6 +36362,12 @@
   ]
  },
  {
+  "repo": "mqtt-home/eltako-to-mqtt-gw",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "mrabarnett/mrab-regex",
   "ways": [
    "load-bearing"
@@ -37150,9 +37246,16 @@
   ]
  },
  {
-  "repo": "narainkarthikv/Portfolio",
+  "repo": "narainkarthikv/fitprogressr",
   "ways": [
    "raised-hand"
+  ]
+ },
+ {
+  "repo": "narainkarthikv/Portfolio",
+  "ways": [
+   "raised-hand",
+   "cause"
   ]
  },
  {
@@ -37642,12 +37745,6 @@
  },
  {
   "repo": "NeoCoderMatrix86/AudioCuesheetEditor",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
-  "repo": "neomjs/create-app",
   "ways": [
    "raised-hand"
   ]
@@ -39453,6 +39550,12 @@
   "repo": "nvaccess/nvda",
   "ways": [
    "cause"
+  ]
+ },
+ {
+  "repo": "nverchev/drytorch",
+  "ways": [
+   "raised-hand"
   ]
  },
  {
@@ -42580,12 +42683,6 @@
   ]
  },
  {
-  "repo": "ostrojs/validation",
-  "ways": [
-   "raised-hand"
-  ]
- },
- {
   "repo": "osuAkatsuki/payments-service",
   "ways": [
    "raised-hand"
@@ -43354,6 +43451,12 @@
  },
  {
   "repo": "parula-app/parula",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "ParzivalHack/PySpector",
   "ways": [
    "raised-hand"
   ]
@@ -46589,6 +46692,12 @@
   ]
  },
  {
+  "repo": "qoretechnologies/qore",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "qoretechnologies/reqore",
   "ways": [
    "raised-hand"
@@ -47130,6 +47239,12 @@
  },
  {
   "repo": "rapidsai/deployment",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "rappen/FetchXMLBuilder",
   "ways": [
    "raised-hand"
   ]
@@ -50403,9 +50518,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "slingshot",
+  "package": "slingshot/slingshot",
   "registry": "clojars",
-  "dependents": 1020
+  "dependents": 7
  },
  {
   "repo": "schaerfo/dtakt-fahrplan",
@@ -52713,6 +52828,12 @@
   ]
  },
  {
+  "repo": "Snailedlt/Markdown-Videos",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "snakemake/snakemake-workflow-catalog",
   "ways": [
    "raised-hand"
@@ -53531,6 +53652,12 @@
   ]
  },
  {
+  "repo": "spiffe/tornjak",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
   "repo": "Spin-Chemistry-Labs/radicalpy",
   "ways": [
    "raised-hand"
@@ -54320,6 +54447,12 @@
   "package": "semver-parser",
   "registry": "cargo",
   "dependents": 63649
+ },
+ {
+  "repo": "steven-murray/beet-summarize",
+  "ways": [
+   "raised-hand"
+  ]
  },
  {
   "repo": "stevencch99/stevencch99.github.io",
@@ -56148,9 +56281,9 @@
   "ways": [
    "load-bearing"
   ],
-  "package": "MMKVCore",
+  "package": "MMKV",
   "registry": "cocoapods",
-  "dependents": 2203
+  "dependents": 2125
  },
  {
   "repo": "TencentCloud/tencentcloud-sdk-cpp",
@@ -57819,12 +57952,6 @@
    "SDG9",
    "SDG12",
    "SDG17"
-  ]
- },
- {
-  "repo": "traja-team/traja",
-  "ways": [
-   "raised-hand"
   ]
  },
  {
@@ -61248,6 +61375,12 @@
   ]
  },
  {
+  "repo": "WikiTeam/wikiteam",
+  "ways": [
+   "cause"
+  ]
+ },
+ {
   "repo": "wildfirechat/vue-pc-chat",
   "ways": [
    "raised-hand"
@@ -62633,6 +62766,12 @@
  },
  {
   "repo": "yurt-page/docs",
+  "ways": [
+   "raised-hand"
+  ]
+ },
+ {
+  "repo": "yusuf0x73/Hatim-Dagit",
   "ways": [
    "raised-hand"
   ]

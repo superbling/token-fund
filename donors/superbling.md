@@ -1,12 +1,13 @@
 # Liangzi (@superbling) contributed to 62 open-source projects
 
-**18 countries · 24 fields · 13 merged · 52 in review** · as of 2 Jan 2027 · [passport](#passport)
+**18 countries · 24 fields · 14 merged · 51 in review** · as of 2 Jan 2027 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|
 | **Merged**<br>🇬🇧 United Kingdom | [rm-hull/infix](https://github.com/rm-hull/infix) · Developer tools<br>[Allow Unicode letters in from-string names](https://github.com/rm-hull/infix/pull/77) |
 | **Merged**<br>🇨🇦 Canada | [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj) · Web development<br>[Support attributes on reference-style links and images](https://github.com/yogthos/markdown-clj/pull/236) |
 | **Merged**<br>country not stated | [mse-org/mseide-msegui](https://github.com/mse-org/mseide-msegui) · Developer tools<br>[Fix Ctrl-click for Free Pascal generic classes and subclasses of specializations](https://github.com/mse-org/mseide-msegui/pull/192) |
+| **Merged**<br>🇧🇪 Belgium | [joleys/niko-home-control-II](https://github.com/joleys/niko-home-control-II) · Smart home<br>[Make the video door station password configurable](https://github.com/joleys/niko-home-control-II/pull/359) |
 | **Merged**<br>🇺🇸 United States | [blaylockbk/Herbie](https://github.com/blaylockbk/Herbie) · Science<br>[Fix lists, examples and duplicate entries in the Sphinx API reference](https://github.com/blaylockbk/Herbie/pull/600) |
 | **Merged**<br>🇨🇦 Canada | [yogthos/markdown-clj](https://github.com/yogthos/markdown-clj) · Web development<br>[Restrict URL protocols in Markdown links and images by default](https://github.com/yogthos/markdown-clj/pull/234) |
 | **Merged**<br>🇮🇳 India | [sraodev/universal-bluetooth-sdk](https://github.com/sraodev/universal-bluetooth-sdk) · Developer tools<br>[refactor(cli): centralize product identity and compatibility names](https://github.com/sraodev/universal-bluetooth-sdk/pull/55) |
@@ -31,7 +32,6 @@
 | In review<br>🇯🇵 Japan | [taqueci/redmine\_wysiwyg\_editor](https://github.com/taqueci/redmine_wysiwyg_editor) · Developer tools<br>[Clear the submitted field when all text is deleted in the visual editor](https://github.com/taqueci/redmine_wysiwyg_editor/pull/225) |
 | In review<br>🇨🇭 Switzerland | [machinetranslate/machinetranslate.org](https://github.com/machinetranslate/machinetranslate.org) · Translation<br>[Add an article on machine translation for German](https://github.com/machinetranslate/machinetranslate.org/pull/714) |
 | In review<br>country not stated | [libregraph/lico](https://github.com/libregraph/lico) · Cybersecurity<br>[Allow LDAP sign-in by username or email](https://github.com/libregraph/lico/pull/321) |
-| In review<br>🇧🇪 Belgium | [joleys/niko-home-control-II](https://github.com/joleys/niko-home-control-II) · Smart home<br>[Make the video door station password configurable](https://github.com/joleys/niko-home-control-II/pull/359) |
 | In review<br>country not stated | [elmcraft/elmcraft.org](https://github.com/elmcraft/elmcraft.org) · Education<br>[Prevent contributor tooltips from causing horizontal scrolling on mobile](https://github.com/elmcraft/elmcraft.org/pull/51) |
 | In review<br>🇪🇸 Spain | [ea4k/klog](https://github.com/ea4k/klog) · Amateur radio<br>[Populate all 90 ARRL sections in new and existing logbooks](https://github.com/ea4k/klog/pull/1181) |
 | In review<br>🇨🇭 Switzerland | [bachp/git-mirror](https://github.com/bachp/git-mirror) · Developer tools<br>[feat: support push mirroring with a destination field](https://github.com/bachp/git-mirror/pull/566) |
@@ -73,7 +73,7 @@
 
 The second link of a line opens the change in the project's own repository, with everything that was said about it. The country is the one the project or whoever keeps it states.
 
-亮子（@superbling）参与建设了 62 个开源项目，18 个国家，24 个行业。对方收下了 13 件，还有 52 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
+亮子（@superbling）参与建设了 62 个开源项目，18 个国家，24 个行业。对方收下了 14 件，还有 51 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
 ## Passport
 

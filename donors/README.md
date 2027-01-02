@@ -1,7 +1,7 @@
 # Donors 捐的人
 
-Donors so far: 1. Changes taken: 13 of 66.
+Donors so far: 1. Changes taken: 14 of 66.
 
 | Donor | Mark | Taken | Sent |
 |---|---|---|---|
-| [superbling](superbling.md) | Red mark | 13 | 66 |
+| [superbling](superbling.md) | Red mark | 14 | 66 |
