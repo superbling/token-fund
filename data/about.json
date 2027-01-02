@@ -84,6 +84,7 @@
   "machinetranslate/machinetranslate.org": {"country": "🇨🇭 Switzerland", "field": "Translation", "zh": "机器翻译百科"},
   "marcofranssen/setup-kubectl": {"country": "🇳🇱 The Netherlands", "field": "Cloud", "zh": "自动安装工具"},
   "marvelefe/machinelearning101": {"field": "Education", "zh": "机器学习入门网站"},
+  "Materials-Consortia/optimade-python-tools": {"field": "Science", "zh": "材料数据库接口"},
   "mmastrac/linktime": {"field": "Developer tools", "zh": "底层基础小库"},
   "moov-io/ach-web-viewer": {"country": "🇺🇸 United States", "field": "Banking", "zh": "转账文件查看器"},
   "mozilla/probe-scraper": {"country": "🇺🇸 United States", "field": "Web browsers", "zh": "火狐统计项目录"},
