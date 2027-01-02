@@ -1132,5 +1132,23 @@
   "tokens": null,
   "issue": null,
   "asked": null
+ },
+ {
+  "donor": "superbling",
+  "repo": "MysterionRise/pubchem-finder",
+  "number": 305,
+  "url": "https://github.com/MysterionRise/pubchem-finder/pull/305",
+  "title": "Clean up completed downloads after parallel index build failures",
+  "opened": "2027-01-02",
+  "accepted": null,
+  "state": "open",
+  "counts": true,
+  "grade": "A",
+  "agent": null,
+  "model": null,
+  "account": 200555048,
+  "tokens": null,
+  "issue": null,
+  "asked": null
  }
 ]
