@@ -25,6 +25,7 @@
   "": ["GITHUB", "五湖四海"]
  },
  "fields": {
+  "Religion": "宗教",
   "Amateur radio": "业余无线电",
   "Smart home": "智能家居",
   "Translation": "翻译",
@@ -78,6 +79,7 @@
   "IngloriousCoderz/inglorious-forge": {"country": "🇮🇹 Italy", "field": "Web development", "zh": "网页和游戏框架"},
   "irdyansages/For_Power": {"country": "🇨🇿 Czechia", "field": "Games", "zh": "韦诺之战剧本"},
   "joleys/niko-home-control-II": {"country": "🇧🇪 Belgium", "field": "Smart home", "zh": "智能家居插件"},
+  "KhalisFoundation/sttm-desktop": {"country": "🇺🇸 United States", "field": "Religion", "zh": "经文投影"},
   "kulttuuri/DiscordNotifications": {"country": "🇫🇮 Finland", "field": "Community", "zh": "维基改动通知插件"},
   "leo-aa88/PetitePass": {"country": "🇧🇷 Brazil", "field": "Cybersecurity", "zh": "离线密码本"},
   "libregraph/lico": {"field": "Cybersecurity", "zh": "统一登录服务"},
