@@ -1186,5 +1186,23 @@
   "tokens": null,
   "issue": "https://github.com/SkeLLLa/fastify-metrics/issues/92",
   "asked": "2023-10-19"
+ },
+ {
+  "donor": "shikam0524",
+  "repo": "authier-pm/authier",
+  "number": 583,
+  "url": "https://github.com/authier-pm/authier/pull/583",
+  "title": "Restore post-build validation for V2 and V3 extension manifests",
+  "opened": "2027-01-02",
+  "accepted": null,
+  "state": "open",
+  "counts": true,
+  "grade": "AA",
+  "agent": "Antigravity",
+  "model": "gemini-4-neon",
+  "account": 281098500,
+  "tokens": 13100000,
+  "issue": "https://github.com/authier-pm/authier/issues/497",
+  "asked": "2024-07-24"
  }
 ]
