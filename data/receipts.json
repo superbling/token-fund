@@ -1150,5 +1150,23 @@
   "tokens": null,
   "issue": null,
   "asked": null
+ },
+ {
+  "donor": "superbling",
+  "repo": "SkeLLLa/fastify-metrics",
+  "number": 197,
+  "url": "https://github.com/SkeLLLa/fastify-metrics/pull/197",
+  "title": "feat: support native ESM imports with NodeNext types",
+  "opened": "2027-01-02",
+  "accepted": null,
+  "state": "open",
+  "counts": true,
+  "grade": "A",
+  "agent": null,
+  "model": null,
+  "account": 200555048,
+  "tokens": null,
+  "issue": "https://github.com/SkeLLLa/fastify-metrics/issues/92",
+  "asked": "2023-10-19"
  }
 ]

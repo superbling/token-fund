@@ -1,6 +1,6 @@
-# Liangzi (@superbling) contributed to 60 open-source projects
+# Liangzi (@superbling) contributed to 61 open-source projects
 
-**17 countries · 23 fields · 13 merged · 50 in review** · as of 2 Jan 2027 · [passport](#passport)
+**18 countries · 23 fields · 13 merged · 51 in review** · as of 2 Jan 2027 · [passport](#passport)
 
 | Status | Project and change |
 |---|---|
@@ -17,6 +17,7 @@
 | **Merged**<br>🇳🇱 The Netherlands | [marcofranssen/setup-kubectl](https://github.com/marcofranssen/setup-kubectl) · Cloud<br>[Cache installed Krew plugins across workflow runs](https://github.com/marcofranssen/setup-kubectl/pull/375) |
 | **Merged**<br>🇸🇪 Sweden | [dsccommunity/DscResource.Test](https://github.com/dsccommunity/DscResource.Test) · Developer tools<br>[DscResource.Test: Document the Pester import requirement for Invoke-DscResourceTest](https://github.com/dsccommunity/DscResource.Test/pull/185) |
 | **Merged**<br>🇨🇳 China | [LinuxSuRen/hd-home](https://github.com/LinuxSuRen/hd-home) · Developer tools<br>[Add schollz/croc](https://github.com/LinuxSuRen/hd-home/pull/346) |
+| In review<br>🇺🇦 Ukraine | [SkeLLLa/fastify-metrics](https://github.com/SkeLLLa/fastify-metrics) · Web development<br>[feat: support native ESM imports with NodeNext types](https://github.com/SkeLLLa/fastify-metrics/pull/197) |
 | In review<br>🇬🇧 United Kingdom | [MysterionRise/pubchem-finder](https://github.com/MysterionRise/pubchem-finder) · Science<br>[Clean up completed downloads after parallel index build failures](https://github.com/MysterionRise/pubchem-finder/pull/305) |
 | In review<br>country not stated | [Materials-Consortia/optimade-python-tools](https://github.com/Materials-Consortia/optimade-python-tools) · Science<br>[Align model descriptions and OpenAPI examples with OPTIMADE v1.2](https://github.com/Materials-Consortia/optimade-python-tools/pull/2474) |
 | In review<br>country not stated | [xenharmonic-devs/scale-workshop](https://github.com/xenharmonic-devs/scale-workshop) · Music<br>[Import AnaMark TUN v1 exact tuning tables](https://github.com/xenharmonic-devs/scale-workshop/pull/1016) |
@@ -71,7 +72,7 @@
 
 The second link of a line opens the change in the project's own repository, with everything that was said about it. The country is the one the project or whoever keeps it states.
 
-亮子（@superbling）参与建设了 60 个开源项目，17 个国家，23 个行业。对方收下了 13 件，还有 50 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
+亮子（@superbling）参与建设了 61 个开源项目，18 个国家，23 个行业。对方收下了 13 件，还有 51 件在等对方看。每一行的第二个链接，点开就是对方仓库里的那次改动。国家以项目或作者自己写明的为准。
 
 ## Passport
 
